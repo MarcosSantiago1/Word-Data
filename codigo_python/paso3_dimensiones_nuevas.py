@@ -1,12 +1,15 @@
 """
 PASO 3 DEL ETL: sumar al dataset país-año las seis dimensiones nuevas
 (migración y remesas, emisiones y energía, capital social, constituciones,
-gobernanza, deuda y riesgo, salud crónica y tecnología) y la tasa de suicidio
-estandarizada por edad de la OMS.
+gobernanza, deuda y riesgo, salud crónica y tecnología), la tasa de suicidio
+estandarizada por edad de la OMS y los datos demográficos y de bienestar del
+documento "demographics" (crecimiento, mortalidad de menores de 5, ingreso,
+sindicatos, autos y celulares, farmacéuticos, conflictos armados, multimillonarios).
 
 No descarga nada: toma las tablas por país que dejan
-fuentes_nuevas/extraer_dimensiones_nuevas.py y
-suicidio_estandarizado/extraer_suicidio_estandarizado.py, y las une al panel del paso 1
+fuentes_nuevas/extraer_dimensiones_nuevas.py,
+suicidio_estandarizado/extraer_suicidio_estandarizado.py y
+datos_demograficos/extraer_datos_demograficos.py, y las une al panel del paso 1
 (datos_procesados/paises_anual.csv) con la misma clave: iso3 + anio.
 Se conservan exactamente las filas del panel (217 países, 2000-2024).
 
@@ -16,6 +19,7 @@ Queda afuera el % de población indígena, que es por censo y no por año
 Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python fuentes_nuevas/extraer_dimensiones_nuevas.py   # baja los datos (si no se bajaron)
     python suicidio_estandarizado/extraer_suicidio_estandarizado.py
+    python datos_demograficos/extraer_datos_demograficos.py
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -42,9 +46,19 @@ TABLAS = [
     "fuentes_nuevas/pais_tecnologia_anual.csv",
     # tasa estandarizada por edad (OMS); la del paso 1 es la cruda del Banco Mundial
     "suicidio_estandarizado/suicidio_estandarizado_pais_anual.csv",
+    # documento "demographics" (diciembre 2026)
+    "datos_demograficos/datos/pais_demografia_anual.csv",
+    "datos_demograficos/datos/pais_ingreso_crecimiento_anual.csv",
+    "datos_demograficos/datos/pais_sindicatos_anual.csv",
+    "datos_demograficos/datos/pais_consumo_bienes_anual.csv",
+    "datos_demograficos/datos/pais_farmacia_anual.csv",
+    "datos_demograficos/datos/pais_conflictos_anual.csv",
+    "datos_demograficos/datos/pais_multimillonarios_anual.csv",
 ]
 # Conteos y 0/1: enteros aunque falten datos
-ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses")
+ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
+           "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",
+           "farmaceuticos_total")
 
 
 def columnas_nuevas():

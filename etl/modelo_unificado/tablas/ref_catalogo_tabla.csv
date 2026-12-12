@@ -36,6 +36,13 @@ hecho_pais_gasto_cultura,hecho,"pais_id, anio","FMI GFS COFOG; OCDE Government a
 hecho_pais_deporte_olimpico,hecho,"pais_id, anio","Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",indicadores_sociales_digitales/pais_deporte_olimpico.csv,2016,2000.0,2026.0
 hecho_pais_consolas_comercio,hecho,"pais_id, anio","UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",indicadores_sociales_digitales/pais_consolas_comercio_anual.csv,3938,2000.0,2025.0
 hecho_pais_metro,hecho,"pais_id, anio","Wikipedia, List of metro systems (foto anual del largo de cada red)",metro_ciudades/datos/pais_metro_anual.csv,65,2026.0,2026.0
+hecho_pais_demografia,hecho,"pais_id, anio",Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),datos_demograficos/datos/pais_demografia_anual.csv,5642,2000.0,2025.0
+hecho_pais_ingreso_crecimiento,hecho,"pais_id, anio","Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",datos_demograficos/datos/pais_ingreso_crecimiento_anual.csv,5957,1963.0,2025.0
+hecho_pais_sindicatos,hecho,"pais_id, anio","OIT, ILOSTAT (relaciones laborales IRdata y ODS 8.8.2)",datos_demograficos/datos/pais_sindicatos_anual.csv,2836,2000.0,2024.0
+hecho_pais_consumo_bienes,hecho,"pais_id, anio",Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),datos_demograficos/datos/pais_consumo_bienes_anual.csv,5280,2000.0,2025.0
+hecho_pais_farmacia,hecho,"pais_id, anio","OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",datos_demograficos/datos/pais_farmacia_anual.csv,3458,1971.0,2024.0
+hecho_pais_conflictos,hecho,"pais_id, anio",UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,datos_demograficos/datos/pais_conflictos_anual.csv,7289,1989.0,2025.0
+hecho_pais_multimillonarios,hecho,"pais_id, anio","Forbes, lista anual de multimillonarios, vía Wikipedia (List of countries by number of billionaires)",datos_demograficos/datos/pais_multimillonarios_anual.csv,152,2025.0,2026.0
 hecho_pais_suicidio,hecho,"pais_id, anio, sexo","OMS GHO: MH_12 (tasa estandarizada por edad, con intervalo) y SDGSUICIDE (tasa cruda)",suicidio_estandarizado/suicidio_estandarizado_largo.csv,13320,2000.0,2023.0
 hecho_pais_suicidio_edad,hecho,"pais_id, anio, sexo, grupo_edad",OMS GHO: SDGSUICIDE por grupo de edad (solo 2021; los grupos se superponen: 15-29 incluye 15-19),suicidio_estandarizado/suicidio_por_edad_largo.csv,6105,2021.0,2021.0
 hecho_subdivision_poblacion,hecho,"subdivision_id, anio","INDEC, proyecciones de población base Censo 2010",argentina_provincias/poblacion_provincia_anual.csv,744,2010.0,2040.0

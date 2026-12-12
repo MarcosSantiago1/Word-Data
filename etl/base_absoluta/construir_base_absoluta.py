@@ -83,6 +83,18 @@ UNIDADES_CORREGIDAS = {
     "tipo_cambio_lcu_por_usd": "moneda local por US$", "ppa_lcu_por_usd_intl": "moneda local por US$ internacional",
     "emisiones_gei_per_capita_tco2e": "t de CO2 equivalente por habitante",
     "emisiones_co2_per_capita_tco2e": "t de CO2 equivalente por habitante",
+    # datos_demograficos/ (conteos sin sufijo de unidad y columnas de la vista v_pais_demografia_bienestar)
+    "muertes_conflictos_armados": "muertes", "n_conflictos_interestatales": "conflictos",
+    "n_conflictos_intraestatales": "conflictos", "n_conflictos_extrasistemicos": "conflictos",
+    "n_conflictos_no_estatales": "conflictos", "n_violencia_unilateral": "campañas de violencia",
+    "n_conflictos_estatales": "conflictos", "importaciones_autos_unidades": "unidades",
+    "importaciones_celulares_unidades": "unidades", "farmaceuticos_total": "personas",
+    "multimillonarios_forbes": "personas", "autos_importados_x1000": "por 1.000 hab.",
+    "celulares_importados_x100_hab": "por 100 hab.", "crecimiento_natural_x1000": "por 1.000 hab.",
+    "brecha_esperanza_vida_mujeres_menos_hombres_anios": "años", "esperanza_vida_ganada_desde_2000_anios": "años",
+    "muertes_conflictos_armados_x100k": "por 100.000 hab.",
+    "multimillonarios_por_10_millones_hab": "por 10 millones de hab.", "supervivencia_hasta_los_5_pct": "%",
+    "es_anio_con_mas_de_1000_muertes_en_conflictos": "0/1",
 }
 
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura

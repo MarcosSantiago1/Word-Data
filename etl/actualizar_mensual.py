@@ -8,7 +8,8 @@ Cómo funciona (paso a paso):
   2. Corre los scripts en orden, con ETL_REFRESCAR=1 para que vuelvan a bajar las fuentes:
        panel de países (paso 1 + paso 2) -> maestros -> alianzas -> Argentina por provincia
        -> Latinoamérica por subdivisión -> dimensiones nuevas y suicidio estandarizado (OMS)
-       -> paso 3 (las suma al panel) -> indicadores sociales -> riesgo en ciudades
+       -> datos demográficos y de bienestar (documento "demographics")
+       -> paso 3 (las suma al panel) -> PIB por grupo internacional -> indicadores sociales -> riesgo en ciudades
        -> scorecard mundial -> cuatro enfoques urbanos -> k-means de ciudades -> metro por ciudad -> modelo unificado (SQLite) -> bases regionales -> base absoluta
   3. Si un paso falla (fuente caída, dominio bloqueado, cambio de formato), ese paso vuelve
      a su versión anterior y los siguientes siguen con ella. Nunca se pisan datos buenos.
@@ -72,7 +73,10 @@ PASOS = [
      [["fuentes_nuevas/extraer_dimensiones_nuevas.py"]], ["fuentes_nuevas"]),  # lee maestros/ y argentina_provincias/
     ("suicidio", "Tasa de suicidio estandarizada por edad (OMS)",
      [["suicidio_estandarizado/extraer_suicidio_estandarizado.py"]], ["suicidio_estandarizado"]),
-    ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas y suicidio
+    ("datos_demograficos", "Crecimiento, mortalidad de menores de 5, ingreso, sindicatos, autos y celulares, "
+     "farmacéuticos, conflictos armados y multimillonarios (documento demographics)",
+     [["datos_demograficos/extraer_datos_demograficos.py"]], ["datos_demograficos"]),  # lee maestros/
+    ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/
      [["pib_grupos/sumar_pib_grupos.py"]], ["pib_grupos"]),

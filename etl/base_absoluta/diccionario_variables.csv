@@ -13,8 +13,39 @@ pais,capital_social,sociedad_civil_participacion_vdem,,"CEPALSTAT (Latinobaróme
 pais,composicion_poblacion,etnia_pct_poblacion,% de la población,"CIA World Factbook, foto del 22-01-2026 (religiones, etnias, idiomas)",649,201,0,2000,2024,1235
 pais,composicion_poblacion,idioma_pct_poblacion,% de la población,"CIA World Factbook, foto del 22-01-2026 (religiones, etnias, idiomas)",327,113,0,1994,2023,669
 pais,composicion_poblacion,religion_pct_poblacion,% de la población,"CIA World Factbook, foto del 22-01-2026 (religiones, etnias, idiomas)",204,220,0,2005,2024,1229
+pais,conflictos,muertes_conflictos_armados,muertes,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
+pais,conflictos,n_conflictos_extrasistemicos,conflictos,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
+pais,conflictos,n_conflictos_interestatales,conflictos,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
+pais,conflictos,n_conflictos_intraestatales,conflictos,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
+pais,conflictos,n_conflictos_no_estatales,conflictos,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
+pais,conflictos,n_violencia_unilateral,campañas de violencia,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
 pais,consolas_comercio,exportaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,170,0,2000,2025,2710
 pais,consolas_comercio,importaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,198,0,2000,2025,3936
+pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3680
+pais,consumo_bienes,importaciones_autos_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,201,0,2000,2025,4378
+pais,consumo_bienes,importaciones_celulares_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,190,0,2007,2025,2717
+pais,consumo_bienes,importaciones_celulares_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,192,0,2007,2025,2874
+pais,consumo_bienes,suscripciones_celular_x100_hab,por 100 hab.,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,214,0,2000,2024,5026
+pais,demografia,crecimiento_poblacion_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2025,5641
+pais,demografia,esperanza_vida_hombres_anios,años,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,esperanza_vida_mujeres_anios,años,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,fecundidad_hijos_por_mujer,hijos por mujer,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,mortalidad_general_x1000,por 1.000 hab.,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,mortalidad_menores_5_por_1000_nacidos,por 1.000 nacidos vivos,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,196,0,2000,2024,4900
+pais,demografia,mortalidad_neonatal_por_1000_nacidos,por 1.000 nacidos vivos,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,196,0,2000,2024,4900
+pais,demografia,natalidad_x1000,por 1.000 hab.,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,supervivencia_hasta_65_hombres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia,supervivencia_hasta_65_mujeres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
+pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3629
+pais,demografia_bienestar,brecha_esperanza_vida_mujeres_menos_hombres_anios,años,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
+pais,demografia_bienestar,celulares_importados_x100_hab,por 100 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,189,0,2007,2025,2703
+pais,demografia_bienestar,crecimiento_natural_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
+pais,demografia_bienestar,es_anio_con_mas_de_1000_muertes_en_conflictos,0/1,cálculo propio (vista v_pais_demografia_bienestar del master),1,197,0,1989,2025,7289
+pais,demografia_bienestar,esperanza_vida_ganada_desde_2000_anios,años,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
+pais,demografia_bienestar,muertes_conflictos_armados_x100k,por 100.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,195,0,2000,2025,5070
+pais,demografia_bienestar,multimillonarios_por_10_millones_hab,por 10 millones de hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,74,0,2025,2026,148
+pais,demografia_bienestar,n_conflictos_estatales,conflictos,cálculo propio (vista v_pais_demografia_bienestar del master),1,197,0,1989,2025,7289
+pais,demografia_bienestar,supervivencia_hasta_los_5_pct,%,cálculo propio (vista v_pais_demografia_bienestar del master),1,196,0,2000,2024,4900
 pais,deporte_olimpico,atletas_mujeres,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
 pais,deporte_olimpico,atletas_participantes,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
 pais,deporte_olimpico,juegos_olimpicos,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
@@ -65,6 +96,8 @@ pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de perso
 pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1020
 pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1406
 pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
+pais,farmacia,farmaceuticos_cada_10000_hab,por 10.000 hab.,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1990,2024,3074
+pais,farmacia,farmaceuticos_total,personas,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1971,2024,3458
 pais,financiero_deuda,deuda_externa_corto_plazo_pct,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3097
 pais,financiero_deuda,deuda_externa_ids_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3085
 pais,financiero_deuda,deuda_externa_pct_ingreso_nacional,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3043
@@ -112,6 +145,15 @@ pais,indicadores_sociales,importaciones_consolas_usd_por_hab,,cálculo propio (v
 pais,indicadores_sociales,importaciones_netas_consolas_usd,,cálculo propio (vista v_pais_indicadores_sociales del master),1,198,0,2000,2025,3936
 pais,indicadores_sociales,medallas_por_millon_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,204,0,2000,2024,1904
 pais,indicadores_sociales,medallas_total,,cálculo propio (vista v_pais_indicadores_sociales del master),1,206,0,2000,2026,2016
+pais,ingreso_crecimiento,consumo_hogares_pc_usd_constantes_2015,US$ constantes de 2015,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,180,0,2000,2025,4081
+pais,ingreso_crecimiento,crecimiento_pib_pc_pct,%,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,214,0,2000,2025,5354
+pais,ingreso_crecimiento,crecimiento_pib_pct,%,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,214,0,2000,2025,5354
+pais,ingreso_crecimiento,encuesta_cobertura,,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,172,0,1963,2025,2454
+pais,ingreso_crecimiento,encuesta_mide,,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,172,0,1963,2025,2454
+pais,ingreso_crecimiento,ingreso_mediano_encuesta_ppa_dia,US$ PPA por día,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,172,0,1963,2025,2454
+pais,ingreso_crecimiento,ingreso_medio_encuesta_ppa_dia,US$ PPA por día,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,172,0,1963,2025,2454
+pais,ingreso_crecimiento,ingreso_nacional_pc_atlas_usd,US$,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,207,0,2000,2025,5124
+pais,ingreso_crecimiento,ingreso_nacional_pc_ppa,US$ PPA,"Banco Mundial (cuentas nacionales) y Poverty and Inequality Platform (encuestas de hogares, US$ PPA 2021)",1,202,0,2000,2025,5016
 pais,institucional_gobernanza,calidad_regulatoria,,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,205,0,2000,2025,5010
 pais,institucional_gobernanza,efectividad_gobierno,,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,205,0,2000,2025,5011
 pais,institucional_gobernanza,estabilidad_politica_ausencia_violencia,,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,207,0,2000,2025,5089
@@ -164,6 +206,7 @@ pais,migracion,remesas_recibidas_usd,US$,Banco Mundial (ONU WPP 2024; remesas de
 pais,migracion,saldo_migratorio_neto,,Banco Mundial (ONU WPP 2024; remesas de balanza de pagos FMI),1,217,0,2000,2025,5642
 pais,migracion,stock_migrantes_pct_poblacion,%,Banco Mundial (ONU WPP 2024; remesas de balanza de pagos FMI),1,216,0,2000,2024,1296
 pais,migracion,tasa_migracion_neta_x1000,,cálculo propio (vista v_pais_migracion_anual del master),1,217,0,2000,2025,5642
+pais,multimillonarios,multimillonarios_forbes,personas,"Forbes, lista anual de multimillonarios, vía Wikipedia (List of countries by number of billionaires)",1,76,0,2025,2026,152
 pais,panel_base,camas_hospital_x1000,por 1.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,191,0,2000,2023,2945
 pais,panel_base,dieta_saludable_lcu_dia,moneda local por día,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,174,0,2017,2025,1558
 pais,panel_base,dieta_saludable_lcu_mes,moneda local por mes,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,174,0,2017,2025,1558
@@ -242,6 +285,9 @@ pais,salud_cronica,hipertension_prevalencia_pct,%,"Banco Mundial, OMS GHO, OMS G
 pais,salud_cronica,mortalidad_ent_30_70_pct,%,"Banco Mundial, OMS GHO, OMS GHE 2021 vía OWID (AVAD)",1,185,0,2000,2021,4070
 pais,salud_cronica,muertes_ent_pct,%,"Banco Mundial, OMS GHO, OMS GHE 2021 vía OWID (AVAD)",1,185,0,2000,2021,1110
 pais,salud_cronica,obesidad_adultos_pct,%,"Banco Mundial, OMS GHO, OMS GHE 2021 vía OWID (AVAD)",1,199,0,2000,2024,4975
+pais,sindicatos,afiliacion_sindical_pct,%,"OIT, ILOSTAT (relaciones laborales IRdata y ODS 8.8.2)",1,138,0,2000,2020,1286
+pais,sindicatos,cobertura_negociacion_colectiva_pct,%,"OIT, ILOSTAT (relaciones laborales IRdata y ODS 8.8.2)",1,99,0,2000,2020,865
+pais,sindicatos,incumplimiento_libertad_sindical_0_10,índice 0-10,"OIT, ILOSTAT (relaciones laborales IRdata y ODS 8.8.2)",1,187,0,2015,2024,1862
 pais,socios_comerciales,socio_exportacion_pct,%,"CIA World Factbook, foto del 22-01-2026 (5 principales socios)",145,230,0,2017,2023,1162
 pais,socios_comerciales,socio_importacion_pct,%,"CIA World Factbook, foto del 22-01-2026 (5 principales socios)",114,230,0,2017,2023,1155
 pais,suicidio,suicidio_crudo_oms_x100k,por 100.000 hab.,"OMS GHO: MH_12 (tasa estandarizada por edad, con intervalo) y SDGSUICIDE (tasa cruda)",3,185,0,2000,2023,13320

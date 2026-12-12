@@ -336,6 +336,56 @@ hecho_pais_metro,metro_km,REAL,km,0.0
 hecho_pais_metro,metro_sistemas,INTEGER,,0.0
 hecho_pais_metro,metro_m,INTEGER,metros,0.0
 hecho_pais_metro,metro_km_por_millon_hab,REAL,por millón de hab.,1.5
+hecho_pais_demografia,pais_id,INTEGER,,0.0
+hecho_pais_demografia,anio,INTEGER,,0.0
+hecho_pais_demografia,crecimiento_poblacion_pct,REAL,%,0.0
+hecho_pais_demografia,natalidad_x1000,REAL,por 1.000 hab.,3.8
+hecho_pais_demografia,mortalidad_general_x1000,REAL,por 1.000 hab.,3.8
+hecho_pais_demografia,fecundidad_hijos_por_mujer,REAL,hijos por mujer,3.8
+hecho_pais_demografia,esperanza_vida_hombres_anios,REAL,años,3.8
+hecho_pais_demografia,esperanza_vida_mujeres_anios,REAL,años,3.8
+hecho_pais_demografia,supervivencia_hasta_65_hombres_pct,REAL,%,3.8
+hecho_pais_demografia,supervivencia_hasta_65_mujeres_pct,REAL,%,3.8
+hecho_pais_demografia,mortalidad_menores_5_por_1000_nacidos,REAL,por 1.000 nacidos vivos,13.2
+hecho_pais_demografia,mortalidad_neonatal_por_1000_nacidos,REAL,por 1.000 nacidos vivos,13.2
+hecho_pais_ingreso_crecimiento,pais_id,INTEGER,,0.0
+hecho_pais_ingreso_crecimiento,anio,INTEGER,,0.0
+hecho_pais_ingreso_crecimiento,crecimiento_pib_pct,REAL,%,10.1
+hecho_pais_ingreso_crecimiento,crecimiento_pib_pc_pct,REAL,%,10.1
+hecho_pais_ingreso_crecimiento,ingreso_nacional_pc_atlas_usd,REAL,US$,14.0
+hecho_pais_ingreso_crecimiento,ingreso_nacional_pc_ppa,REAL,US$ PPA,15.8
+hecho_pais_ingreso_crecimiento,consumo_hogares_pc_usd_constantes_2015,REAL,US$ constantes de 2015,31.5
+hecho_pais_ingreso_crecimiento,ingreso_medio_encuesta_ppa_dia,REAL,US$ PPA por día,58.8
+hecho_pais_ingreso_crecimiento,ingreso_mediano_encuesta_ppa_dia,REAL,US$ PPA por día,58.8
+hecho_pais_ingreso_crecimiento,encuesta_mide,TEXT,,58.8
+hecho_pais_ingreso_crecimiento,encuesta_cobertura,TEXT,,58.8
+hecho_pais_sindicatos,pais_id,INTEGER,,0.0
+hecho_pais_sindicatos,anio,INTEGER,,0.0
+hecho_pais_sindicatos,afiliacion_sindical_pct,REAL,%,54.7
+hecho_pais_sindicatos,cobertura_negociacion_colectiva_pct,REAL,%,69.5
+hecho_pais_sindicatos,incumplimiento_libertad_sindical_0_10,REAL,índice 0-10,34.3
+hecho_pais_consumo_bienes,pais_id,INTEGER,,0.0
+hecho_pais_consumo_bienes,anio,INTEGER,,0.0
+hecho_pais_consumo_bienes,suscripciones_celular_x100_hab,REAL,por 100 hab.,4.8
+hecho_pais_consumo_bienes,importaciones_autos_usd,REAL,US$,17.1
+hecho_pais_consumo_bienes,importaciones_autos_unidades,INTEGER,,30.3
+hecho_pais_consumo_bienes,importaciones_celulares_usd,REAL,US$,45.6
+hecho_pais_consumo_bienes,importaciones_celulares_unidades,INTEGER,,48.5
+hecho_pais_farmacia,pais_id,INTEGER,,0.0
+hecho_pais_farmacia,anio,INTEGER,,0.0
+hecho_pais_farmacia,farmaceuticos_cada_10000_hab,REAL,por 10.000 hab.,11.1
+hecho_pais_farmacia,farmaceuticos_total,INTEGER,,0.0
+hecho_pais_conflictos,pais_id,INTEGER,,0.0
+hecho_pais_conflictos,anio,INTEGER,,0.0
+hecho_pais_conflictos,n_conflictos_interestatales,INTEGER,,0.0
+hecho_pais_conflictos,n_conflictos_intraestatales,INTEGER,,0.0
+hecho_pais_conflictos,n_conflictos_extrasistemicos,INTEGER,,0.0
+hecho_pais_conflictos,n_conflictos_no_estatales,INTEGER,,0.0
+hecho_pais_conflictos,n_violencia_unilateral,INTEGER,,0.0
+hecho_pais_conflictos,muertes_conflictos_armados,INTEGER,,0.0
+hecho_pais_multimillonarios,pais_id,INTEGER,,0.0
+hecho_pais_multimillonarios,anio,INTEGER,,0.0
+hecho_pais_multimillonarios,multimillonarios_forbes,INTEGER,,0.0
 hecho_pais_suicidio,pais_id,INTEGER,,0.0
 hecho_pais_suicidio,anio,INTEGER,,0.0
 hecho_pais_suicidio,sexo,TEXT,,0.0

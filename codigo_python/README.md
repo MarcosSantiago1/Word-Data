@@ -43,12 +43,14 @@ Cada paso usa lo que dejaron los anteriores. Es el mismo orden que sigue `actual
 | 16 | `riesgo_ciudades/extraer_riesgo_ciudades.py` + `riesgo_ciudades/cruce_scorecard.py` | Pérdidas por desastres (DesInventar, atlas S2iD de Brasil, UNGRD) y gasto municipal en gestión del riesgo (SICONFI, CUIPO) de las 16 ciudades de los scorecards UNDRR, y el cruce con sus puntajes. Explicación en `riesgo_ciudades/GUIA_RIESGO_CIUDADES.md`. | — |
 | 17 | `riesgo_ciudades_mundo/actualizar_mundo.py` | Scorecard UNDRR de las 375 ciudades del mundo de más de 2 millones (gobierno local): baja el GHSL de la Comisión Europea y los sismos del USGS, arma los indicadores del país y recalcula los puntajes del modelo y el resumen. El código del modelo está en `consultas/scorecard_undrr/mundo/herramientas/`; explicación en `consultas/scorecard_undrr/mundo/GUIA_SCORECARD_MUNDO.md`. | 1, 2, 3 |
 | 18 | `metro_ciudades/extraer_metro.py` | Kilómetros de subte/metro por ciudad (las 375 del scorecard), por país y por provincia en Latinoamérica, desde la lista de metros de Wikipedia y Wikidata. Lo suma el modelo unificado (paso 10) a la base. Explicación en `metro_ciudades/GUIA_METRO.md`. | 1, 3, 17 |
+| 19 | `pib_grupos/sumar_pib_grupos.py` | Suma el PIB (US$ corrientes y PPA en dólares internacionales de 2021) de cada grupo internacional (G7, G20, UE, BRICS, OCDE, OTAN, Mercosur, ASEAN y 40 más), año por año, contando solo a los miembros plenos de ese año, y su % del total mundial. Deja `pib_por_grupo_anual.csv` y `pib_por_grupo_resumen.csv`. No baja nada. | 1, 2, 4 |
+| 20 | `datos_demograficos/extraer_datos_demograficos.py` | Lo nuevo del documento "demographics": crecimiento de la población y del PIB, esperanza de vida por sexo, mortalidad de menores de 5 y neonatal, ingreso nacional y de las encuestas (PIP), sindicatos (OIT), celulares y autos importados (UIT, UN Comtrade), farmacéuticos (OMS), conflictos armados (UCDP vía OWID) y multimillonarios (Forbes vía Wikipedia). Lo suman el paso 3 al panel y el modelo unificado a la base. En la rutina mensual va antes del paso 3. Explicación en `datos_demograficos/GUIA_DATOS_DEMOGRAFICOS.md`. | 3 |
 
 ## Scripts de mantenimiento
 
 | Script | Qué hace |
 |---|---|
-| `actualizar_mensual.py` | Corre los pasos 1 a 8, el 10, el 13, el 14, el 16, el 17 y el 18 con datos frescos en una carpeta temporal, compara con la versión anterior y publica solo lo que salió bien (guarda la versión vieja en `etl/historial/`). `--prueba` corre sin publicar. |
+| `actualizar_mensual.py` | Corre los pasos 1 a 8, el 10, el 13, el 14, el 16, el 17, el 18 y el 19 con datos frescos en una carpeta temporal, compara con la versión anterior y publica solo lo que salió bien (guarda la versión vieja en `etl/historial/`). `--prueba` corre sin publicar. |
 | `chequear_fuentes.py` | Prueba si cada una de las 39 fuentes que se renuevan sigue respondiendo y avisa cuáles podrían estar discontinuadas. Lo llama la actualización mensual; también se corre solo. |
 | `actualizar_copia.py` | Rehace esta carpeta (solo existe acá, no en `etl/`). |
 
