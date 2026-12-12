@@ -74,6 +74,8 @@ PASOS = [
      [["suicidio_estandarizado/extraer_suicidio_estandarizado.py"]], ["suicidio_estandarizado"]),
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas y suicidio
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
+    ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/
+     [["pib_grupos/sumar_pib_grupos.py"]], ["pib_grupos"]),
     ("indicadores_sociales", "Educación, redes, videojuegos, construcción, cultura, apuestas y medallero",
      [["indicadores_sociales_digitales/extraer_indicadores_sociales.py"]], ["indicadores_sociales_digitales"]),
     ("riesgo_ciudades", "Pérdidas por desastres y gasto en gestión del riesgo de 16 ciudades (DesInventar, S2iD, UNGRD, SICONFI, CUIPO)",
