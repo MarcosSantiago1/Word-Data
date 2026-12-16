@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparar países</title>
-<meta name="claude:search" content="Comparador interactivo de países: se eligen hasta seis países y se ven lado a lado con el último dato de unos cincuenta indicadores de población, economía, salud, bienestar, educación, instituciones y ambiente. Muestra el puesto de cada país en el mundo, una franja con su posición entre todos los países y un gráfico de líneas con la evolución desde 2000. Fondo azul profundo, tipografía grotesca, estilo atlas de datos.">
+<meta name="claude:search" content="Comparador interactivo de países: se eligen hasta seis países, con su bandera, y se ven lado a lado con el último dato de unos cincuenta indicadores de población, economía, salud, bienestar, educación, instituciones y ambiente. Muestra el año de cada dato en un cartel al pasar el cursor, el puesto de cada país en el mundo, una franja con su posición entre todos los países y un gráfico de líneas con la evolución desde 2000. Fondo azul profundo, tipografía grotesca, estilo atlas de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -110,6 +110,14 @@ td.pos{min-width:180px;width:22%}
 #tip div.r em{font-style:normal;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
 #tip div.r em i{width:12px;height:3px;border-radius:2px}
 #tip div.r b{font-variant-numeric:tabular-nums}
+#tip p{margin:2px 0;color:var(--ink2);max-width:300px}
+#tip p strong{color:var(--ink);font-weight:600}
+[data-k]{cursor:help}
+.cifra dd span{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.fecha{margin-top:10px}
+img.fl{width:24px;height:18px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18);vertical-align:-3px}
+th img.fl,.ley img.fl,#tip img.fl,#lista img.fl{width:20px;height:15px}
+#lista button{display:flex;align-items:center;gap:10px}
 
 /* Todas las variables */
 details{background:var(--card);border:1px solid var(--line);border-radius:18px}
@@ -132,6 +140,7 @@ footer{border-top:1px solid var(--line)}
   <div class="in">
     <h1>Comparar países</h1>
     <p class="lead">Elegí hasta seis países y miralos lado a lado: el último dato disponible de cada indicador, el puesto entre todos los países con dato ese año y cómo cambió desde 2000.</p>
+    <p class="small fecha" id="fecha"></p>
     <div class="pick">
       <div class="chips" id="chips" aria-live="polite"></div>
       <div class="buscar">
@@ -150,12 +159,12 @@ footer{border-top:1px solid var(--line)}
     <div class="cab">
       <div>
         <h2>Lado a lado</h2>
-        <p class="small">Entre paréntesis, el último año con dato de cada país. Tocá una fila para ver su evolución.</p>
+        <p class="small">Entre paréntesis, el último año con dato de cada país; pasá el cursor por un valor para ver de cuándo es y su fuente. Tocá una fila para ver su evolución.</p>
       </div>
       <div class="temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
     </div>
     <div class="tabla scroll"><table id="tabla"></table></div>
-    <p class="small" style="margin-top:10px">Puesto: lugar entre los países con dato en ese mismo año (1.º = el mejor; donde no hay un "mejor", como población o gasto, 1.º = el más alto). <span style="color:var(--pink);font-weight:700">mejor</span> marca al mejor de los elegidos. La franja ubica a cada país entre todos: a la derecha, mejor posición; en gris, indicadores sin juicio, donde la derecha es simplemente más alto.</p>
+    <p class="small" style="margin-top:10px">Puesto: lugar entre todos los países, comparando el último dato de cada uno de los 5 años más recientes del indicador (1.º = el mejor; donde no hay un "mejor", como población o gasto, 1.º = el más alto). <span style="color:var(--pink);font-weight:700">mejor</span> marca al mejor de los elegidos. La franja ubica a cada país entre todos: a la derecha, mejor posición; en gris, indicadores sin juicio, donde la derecha es simplemente más alto.</p>
   </div>
 </section>
 
@@ -223,6 +232,7 @@ let D, P = {}, I = {}, sel = [], slot = {}, tema = "todos", indSel = "pib_pc_ppp
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const col = iso => `var(--s${slot[iso] + 1})`;
+const fl = iso => P[iso] && P[iso].b ? `<img class="fl" alt="" src="data:image/png;base64,${P[iso].b}">` : "";
 
 function fmt(v, ind) {
   if (v == null) return "—";
@@ -251,9 +261,19 @@ function delAnio(ind, y) {
   const vals = []; for (const iso in ind.serie) { const v = enAnio(ind, iso, y); if (v != null) vals.push(v); }
   return cache[k] = vals;
 }
+/* Puesto: se compara el último dato de cada país, si es de los 5 años más recientes del indicador.
+   Así un país con dato de 2024 no queda rankeado solo contra los pocos que ya publicaron ese año. */
+const VENTANA = 5;
+function ultimos(ind) {
+  if (ind.ult) return ind.ult;
+  const desde = ymaxInd(ind) - VENTANA + 1, vals = [];
+  for (const iso in ind.serie) { const u = ultimo(ind, iso); if (u && u.y >= desde) vals.push(u.v); }
+  return ind.ult = {desde, vals};
+}
 function puesto(ind, iso) {
   const u = ultimo(ind, iso); if (!u) return null;
-  const vals = delAnio(ind, u.y), n = vals.length;
+  const L = ultimos(ind);
+  const vals = u.y >= L.desde ? L.vals : [...L.vals, u.v], n = vals.length;
   let mayores = 0, menores = 0;
   for (const x of vals) { if (x > u.v) mayores++; else if (x < u.v) menores++; }
   const rank = ind.mejor === "bajo" ? menores + 1 : mayores + 1;
@@ -292,7 +312,7 @@ function inicial() {
 
 /* Cabecera */
 function chips() {
-  $("chips").innerHTML = sel.map(iso => `<span class="chip"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}<button type="button" data-q="${esc(iso)}" aria-label="Quitar ${esc(P[iso].nombre)}">×</button></span>`).join("")
+  $("chips").innerHTML = sel.map(iso => `<span class="chip"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}<button type="button" data-q="${esc(iso)}" aria-label="Quitar ${esc(P[iso].nombre)}">×</button></span>`).join("")
     + (sel.length >= MAX ? `<span class="small">Máximo ${MAX} países</span>` : "");
   $("q").disabled = sel.length >= MAX;
 }
@@ -300,9 +320,9 @@ function cifras() {
   const inds = CIFRAS.map(id => I[id]).filter(Boolean);
   $("cifras").innerHTML = sel.map(iso => {
     const pf = P[iso].perfil;
-    const filas = inds.map(ind => { const u = ultimo(ind, iso); return `<dt>${esc(ind.nombre.replace(" (World Happiness Report)", " (0-10)"))}</dt><dd>${u ? esc(fmt(u.v, ind)) : "—"}</dd>`; }).join("");
+    const filas = inds.map(ind => { const u = ultimo(ind, iso); return `<dt>${esc(ind.nombre.replace(" (World Happiness Report)", " (0-10)"))}</dt><dd data-k="${esc(iso)}|${esc(ind.id)}">${u ? `${esc(fmt(u.v, ind))}<span>${u.y}</span>` : "—"}</dd>`; }).join("");
     const sub = [pf.capital, pf.subregion].filter(Boolean).map(esc).join(" · ");
-    return `<div class="cifra"><div class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</div><div class="small">${sub}</div><dl>${filas}</dl></div>`;
+    return `<div class="cifra"><div class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</div><div class="small">${sub}</div><dl>${filas}</dl></div>`;
   }).join("");
 }
 
@@ -319,7 +339,7 @@ function perfilFilas() {
     `<tr><td><span class="nom">${esc(p.nombre)}</span></td>${sel.map(iso => `<td style="text-align:left;max-width:22em">${esc(v(p.var, P[iso].perfil[p.var]))}</td>`).join("")}<td class="med"></td><td class="pos"></td></tr>`).join("");
 }
 function tabla() {
-  const head = `<thead><tr><th>Indicador</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</span></th>`).join("")}<th>Mediana mundial</th><th class="pos">Posición entre países</th></tr></thead>`;
+  const head = `<thead><tr><th>Indicador</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</span></th>`).join("")}<th>Mediana mundial</th><th class="pos">Posición entre países</th></tr></thead>`;
   let body = tema === "todos" || tema === "perfil" ? perfilFilas() : "";
   if (tema !== "perfil") for (const t of D.temas) {
     if (tema !== "todos" && tema !== t.id) continue;
@@ -332,12 +352,12 @@ function tabla() {
         const u = us[k], p = ps[k];
         if (!u) return `<td class="vacio">sin dato</td>`;
         const rk = p && ind.id !== "felicidad_ranking" ? ` · ${p.rank}.º de ${p.n}` : "";
-        return `<td><span class="v">${esc(fmt(u.v, ind))}</span>${best != null && u.v === best ? '<span class="best">mejor</span>' : ""}<span class="m">(${u.y})${rk}</span></td>`;
+        return `<td data-k="${esc(iso)}|${esc(ind.id)}"><span class="v">${esc(fmt(u.v, ind))}</span>${best != null && u.v === best ? '<span class="best">mejor</span>' : ""}<span class="m">(${u.y})${rk}</span></td>`;
       }).join("");
       const ymax = Math.max(0, ...us.filter(Boolean).map(u => u.y));
       const md = ymax ? mediana(ind, ymax) : null;
       const dots = sel.map((iso, k) => ps[k] ? `<b style="left:${(ps[k].pct * 100).toFixed(1)}%;background:${col(iso)}" title="${esc(P[iso].nombre)}"></b>` : "").join("");
-      body += `<tr class="fila${ind.id === indSel ? " sel" : ""}" data-i="${esc(ind.id)}" tabindex="0"><td title="Fuente: ${esc(ind.fuente)}"><span class="nom">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>${celdas}<td class="med">${md ? `<span class="v">${esc(fmt(md.v, ind))}</span><span class="m">(${md.y})</span>` : "—"}</td><td class="pos"><div class="track${ind.mejor ? "" : " neutro"}">${dots}</div></td></tr>`;
+      body += `<tr class="fila${ind.id === indSel ? " sel" : ""}" data-i="${esc(ind.id)}" tabindex="0"><td title="Fuente: ${esc(ind.fuente)}"><span class="nom">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>${celdas}<td class="med"${md ? ` data-k="MED|${esc(ind.id)}|${md.y}"` : ""}>${md ? `<span class="v">${esc(fmt(md.v, ind))}</span><span class="m">(${md.y})</span>` : "—"}</td><td class="pos"><div class="track${ind.mejor ? "" : " neutro"}">${dots}</div></td></tr>`;
     }
   }
   $("tabla").innerHTML = head + "<tbody>" + body + "</tbody>";
@@ -362,7 +382,7 @@ function nice(lo, hi, n) {
 function grafico() {
   const ind = I[indSel], svg = $("svg"), W = svg.clientWidth, H = svg.clientHeight;
   if (!ind || !W) return;
-  $("unidad").textContent = ind.unidad + " · Fuente: " + ind.fuente;
+  $("unidad").textContent = `${ind.unidad} · Fuente: ${ind.fuente} · Dato más reciente en el mundo: ${ymaxInd(ind)}`;
   const conMed = $("vmed").checked;
   const series = sel.map(iso => ({iso, s: ind.serie[iso] || []}));
   const y0 = ind.a0, vals = [];
@@ -397,7 +417,7 @@ function grafico() {
   g += `<line id="cross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
   svg.innerHTML = g;
   geo = {ind, X, y0, y1, ml, mr, W, conMed};
-  $("ley").innerHTML = sel.map(iso => `<span><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}${ind.serie[iso] ? "" : " (sin dato)"}</span>`).join("")
+  $("ley").innerHTML = sel.map(iso => `<span><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}${ind.serie[iso] ? "" : " (sin dato)"}</span>`).join("")
     + (conMed ? `<span><i class="d"></i>Mediana mundial</span>` : "");
 }
 function mover(ev) {
@@ -407,10 +427,10 @@ function mover(ev) {
   if (x < ml - 10 || x > W - mr + 10) return ocultar();
   const y = Math.max(y0, Math.min(y1, Math.round(y0 + (x - ml) / (W - ml - mr || 1) * (y1 - y0))));
   const c = $("cross"); c.setAttribute("x1", X(y)); c.setAttribute("x2", X(y)); c.setAttribute("visibility", "visible");
-  const filas = sel.map(iso => ({n: P[iso].nombre, c: col(iso), v: enAnio(ind, iso, y)}));
+  const filas = sel.map(iso => ({n: P[iso].nombre, f: fl(iso), c: col(iso), v: enAnio(ind, iso, y)}));
   if (geo.conMed) filas.push({n: "Mediana mundial", c: "var(--ink2)", v: ind.mediana[y - y0] ?? null});
   const tip = $("tip");
-  tip.innerHTML = `<div class="a">${y} · ${esc(ind.nombre)}</div>` + filas.map(f => `<div class="r"><em><i style="background:${f.c}"></i>${esc(f.n)}</em><b>${esc(fmt(f.v, ind))}</b></div>`).join("");
+  tip.innerHTML = `<div class="a">${y} · ${esc(ind.nombre)}</div>` + filas.map(f => `<div class="r"><em><i style="background:${f.c}"></i>${f.f || ""}${esc(f.n)}</em><b>${esc(fmt(f.v, ind))}</b></div>`).join("");
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
   let left = ev.clientX + 16; if (left + tw > innerWidth - 8) left = ev.clientX - tw - 16;
@@ -419,19 +439,55 @@ function mover(ev) {
 }
 function ocultar() { $("tip").hidden = true; const c = $("cross"); if (c) c.setAttribute("visibility", "hidden"); }
 
-/* Todas las variables */
+/* Cartel con la fecha del dato */
+function ymaxInd(ind) {
+  if (ind.ymax == null) { let m = ind.a0; for (const iso in ind.serie) m = Math.max(m, ind.a0 + ind.serie[iso].length - 1); ind.ymax = m; }
+  return ind.ymax;
+}
+function hace(y) {
+  const d = new Date().getFullYear() - y;
+  return d <= 0 ? "de este año" : d === 1 ? "del año pasado" : `de hace ${d} años`;
+}
+function tipDato(k) {
+  const [a, b, c] = k.split("|");
+  if (a === "MED") {
+    const ind = I[b], y = +c, n = delAnio(ind, y).length;
+    return `<div class="a">Mediana mundial · ${esc(ind.nombre)}</div><p>Mediana de <strong>${n} países</strong> con dato en <strong>${y}</strong> (${hace(y)}).</p><p>Fuente: ${esc(ind.fuente)}</p>`;
+  }
+  const pais = P[a] ? P[a].nombre : a;
+  if (b.startsWith("#")) {
+    const t = D.todas[+b.slice(1)], x = t.d[a];
+    let ym = 0; for (const iso in t.d) ym = Math.max(ym, t.d[iso][0]);
+    return `<div class="a">${fl(a)} ${esc(pais)} · ${esc(humano(t.var))}</div><p>Último dato: <strong>${esc(x[0])}</strong> (${hace(x[0])}).</p>${ym > x[0] ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}<p>Fuente: ${esc(t.fuente)}</p>`;
+  }
+  const ind = I[b], u = ultimo(ind, a);
+  if (!u) return "";
+  const p = puesto(ind, a), ym = ymaxInd(ind);
+  const rk = p && ind.id !== "felicidad_ranking" ? `<p>Puesto <strong>${p.rank}.º de ${p.n}</strong> países, comparando el último dato de cada uno (desde ${ultimos(ind).desde}).</p>` : "";
+  return `<div class="a">${fl(a)} ${esc(pais)} · ${esc(ind.nombre)}</div><p>Último dato: <strong>${u.y}</strong> (${hace(u.y)}).</p>${ym > u.y ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}${rk}<p>Fuente: ${esc(ind.fuente)}</p>`;
+}
+function verTip(el) {
+  const h = tipDato(el.dataset.k); if (!h) return;
+  const tip = $("tip"); tip.innerHTML = h; tip.hidden = false;
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  const left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+  let top = r.top - th - 8; if (top < 8) top = r.bottom + 8;
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+
+/* Todas las variables (tabla) */
 const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/^es /, "");
 function todas() {
   if (!$("todas").open) return;
   const q = norm($("qv").value.trim());
-  const head = `<thead><tr><th>Variable</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</span></th>`).join("")}</tr></thead>`;
+  const head = `<thead><tr><th>Variable</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</span></th>`).join("")}</tr></thead>`;
   let body = "", tt = null;
-  for (const t of D.todas) {
+  for (const [ti, t] of D.todas.entries()) {
     const nom = humano(t.var);
     if (q && !norm(nom + " " + t.tema + " " + t.var).includes(q)) continue;
     if (!sel.some(iso => t.d[iso])) continue;
     if (t.tema !== tt) { tt = t.tema; body += `<tr class="tema"><td colspan="${sel.length + 1}">${esc(t.tema)}</td></tr>`; }
-    body += `<tr><td title="Fuente: ${esc(t.fuente)}"><span class="nom">${esc(nom)}</span><span class="u">${esc(t.unidad)}</span></td>${sel.map(iso => { const x = t.d[iso]; return x ? `<td><span class="v">${esc(fmt(x[1]))}</span><span class="m">(${esc(x[0])})</span></td>` : `<td class="vacio">—</td>`; }).join("")}</tr>`;
+    body += `<tr><td title="Fuente: ${esc(t.fuente)}"><span class="nom">${esc(nom)}</span><span class="u">${esc(t.unidad)}</span></td>${sel.map(iso => { const x = t.d[iso]; return x ? `<td data-k="${esc(iso)}|#${ti}"><span class="v">${esc(fmt(x[1]))}</span><span class="m">(${esc(x[0])})</span></td>` : `<td class="vacio">—</td>`; }).join("")}</tr>`;
   }
   $("tablaTodas").innerHTML = head + "<tbody>" + (body || `<tr><td colspan="${sel.length + 1}" class="vacio">Ninguna variable coincide</td></tr>`) + "</tbody>";
 }
@@ -446,7 +502,7 @@ function listar() {
   if (!q) { ul.hidden = true; $("q").setAttribute("aria-expanded", "false"); return; }
   opciones = D.paises.filter(p => !sel.includes(p.iso) && (norm(p.nombre).includes(q) || p.iso.toLowerCase() === q)).slice(0, 12);
   act = opciones.length ? 0 : -1;
-  ul.innerHTML = opciones.length ? opciones.map((p, k) => `<li><button type="button" role="option" data-a="${esc(p.iso)}" class="${k === act ? "act" : ""}">${esc(p.nombre)}</button></li>`).join("") : `<li class="small" style="padding:8px 10px">Sin coincidencias</li>`;
+  ul.innerHTML = opciones.length ? opciones.map((p, k) => `<li><button type="button" role="option" data-a="${esc(p.iso)}" class="${k === act ? "act" : ""}">${fl(p.iso)}${esc(p.nombre)}</button></li>`).join("") : `<li class="small" style="padding:8px 10px">Sin coincidencias</li>`;
   ul.hidden = false; $("q").setAttribute("aria-expanded", "true");
 }
 function sumar(iso) { $("q").value = ""; listar(); poner([...sel, iso], true); if (sel.length < MAX) $("q").focus(); }
@@ -457,8 +513,12 @@ function arrancar(datos) {
   D.indicadores.forEach(i => I[i.id] = i);
   $("gen").textContent = `Datos generados el ${D.generado.split("-").reverse().join("/")} · ${D.paises.length} países · ${D.indicadores.length} indicadores clave y ${D.todas.length} variables más.`;
   $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
+  $("fecha").textContent = `Base actualizada el ${D.generado.split("-").reverse().join("/")}, con datos hasta ${D.ultimo_anio}. Cada país muestra su último dato disponible, que puede ser de años anteriores.`;
   temas(); selectInd();
   poner(inicial());
+  document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
+  document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
+  addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
 
   $("chips").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) poner(sel.filter(x => x !== b.dataset.q), true); });
   $("presets").addEventListener("click", e => {

@@ -31,9 +31,10 @@ La rutina mensual lo corre solo, como último paso (`comparador_paises`, despué
 ## Cómo se calcula
 
 - **Último dato**: el año más reciente con valor para ese país. Puede no coincidir entre países: el año va entre paréntesis.
-- **Puesto**: lugar del país entre todos los que tienen dato en ese mismo año. 1.º es el mejor según la columna `mejor` del script (`"alto"`: más es mejor, como esperanza de vida; `"bajo"`: menos es mejor, como mortalidad o suicidio). Donde no hay juicio (`None`: población, gasto, migración), 1.º es el valor más alto.
+- **Fecha del dato**: al pasar el cursor por un valor aparece un cartel con el año del dato, hace cuánto es, si otros países ya tienen un año más nuevo, el puesto y la fuente. Arriba de todo se ve la fecha de la base y el último año con datos.
+- **Puesto**: lugar del país comparando el último dato de cada país, siempre que sea de los 5 años más recientes del indicador (así un país con dato de 2024 no queda rankeado solo contra los pocos que ya publicaron 2024). 1.º es el mejor según la columna `mejor` del script (`"alto"`: más es mejor, como esperanza de vida; `"bajo"`: menos es mejor, como mortalidad o suicidio). Donde no hay juicio (`None`: población, gasto, migración), 1.º es el valor más alto.
 - **"mejor"**: etiqueta al mejor de los países elegidos, solo en indicadores con `mejor` definido.
-- **Franja de posición**: percentil del país en ese año (0 a 100 %), girado para que la derecha sea siempre la mejor posición. En gris, los indicadores sin juicio.
+- **Franja de posición**: percentil del país en esa misma comparación (0 a 100 %), girado para que la derecha sea siempre la mejor posición. En gris, los indicadores sin juicio.
 - **Mediana mundial**: mediana de todos los países con dato en cada año, solo en años con al menos 20 países y con al menos 60 % de la cobertura habitual del indicador (evita saltos cuando un año tiene pocas encuestas, como el Gini del último año).
 
 ## Cómo sumar un indicador
@@ -45,6 +46,10 @@ Agregar una línea en `INDICADORES` del script:
 ```
 
 El segundo campo es la apertura (por ejemplo `"mujeres"` en suicidio). Los temas válidos están en `TEMAS`. Si la fuente de la base absoluta es genérica, sumar la precisa en `FUENTE`. Las variables que no están en `INDICADORES` aparecen solas en "Todas las demás variables".
+
+## Banderas
+
+`banderas.json` tiene la bandera de cada país (PNG de 48×36 en base64) hecha a partir de [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT). Se generó una sola vez con `generar_banderas.js` (Node + Playwright, sobre los SVG del paquete `flag-icons` de npm); el script de Python solo la lee. Si falta el archivo, la página funciona sin banderas.
 
 ## Privacidad
 

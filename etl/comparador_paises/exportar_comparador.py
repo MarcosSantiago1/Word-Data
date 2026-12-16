@@ -18,6 +18,7 @@ Para sumar un indicador clave: una línea más en INDICADORES.
 No descarga nada; conviene correrlo después de base_absoluta (lo hace actualizar_mensual).
 """
 import json
+import re
 import sqlite3
 from datetime import date
 from pathlib import Path
@@ -170,6 +171,9 @@ def main():
     fijo = fijos.drop_duplicates(["pais_iso3", "variable"]).set_index(["pais_iso3", "variable"])["sin_anio"]
     nombres = todo.dropna(subset=["pais"]).drop_duplicates("pais_iso3").set_index("pais_iso3")["pais"]
 
+    # banderas.json: PNG chicos de flag-icons (MIT), hechos una sola vez con generar_banderas.js
+    ruta_b = CARPETA / "banderas.json"
+    banderas = json.loads(ruta_b.read_text(encoding="utf-8")) if ruta_b.exists() else {}
     paises = []
     for iso in isos:
         perfil = {}
@@ -177,7 +181,10 @@ def main():
             v = fijo.get((iso, var))
             if v is not None and not pd.isna(v):
                 perfil[var] = v
-        paises.append({"iso": iso, "nombre": nombres.get(iso, iso), "perfil": perfil})
+        pais = {"iso": iso, "nombre": nombres.get(iso, iso), "perfil": perfil}
+        if re.fullmatch(r"[A-Za-z0-9+/=]+", banderas.get(iso, "")):
+            pais["b"] = banderas[iso]   # PNG 48x36 en base64
+        paises.append(pais)
     paises.sort(key=lambda p: p["nombre"])
 
     ultimo_anio = 0
