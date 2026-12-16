@@ -21,7 +21,7 @@ pais,conflictos,n_conflictos_no_estatales,conflictos,UCDP (Uppsala) vía Our Wor
 pais,conflictos,n_violencia_unilateral,campañas de violencia,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
 pais,consolas_comercio,exportaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,170,0,2000,2025,2710
 pais,consolas_comercio,importaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,198,0,2000,2025,3936
-pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3680
+pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3681
 pais,consumo_bienes,importaciones_autos_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,201,0,2000,2025,4378
 pais,consumo_bienes,importaciones_celulares_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,190,0,2007,2025,2717
 pais,consumo_bienes,importaciones_celulares_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,192,0,2007,2025,2874
@@ -36,7 +36,7 @@ pais,demografia,mortalidad_neonatal_por_1000_nacidos,por 1.000 nacidos vivos,Ban
 pais,demografia,natalidad_x1000,por 1.000 hab.,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_hombres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_mujeres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
-pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3629
+pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3630
 pais,demografia_bienestar,brecha_esperanza_vida_mujeres_menos_hombres_anios,años,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
 pais,demografia_bienestar,celulares_importados_x100_hab,por 100 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,189,0,2007,2025,2703
 pais,demografia_bienestar,crecimiento_natural_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
@@ -98,6 +98,9 @@ pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT
 pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
 pais,farmacia,farmaceuticos_cada_10000_hab,por 10.000 hab.,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1990,2024,3074
 pais,farmacia,farmaceuticos_total,personas,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1971,2024,3458
+pais,financiero_deuda,credito_fmi_pct_pib,,cálculo propio (vista v_pais_financiero_deuda del master),1,120,0,2000,2025,3013
+pais,financiero_deuda,credito_fmi_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2025,3047
+pais,financiero_deuda,desembolsos_deuda_publica_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2026,3168
 pais,financiero_deuda,deuda_externa_corto_plazo_pct,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3097
 pais,financiero_deuda,deuda_externa_ids_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3085
 pais,financiero_deuda,deuda_externa_pct_ingreso_nacional,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,122,0,2000,2025,3043
@@ -106,11 +109,18 @@ pais,financiero_deuda,deuda_externa_usd,US$,"Banco Mundial (IDS, QEDS al 4.º tr
 pais,financiero_deuda,deuda_gobierno_central_pct_pib,% del PIB,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,87,0,2000,2024,1142
 pais,financiero_deuda,intereses_pct_ingresos_fiscales,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,154,0,2000,2024,2942
 pais,financiero_deuda,pib_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,214,0,2000,2025,5428
+pais,financiero_deuda,prestamos_comprometidos_bilaterales_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2025,2462
+pais,financiero_deuda,prestamos_comprometidos_multilaterales_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2025,2915
+pais,financiero_deuda,prestamos_comprometidos_pct_pib,,cálculo propio (vista v_pais_financiero_deuda del master),1,120,0,2000,2025,2946
+pais,financiero_deuda,prestamos_comprometidos_privados_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,110,0,2000,2025,1747
+pais,financiero_deuda,prestamos_comprometidos_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2025,2969
 pais,financiero_deuda,reservas_internacionales_meses_importacion,,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,175,0,2000,2025,4116
 pais,financiero_deuda,reservas_internacionales_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,178,0,2000,2025,4450
 pais,financiero_deuda,reservas_pct_deuda_externa,,cálculo propio (vista v_pais_financiero_deuda del master),1,162,0,2000,2025,3785
 pais,financiero_deuda,servicio_deuda_pct_exportaciones,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,121,0,2000,2025,2875
 pais,financiero_deuda,servicio_deuda_pct_ingreso_nacional,%,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,121,0,2000,2024,2925
+pais,financiero_deuda,servicio_deuda_publica_pct_pib,,cálculo propio (vista v_pais_financiero_deuda del master),1,120,0,2000,2025,3000
+pais,financiero_deuda,servicio_deuda_publica_usd,US$,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,120,0,2000,2026,3146
 pais,financiero_deuda,spread_embi_meses,,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,financiero_deuda,spread_embi_pb,puntos básicos,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,fronteras,frontera_km,km,"CIA World Factbook, foto del 22-01-2026",167,162,0,,,646
@@ -450,7 +460,7 @@ subdivision,fiscal,recaudacion_por_habitante_pesos_2024,$ de 2024,DNAP Ministeri
 subdivision,fiscal,recaudacion_propia_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,fiscal,recaudacion_sellos_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,ganaderia,bueyes,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
-subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14318
+subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14308
 subdivision,ganaderia,novillitos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,novillos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,terneras,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437

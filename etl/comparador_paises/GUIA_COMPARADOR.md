@@ -11,9 +11,11 @@ Publicada en: https://claude.ai/artifact/1usfdLFPoyHAw1kHvPRMLx
 | Cabecera | Población, PIB per cápita PPA, esperanza de vida y felicidad de cada país elegido |
 | Lado a lado | Perfil (capital, región, nivel de ingreso, forma de gobierno, superficie, independencia, limítrofes, voto obligatorio) y 48 indicadores clave en 7 temas: último dato, año, puesto entre todos los países con dato ese año, mediana mundial y una franja con la posición de cada país |
 | Evolución | Gráfico de líneas desde 2000 del indicador elegido (tocando una fila de la tabla o desde el selector), con la mediana mundial punteada |
+| A lo largo del tiempo (pestaña) | Un gráfico chico por indicador del tema elegido (por ejemplo, todo lo de deuda), desde 2000, 2010, 2015 o 2020. Al pasar el cursor por uno, todos marcan el mismo año y muestran los valores |
+| Mapa (pestaña) | Mapa del mundo en proyección Equal Earth (precalculada en Python desde `mundo_110m.geojson`, Natural Earth 1:110 millones), coloreado en quintiles del indicador elegido. Se toca un país para sumarlo o quitarlo; los países chicos son puntos en la capital. Zoom con + y − o la rueda, y arrastre |
 | Todas las demás variables | Último dato de las 168 variables restantes de la base absoluta, con buscador |
 
-Los temas de la tabla: Población, Economía e ingresos, Salud, Bienestar y salud mental (felicidad, suicidio estandarizado total, hombres y mujeres, confianza), Educación y tecnología, Instituciones y seguridad (V-Dem, Banco Mundial, conflictos), Ambiente y energía.
+Los temas de la tabla: Población, Economía e ingresos, Deuda y préstamos internacionales (deuda externa, del gobierno, préstamos nuevos acordados por año y por tipo de acreedor, deuda con el FMI, pagos, intereses, reservas, riesgo país), Salud, Bienestar y salud mental (felicidad, suicidio estandarizado total, hombres y mujeres, confianza), Educación y tecnología, Instituciones y seguridad (V-Dem, Banco Mundial, conflictos), Ambiente y energía.
 
 ## Cómo se regenera
 
@@ -46,6 +48,10 @@ Agregar una línea en `INDICADORES` del script:
 ```
 
 El segundo campo es la apertura (por ejemplo `"mujeres"` en suicidio). Los temas válidos están en `TEMAS`. Si la fuente de la base absoluta es genérica, sumar la precisa en `FUENTE`. Las variables que no están en `INDICADORES` aparecen solas en "Todas las demás variables".
+
+## Deuda y préstamos internacionales
+
+Los préstamos acordados en el año (compromisos de deuda pública y con garantía pública, por acreedor multilateral, bilateral o privado), los desembolsos, los pagos y la deuda con el FMI salen de International Debt Statistics del Banco Mundial (fuente 6 de su API, contra el mundo). Los baja `fuentes_nuevas/extraer_dimensiones_nuevas.py deuda` (diccionario `IDS`), pasan por el master (la vista `v_pais_financiero_deuda` calcula los % del PIB) y llegan a la base absoluta. Solo cubren a los ~120 países de ingreso bajo y mediano que informan al Banco Mundial: los de ingreso alto, y países como Libia, aparecen "sin dato".
 
 ## Banderas
 

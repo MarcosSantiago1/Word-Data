@@ -18,6 +18,7 @@ Para sumar un indicador clave: una línea más en INDICADORES.
 No descarga nada; conviene correrlo después de base_absoluta (lo hace actualizar_mensual).
 """
 import json
+import math
 import re
 import sqlite3
 from datetime import date
@@ -34,6 +35,7 @@ MARCA = "/*DATOS_COMPARADOR*/null"
 TEMAS = [
     ("poblacion", "Población"),
     ("economia", "Economía e ingresos"),
+    ("deuda", "Deuda y préstamos internacionales"),
     ("salud", "Salud"),
     ("bienestar", "Bienestar y salud mental"),
     ("educacion", "Educación y tecnología"),
@@ -61,9 +63,22 @@ INDICADORES = [
     ("salario_promedio_mensual_ppa", None, "Salario promedio mensual", "US$ PPA", "economia", "alto", 0, "usd"),
     ("gini", None, "Desigualdad (Gini)", "índice 0-100", "economia", "bajo", 1, "num"),
     ("pct_no_puede_pagar_dieta_saludable", None, "No puede pagar una dieta saludable", "% de la población", "economia", "bajo", 1, "num"),
-    ("deuda_externa_pct_pib", None, "Deuda externa", "% del PIB", "economia", "bajo", 1, "num"),
-    ("reservas_internacionales_meses_importacion", None, "Reservas internacionales", "meses de importación", "economia", "alto", 1, "num"),
     ("remesas_recibidas_pct_pib", None, "Remesas recibidas", "% del PIB", "economia", None, 1, "num"),
+
+    ("deuda_externa_pct_pib", None, "Deuda externa total", "% del PIB", "deuda", "bajo", 1, "num"),
+    ("deuda_externa_usd", None, "Deuda externa total", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("deuda_gobierno_central_pct_pib", None, "Deuda del gobierno central", "% del PIB", "deuda", "bajo", 1, "num"),
+    ("prestamos_comprometidos_usd", None, "Préstamos nuevos acordados en el año (deuda pública)", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("prestamos_comprometidos_pct_pib", None, "Préstamos nuevos acordados en el año", "% del PIB", "deuda", None, 2, "num"),
+    ("prestamos_comprometidos_multilaterales_usd", None, "…de organismos multilaterales (BM, BID, CAF...)", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("prestamos_comprometidos_bilaterales_usd", None, "…de otros gobiernos", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("prestamos_comprometidos_privados_usd", None, "…de acreedores privados (bonos, bancos)", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("credito_fmi_usd", None, "Deuda con el FMI (saldo)", "US$ corrientes", "deuda", None, 0, "usd"),
+    ("credito_fmi_pct_pib", None, "Deuda con el FMI (saldo)", "% del PIB", "deuda", "bajo", 2, "num"),
+    ("servicio_deuda_pct_exportaciones", None, "Pagos de la deuda externa", "% de las exportaciones", "deuda", "bajo", 1, "num"),
+    ("intereses_pct_ingresos_fiscales", None, "Intereses de la deuda", "% de los ingresos del gobierno", "deuda", "bajo", 1, "num"),
+    ("reservas_internacionales_meses_importacion", None, "Reservas internacionales", "meses de importación", "deuda", "alto", 1, "num"),
+    ("spread_embi_pb", None, "Riesgo país (EMBI, promedio anual)", "puntos básicos", "deuda", "bajo", 0, "num"),
 
     ("gasto_salud_pct_pib", None, "Gasto del gobierno en salud", "% del PIB", "salud", None, 1, "num"),
     ("medicos_x1000", None, "Médicos", "por 1.000 hab.", "salud", "alto", 2, "num"),
@@ -111,6 +126,19 @@ FUENTE = {
     "mortalidad_infantil": "Banco Mundial (UN IGME)", "felicidad": "World Happiness Report (Gallup)",
     "felicidad_ranking": "World Happiness Report (Gallup)", "gasto_educacion_pct_pib": "Banco Mundial (UNESCO-UIS)",
     "suicidio_estandarizado_x100k": "OMS, Global Health Observatory (MH_12)",
+    "deuda_externa_usd": "Banco Mundial y FMI (QEDS, 4.º trimestre)", "deuda_externa_pct_pib": "Banco Mundial (QEDS o IDS) / PIB",
+    "prestamos_comprometidos_usd": "Banco Mundial, International Debt Statistics",
+    "prestamos_comprometidos_pct_pib": "Banco Mundial, International Debt Statistics",
+    "prestamos_comprometidos_multilaterales_usd": "Banco Mundial, International Debt Statistics",
+    "prestamos_comprometidos_bilaterales_usd": "Banco Mundial, International Debt Statistics",
+    "prestamos_comprometidos_privados_usd": "Banco Mundial, International Debt Statistics",
+    "credito_fmi_usd": "Banco Mundial, International Debt Statistics (uso del crédito del FMI y DEG)",
+    "credito_fmi_pct_pib": "Banco Mundial, International Debt Statistics (uso del crédito del FMI y DEG)",
+    "servicio_deuda_pct_exportaciones": "Banco Mundial, International Debt Statistics",
+    "spread_embi_pb": "J.P. Morgan EMBIG vía Banco Central de Reserva del Perú",
+    "deuda_gobierno_central_pct_pib": "Banco Mundial (FMI, estadísticas de finanzas públicas)",
+    "intereses_pct_ingresos_fiscales": "Banco Mundial (FMI, estadísticas de finanzas públicas)",
+    "reservas_internacionales_meses_importacion": "Banco Mundial (FMI, balanza de pagos)",
 }
 
 # Nombre en español de los temas de la base absoluta (sección "todas las demás variables")
@@ -138,6 +166,92 @@ PERFIL = [
     ("n_paises_limitrofes", "Países limítrofes"),
     ("es_voto_obligatorio", "Voto obligatorio"),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Mapa en proyección Equal Earth (Šavrič, Patterson y Jenny, 2018), ya proyectado a trazos SVG
+# Límites: Natural Earth 1:110 millones (dominio público), en mundo_110m.geojson.
+# ---------------------------------------------------------------------------
+A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
+M_EE = math.sqrt(3) / 2
+ANCHO_MAPA = 1000
+ESCALA = ANCHO_MAPA / 2 / (math.pi / (M_EE * A1))   # ±180° ocupa todo el ancho
+
+
+def equal_earth(lon, lat):
+    lam, phi = math.radians(lon), math.radians(lat)
+    t = math.asin(M_EE * math.sin(phi))
+    t2 = t * t
+    t6 = t2 * t2 * t2
+    x = lam * math.cos(t) / (M_EE * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
+    y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
+    return ANCHO_MAPA / 2 + x * ESCALA, -y * ESCALA
+
+
+def anillo(coords):
+    """Proyecta un anillo; si cruza el antimeridiano, desenrolla las longitudes y las recorta a ±180."""
+    pts, prev = [], None
+    for lon, lat in coords:
+        if prev is not None:
+            while lon - prev > 180:
+                lon -= 360
+            while lon - prev < -180:
+                lon += 360
+        prev = lon
+        pts.append(equal_earth(max(-180, min(180, lon)), lat))
+    return pts
+
+
+def area_centro(pts):
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        c = x0 * y1 - x1 * y0
+        a += c
+        cx += (x0 + x1) * c
+        cy += (y0 + y1) * c
+    if abs(a) < 1e-9:
+        return 0, pts[0]
+    return abs(a) / 2, (cx / (3 * a), cy / (3 * a))
+
+
+def armar_mapa(isos, fijo):
+    geo = json.loads((CARPETA / "mundo_110m.geojson").read_text(encoding="utf-8"))
+    formas, minx, miny, maxx, maxy = {}, 1e9, 1e9, -1e9, -1e9
+    for f in geo["features"]:
+        iso = f["properties"]["iso3"]
+        polis = f["geometry"]["coordinates"]
+        if f["geometry"]["type"] == "Polygon":
+            polis = [polis]
+        d, mayor = [], (0, None)
+        for poli in polis:
+            for k, ring in enumerate(poli):
+                pts = anillo(ring)
+                d.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
+                if k == 0:
+                    a, c = area_centro(pts)
+                    mayor = max(mayor, (a, c), key=lambda t: t[0])
+                for x, y in pts:
+                    minx, miny, maxx, maxy = min(minx, x), min(miny, y), max(maxx, x), max(maxy, y)
+        formas[iso] = {"d": "".join(d), "c": [round(mayor[1][0], 1), round(mayor[1][1], 1)],
+                       "n": f["properties"].get("nombre", iso)}
+    # países chicos que el mapa no dibuja a esta escala: un punto en la capital
+    puntos = {}
+    for iso in isos:
+        if iso in formas:
+            continue
+        lat, lon = fijo.get((iso, "latitud_capital")), fijo.get((iso, "longitud_capital"))
+        try:
+            x, y = equal_earth(float(lon), float(lat))
+            puntos[iso] = [round(x, 1), round(y, 1)]
+        except (TypeError, ValueError):
+            pass
+    # borde de la Tierra (meridianos ±180)
+    borde = [equal_earth(-180, la) for la in range(-90, 91, 2)] + [equal_earth(180, la) for la in range(90, -91, -2)]
+    return {
+        "caja": [round(minx - 8, 1), round(miny - 8, 1), round(maxx - minx + 16, 1), round(maxy - miny + 16, 1)],
+        "borde": "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in borde) + "Z",
+        "formas": formas, "puntos": puntos,
+    }
 
 
 def redondear(x, dec):
@@ -247,6 +361,7 @@ def main():
         "paises": paises,
         "indicadores": indicadores,
         "todas": todas,
+        "mapa": armar_mapa(isos, fijo),
     }
     texto = json.dumps(salida, ensure_ascii=False, separators=(",", ":"), default=str)
     (CARPETA / "datos_comparador.json").write_text(texto, encoding="utf-8")

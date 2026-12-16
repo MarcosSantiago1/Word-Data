@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparar países</title>
-<meta name="claude:search" content="Comparador interactivo de países: se eligen hasta seis países, con su bandera, y se ven lado a lado con el último dato de unos cincuenta indicadores de población, economía, salud, bienestar, educación, instituciones y ambiente. Muestra el año de cada dato en un cartel al pasar el cursor, el puesto de cada país en el mundo, una franja con su posición entre todos los países y un gráfico de líneas con la evolución desde 2000. Fondo azul profundo, tipografía grotesca, estilo atlas de datos.">
+<meta name="claude:search" content="Comparador interactivo de países: se eligen hasta seis países, con su bandera, y se ven lado a lado con el último dato de unos cincuenta indicadores de población, economía, salud, bienestar, educación, instituciones y ambiente. Muestra el año de cada dato en un cartel al pasar el cursor, el puesto de cada país en el mundo, una franja con su posición entre todos los países y un gráfico de líneas con la evolución desde 2000. Otra pestaña muestra, tema por tema, un gráfico chico por indicador a lo largo del tiempo (por ejemplo deuda externa, préstamos acordados y deuda con el FMI). Otra tiene un mapa del mundo en proyección Equal Earth, coloreado por indicador, para elegir los países tocándolos. Fondo azul profundo, tipografía grotesca, estilo atlas de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -128,6 +128,42 @@ details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;paddi
 .todas td,.todas th{border-bottom-color:rgba(255,255,255,.06)}
 .todas td:first-child{min-width:16em}
 
+/* A lo largo del tiempo */
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
+.mini h3{margin:0;font-size:17px;line-height:1.25}
+.mini .u{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.lect{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.lect span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.lect b{color:var(--ink)}
+.lect .y{color:var(--sky);font-weight:700}
+.lect i{width:10px;height:10px;border-radius:50%}
+.msvg{display:block;width:100%;height:200px;margin-top:6px;touch-action:pan-y}
+.msvg text{fill:var(--ink2);font-size:11px;font-family:var(--font)}
+.mini .nada{color:var(--muted);font-size:14px;padding:30px 0;text-align:center}
+
+/* Pestañas y mapa */
+.tabs{display:flex;gap:4px;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;padding:8px 18px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink2);font-size:17px;font-weight:600;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sky)}
+.tabs button:hover{color:var(--ink)}
+.mapa{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#map{display:block;width:100%;height:auto;aspect-ratio:2.2/1;min-height:260px;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.mueve{cursor:grabbing}
+#map .tierra{fill:#0f3254;stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
+#map .p{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+#map .p:hover{stroke:var(--sky);stroke-width:1.5}
+#map .otro{fill:#1a3653;stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
+#map .p.sel{stroke:#fff;stroke-width:2}
+#map text{font-family:var(--font);font-weight:700;fill:#fff;paint-order:stroke;stroke:#06182b;stroke-linejoin:round;pointer-events:none}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px;line-height:1}
+.zoom button#ztodo{font-size:13px;font-weight:600}
+.mley{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;font-size:14px;color:var(--ink2)}
+.mley span{display:inline-flex;align-items:center;gap:6px}
+.mley i{width:22px;height:14px;border-radius:3px}
+#mmsg{min-height:22px;color:var(--pink);font-weight:600;font-size:14px;margin-top:8px}
+
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;color:var(--ink2);font-size:15px}
 .notas h3{color:var(--ink);font-size:16px;margin:0 0 4px}
 footer{border-top:1px solid var(--line)}
@@ -150,9 +186,56 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="presets" id="presets"><span class="small">Atajos:</span></div>
     </div>
-    <div class="cifras" id="cifras"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabTabla" aria-controls="vistaTabla" aria-selected="true">Tabla y gráfico</button>
+      <button type="button" role="tab" id="tabTiempo" aria-controls="vistaTiempo" aria-selected="false">A lo largo del tiempo</button>
+      <button type="button" role="tab" id="tabMapa" aria-controls="vistaMapa" aria-selected="false">Mapa</button>
+    </div>
   </div>
 </header>
+
+<section class="band" id="vistaTiempo" role="tabpanel" aria-labelledby="tabTiempo" style="padding-top:0" hidden>
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>A lo largo del tiempo</h2>
+        <p class="small">Todos los indicadores de un tema, año por año, para los países elegidos. Pasá el cursor por un gráfico y todos marcan el mismo año.</p>
+      </div>
+      <div class="ctl" style="margin:0">
+        <label for="tdesde" class="small">Desde</label>
+        <select id="tdesde"><option value="2000">2000</option><option value="2010">2010</option><option value="2015">2015</option><option value="2020">2020</option></select>
+        <label><input type="checkbox" id="tmed" checked> Mediana mundial</label>
+      </div>
+    </div>
+    <div class="temas" id="ttemas" role="group" aria-label="Elegir tema" style="margin-bottom:16px"></div>
+    <div class="minis" id="minis"></div>
+  </div>
+</section>
+
+<section class="band" id="vistaMapa" role="tabpanel" aria-labelledby="tabMapa" style="padding-top:0" hidden>
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>Elegí en el mapa</h2>
+        <p class="small">Tocá un país para sumarlo o quitarlo (hasta 6). Los países chicos son puntos. Arrastrá para moverte; con + y − te acercás.</p>
+      </div>
+      <div class="ctl" style="margin:0"><label for="mind" class="small">Colorear por</label><select id="mind"></select></div>
+    </div>
+    <div class="mapa">
+      <svg id="map" role="img" aria-label="Mapa del mundo en proyección Equal Earth para elegir países"></svg>
+      <div class="zoom"><button type="button" id="zmas" aria-label="Acercar">+</button><button type="button" id="zmenos" aria-label="Alejar">−</button><button type="button" id="ztodo" aria-label="Ver todo el mapa">Todo</button></div>
+    </div>
+    <div class="mley" id="mley"></div>
+    <p id="mmsg" aria-live="polite"></p>
+    <p class="small">Proyección Equal Earth, que respeta el tamaño real de cada país. Límites: Natural Earth, escala 1:110 millones. Los elegidos llevan su color y borde blanco.</p>
+    <p style="margin-top:14px"><button type="button" class="btn on" id="irTabla">Ver la comparación</button></p>
+  </div>
+</section>
+
+<div id="vistaTabla" role="tabpanel" aria-labelledby="tabTabla">
+<section class="band" style="padding-top:0">
+  <div class="in"><div class="cifras" id="cifras" style="margin-top:0"></div></div>
+</section>
 
 <section class="band" style="padding-top:0" id="lado">
   <div class="in">
@@ -196,6 +279,8 @@ footer{border-top:1px solid var(--line)}
   </div>
 </section>
 
+</div>
+
 <footer class="band">
   <div class="in notas">
     <div>
@@ -229,6 +314,7 @@ const PRESETS = [
 ];
 const CIFRAS = ["poblacion","pib_pc_ppp","esperanza_vida","felicidad"];
 let D, P = {}, I = {}, sel = [], slot = {}, tema = "todos", indSel = "pib_pc_ppp", geo = null;
+let vista = "tabla", mapInd = "pib_pc_ppp", vb = null, mapaHecho = false, ttema = "deuda", hoverY = null, minisGeo = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const col = iso => `var(--s${slot[iso] + 1})`;
@@ -492,7 +578,155 @@ function todas() {
   $("tablaTodas").innerHTML = head + "<tbody>" + (body || `<tr><td colspan="${sel.length + 1}" class="vacio">Ninguna variable coincide</td></tr>`) + "</tbody>";
 }
 
-function todo() { chips(); cifras(); tabla(); grafico(); todas(); }
+function todo() { chips(); cifras(); tabla(); grafico(); todas(); if (vista === "mapa") colorear(); if (vista === "tiempo") minis(); }
+
+/* Mapa Equal Earth (trazos ya proyectados por el script de Python) */
+const RAMPA = ["#2c4a66", "#46647f", "#64819b", "#8aa2b9", "#b8c8d8"], SIN = "#1a3653";
+const VISTAS = {tabla: ["vistaTabla", "tabTabla"], tiempo: ["vistaTiempo", "tabTiempo"], mapa: ["vistaMapa", "tabMapa"]};
+function vistaMapa(v) {
+  if (!VISTAS[v]) v = "tabla";
+  vista = v;
+  for (const k in VISTAS) { $(VISTAS[k][0]).hidden = k !== v; $(VISTAS[k][1]).setAttribute("aria-selected", k === v); }
+  try { localStorage.setItem("comparador_vista", v); } catch (e) {}
+  $("tip").hidden = true;
+  if (v === "mapa") { armarMapa(); colorear(); } else if (v === "tiempo") { minis(); } else { grafico(); }
+}
+
+/* A lo largo del tiempo: un gráfico chico por indicador del tema, con el año sincronizado */
+function ttemasBotones() {
+  $("ttemas").innerHTML = D.temas.map(t => `<button type="button" class="btn${ttema === t.id ? " on" : ""}" data-t="${esc(t.id)}" aria-pressed="${ttema === t.id}">${esc(t.nombre)}</button>`).join("");
+}
+function minis() {
+  if (vista !== "tiempo") return;
+  const inds = D.indicadores.filter(i => i.tema === ttema);
+  $("minis").innerHTML = inds.map((ind, k) => `<div class="mini"><h3>${esc(ind.nombre)}</h3><p class="u">${esc(ind.unidad)} · ${esc(ind.fuente)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(ind.nombre)} a lo largo del tiempo"></svg></div>`).join("");
+  minisGeo = inds.map(ind => ({ind}));
+  dibujarMinis();
+}
+function dibujarMinis() {
+  const desde = +$("tdesde").value, conMed = $("tmed").checked;
+  $("minis").querySelectorAll(".msvg").forEach(svg => {
+    const k = +svg.dataset.n, g = minisGeo[k], ind = g.ind, W = svg.clientWidth, H = svg.clientHeight;
+    if (!W) return;
+    const y0 = Math.max(desde, ind.a0), vals = [];
+    let y1 = y0;
+    const mirar = s => s.forEach((v, i) => { const y = ind.a0 + i; if (v != null && y >= y0) { vals.push(v); y1 = Math.max(y1, y); } });
+    sel.forEach(iso => mirar(ind.serie[iso] || []));
+    if (conMed) mirar(ind.mediana);
+    g.ok = vals.length > 0 && sel.some(iso => (ind.serie[iso] || []).some((v, i) => v != null && ind.a0 + i >= y0));
+    if (!g.ok) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Sin datos de los países elegidos desde ${y0}</text>`; g.X = null; lectura(k); return; }
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (lo > 0 && lo < hi * .35) lo = 0;
+    const ticks = nice(lo, hi, 3); lo = ticks[0]; hi = ticks[ticks.length - 1];
+    const tl = ticks.map(t => fmt(t, ind));
+    const ml = Math.min(110, 10 + Math.max(...tl.map(t => t.length)) * 6), mr = 18, mt = 8, mb = 22;
+    const X = y => ml + (y1 === y0 ? .5 : (y - y0) / (y1 - y0)) * (W - ml - mr);
+    const Y = v => mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
+    let h = "";
+    ticks.forEach((t, i) => { h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[i])}</text>`; });
+    if (lo < 0 && hi > 0) h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+    const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 56))));
+    for (let y = y0; y <= y1; y += paso) h += `<text x="${X(y)}" y="${H - 5}" text-anchor="middle">${y}</text>`;
+    const linea = (s, color, extra) => {
+      const pts = s.map((v, i) => { const y = ind.a0 + i; return v == null || y < y0 ? null : [X(y).toFixed(1), Y(v).toFixed(1)]; }).filter(Boolean);
+      if (!pts.length) return "";
+      let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
+      if (pts.length <= 10) o += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}" stroke="var(--card)" stroke-width="1.5"/>`).join("");
+      return o;
+    };
+    if (conMed) h += linea(ind.mediana, "var(--ink2)", `stroke-dasharray="4 4"`);
+    sel.forEach(iso => { h += linea(ind.serie[iso] || [], col(iso), ""); });
+    h += `<line class="cruz" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+    svg.innerHTML = h;
+    Object.assign(g, {X, y0, y1, ml, mr, W});
+    lectura(k);
+  });
+}
+function lectura(k) {
+  const g = minisGeo[k], el = $("lect" + k); if (!el) return;
+  if (!g.X) { el.innerHTML = ""; return; }
+  const ind = g.ind, y = hoverY != null ? Math.max(g.y0, Math.min(g.y1, hoverY)) : g.y1;
+  const filas = sel.map(iso => { const v = enAnio(ind, iso, y); return `<span><i style="background:${col(iso)}"></i>${fl(iso)}<b>${esc(fmt(v, ind))}</b></span>`; });
+  if ($("tmed").checked) filas.push(`<span>Mediana <b>${esc(fmt(ind.mediana[y - ind.a0] ?? null, ind))}</b></span>`);
+  el.innerHTML = `<span class="y">${y}</span>` + filas.join("");
+  const c = $("minis").querySelector(`.msvg[data-n="${k}"] .cruz`);
+  if (c) { if (hoverY != null) { c.setAttribute("x1", g.X(y)); c.setAttribute("x2", g.X(y)); c.setAttribute("visibility", "visible"); } else c.setAttribute("visibility", "hidden"); }
+}
+function armarMapa() {
+  if (mapaHecho || !D.mapa) return;
+  const m = D.mapa, svg = $("map");
+  vb = [...m.caja];
+  let h = `<path class="tierra" d="${m.borde}"/>`;
+  for (const iso in m.formas) h += `<path class="${P[iso] ? "p" : "otro"}" d="${m.formas[iso].d}"${P[iso] ? ` data-m="${esc(iso)}"` : ""}/>`;
+  for (const iso in m.puntos) if (P[iso]) h += `<circle class="p" cx="${m.puntos[iso][0]}" cy="${m.puntos[iso][1]}" r="3" data-m="${esc(iso)}"/>`;
+  h += `<g id="etiq"></g>`;
+  svg.innerHTML = h;
+  mapaHecho = true;
+  aplicarVB();
+}
+function cortes(ind) {
+  const v = [...ultimos(ind).vals].sort((a, b) => a - b), q = k => v[Math.min(v.length - 1, Math.floor(k * v.length))];
+  return [q(.2), q(.4), q(.6), q(.8)];
+}
+function colorear() {
+  if (!mapaHecho) return;
+  const ind = I[mapInd], c = cortes(ind);
+  for (const el of $("map").querySelectorAll("[data-m]")) {
+    const iso = el.dataset.m, u = ultimo(ind, iso), elegido = sel.includes(iso);
+    el.classList.toggle("sel", elegido);
+    el.style.fill = elegido ? col(iso) : !u ? SIN : RAMPA[c.filter(x => u.v > x).length];
+  }
+  // los elegidos arriba de sus vecinos, con su nombre
+  for (const iso of sel) { const el = $("map").querySelector(`[data-m="${iso}"]`); if (el) el.parentNode.insertBefore(el, $("etiq")); }
+  etiquetas();
+  const r = (a, b) => `${fmt(a, ind)} a ${fmt(b, ind)}`;
+  const rangos = [`hasta ${fmt(c[0], ind)}`, r(c[0], c[1]), r(c[1], c[2]), r(c[2], c[3]), `más de ${fmt(c[3], ind)}`];
+  $("mley").innerHTML = `<span style="color:var(--ink)">${esc(ind.nombre)} (${esc(ind.unidad)}):</span>` + RAMPA.map((k, i) => `<span><i style="background:${k}"></i>${esc(rangos[i])}</span>`).join("") + `<span><i style="background:${SIN}"></i>Sin dato</span>`;
+}
+function etiquetas() {
+  if (!mapaHecho) return;
+  const W = $("map").clientWidth || 1000, k = vb[2] / W, m = D.mapa;
+  const puestos = [];
+  $("etiq").innerHTML = sel.map(iso => {
+    const c = m.formas[iso] ? m.formas[iso].c : m.puntos[iso]; if (!c) return "";
+    let y = c[1] - (m.formas[iso] ? 0 : 7 * k);
+    const ancho = P[iso].nombre.length * 7.5 * k, alto = 15 * k;
+    while (puestos.some(p => Math.abs(p.x - c[0]) < (p.a + ancho) / 2 && Math.abs(p.y - y) < alto)) y += alto;
+    puestos.push({x: c[0], y, a: ancho});
+    return `<text x="${c[0]}" y="${y}" text-anchor="middle" font-size="${(13 * k).toFixed(2)}" stroke-width="${(3 * k).toFixed(2)}">${esc(P[iso].nombre)}</text>`;
+  }).join("");
+  for (const ci of $("map").querySelectorAll("circle")) ci.setAttribute("r", (sel.includes(ci.dataset.m) ? 6 : 4) * k);
+}
+function aplicarVB() {
+  const c = D.mapa.caja;
+  vb[2] = Math.min(c[2], Math.max(c[2] / 10, vb[2])); vb[3] = vb[2] * c[3] / c[2];
+  vb[0] = Math.min(c[0] + c[2] - vb[2], Math.max(c[0], vb[0])); vb[1] = Math.min(c[1] + c[3] - vb[3], Math.max(c[1], vb[1]));
+  $("map").setAttribute("viewBox", vb.map(x => x.toFixed(2)).join(" "));
+  $("map").style.touchAction = vb[2] < c[2] - .5 ? "none" : "pan-y";
+  etiquetas();
+}
+function zoom(f, px, py) {
+  const r = $("map").getBoundingClientRect();
+  const fx = px == null ? .5 : (px - r.left) / r.width, fy = py == null ? .5 : (py - r.top) / r.height;
+  const x = vb[0] + fx * vb[2], y = vb[1] + fy * vb[3];
+  vb[2] /= f; vb[3] /= f; vb[0] = x - fx * vb[2]; vb[1] = y - fy * vb[3];
+  aplicarVB();
+}
+function tipMapa(el, ev) {
+  const iso = el.dataset.m, ind = I[mapInd], u = ultimo(ind, iso), elegido = sel.includes(iso);
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${fl(iso)} ${esc(P[iso].nombre)}</div><p>${esc(ind.nombre)}: <strong>${u ? esc(fmt(u.v, ind)) : "sin dato"}</strong>${u ? ` (${u.y})` : ""}</p><p>${elegido ? "Tocá para quitarlo" : sel.length >= MAX ? "Ya hay 6 elegidos: quitá uno" : "Tocá para sumarlo"}</p>`;
+  tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = ev.clientX + 14; if (left + tw > innerWidth - 8) left = ev.clientX - tw - 14;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, Math.min(innerHeight - th - 8, ev.clientY - th - 12)) + "px";
+}
+function tocar(iso) {
+  $("mmsg").textContent = "";
+  if (sel.includes(iso)) poner(sel.filter(x => x !== iso), true);
+  else if (sel.length >= MAX) $("mmsg").textContent = `Ya elegiste ${MAX} países. Quitá uno para sumar ${P[iso].nombre}.`;
+  else poner([...sel, iso], true);
+}
 
 /* Buscador de países */
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -515,7 +749,52 @@ function arrancar(datos) {
   $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
   $("fecha").textContent = `Base actualizada el ${D.generado.split("-").reverse().join("/")}, con datos hasta ${D.ultimo_anio}. Cada país muestra su último dato disponible, que puede ser de años anteriores.`;
   temas(); selectInd();
+  $("mind").innerHTML = $("ind").innerHTML; $("mind").value = mapInd;
   poner(inicial());
+  let v0 = "tabla"; try { v0 = localStorage.getItem("comparador_vista") || "tabla"; } catch (e) {}
+  ttemasBotones();
+  vistaMapa(v0);
+  $("tabTiempo").addEventListener("click", () => vistaMapa("tiempo"));
+  $("ttemas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { ttema = b.dataset.t; ttemasBotones(); minis(); } });
+  $("tdesde").addEventListener("change", dibujarMinis);
+  $("tmed").addEventListener("change", dibujarMinis);
+  $("minis").addEventListener("pointermove", e => {
+    const svg = e.target.closest(".msvg"); if (!svg) return;
+    const g = minisGeo[+svg.dataset.n]; if (!g || !g.X) return;
+    const r = svg.getBoundingClientRect(), x = e.clientX - r.left;
+    const y = Math.round(g.y0 + (x - g.ml) / (g.W - g.ml - g.mr || 1) * (g.y1 - g.y0));
+    if (y !== hoverY) { hoverY = y; minisGeo.forEach((_, k) => lectura(k)); }
+  });
+  $("minis").addEventListener("pointerleave", () => { hoverY = null; minisGeo.forEach((_, k) => lectura(k)); });
+  const roMinis = new ResizeObserver(() => { if (vista === "tiempo") dibujarMinis(); }); roMinis.observe($("minis"));
+  $("tabTabla").addEventListener("click", () => vistaMapa("tabla"));
+  $("tabMapa").addEventListener("click", () => vistaMapa("mapa"));
+  $("irTabla").addEventListener("click", () => { vistaMapa("tabla"); $("tabTabla").scrollIntoView(); });
+  $("mind").addEventListener("change", () => { mapInd = $("mind").value; colorear(); });
+  $("zmas").addEventListener("click", () => zoom(1.6));
+  $("zmenos").addEventListener("click", () => zoom(1 / 1.6));
+  $("ztodo").addEventListener("click", () => { vb = [...D.mapa.caja]; aplicarVB(); });
+  const map = $("map");
+  let arr = null;
+  map.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : 1 / 1.25, e.clientX, e.clientY); }, {passive: false});
+  map.addEventListener("pointerdown", e => { arr = {x: e.clientX, y: e.clientY, vb: [...vb], movio: false, id: e.pointerId}; });
+  map.addEventListener("pointermove", e => {
+    const el = e.target.closest("[data-m]");
+    if (arr && e.buttons) {
+      const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+      if (!arr.movio && Math.hypot(dx, dy) > 5 && vb[2] < D.mapa.caja[2] - .5) { arr.movio = true; map.classList.add("mueve"); try { map.setPointerCapture(arr.id); } catch (err) {} }
+      if (arr.movio) { const k = vb[2] / map.clientWidth; vb[0] = arr.vb[0] - dx * k; vb[1] = arr.vb[1] - dy * k; aplicarVB(); $("tip").hidden = true; return; }
+    }
+    if (el && e.pointerType === "mouse") tipMapa(el, e); else if (!el) $("tip").hidden = true;
+  });
+  map.addEventListener("pointerup", e => {
+    const fue = arr && arr.movio; arr = null; map.classList.remove("mueve");
+    if (fue) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-m]");
+    if (el) { tocar(el.dataset.m); if (e.pointerType === "mouse") tipMapa(el, e); }
+  });
+  map.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+  const roMapa = new ResizeObserver(etiquetas); roMapa.observe(map);
   document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
   document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
   addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
