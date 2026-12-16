@@ -98,6 +98,8 @@ PASOS = [
      [["bases_regionales/construir_bases_regionales.py"]], ["bases_regionales"]),
     ("base_absoluta", "Base absoluta: país, provincia, variable y una columna por año",  # lee el master
      [["base_absoluta/construir_base_absoluta.py"]], ["base_absoluta"]),
+    ("comparador_paises", "Página para comparar países (JSON y HTML desde la base absoluta)",  # lee base_absoluta/
+     [["comparador_paises/exportar_comparador.py"]], ["comparador_paises"]),
 ]
 
 PISTAS_ERROR = [

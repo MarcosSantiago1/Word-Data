@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparar países</title>
+<meta name="claude:search" content="Comparador interactivo de países: se eligen hasta seis países y se ven lado a lado con el último dato de unos cincuenta indicadores de población, economía, salud, bienestar, educación, instituciones y ambiente. Muestra el puesto de cada país en el mundo, una franja con su posición entre todos los países y un gráfico de líneas con la evolución desde 2000. Fondo azul profundo, tipografía grotesca, estilo atlas de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+/* Fondo azul profundo en ambos temas (estilo lámina de atlas). Colores de serie: paleta categórica
+   validada para daltonismo sobre #0a2540 (validate_palette.js, modo oscuro, 6 lugares). */
+:root{
+  color-scheme:dark;
+  --bg:#0a2540; --card:#0e2d4d; --card2:#123558; --line:rgba(255,255,255,.10); --axis:rgba(255,255,255,.28);
+  --ink:#f3f7fb; --ink2:#a9c0d8; --muted:#8aa5c1;
+  --sky:#8fd3ff; --pink:#ff5c8a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.1;margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--ink2);max-width:66ch;font-size:17px}
+.small{font-size:13px;color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto}
+
+/* Selector */
+.pick{display:grid;gap:14px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:600}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--ink2);font-size:20px;line-height:1}
+.chip button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.buscar{position:relative;width:min(100%,340px)}
+.buscar input{width:100%;min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid var(--axis);background:transparent}
+.buscar input::placeholder{color:var(--muted)}
+#lista{position:absolute;z-index:5;top:calc(100% + 4px);left:0;right:0;max-height:300px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--card2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#lista[hidden]{display:none}
+#lista button{display:block;width:100%;text-align:left;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent}
+#lista button:hover,#lista button.act{background:rgba(143,211,255,.14)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets button,.btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:15px}
+.presets button:hover,.btn:hover{color:var(--ink);border-color:var(--axis)}
+.btn.on{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+
+/* Cifras de cabecera */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;margin-top:28px;background:var(--line);border-radius:18px;overflow:hidden}
+.cifra{background:var(--card);padding:18px 20px}
+.cifra .n{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px}
+.cifra .n i{width:12px;height:12px;border-radius:50%;flex:none}
+.cifra dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font-size:15px}
+.cifra dt{color:var(--ink2)}
+.cifra dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Tabla lado a lado */
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.temas{display:flex;flex-wrap:wrap;gap:6px}
+table{border-collapse:collapse;width:100%}
+.tabla{background:var(--card);border-radius:18px;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+th .n{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px}
+th .n i{width:10px;height:10px;border-radius:50%}
+tr.tema td{background:var(--card2);color:var(--sky);font-weight:600;text-align:left;font-size:14px;padding-block:8px}
+tr.tema td:first-child{background:var(--card2)}
+tbody tr.fila{cursor:pointer}
+tbody tr.fila:hover td{background:#113458}
+tbody tr.fila.sel td{background:#14406a}
+td .nom{font-weight:500;min-width:13em;display:block}
+td .u{font-size:13px;color:var(--muted)}
+td .v{font-weight:600;white-space:nowrap}
+td .m{display:block;font-size:13px;color:var(--muted);white-space:nowrap}
+td .best{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--pink);color:#0a2540;font-size:12px;font-weight:700;vertical-align:1px}
+td.med{color:var(--ink2)}
+td.pos{min-width:180px;width:22%}
+.track{position:relative;height:26px;margin-top:2px}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(143,211,255,.5))}
+.track.neutro::before{background:rgba(255,255,255,.16)}
+.track b{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card)}
+.vacio{color:var(--muted)}
+
+/* Gráfico */
+.graf{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:18px clamp(12px,2vw,22px) 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.ctl select{min-height:44px;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--axis);background:var(--card2);max-width:100%}
+.ctl label{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);min-height:44px}
+.ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--sky)}
+#svg{display:block;width:100%;height:clamp(280px,42vw,440px);touch-action:pan-y}
+#svg text{fill:var(--ink2);font-size:12px;font-family:var(--font)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--ink2)}
+.ley span{display:inline-flex;align-items:center;gap:8px}
+.ley i{width:18px;height:3px;border-radius:2px}
+.ley i.d{background:repeating-linear-gradient(90deg,var(--ink2) 0 5px,transparent 5px 9px)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#06182b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.4);min-width:170px}
+#tip[hidden]{display:none}
+#tip .a{color:var(--ink2);font-size:13px;margin-bottom:4px}
+#tip div.r{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#tip div.r em{font-style:normal;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+#tip div.r em i{width:12px;height:3px;border-radius:2px}
+#tip div.r b{font-variant-numeric:tabular-nums}
+
+/* Todas las variables */
+details{background:var(--card);border:1px solid var(--line);border-radius:18px}
+summary{cursor:pointer;padding:18px 20px;font-weight:600;font-size:18px;min-height:44px}
+details .cuerpo{padding:0 0 12px}
+details .filtro{padding:0 20px 12px}
+details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid var(--axis);background:transparent}
+.todas td,.todas th{border-bottom-color:rgba(255,255,255,.06)}
+.todas td:first-child{min-width:16em}
+
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;color:var(--ink2);font-size:15px}
+.notas h3{color:var(--ink);font-size:16px;margin:0 0 4px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){td.pos,th.pos{display:none}td .nom{min-width:9em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <h1>Comparar países</h1>
+    <p class="lead">Elegí hasta seis países y miralos lado a lado: el último dato disponible de cada indicador, el puesto entre todos los países con dato ese año y cómo cambió desde 2000.</p>
+    <div class="pick">
+      <div class="chips" id="chips" aria-live="polite"></div>
+      <div class="buscar">
+        <label class="small" for="q">Sumar un país</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Escribí un nombre, por ejemplo Chile" aria-controls="lista" aria-expanded="false">
+        <ul id="lista" role="listbox" hidden></ul>
+      </div>
+      <div class="presets" id="presets"><span class="small">Atajos:</span></div>
+    </div>
+    <div class="cifras" id="cifras"></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0" id="lado">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>Lado a lado</h2>
+        <p class="small">Entre paréntesis, el último año con dato de cada país. Tocá una fila para ver su evolución.</p>
+      </div>
+      <div class="temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
+    </div>
+    <div class="tabla scroll"><table id="tabla"></table></div>
+    <p class="small" style="margin-top:10px">Puesto: lugar entre los países con dato en ese mismo año (1.º = el mejor; donde no hay un "mejor", como población o gasto, 1.º = el más alto). <span style="color:var(--pink);font-weight:700">mejor</span> marca al mejor de los elegidos. La franja ubica a cada país entre todos: a la derecha, mejor posición; en gris, indicadores sin juicio, donde la derecha es simplemente más alto.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="evolucion">
+  <div class="in">
+    <h2>Evolución</h2>
+    <p class="small" style="margin-bottom:14px">Cada línea es un país; la punteada es la mediana de todos los países con dato (al menos 20).</p>
+    <div class="graf">
+      <div class="ctl">
+        <select id="ind" aria-label="Indicador"></select>
+        <label><input type="checkbox" id="vmed" checked> Mediana mundial</label>
+        <span class="small" id="unidad"></span>
+      </div>
+      <svg id="svg" role="img" aria-label="Gráfico de evolución del indicador elegido"></svg>
+      <div class="ley" id="ley"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <details id="todas">
+      <summary>Todas las demás variables de la base (último dato)</summary>
+      <div class="cuerpo">
+        <div class="filtro"><input id="qv" type="search" placeholder="Buscar variable, por ejemplo deuda" aria-label="Buscar variable"></div>
+        <div class="scroll"><table class="todas" id="tablaTodas"></table></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in notas">
+    <div>
+      <h3>De dónde salen los datos</h3>
+      <p>De la base absoluta del proyecto, que junta fuentes públicas: Banco Mundial (indicadores de desarrollo y de gobernanza), OMS, ONU, World Happiness Report, V-Dem, OIT, World Values Survey, UCDP y CIA World Factbook. La fuente de cada indicador aparece al pasar el cursor por su nombre y arriba del gráfico.</p>
+    </div>
+    <div>
+      <h3>Cómo leerlo</h3>
+      <p>Cada país muestra su último año con dato, que puede no coincidir entre países ni entre indicadores. La mediana mundial es la del año más reciente de los países elegidos. Los índices de gobernanza del Banco Mundial van de −2,5 a 2,5; los de V-Dem, de 0 a 1.</p>
+    </div>
+    <div>
+      <h3>Privacidad</h3>
+      <p>Solo hay datos públicos y agregados por país, ninguno de personas. La página no envía nada: la selección de países queda solo en este navegador y en el enlace (por ejemplo #ARG-LBY), para poder compartirla.</p>
+    </div>
+    <p class="small" id="gen"></p>
+  </div>
+</footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const INLINE = /*DATOS_COMPARADOR*/null;
+const MAX = 6;
+const PRESETS = [
+  ["Argentina y Libia", ["ARG","LBY"]],
+  ["Cono Sur", ["ARG","CHL","URY","PRY"]],
+  ["Mercosur", ["ARG","BRA","PRY","URY","BOL"]],
+  ["Países nórdicos", ["DNK","FIN","ISL","NOR","SWE"]],
+  ["Norteamérica", ["CAN","USA","MEX"]],
+  ["Los más poblados", ["IND","CHN","USA","IDN","PAK","NGA"]],
+];
+const CIFRAS = ["poblacion","pib_pc_ppp","esperanza_vida","felicidad"];
+let D, P = {}, I = {}, sel = [], slot = {}, tema = "todos", indSel = "pib_pc_ppp", geo = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col = iso => `var(--s${slot[iso] + 1})`;
+
+function fmt(v, ind) {
+  if (v == null) return "—";
+  const a = Math.abs(v);
+  const n = (x, k) => x.toLocaleString("es-AR", {minimumFractionDigits: k, maximumFractionDigits: k});
+  const pre = ind && ind.fmt === "usd" ? "US$ " : "";
+  if (ind && (ind.fmt === "grande" || ind.fmt === "usd") && a >= 1e6) {
+    const [x, s] = a >= 1e12 ? [v / 1e12, "billones"] : a >= 1e9 ? [v / 1e9, "mil millones"] : [v / 1e6, "millones"];
+    return pre + n(x, Math.abs(x) >= 100 ? 0 : 1) + " " + s;
+  }
+  const k = ind ? ind.dec : (Number.isInteger(v) || a >= 100 ? 0 : a >= 1 ? 1 : 2);
+  const t = n(v, k);
+  return pre + (/^-0(,0*)?$/.test(t) ? t.slice(1) : t);
+}
+
+/* Datos por indicador */
+function ultimo(ind, iso) {
+  const s = ind.serie[iso]; if (!s) return null;
+  for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return {y: ind.a0 + i, v: s[i]};
+  return null;
+}
+const enAnio = (ind, iso, y) => { const s = ind.serie[iso]; return s ? s[y - ind.a0] ?? null : null; };
+const cache = {};
+function delAnio(ind, y) {
+  const k = ind.id + y; if (cache[k]) return cache[k];
+  const vals = []; for (const iso in ind.serie) { const v = enAnio(ind, iso, y); if (v != null) vals.push(v); }
+  return cache[k] = vals;
+}
+function puesto(ind, iso) {
+  const u = ultimo(ind, iso); if (!u) return null;
+  const vals = delAnio(ind, u.y), n = vals.length;
+  let mayores = 0, menores = 0;
+  for (const x of vals) { if (x > u.v) mayores++; else if (x < u.v) menores++; }
+  const rank = ind.mejor === "bajo" ? menores + 1 : mayores + 1;
+  let pct = n > 1 ? (menores + (n - 1 - menores - mayores) / 2) / (n - 1) : .5;
+  if (ind.mejor === "bajo") pct = 1 - pct;
+  return {rank, n, pct};
+}
+function mediana(ind, y) {
+  for (let yy = y; yy >= ind.a0; yy--) { const m = ind.mediana[yy - ind.a0]; if (m != null) return {y: yy, v: m}; }
+  return null;
+}
+
+/* Selección: el color sigue al país; quitar uno no repinta a los demás */
+function asignar() {
+  for (const iso in slot) if (!sel.includes(iso)) delete slot[iso];
+  const usados = new Set(Object.values(slot));
+  for (const iso of sel) if (slot[iso] == null) { let k = 0; while (usados.has(k)) k++; slot[iso] = k; usados.add(k); }
+}
+function poner(lista, conservar) {
+  sel = lista.filter(i => P[i]).filter((x, i, a) => a.indexOf(x) === i).slice(0, MAX);
+  if (!conservar) slot = {};
+  asignar(); guardar(); todo();
+}
+function guardar() {
+  const h = sel.join("-");
+  try { localStorage.setItem("comparador_paises", h); } catch (e) {}
+  try { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {}
+}
+function inicial() {
+  const desde = s => (s || "").toUpperCase().split("-").filter(x => P[x]);
+  let l = desde(location.hash.slice(1));
+  if (!l.length) { try { l = desde(localStorage.getItem("comparador_paises")); } catch (e) {} }
+  if (!l.length) l = ["ARG", "LBY"];
+  return l;
+}
+
+/* Cabecera */
+function chips() {
+  $("chips").innerHTML = sel.map(iso => `<span class="chip"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}<button type="button" data-q="${esc(iso)}" aria-label="Quitar ${esc(P[iso].nombre)}">×</button></span>`).join("")
+    + (sel.length >= MAX ? `<span class="small">Máximo ${MAX} países</span>` : "");
+  $("q").disabled = sel.length >= MAX;
+}
+function cifras() {
+  const inds = CIFRAS.map(id => I[id]).filter(Boolean);
+  $("cifras").innerHTML = sel.map(iso => {
+    const pf = P[iso].perfil;
+    const filas = inds.map(ind => { const u = ultimo(ind, iso); return `<dt>${esc(ind.nombre.replace(" (World Happiness Report)", " (0-10)"))}</dt><dd>${u ? esc(fmt(u.v, ind)) : "—"}</dd>`; }).join("");
+    const sub = [pf.capital, pf.subregion].filter(Boolean).map(esc).join(" · ");
+    return `<div class="cifra"><div class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</div><div class="small">${sub}</div><dl>${filas}</dl></div>`;
+  }).join("");
+}
+
+/* Tabla lado a lado */
+function perfilFilas() {
+  const v = (k, x) => {
+    if (x == null) return "—";
+    if (k === "superficie_total_km2") return Number(x).toLocaleString("es-AR");
+    if (k === "es_voto_obligatorio" || k === "es_miembro_onu") return Number(x) === 1 ? "Sí" : "No";
+    if (k === "anio_independencia" || k === "n_paises_limitrofes") return String(Math.round(x));
+    return String(x);
+  };
+  return `<tr class="tema"><td colspan="${sel.length + 3}">Perfil</td></tr>` + D.perfil.map(p =>
+    `<tr><td><span class="nom">${esc(p.nombre)}</span></td>${sel.map(iso => `<td style="text-align:left;max-width:22em">${esc(v(p.var, P[iso].perfil[p.var]))}</td>`).join("")}<td class="med"></td><td class="pos"></td></tr>`).join("");
+}
+function tabla() {
+  const head = `<thead><tr><th>Indicador</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</span></th>`).join("")}<th>Mediana mundial</th><th class="pos">Posición entre países</th></tr></thead>`;
+  let body = tema === "todos" || tema === "perfil" ? perfilFilas() : "";
+  if (tema !== "perfil") for (const t of D.temas) {
+    if (tema !== "todos" && tema !== t.id) continue;
+    body += `<tr class="tema"><td colspan="${sel.length + 3}">${esc(t.nombre)}</td></tr>`;
+    for (const ind of D.indicadores.filter(i => i.tema === t.id)) {
+      const us = sel.map(iso => ultimo(ind, iso)), ps = sel.map(iso => puesto(ind, iso));
+      const vs = us.filter(Boolean).map(u => u.v);
+      const best = ind.mejor && vs.length > 1 ? (ind.mejor === "alto" ? Math.max(...vs) : Math.min(...vs)) : null;
+      const celdas = sel.map((iso, k) => {
+        const u = us[k], p = ps[k];
+        if (!u) return `<td class="vacio">sin dato</td>`;
+        const rk = p && ind.id !== "felicidad_ranking" ? ` · ${p.rank}.º de ${p.n}` : "";
+        return `<td><span class="v">${esc(fmt(u.v, ind))}</span>${best != null && u.v === best ? '<span class="best">mejor</span>' : ""}<span class="m">(${u.y})${rk}</span></td>`;
+      }).join("");
+      const ymax = Math.max(0, ...us.filter(Boolean).map(u => u.y));
+      const md = ymax ? mediana(ind, ymax) : null;
+      const dots = sel.map((iso, k) => ps[k] ? `<b style="left:${(ps[k].pct * 100).toFixed(1)}%;background:${col(iso)}" title="${esc(P[iso].nombre)}"></b>` : "").join("");
+      body += `<tr class="fila${ind.id === indSel ? " sel" : ""}" data-i="${esc(ind.id)}" tabindex="0"><td title="Fuente: ${esc(ind.fuente)}"><span class="nom">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>${celdas}<td class="med">${md ? `<span class="v">${esc(fmt(md.v, ind))}</span><span class="m">(${md.y})</span>` : "—"}</td><td class="pos"><div class="track${ind.mejor ? "" : " neutro"}">${dots}</div></td></tr>`;
+    }
+  }
+  $("tabla").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+function temas() {
+  const ops = [["todos", "Todo"], ["perfil", "Perfil"], ...D.temas.map(t => [t.id, t.nombre])];
+  $("temas").innerHTML = ops.map(([id, n]) => `<button type="button" class="btn${tema === id ? " on" : ""}" data-t="${esc(id)}" aria-pressed="${tema === id}">${esc(n)}</button>`).join("");
+}
+
+/* Gráfico de evolución */
+function selectInd() {
+  $("ind").innerHTML = D.temas.map(t => `<optgroup label="${esc(t.nombre)}">${D.indicadores.filter(i => i.tema === t.id).map(i => `<option value="${esc(i.id)}">${esc(i.nombre)}</option>`).join("")}</optgroup>`).join("");
+  $("ind").value = indSel;
+}
+function nice(lo, hi, n) {
+  const span = hi - lo || Math.abs(hi) || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+  for (let x = a; x <= b + step / 2; x += step) t.push(+x.toFixed(10));
+  return t;
+}
+function grafico() {
+  const ind = I[indSel], svg = $("svg"), W = svg.clientWidth, H = svg.clientHeight;
+  if (!ind || !W) return;
+  $("unidad").textContent = ind.unidad + " · Fuente: " + ind.fuente;
+  const conMed = $("vmed").checked;
+  const series = sel.map(iso => ({iso, s: ind.serie[iso] || []}));
+  const y0 = ind.a0, vals = [];
+  let y1 = y0;
+  const mirar = s => s.forEach((v, i) => { if (v != null) { vals.push(v); y1 = Math.max(y1, y0 + i); } });
+  series.forEach(x => mirar(x.s));
+  if (conMed) mirar(ind.mediana);
+  if (!vals.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Ninguno de los países elegidos tiene datos de este indicador</text>`; $("ley").innerHTML = ""; geo = null; return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo > 0 && lo < hi * .35) lo = 0;
+  const ticks = nice(lo, hi, H < 330 ? 4 : 5);
+  lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const tl = ticks.map(t => fmt(t, ind));
+  const ml = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+  const X = y => ml + (y1 === y0 ? .5 : (y - y0) / (y1 - y0)) * (W - ml - mr);
+  const Y = v => mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
+  let g = "";
+  ticks.forEach((t, k) => { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+  if (lo < 0 && hi > 0) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+  const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 64))));
+  for (let y = y0; y <= y1; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  const linea = (s, color, extra) => {
+    const pts = s.map((v, i) => v == null ? null : [X(y0 + i).toFixed(1), Y(v).toFixed(1)]).filter(Boolean);
+    if (!pts.length) return "";
+    let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
+    if (pts.length < s.filter((v, i) => i <= y1 - y0).length * .6 || pts.length === 1 || pts.length <= 8)
+      o += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"/>`).join("");
+    return o;
+  };
+  if (conMed) g += linea(ind.mediana, "var(--ink2)", `stroke-dasharray="5 4"`);
+  series.forEach(x => { g += linea(x.s, col(x.iso), ""); });
+  g += `<line id="cross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+  svg.innerHTML = g;
+  geo = {ind, X, y0, y1, ml, mr, W, conMed};
+  $("ley").innerHTML = sel.map(iso => `<span><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}${ind.serie[iso] ? "" : " (sin dato)"}</span>`).join("")
+    + (conMed ? `<span><i class="d"></i>Mediana mundial</span>` : "");
+}
+function mover(ev) {
+  if (!geo) return;
+  const r = $("svg").getBoundingClientRect(), x = ev.clientX - r.left;
+  const {ind, X, y0, y1, ml, W, mr} = geo;
+  if (x < ml - 10 || x > W - mr + 10) return ocultar();
+  const y = Math.max(y0, Math.min(y1, Math.round(y0 + (x - ml) / (W - ml - mr || 1) * (y1 - y0))));
+  const c = $("cross"); c.setAttribute("x1", X(y)); c.setAttribute("x2", X(y)); c.setAttribute("visibility", "visible");
+  const filas = sel.map(iso => ({n: P[iso].nombre, c: col(iso), v: enAnio(ind, iso, y)}));
+  if (geo.conMed) filas.push({n: "Mediana mundial", c: "var(--ink2)", v: ind.mediana[y - y0] ?? null});
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${y} · ${esc(ind.nombre)}</div>` + filas.map(f => `<div class="r"><em><i style="background:${f.c}"></i>${esc(f.n)}</em><b>${esc(fmt(f.v, ind))}</b></div>`).join("");
+  tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = ev.clientX + 16; if (left + tw > innerWidth - 8) left = ev.clientX - tw - 16;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.min(innerHeight - th - 8, Math.max(8, ev.clientY - th / 2)) + "px";
+}
+function ocultar() { $("tip").hidden = true; const c = $("cross"); if (c) c.setAttribute("visibility", "hidden"); }
+
+/* Todas las variables */
+const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/^es /, "");
+function todas() {
+  if (!$("todas").open) return;
+  const q = norm($("qv").value.trim());
+  const head = `<thead><tr><th>Variable</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${esc(P[iso].nombre)}</span></th>`).join("")}</tr></thead>`;
+  let body = "", tt = null;
+  for (const t of D.todas) {
+    const nom = humano(t.var);
+    if (q && !norm(nom + " " + t.tema + " " + t.var).includes(q)) continue;
+    if (!sel.some(iso => t.d[iso])) continue;
+    if (t.tema !== tt) { tt = t.tema; body += `<tr class="tema"><td colspan="${sel.length + 1}">${esc(t.tema)}</td></tr>`; }
+    body += `<tr><td title="Fuente: ${esc(t.fuente)}"><span class="nom">${esc(nom)}</span><span class="u">${esc(t.unidad)}</span></td>${sel.map(iso => { const x = t.d[iso]; return x ? `<td><span class="v">${esc(fmt(x[1]))}</span><span class="m">(${esc(x[0])})</span></td>` : `<td class="vacio">—</td>`; }).join("")}</tr>`;
+  }
+  $("tablaTodas").innerHTML = head + "<tbody>" + (body || `<tr><td colspan="${sel.length + 1}" class="vacio">Ninguna variable coincide</td></tr>`) + "</tbody>";
+}
+
+function todo() { chips(); cifras(); tabla(); grafico(); todas(); }
+
+/* Buscador de países */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let opciones = [], act = -1;
+function listar() {
+  const q = norm($("q").value.trim()), ul = $("lista");
+  if (!q) { ul.hidden = true; $("q").setAttribute("aria-expanded", "false"); return; }
+  opciones = D.paises.filter(p => !sel.includes(p.iso) && (norm(p.nombre).includes(q) || p.iso.toLowerCase() === q)).slice(0, 12);
+  act = opciones.length ? 0 : -1;
+  ul.innerHTML = opciones.length ? opciones.map((p, k) => `<li><button type="button" role="option" data-a="${esc(p.iso)}" class="${k === act ? "act" : ""}">${esc(p.nombre)}</button></li>`).join("") : `<li class="small" style="padding:8px 10px">Sin coincidencias</li>`;
+  ul.hidden = false; $("q").setAttribute("aria-expanded", "true");
+}
+function sumar(iso) { $("q").value = ""; listar(); poner([...sel, iso], true); if (sel.length < MAX) $("q").focus(); }
+
+function arrancar(datos) {
+  D = datos;
+  D.paises.forEach(p => P[p.iso] = p);
+  D.indicadores.forEach(i => I[i.id] = i);
+  $("gen").textContent = `Datos generados el ${D.generado.split("-").reverse().join("/")} · ${D.paises.length} países · ${D.indicadores.length} indicadores clave y ${D.todas.length} variables más.`;
+  $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
+  temas(); selectInd();
+  poner(inicial());
+
+  $("chips").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) poner(sel.filter(x => x !== b.dataset.q), true); });
+  $("presets").addEventListener("click", e => {
+    const b = e.target.closest("[data-p]"); if (b) poner(PRESETS[b.dataset.p][1]);
+    if (e.target.id === "copiar") {
+      const t = e.target, volver = () => setTimeout(() => t.textContent = "Copiar enlace", 1800);
+      try { navigator.clipboard.writeText(location.href).then(() => { t.textContent = "Enlace copiado"; volver(); }, () => { t.textContent = "No se pudo copiar"; volver(); }); }
+      catch (err) { t.textContent = "No se pudo copiar"; volver(); }
+    }
+  });
+  $("q").addEventListener("input", listar);
+  $("q").addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!opciones.length) return; act = (act + (e.key === "ArrowDown" ? 1 : -1) + opciones.length) % opciones.length; [...$("lista").querySelectorAll("button")].forEach((b, k) => b.classList.toggle("act", k === act)); }
+    else if (e.key === "Enter" && act >= 0 && opciones[act]) { e.preventDefault(); sumar(opciones[act].iso); }
+    else if (e.key === "Escape") { $("q").value = ""; listar(); }
+  });
+  $("lista").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) sumar(b.dataset.a); });
+  document.addEventListener("click", e => { if (!e.target.closest(".buscar")) $("lista").hidden = true; });
+  $("temas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { tema = b.dataset.t; temas(); tabla(); } });
+  const elegir = tr => { indSel = tr.dataset.i; $("ind").value = indSel; tabla(); grafico(); $("evolucion").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  $("tabla").addEventListener("click", e => { const tr = e.target.closest("tr[data-i]"); if (tr) elegir(tr); });
+  $("tabla").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-i]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); elegir(tr); } });
+  $("ind").addEventListener("change", () => { indSel = $("ind").value; tabla(); grafico(); });
+  $("vmed").addEventListener("change", grafico);
+  $("svg").addEventListener("pointermove", mover);
+  $("svg").addEventListener("pointerleave", ocultar);
+  $("todas").addEventListener("toggle", todas);
+  $("qv").addEventListener("input", todas);
+  addEventListener("hashchange", () => { const l = location.hash.slice(1).toUpperCase().split("-").filter(x => P[x]); if (l.length && l.join("-") !== sel.join("-")) poner(l); });
+  const ro = new ResizeObserver(grafico); ro.observe($("svg"));
+}
+
+if (INLINE) arrancar(INLINE);
+else {
+  $("cifras").innerHTML = `<div class="cifra small" id="cargando">Cargando datos…</div>`;
+  fetch("datos_comparador.json").then(async r => {
+    if (!r.ok) throw new Error(r.status);
+    const total = +r.headers.get("Content-Length") || 0, rd = r.body.getReader(), partes = [];
+    let n = 0;
+    for (;;) {
+      const {done, value} = await rd.read(); if (done) break;
+      partes.push(value); n += value.length;
+      const c = $("cargando"); if (c) c.textContent = `Cargando datos… ${(n / 1e6).toFixed(1)} MB${total ? " de " + (total / 1e6).toFixed(1) + " MB" : ""}`;
+    }
+    return JSON.parse(await new Blob(partes).text());
+  }).then(arrancar).catch(() => { $("cifras").innerHTML = `<div class="cifra">No se pudieron cargar los datos (datos_comparador.json). Abrí comparador_paises.html, que los trae adentro.</div>`; });
+}
+}
+</script>
+</body>
+</html>
