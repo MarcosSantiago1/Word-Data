@@ -57,6 +57,10 @@ Los préstamos acordados en el año (compromisos de deuda pública y con garant�
 
 `banderas.json` tiene la bandera de cada país (PNG de 48×36 en base64) hecha a partir de [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT). Se generó una sola vez con `generar_banderas.js` (Node + Playwright, sobre los SVG del paquete `flag-icons` de npm); el script de Python solo la lee. Si falta el archivo, la página funciona sin banderas.
 
+## Colores de los países
+
+Cada país se dibuja con un color de su bandera. El script guarda en `datos_comparador.json` los colores principales de cada bandera (campo `c`, de mayor a menor superficie). La página los aclara para que se lean sobre el fondo azul, descarta blanco, negro y grises, y usa el primero que se distinga de los países ya elegidos (distancia OKLab ≥ 14). Si dos países tienen colores parecidos (Chile y Japón, rojos), prueba el mismo color más claro u oscuro; si nada sirve, usa la paleta validada para daltonismo. El color queda fijo mientras el país siga elegido.
+
 ## Privacidad
 
 Solo datos públicos y agregados por país, de organismos internacionales y bases académicas. La página no envía nada: la selección de países se guarda en el navegador de quien la abre y en el enlace (`#ARG-LBY`), para poder compartir una comparación.

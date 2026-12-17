@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
 <style>
-/* Fondo azul profundo en ambos temas (estilo lámina de atlas). Colores de serie: paleta categórica
-   validada para daltonismo sobre #0a2540 (validate_palette.js, modo oscuro, 6 lugares). */
+/* Fondo azul profundo en ambos temas (estilo lámina de atlas). Cada país lleva el color de su bandera
+   (ver colorPara); --s1..--s6 es la paleta validada para daltonismo sobre #0a2540, de respaldo. */
 :root{
   color-scheme:dark;
   --bg:#0a2540; --card:#0e2d4d; --card2:#123558; --line:rgba(255,255,255,.10); --axis:rgba(255,255,255,.28);
@@ -313,11 +313,44 @@ const PRESETS = [
   ["Los más poblados", ["IND","CHN","USA","IDN","PAK","NGA"]],
 ];
 const CIFRAS = ["poblacion","pib_pc_ppp","esperanza_vida","felicidad"];
-let D, P = {}, I = {}, sel = [], slot = {}, tema = "todos", indSel = "pib_pc_ppp", geo = null;
+let D, P = {}, I = {}, sel = [], tema = "todos", indSel = "pib_pc_ppp", geo = null;
 let vista = "tabla", mapInd = "pib_pc_ppp", vb = null, mapaHecho = false, ttema = "deuda", hoverY = null, minisGeo = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const col = iso => `var(--s${slot[iso] + 1})`;
+const col = iso => colr[iso] || "var(--ink2)";
+
+/* Color de cada país: el de su bandera, llevado a una luminosidad que se lea sobre el fondo azul.
+   Se prueba cada color de la bandera (del que más superficie ocupa al que menos) y se usa el primero
+   que se distinga de los países ya elegidos; si ninguno sirve, uno de la paleta validada. */
+let colr = {};
+const PALETA = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23"];
+const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const gam = c => 255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055);
+function aLab(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(hex.slice(i, i + 2), 16)));
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+}
+function aHex([L, A, B]) {
+  const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, s = (L - .0894841775 * A - 1.291485548 * B) ** 3;
+  const rgb = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+  return "#" + rgb.map(c => Math.round(Math.max(0, Math.min(255, gam(Math.max(0, Math.min(1, c)))))).toString(16).padStart(2, "0")).join("");
+}
+function ajustar(hex, Lfija) {
+  const [L, A, B] = aLab(hex), C = Math.hypot(A, B);
+  if (C < .06) return null;                       // blanco, negro y grises no sirven como línea
+  const L2 = Lfija || Math.min(.8, Math.max(.62, L)), k = Math.max(1, .11 / C);   // claro para el fondo oscuro, sin perder color
+  return aHex([L2, A * k, B * k]);
+}
+const dist = (a, b) => { const x = aLab(a), y = aLab(b); return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+function colorPara(iso, usados) {
+  const libre = c => usados.every(u => dist(c, u) >= 14);
+  const cs = P[iso].c || [];
+  for (const h of cs) { const c = ajustar(h); if (c && libre(c)) return c; }
+  // mismo color de la bandera, más claro o más oscuro, para separarlo de otro país con un color parecido
+  for (const L of [.84, .58, .72]) for (const h of cs) { const c = ajustar(h, L); if (c && libre(c)) return c; }
+  return PALETA.find(libre) || PALETA[usados.length % PALETA.length];
+}
 const fl = iso => P[iso] && P[iso].b ? `<img class="fl" alt="" src="data:image/png;base64,${P[iso].b}">` : "";
 
 function fmt(v, ind) {
@@ -374,13 +407,12 @@ function mediana(ind, y) {
 
 /* Selección: el color sigue al país; quitar uno no repinta a los demás */
 function asignar() {
-  for (const iso in slot) if (!sel.includes(iso)) delete slot[iso];
-  const usados = new Set(Object.values(slot));
-  for (const iso of sel) if (slot[iso] == null) { let k = 0; while (usados.has(k)) k++; slot[iso] = k; usados.add(k); }
+  for (const iso in colr) if (!sel.includes(iso)) delete colr[iso];
+  for (const iso of sel) if (!colr[iso]) colr[iso] = colorPara(iso, Object.values(colr));
 }
 function poner(lista, conservar) {
   sel = lista.filter(i => P[i]).filter((x, i, a) => a.indexOf(x) === i).slice(0, MAX);
-  if (!conservar) slot = {};
+  if (!conservar) colr = {};
   asignar(); guardar(); todo();
 }
 function guardar() {

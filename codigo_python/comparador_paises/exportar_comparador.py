@@ -254,6 +254,24 @@ def armar_mapa(isos, fijo):
     }
 
 
+def colores_bandera(b64):
+    """Colores principales de una bandera (PNG chico), de mayor a menor superficie, sin bordes mezclados."""
+    import base64
+    import io as _io
+    from collections import Counter
+    from PIL import Image
+    img = Image.open(_io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    cuenta = Counter({rgb: n for n, rgb in img.getcolors(maxcolors=48 * 36)})
+    total = sum(cuenta.values())
+    elegidos = []
+    for rgb, n in cuenta.most_common():
+        if n / total < 0.04:
+            break
+        if all(sum((a - b) ** 2 for a, b in zip(rgb, e)) > 40 ** 2 for e, _ in elegidos):
+            elegidos.append((rgb, n))
+    return ["#%02x%02x%02x" % rgb for rgb, _ in elegidos[:4]]
+
+
 def redondear(x, dec):
     if x is None or pd.isna(x):
         return None
@@ -298,6 +316,7 @@ def main():
         pais = {"iso": iso, "nombre": nombres.get(iso, iso), "perfil": perfil}
         if re.fullmatch(r"[A-Za-z0-9+/=]+", banderas.get(iso, "")):
             pais["b"] = banderas[iso]   # PNG 48x36 en base64
+            pais["c"] = colores_bandera(banderas[iso])   # colores de la bandera, para las líneas
         paises.append(pais)
     paises.sort(key=lambda p: p["nombre"])
 
