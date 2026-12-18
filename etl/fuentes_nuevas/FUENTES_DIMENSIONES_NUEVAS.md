@@ -261,11 +261,17 @@ https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{SERIE}/json/2000-1/202
 | `reservas_internacionales_usd` | REAL | US$ (incluye oro) | BM `FI.RES.TOTL.CD` | verificado |
 | `reservas_internacionales_meses_importacion` | REAL | meses de importaciones | BM `FI.RES.TOTL.MO` | verificado (ARG 2025: 4,0) |
 | `spread_embi_pb` | REAL | puntos básicos (promedio anual de los promedios mensuales) | BCRP, series de arriba | verificado (ARG sep-2026: 534; desde 2008 al menos) |
+| `prestamos_comprometidos_usd` | REAL | US$ corrientes | BM IDS (fuente 6, contra WLD) `DT.COM.DPPG.CD`: préstamos nuevos acordados en el año, deuda pública y con garantía pública (agregado 2026-12-16) | verificado (ARG 2018: 59.621 M; 2025: 21.737 M) |
+| `prestamos_comprometidos_multilaterales_usd` / `_bilaterales_usd` / `_privados_usd` | REAL | US$ corrientes | IDS `DT.COM.MLAT.CD`, `DT.COM.BLAT.CD`, `DT.COM.PRVT.CD` | verificado |
+| `desembolsos_deuda_publica_usd` | REAL | US$ corrientes | IDS `DT.DIS.DPPG.CD` | verificado |
+| `servicio_deuda_publica_usd` | REAL | US$ corrientes | IDS `DT.TDS.DPPG.CD` (se cortan los años futuros, que IDS trae como pagos ya pactados) | verificado |
+| `credito_fmi_usd` | REAL | US$ corrientes (saldo) | IDS `DT.DOD.DIMF.CD`, uso del crédito del FMI y asignaciones de DEG | verificado (ARG 2023: 47.612 M) |
 
 En la vista `v_pais_financiero_deuda`:
 
 | Columna | Cálculo | Estado |
 |---|---|---|
+| `prestamos_comprometidos_pct_pib`, `credito_fmi_pct_pib`, `servicio_deuda_publica_pct_pib` | 100 × columna IDS / `pib_usd` | verificado (ARG 2025: deuda con el FMI 9,4 % del PIB) |
 | `deuda_externa_pct_pib` | `deuda_externa_usd / pib_usd * 100` (el BM la publica sobre INB, no sobre PIB) | vista |
 
 **Calificaciones: tabla nueva `rel_pais_calificacion_crediticia`** (PK `pais_id, agencia, fecha`), porque una calificación cambia en fechas puntuales y no una vez por año.

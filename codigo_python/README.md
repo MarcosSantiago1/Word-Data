@@ -45,12 +45,13 @@ Cada paso usa lo que dejaron los anteriores. Es el mismo orden que sigue `actual
 | 18 | `metro_ciudades/extraer_metro.py` | Kilómetros de subte/metro por ciudad (las 375 del scorecard), por país y por provincia en Latinoamérica, desde la lista de metros de Wikipedia y Wikidata. Lo suma el modelo unificado (paso 10) a la base. Explicación en `metro_ciudades/GUIA_METRO.md`. | 1, 3, 17 |
 | 19 | `pib_grupos/sumar_pib_grupos.py` | Suma el PIB (US$ corrientes y PPA en dólares internacionales de 2021) de cada grupo internacional (G7, G20, UE, BRICS, OCDE, OTAN, Mercosur, ASEAN y 40 más), año por año, contando solo a los miembros plenos de ese año, y su % del total mundial. Deja `pib_por_grupo_anual.csv` y `pib_por_grupo_resumen.csv`. No baja nada. | 1, 2, 4 |
 | 20 | `datos_demograficos/extraer_datos_demograficos.py` | Lo nuevo del documento "demographics": crecimiento de la población y del PIB, esperanza de vida por sexo, mortalidad de menores de 5 y neonatal, ingreso nacional y de las encuestas (PIP), sindicatos (OIT), celulares y autos importados (UIT, UN Comtrade), farmacéuticos (OMS), conflictos armados (UCDP vía OWID) y multimillonarios (Forbes vía Wikipedia). Lo suman el paso 3 al panel y el modelo unificado a la base. En la rutina mensual va antes del paso 3. Explicación en `datos_demograficos/GUIA_DATOS_DEMOGRAFICOS.md`. | 3 |
+| 21 | `comparador_paises/exportar_comparador.py` | Arma los datos y la página "Comparar países" (hasta 6 países lado a lado: 48 indicadores clave con puesto mundial, mediana y evolución desde 2000, más el último dato de otras 168 variables). Deja `datos_comparador.json` y `comparador_paises.html`. No baja nada. Explicación en `comparador_paises/GUIA_COMPARADOR.md`. | 14 |
 
 ## Scripts de mantenimiento
 
 | Script | Qué hace |
 |---|---|
-| `actualizar_mensual.py` | Corre los pasos 1 a 8, el 10, el 13, el 14, el 16, el 17, el 18 y el 19 con datos frescos en una carpeta temporal, compara con la versión anterior y publica solo lo que salió bien (guarda la versión vieja en `etl/historial/`). `--prueba` corre sin publicar. |
+| `actualizar_mensual.py` | Corre los pasos 1 a 8, el 10, el 13, el 14, el 16, el 17, el 18, el 19 y el 21 con datos frescos en una carpeta temporal, compara con la versión anterior y publica solo lo que salió bien (guarda la versión vieja en `etl/historial/`). `--prueba` corre sin publicar. |
 | `chequear_fuentes.py` | Prueba si cada una de las 39 fuentes que se renuevan sigue respondiendo y avisa cuáles podrían estar discontinuadas. Lo llama la actualización mensual; también se corre solo. |
 | `actualizar_copia.py` | Rehace esta carpeta (solo existe acá, no en `etl/`). |
 

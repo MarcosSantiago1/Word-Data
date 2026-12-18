@@ -939,7 +939,10 @@ CREATE VIEW v_pais_financiero_deuda AS
 SELECT p.iso3, f.*,
        ROUND(100.0 * COALESCE(f.deuda_externa_usd, f.deuda_externa_ids_usd) / f.pib_usd, 2) AS deuda_externa_pct_pib,
        ROUND(100.0 * f.reservas_internacionales_usd / COALESCE(f.deuda_externa_usd, f.deuda_externa_ids_usd), 2)
-           AS reservas_pct_deuda_externa
+           AS reservas_pct_deuda_externa,
+       ROUND(100.0 * f.prestamos_comprometidos_usd / f.pib_usd, 3) AS prestamos_comprometidos_pct_pib,
+       ROUND(100.0 * f.credito_fmi_usd / f.pib_usd, 3) AS credito_fmi_pct_pib,
+       ROUND(100.0 * f.servicio_deuda_publica_usd / f.pib_usd, 3) AS servicio_deuda_publica_pct_pib
 FROM hecho_pais_financiero_deuda f
 JOIN dim_pais p ON p.pais_id = f.pais_id;
 

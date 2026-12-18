@@ -365,6 +365,43 @@ DEUDA = {
     "FI.RES.TOTL.CD": "reservas_internacionales_usd",
     "FI.RES.TOTL.MO": "reservas_internacionales_meses_importacion",
 }
+# International Debt Statistics (BM, fuente 6): préstamos nuevos que cada país acordó en el año
+# (compromisos de deuda pública y con garantía pública), por tipo de acreedor, y deuda con el FMI.
+# Cubre países de ingreso bajo y mediano que informan al Sistema de Notificación de la Deuda del BM.
+IDS = {
+    "DT.COM.DPPG.CD": "prestamos_comprometidos_usd",
+    "DT.COM.MLAT.CD": "prestamos_comprometidos_multilaterales_usd",
+    "DT.COM.BLAT.CD": "prestamos_comprometidos_bilaterales_usd",
+    "DT.COM.PRVT.CD": "prestamos_comprometidos_privados_usd",
+    "DT.DIS.DPPG.CD": "desembolsos_deuda_publica_usd",
+    "DT.TDS.DPPG.CD": "servicio_deuda_publica_usd",
+    "DT.DOD.DIMF.CD": "credito_fmi_usd",
+}
+
+
+def ids_bm(codigos):
+    """Series de International Debt Statistics contra el mundo (counterpart-area WLD), formato largo."""
+    partes = []
+    for codigo, variable in codigos.items():
+        r = requests.get(f"https://api.worldbank.org/v2/sources/6/country/all/series/{codigo}/counterpart-area/WLD/"
+                         "time/all", params={"format": "json", "per_page": 50000}, headers=NAVEGADOR, timeout=300)
+        r.raise_for_status()
+        j = r.json()
+        assert j.get("pages") == 1 and j["source"]["data"], (codigo, str(j)[:200])
+        filas = []
+        for d in j["source"]["data"]:
+            v = {x["concept"]: x["id"] for x in d["variable"]}
+            if d["value"] is not None:
+                filas.append({"iso3": v["Country"], "anio": int(v["Time"][2:]), "variable": variable, "valor": d["value"]})
+        partes.append(pd.DataFrame(filas))
+    largo = pd.concat(partes, ignore_index=True)
+    largo.to_csv(CRUDOS / "banco_mundial_ids_prestamos.csv.gz", index=False)
+    largo = solo_paises(largo)
+    # IDS trae también los pagos ya pactados de años futuros (proyecciones): se cortan en el año en curso
+    largo = largo[(largo.anio >= ANIO_INICIO) & (largo.anio <= pd.Timestamp.now().year)]
+    return ancho(largo, codigos.values())
+
+
 # Spread EMBIG (J.P. Morgan) que publica el Banco Central de Reserva del Perú, mensual, en pb
 EMBIG_BCRP = {"PN01129XM": "PER", "PN01130XM": "ARG", "PN01131XM": "BRA", "PN01132XM": "CHL",
               "PN01133XM": "COL", "PN01134XM": "ECU", "PN01135XM": "MEX", "PN01136XM": "VEN"}
@@ -399,7 +436,7 @@ def financiero_deuda():
                       fechas=f"{ANIO_INICIO}Q1:2030Q4")
     q = q[q.periodo.str.endswith("Q4")]
     q = ancho(q, ["deuda_externa_usd"])
-    return guardar(juntar(bm, q, embig()), "pais_financiero_deuda_anual.csv")
+    return guardar(juntar(bm, q, ids_bm(IDS), embig()), "pais_financiero_deuda_anual.csv")
 
 
 # ---------------------------------------------------------------------------
