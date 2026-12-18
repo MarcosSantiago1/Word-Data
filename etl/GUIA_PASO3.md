@@ -26,6 +26,13 @@ Si vuelves a correr el paso 1, el archivo se regenera sin las columnas de los pa
 
 El detalle de cada fuente está en `fuentes_nuevas/FUENTES_DIMENSIONES_NUEVAS.md`.
 
+También suma las siete tablas de `datos_demograficos/datos/` (documento "demographics", diciembre 2026):
+demografía (crecimiento de la población, natalidad, fecundidad, esperanza de vida por sexo, supervivencia
+hasta los 65, mortalidad de menores de 5 y neonatal), ingreso y crecimiento (PIB, ingreso nacional, consumo,
+ingreso medio de las encuestas PIP), sindicatos (OIT), autos y celulares (UIT, UN Comtrade), farmacéuticos
+(OMS), conflictos armados (UCDP) y multimillonarios (Forbes). Detalle en
+`datos_demograficos/GUIA_DATOS_DEMOGRAFICOS.md`.
+
 ## En la base unificada
 
 `modelo_unificado/construir_master.py` no guarda estas columnas dos veces: comprueba que coincidan con sus tablas (`hecho_pais_migracion_anual`, `hecho_pais_emisiones`...), las saca de `hecho_pais_anual` y las vuelve a juntar en la vista `v_pais_anual`, que tiene las mismas columnas que el CSV.

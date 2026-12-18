@@ -37,6 +37,9 @@ import extraer_argentina_provincias as ar  # noqa: E402
 import extraer_latam_subnacional as la  # noqa: E402
 import paso2_distribucion_precios_bienestar as p2  # noqa: E402
 from paso1_extraer_banco_mundial import URL_BASE  # noqa: E402
+from metro_ciudades import extraer_metro as me  # noqa: E402
+from datos_demograficos import extraer_datos_demograficos as dd  # noqa: E402
+from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
 CA_SALUD = ETL / "argentina_provincias" / "crudos" / "certificados_salud.pem"
@@ -54,6 +57,18 @@ def fuentes():
         ("Banco Mundial Food Prices for Nutrition", "paso2", [f"{URL_BASE}/sources/88?format=json"], {}),
         ("ILOSTAT salario promedio", "paso2", [p2.URL_ILOSTAT], {"headers": p2.CABECERAS}),
         ("World Happiness Report", "paso2", [p2.URL_FELICIDAD], {}),
+        ("OMS GHO suicidio estandarizado (MH_12)", "suicidio", [f"{su.URL_BASE}/MH_12?$top=1"], {}),
+        ("Wikipedia lista de metros del mundo", "metro", [me.URL_TABLA], {"headers": me.UA}),
+        ("Banco Mundial PIP (ingreso medio de encuestas)", "demograficos",
+         [f"{dd.URL_PIP}?country=ARG&year=2021&povline=3&ppp_version=2021&format=json"], {}),
+        ("OIT afiliación sindical", "demograficos",
+         [f"{dd.URL_OIT}?id=ILR_TUMT_NOC_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": dd.NAVEGADOR}),
+        ("OMS farmacéuticos (HWF_0014)", "demograficos", [f"{dd.URL_OMS}/HWF_0014?$top=1"], {}),
+        ("UN Comtrade (autos y celulares)", "demograficos", [dd.URL_COMTRADE_REPORTEROS], {"headers": dd.NAVEGADOR}),
+        ("OWID / UCDP conflictos armados", "demograficos",
+         [dd.URL_OWID.format(slug="number-of-armed-conflicts")], {}),
+        ("Wikipedia multimillonarios por país (Forbes)", "demograficos", [dd.URL_WIKI_REVISION],
+         {"headers": dd.UA_WIKI}),
         ("Wikidata SPARQL", "maestros", [ma.WIKIDATA + "?query=ASK%7B%7D&format=json"], {"headers": ma.CABECERA}),
         ("Banco Mundial países (es/en)", "maestros/modelo", [mu.URL_BM_PAISES], {}),
         ("Regiones M49 (lukes)", "modelo", [mu.URL_M49], {}),

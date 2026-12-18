@@ -56,6 +56,9 @@ ALI = ETL / "alianzas"
 FB = ETL / "factbook"
 NUEVAS = ETL / "fuentes_nuevas"
 SOCIALES = ETL / "indicadores_sociales_digitales"
+SUICIDIO = ETL / "suicidio_estandarizado"
+METRO = ETL / "metro_ciudades" / "datos"
+DEMO = ETL / "datos_demograficos" / "datos"
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -435,6 +438,45 @@ TABLAS_PAIS_SOCIALES = {
     "pais_consolas_comercio_anual.csv": ("hecho_pais_consolas_comercio", ["anio"],
                                          "UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)"),
 }
+# Suicidio (suicidio_estandarizado/extraer_suicidio_estandarizado.py): archivo -> (tabla, clave extra, fuente, columnas)
+TABLAS_PAIS_SUICIDIO = {
+    "suicidio_estandarizado_largo.csv": (
+        "hecho_pais_suicidio", ["anio", "sexo"],
+        "OMS GHO: MH_12 (tasa estandarizada por edad, con intervalo) y SDGSUICIDE (tasa cruda)",
+        {"tasa_estandarizada_x100k": "suicidio_estandarizado_x100k",
+         "ic_bajo_estandarizada": "suicidio_estandarizado_ic_bajo_x100k",
+         "ic_alto_estandarizada": "suicidio_estandarizado_ic_alto_x100k",
+         "tasa_cruda_x100k": "suicidio_crudo_oms_x100k"}),
+    "suicidio_por_edad_largo.csv": (
+        "hecho_pais_suicidio_edad", ["anio", "sexo", "grupo_edad"],
+        "OMS GHO: SDGSUICIDE por grupo de edad (solo 2021; los grupos se superponen: 15-29 incluye 15-19)",
+        {"tasa_x100k": "suicidio_x100k"}),
+}
+# Metro / subte (metro_ciudades/extraer_metro.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_METRO = {
+    "pais_metro_anual.csv": ("hecho_pais_metro", ["anio"],
+                             "Wikipedia, List of metro systems (foto anual del largo de cada red)"),
+}
+# Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_DEMOGRAFIA = {
+    "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
+                                  "Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal)"),
+    "pais_ingreso_crecimiento_anual.csv": ("hecho_pais_ingreso_crecimiento", ["anio"],
+                                           "Banco Mundial (cuentas nacionales) y Poverty and Inequality "
+                                           "Platform (encuestas de hogares, US$ PPA 2021)"),
+    "pais_sindicatos_anual.csv": ("hecho_pais_sindicatos", ["anio"],
+                                  "OIT, ILOSTAT (relaciones laborales IRdata y ODS 8.8.2)"),
+    "pais_consumo_bienes_anual.csv": ("hecho_pais_consumo_bienes", ["anio"],
+                                      "Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; "
+                                      "851712/851713/851714 celulares)"),
+    "pais_farmacia_anual.csv": ("hecho_pais_farmacia", ["anio"],
+                                "OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)"),
+    "pais_conflictos_anual.csv": ("hecho_pais_conflictos", ["anio"],
+                                  "UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre"),
+    "pais_multimillonarios_anual.csv": ("hecho_pais_multimillonarios", ["anio"],
+                                        "Forbes, lista anual de multimillonarios, vía Wikipedia (List of countries "
+                                        "by number of billionaires)"),
+}
 TABLAS_SUBDIVISION_NUEVAS = {
     "subdivision_deuda_anual.csv": ("hecho_subdivision_financiero", ["anio"],
                                     "Coordinación Fiscal Provincial, stock al 31-12 y servicios devengados"),
@@ -447,7 +489,8 @@ TABLAS_SUBDIVISION_NUEVAS = {
 }
 # Columnas que en el CSV quedan como decimales por los vacíos pero son conteos o 0/1
 ENTEROS = ("es_", "saldo_", "medallas_", "atletas_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses",
-           "internet_fijo_trimestre", "decada_censal")
+           "internet_fijo_trimestre", "decada_censal", "n_conflictos_", "n_violencia_", "multimillonarios_",
+           "importaciones_autos_unidades", "importaciones_celulares_unidades", "farmaceuticos_total")
 
 
 def enteros(d):
@@ -504,8 +547,13 @@ def leer_paises(pais):
     # en la base viven solo en sus tablas: se apartan acá y se controla abajo que coincidan
     de_tablas_nuevas = {c for a, (_, clave, _) in TABLAS_PAIS_NUEVAS.items() if clave == ["anio"]
                         for c in pd.read_csv(NUEVAS / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_DEMOGRAFIA if (DEMO / a).exists()
+                         for c in pd.read_csv(DEMO / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
+    # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
+    panel = panel.drop(columns=[c for c in panel.columns
+                                if c.startswith(("suicidio_estandarizado_", "suicidio_crudo_oms_"))])
     vacias = [c for c in panel.columns if panel[c].isna().all()]  # p. ej. felicidad_fuente
     panel = panel.drop(columns=["pais", "region", "nivel_ingreso"] + vacias)
     panel.insert(0, "pais_id", panel.pop("iso3").map(id_de))
@@ -569,15 +617,28 @@ def leer_paises(pais):
     assert fro.vecino_pais_id.notna().all() and soc.socio_pais_id.notna().all()
 
     for archivo, (tabla, clave, _) in ({NUEVAS / a: v for a, v in TABLAS_PAIS_NUEVAS.items()}
-                                       | {SOCIALES / a: v for a, v in TABLAS_PAIS_SOCIALES.items()}).items():
+                                       | {SOCIALES / a: v for a, v in TABLAS_PAIS_SOCIALES.items()}
+                                       | {METRO / a: v for a, v in TABLAS_PAIS_METRO.items()
+                                          if (METRO / a).exists()}
+                                       | {DEMO / a: v for a, v in TABLAS_PAIS_DEMOGRAFIA.items()
+                                          if (DEMO / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
         d.insert(0, "pais_id", d.pop("iso3").map(id_de))
         hechos[tabla] = (d, ["pais_id"] + clave)
 
+    for archivo, (tabla, clave, _, nombres) in TABLAS_PAIS_SUICIDIO.items():
+        d = pd.read_csv(SUICIDIO / archivo).drop(columns=["nombre_es", "region_bm_es"]).rename(columns=nombres)
+        faltan = set(d.iso3) - set(id_de)
+        assert not faltan, (archivo, faltan)
+        d.insert(0, "pais_id", d.pop("iso3").map(id_de))
+        hechos[tabla] = (d, ["pais_id"] + clave)
+
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
-    for archivo, (tabla, clave, _) in TABLAS_PAIS_NUEVAS.items():
+    for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).items():
+        if tabla not in hechos:
+            continue
         d = hechos[tabla][0]
         cols = [c for c in d.columns if c in copias.columns and c not in ("pais_id", "anio")]
         if not cols:
@@ -585,6 +646,9 @@ def leer_paises(pais):
         m = copias[["pais_id", "anio"] + cols].merge(d[["pais_id", "anio"] + cols], on=["pais_id", "anio"],
                                                      how="left", suffixes=("", "_tabla"))
         for c in cols:
+            if not pd.api.types.is_numeric_dtype(d[c]):
+                assert (m[c].isna() & m[f"{c}_tabla"].isna() | (m[c] == m[f"{c}_tabla"])).all(), (tabla, c)
+                continue
             a, b = m[c].astype(float), m[f"{c}_tabla"].astype(float)
             assert ((a.isna() & b.isna()) | ((a - b).abs() <= 1e-9 * (1 + b.abs()))).all(), (tabla, c)
     extra["columnas_panel_en_tablas_nuevas"] = len(copias.columns) - 2
@@ -775,6 +839,8 @@ def insertar(con, tabla, d):
 
 
 UNIDADES = [  # sufijo -> unidad (se usa la primera que coincide)
+    ("_por_1000_nacidos", "por 1.000 nacidos vivos"), ("_hijos_por_mujer", "hijos por mujer"),
+    ("_0_10", "índice 0-10"), ("_usd_constantes_2015", "US$ constantes de 2015"),
     ("_miles_personas", "miles de personas"), ("_usd_ppa_millones", "millones de US$ PPA"),
     ("_lcu_millones", "millones de moneda local"), ("_anios", "años"), ("_pct_gasto_publico", "% del gasto público"),
     ("_pct_pib", "% del PIB"), ("_pct_pbg_estimado", "% del PBG (estimado)"), ("_pct", "%"),
@@ -784,7 +850,7 @@ UNIDADES = [  # sufijo -> unidad (se usa la primera que coincide)
     ("_pesos", "$ corrientes"), ("_usd_mes", "US$ por mes"), ("_usd", "US$"), ("_lcu_dia", "moneda local por día"),
     ("_lcu_mes", "moneda local por mes"), ("_lcu", "moneda local"), ("_ppa_dia", "US$ PPA por día"),
     ("_ppa", "US$ PPA"), ("_ha", "hectáreas"), ("_tn", "toneladas"), ("_kg_ha", "kg por hectárea"),
-    ("_m3", "m³"), ("_miles_m3", "miles de m³"), ("_c", "°C"), ("_km2", "km²"), ("_km", "km"),
+    ("_m3", "m³"), ("_miles_m3", "miles de m³"), ("_c", "°C"), ("_km2", "km²"), ("_por_millon_hab", "por millón de hab."), ("_km", "km"),
     ("_m", "metros"), ("_mtco2e", "millones de t de CO2 equivalente"), ("_tco2e", "t de CO2 equivalente"),
     ("_pb", "puntos básicos"), ("_x100_hogares", "por 100 hogares"), ("_x100_hab", "por 100 hab."),
     ("_x100", "por 100 hab."), ("_0_100", "índice 0-100"), ("_0_1", "índice 0-1"),
@@ -833,7 +899,7 @@ LEFT JOIN dim_pais eq ON eq.pais_id = d.pais_equivalente_id;
 
 -- Membresía por año (formato largo) recalculada desde los episodios: reemplaza las 48 columnas miembro_*
 CREATE VIEW v_pais_membresia_anual AS
-WITH RECURSIVE anios(anio) AS (SELECT 1945 UNION ALL SELECT anio + 1 FROM anios WHERE anio < 2025)
+WITH RECURSIVE anios(anio) AS (SELECT 1945 UNION ALL SELECT anio + 1 FROM anios WHERE anio < CAST(strftime('%Y', 'now') AS INTEGER))
 SELECT m.pais_id, a.anio, m.organizacion_codigo, o.tipo, m.estado
 FROM rel_pais_organizacion m
 JOIN dim_organizacion o ON o.organizacion_codigo = m.organizacion_codigo
@@ -1000,11 +1066,51 @@ JOIN dim_subdivision s ON s.subdivision_id = f.subdivision_id;
 """
 
 
+# Cálculos sobre las tablas del documento "demographics". La población es la del panel (hecho_pais_anual);
+# para años sin población todavía (p. ej. la lista de Forbes del año en curso) se usa la última publicada.
+VISTA_DEMOGRAFIA = """
+CREATE VIEW v_pais_demografia_bienestar AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_demografia UNION SELECT pais_id, anio FROM hecho_pais_ingreso_crecimiento
+    UNION SELECT pais_id, anio FROM hecho_pais_consumo_bienes UNION SELECT pais_id, anio FROM hecho_pais_conflictos
+    UNION SELECT pais_id, anio FROM hecho_pais_multimillonarios UNION SELECT pais_id, anio FROM hecho_pais_farmacia
+), pob AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT h.poblacion FROM hecho_pais_anual h WHERE h.pais_id = b.pais_id AND h.anio <= b.anio
+              AND h.poblacion IS NOT NULL ORDER BY h.anio DESC LIMIT 1) AS poblacion
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100 - d.mortalidad_menores_5_por_1000_nacidos / 10.0 AS supervivencia_hasta_los_5_pct,
+       d.esperanza_vida_mujeres_anios - d.esperanza_vida_hombres_anios AS brecha_esperanza_vida_mujeres_menos_hombres_anios,
+       h.esperanza_vida - h2000.esperanza_vida AS esperanza_vida_ganada_desde_2000_anios,
+       d.natalidad_x1000 - d.mortalidad_general_x1000 AS crecimiento_natural_x1000,
+       m.multimillonarios_forbes * 1e7 / pob.poblacion AS multimillonarios_por_10_millones_hab,
+       c.importaciones_autos_unidades * 1000.0 / pob.poblacion AS autos_importados_x1000,
+       c.importaciones_celulares_unidades * 100.0 / pob.poblacion AS celulares_importados_x100_hab,
+       k.muertes_conflictos_armados * 1e5 / pob.poblacion AS muertes_conflictos_armados_x100k,
+       k.n_conflictos_interestatales + k.n_conflictos_intraestatales + k.n_conflictos_extrasistemicos
+           AS n_conflictos_estatales,
+       CASE WHEN k.muertes_conflictos_armados >= 1000 THEN 1 WHEN k.muertes_conflictos_armados IS NOT NULL THEN 0 END
+           AS es_anio_con_mas_de_1000_muertes_en_conflictos
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN pob ON pob.pais_id = b.pais_id AND pob.anio = b.anio
+LEFT JOIN hecho_pais_demografia d ON d.pais_id = b.pais_id AND d.anio = b.anio
+LEFT JOIN hecho_pais_anual h ON h.pais_id = b.pais_id AND h.anio = b.anio
+LEFT JOIN hecho_pais_anual h2000 ON h2000.pais_id = b.pais_id AND h2000.anio = 2000
+LEFT JOIN hecho_pais_multimillonarios m ON m.pais_id = b.pais_id AND m.anio = b.anio
+LEFT JOIN hecho_pais_consumo_bienes c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_conflictos k ON k.pais_id = b.pais_id AND k.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
-    nuevas = [t for t, clave, _ in TABLAS_PAIS_NUEVAS.values() if clave == ["anio"]]
+    nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).values()
+              if clave == ["anio"] and t in hechos]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
     joins_n = "".join(f"\nLEFT JOIN {t} n{i} ON n{i}.pais_id = h.pais_id AND n{i}.anio = h.anio"
                       for i, t in enumerate(nuevas))
@@ -1107,6 +1213,8 @@ def main():
     for t, (d, _) in hechos.items():
         insertar(con, t, d)
     con.executescript(VISTAS + vista_pais_anual(hechos) + "\n" + vista_subdivision_anual(hechos))
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_DEMOGRAFIA.values()):
+        con.executescript(VISTA_DEMOGRAFIA)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1122,7 +1230,10 @@ def main():
         "rel_pais_composicion": "factbook/factbook_composicion.csv",
         "rel_pais_socio_comercial": "factbook/factbook_socios_comerciales.csv",
     } | {t: f"fuentes_nuevas/{a}" for a, (t, _, _) in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS).items()} | {
-        t: f"indicadores_sociales_digitales/{a}" for a, (t, _, _) in TABLAS_PAIS_SOCIALES.items()}
+        t: f"indicadores_sociales_digitales/{a}" for a, (t, _, _) in TABLAS_PAIS_SOCIALES.items()} | {
+        t: f"suicidio_estandarizado/{a}" for a, (t, _, _, _) in TABLAS_PAIS_SUICIDIO.items()} | {
+        t: f"metro_ciudades/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_METRO.items()} | {
+        t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1143,7 +1254,9 @@ def main():
                              "CIA World Factbook",
         "subdivision_equivalencia": "códigos INDEC y GAUL del script de provincias + nombres en las fuentes",
         "rel_reclamo_territorial": "carga manual",
-    } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES).values()}
+    } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
+                             | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA).values()} | {
+        t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):
         d = dims[t] if t in dims else hechos[t][0]

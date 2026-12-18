@@ -1,10 +1,15 @@
 """
 PASO 3 DEL ETL: sumar al dataset país-año las seis dimensiones nuevas
 (migración y remesas, emisiones y energía, capital social, constituciones,
-gobernanza, deuda y riesgo, salud crónica y tecnología).
+gobernanza, deuda y riesgo, salud crónica y tecnología), la tasa de suicidio
+estandarizada por edad de la OMS y los datos demográficos y de bienestar del
+documento "demographics" (crecimiento, mortalidad de menores de 5, ingreso,
+sindicatos, autos y celulares, farmacéuticos, conflictos armados, multimillonarios).
 
-No descarga nada: toma las tablas por país que deja
-fuentes_nuevas/extraer_dimensiones_nuevas.py y las une al panel del paso 1
+No descarga nada: toma las tablas por país que dejan
+fuentes_nuevas/extraer_dimensiones_nuevas.py,
+suicidio_estandarizado/extraer_suicidio_estandarizado.py y
+datos_demograficos/extraer_datos_demograficos.py, y las une al panel del paso 1
 (datos_procesados/paises_anual.csv) con la misma clave: iso3 + anio.
 Se conservan exactamente las filas del panel (217 países, 2000-2024).
 
@@ -13,6 +18,8 @@ Queda afuera el % de población indígena, que es por censo y no por año
 
 Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python fuentes_nuevas/extraer_dimensiones_nuevas.py   # baja los datos (si no se bajaron)
+    python suicidio_estandarizado/extraer_suicidio_estandarizado.py
+    python datos_demograficos/extraer_datos_demograficos.py
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -26,30 +33,41 @@ import pandas as pd
 
 CARPETA = Path(__file__).resolve().parent
 ARCHIVO_PANEL = CARPETA / "datos_procesados" / "paises_anual.csv"
-NUEVAS = CARPETA / "fuentes_nuevas"
 
-# Tablas país-año, en el orden en que quedan sus columnas en el panel
+# Tablas país-año (rutas desde etl/), en el orden en que quedan sus columnas en el panel
 TABLAS = [
-    "pais_migracion_anual.csv",
-    "pais_emisiones_energia_anual.csv",
-    "pais_capital_social_anual.csv",
-    "pais_diversidad_cultural_anual.csv",
-    "pais_gobernanza_anual.csv",
-    "pais_financiero_deuda_anual.csv",
-    "pais_salud_cronica_anual.csv",
-    "pais_tecnologia_anual.csv",
+    "fuentes_nuevas/pais_migracion_anual.csv",
+    "fuentes_nuevas/pais_emisiones_energia_anual.csv",
+    "fuentes_nuevas/pais_capital_social_anual.csv",
+    "fuentes_nuevas/pais_diversidad_cultural_anual.csv",
+    "fuentes_nuevas/pais_gobernanza_anual.csv",
+    "fuentes_nuevas/pais_financiero_deuda_anual.csv",
+    "fuentes_nuevas/pais_salud_cronica_anual.csv",
+    "fuentes_nuevas/pais_tecnologia_anual.csv",
+    # tasa estandarizada por edad (OMS); la del paso 1 es la cruda del Banco Mundial
+    "suicidio_estandarizado/suicidio_estandarizado_pais_anual.csv",
+    # documento "demographics" (diciembre 2026)
+    "datos_demograficos/datos/pais_demografia_anual.csv",
+    "datos_demograficos/datos/pais_ingreso_crecimiento_anual.csv",
+    "datos_demograficos/datos/pais_sindicatos_anual.csv",
+    "datos_demograficos/datos/pais_consumo_bienes_anual.csv",
+    "datos_demograficos/datos/pais_farmacia_anual.csv",
+    "datos_demograficos/datos/pais_conflictos_anual.csv",
+    "datos_demograficos/datos/pais_multimillonarios_anual.csv",
 ]
 # Conteos y 0/1: enteros aunque falten datos
-ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses")
+ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
+           "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",
+           "farmaceuticos_total")
 
 
 def columnas_nuevas():
-    return [c for t in TABLAS for c in pd.read_csv(NUEVAS / t, nrows=0).columns if c not in ("iso3", "anio")]
+    return [c for t in TABLAS for c in pd.read_csv(CARPETA / t, nrows=0).columns if c not in ("iso3", "anio")]
 
 
 def main():
-    faltan = [t for t in TABLAS if not (NUEVAS / t).exists()]
-    assert not faltan, f"Faltan {faltan}: correr antes fuentes_nuevas/extraer_dimensiones_nuevas.py"
+    faltan = [t for t in TABLAS if not (CARPETA / t).exists()]
+    assert not faltan, f"Faltan {faltan}: correr antes el script que arma cada una"
     nuevas = columnas_nuevas()
 
     panel = pd.read_csv(ARCHIVO_PANEL)
@@ -62,11 +80,11 @@ def main():
     print(f"Panel de los pasos 1 y 2: {filas} filas, {panel.shape[1]} columnas")
 
     for t in TABLAS:
-        d = pd.read_csv(NUEVAS / t)
+        d = pd.read_csv(CARPETA / t)
         assert not d.duplicated(["iso3", "anio"]).any(), t
         # LEFT JOIN: conservamos exactamente las filas del panel
         panel = panel.merge(d, on=["iso3", "anio"], how="left")
-        print(f"   + {t}: {d.shape[1] - 2} columnas")
+        print(f"   + {Path(t).name}: {d.shape[1] - 2} columnas")
     assert len(panel) == filas
     for c in nuevas:
         if c.startswith(ENTEROS):

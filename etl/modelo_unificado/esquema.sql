@@ -488,6 +488,114 @@ CREATE TABLE hecho_pais_consolas_comercio (
     PRIMARY KEY (pais_id, anio)
 );
 
+CREATE TABLE hecho_pais_metro (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    metro_km REAL,
+    metro_sistemas INTEGER,
+    metro_m INTEGER,
+    metro_km_por_millon_hab REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demografia (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    crecimiento_poblacion_pct REAL,
+    natalidad_x1000 REAL,
+    mortalidad_general_x1000 REAL,
+    fecundidad_hijos_por_mujer REAL,
+    esperanza_vida_hombres_anios REAL,
+    esperanza_vida_mujeres_anios REAL,
+    supervivencia_hasta_65_hombres_pct REAL,
+    supervivencia_hasta_65_mujeres_pct REAL,
+    mortalidad_menores_5_por_1000_nacidos REAL,
+    mortalidad_neonatal_por_1000_nacidos REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ingreso_crecimiento (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    crecimiento_pib_pct REAL,
+    crecimiento_pib_pc_pct REAL,
+    ingreso_nacional_pc_atlas_usd REAL,
+    ingreso_nacional_pc_ppa REAL,
+    consumo_hogares_pc_usd_constantes_2015 REAL,
+    ingreso_medio_encuesta_ppa_dia REAL,
+    ingreso_mediano_encuesta_ppa_dia REAL,
+    encuesta_mide TEXT,
+    encuesta_cobertura TEXT,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_sindicatos (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    afiliacion_sindical_pct REAL,
+    cobertura_negociacion_colectiva_pct REAL,
+    incumplimiento_libertad_sindical_0_10 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_consumo_bienes (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    suscripciones_celular_x100_hab REAL,
+    importaciones_autos_usd REAL,
+    importaciones_autos_unidades INTEGER,
+    importaciones_celulares_usd REAL,
+    importaciones_celulares_unidades INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_farmacia (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    farmaceuticos_cada_10000_hab REAL,
+    farmaceuticos_total INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_conflictos (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    n_conflictos_interestatales INTEGER,
+    n_conflictos_intraestatales INTEGER,
+    n_conflictos_extrasistemicos INTEGER,
+    n_conflictos_no_estatales INTEGER,
+    n_violencia_unilateral INTEGER,
+    muertes_conflictos_armados INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_multimillonarios (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    multimillonarios_forbes INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_suicidio (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    sexo TEXT NOT NULL,
+    suicidio_estandarizado_x100k REAL,
+    suicidio_estandarizado_ic_bajo_x100k REAL,
+    suicidio_estandarizado_ic_alto_x100k REAL,
+    suicidio_crudo_oms_x100k REAL,
+    PRIMARY KEY (pais_id, anio, sexo)
+);
+
+CREATE TABLE hecho_pais_suicidio_edad (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    sexo TEXT NOT NULL,
+    grupo_edad TEXT NOT NULL,
+    suicidio_x100k REAL,
+    PRIMARY KEY (pais_id, anio, sexo, grupo_edad)
+);
+
 CREATE TABLE hecho_subdivision_poblacion (
     subdivision_id INTEGER NOT NULL REFERENCES dim_subdivision(subdivision_id),
     anio INTEGER NOT NULL,
@@ -617,7 +725,7 @@ CREATE TABLE hecho_subdivision_salud (
     anio INTEGER NOT NULL,
     pct_vacuna_srp_1ra_dosis_12_meses REAL,
     pct_vacuna_srp_2da_dosis_ingreso_escolar REAL,
-    medicos REAL,
+    medicos INTEGER,
     medicos_cada_10000_hab REAL,
     PRIMARY KEY (subdivision_id, anio)
 );
@@ -835,7 +943,7 @@ LEFT JOIN dim_region_subnacional r ON r.region_subnacional_id = d.region_subnaci
 LEFT JOIN dim_pais eq ON eq.pais_id = d.pais_equivalente_id;
 
 CREATE VIEW v_pais_membresia_anual AS
-WITH RECURSIVE anios(anio) AS (SELECT 1945 UNION ALL SELECT anio + 1 FROM anios WHERE anio < 2025)
+WITH RECURSIVE anios(anio) AS (SELECT 1945 UNION ALL SELECT anio + 1 FROM anios WHERE anio < CAST(strftime('%Y', 'now') AS INTEGER))
 SELECT m.pais_id, a.anio, m.organizacion_codigo, o.tipo, m.estado
 FROM rel_pais_organizacion m
 JOIN dim_organizacion o ON o.organizacion_codigo = m.organizacion_codigo
@@ -990,7 +1098,7 @@ FROM hecho_subdivision_finanzas_publicas f
 JOIN dim_subdivision s ON s.subdivision_id = f.subdivision_id;
 
 CREATE VIEW v_pais_anual AS
-SELECT v.iso3, v.nombre_es AS pais, v.continente, v.region_bm, v.nivel_ingreso, h.anio, h.poblacion, h.pib_pc_ppp, h.esperanza_vida, h.mortalidad_infantil, h.camas_hospital_x1000, h.medicos_x1000, h.suicidio_total_x100k, h.suicidio_hombres_x100k, h.suicidio_mujeres_x100k, h.gasto_salud_pct_pib, h.gasto_salud_pct_gasto_pub, h.gasto_educacion_pct_pib, h.tipo_cambio_lcu_por_usd, h.ppa_lcu_por_usd_intl, h.gini, h.ingreso_decil1_pct, h.ingreso_quintil1_pct, h.ingreso_quintil2_pct, h.ingreso_quintil3_pct, h.ingreso_quintil4_pct, h.ingreso_quintil5_pct, h.ingreso_decil10_pct, h.lorenz_acum_10, h.lorenz_acum_20, h.lorenz_acum_40, h.lorenz_acum_60, h.lorenz_acum_80, h.lorenz_acum_90, h.gini_aprox_desde_lorenz, h.ratio_quintil5_quintil1, h.ratio_palma, h.dieta_saludable_lcu_dia, h.dieta_saludable_ppa_dia, h.pct_no_puede_pagar_dieta_saludable, h.dieta_saludable_usd_mes, h.dieta_saludable_lcu_mes, h.salario_promedio_mensual_lcu, h.salario_promedio_mensual_usd, h.salario_promedio_mensual_ppa, h.felicidad, h.felicidad_ranking, r.n_igos_cow_total, r.n_acuerdos_comerciales_en_vigor, r.n_aliados_defensa, r.n_aliados_cualquier_pacto, n0.saldo_migratorio_neto, n0.stock_migrantes_pct_poblacion, n0.remesas_recibidas_usd, n0.remesas_recibidas_pct_pib, n0.remesas_enviadas_usd, n1.emisiones_gei_per_capita_tco2e, n1.emisiones_gei_total_mtco2e, n1.emisiones_co2_per_capita_tco2e, n1.energia_renovable_pct_consumo_final, n1.electricidad_renovable_pct, n1.electricidad_hidro_pct, n1.electricidad_solar_eolica_pct, n1.personas_afectadas_desastres_climaticos, n1.muertes_desastres_climaticos, n2.confianza_interpersonal_pct, n2.desconfianza_poder_judicial_pct, n2.desconfianza_partidos_congreso_pct, n2.confianza_policia_pct, n2.confianza_interpersonal_wvs_pct, n2.indice_sociedad_civil_0_1, n2.sociedad_civil_participacion_vdem, n3.es_proteccion_lenguas_constitucion, n3.es_derechos_indigenas_constitucion, n3.es_derechos_culturales_constitucion, n4.indice_control_corrupcion, n4.indice_control_corrupcion_0_100, n4.indice_estado_derecho, n4.indice_estado_derecho_0_100, n4.estabilidad_politica_ausencia_violencia, n4.efectividad_gobierno, n4.calidad_regulatoria, n4.voz_rendicion_cuentas, n4.veto_players_count, n4.indice_democracia_electoral_0_1, n4.indice_democracia_liberal_0_1, n4.indice_estado_derecho_vdem_0_1, n4.indice_corrupcion_politica_vdem_0_1, n4.restricciones_judiciales_ejecutivo_0_1, n4.restricciones_legislativas_ejecutivo_0_1, n5.pib_usd, n5.deuda_externa_ids_usd, n5.deuda_externa_pct_ingreso_nacional, n5.deuda_externa_corto_plazo_pct, n5.servicio_deuda_pct_exportaciones, n5.servicio_deuda_pct_ingreso_nacional, n5.deuda_gobierno_central_pct_pib, n5.intereses_pct_ingresos_fiscales, n5.reservas_internacionales_usd, n5.reservas_internacionales_meses_importacion, n5.deuda_externa_usd, n5.spread_embi_pb, n5.spread_embi_meses, n6.diabetes_prevalencia_pct, n6.mortalidad_ent_30_70_pct, n6.muertes_ent_pct, n6.hipertension_prevalencia_pct, n6.obesidad_adultos_pct, n6.avad_total, n7.banda_ancha_fija_x100, n7.usuarios_internet_pct, n7.gasto_en_i_d_pct_pib, n7.hogares_con_conectividad_pct,
+SELECT v.iso3, v.nombre_es AS pais, v.continente, v.region_bm, v.nivel_ingreso, h.anio, h.poblacion, h.pib_pc_ppp, h.esperanza_vida, h.mortalidad_infantil, h.camas_hospital_x1000, h.medicos_x1000, h.suicidio_total_x100k, h.suicidio_hombres_x100k, h.suicidio_mujeres_x100k, h.gasto_salud_pct_pib, h.gasto_salud_pct_gasto_pub, h.gasto_educacion_pct_pib, h.tipo_cambio_lcu_por_usd, h.ppa_lcu_por_usd_intl, h.gini, h.ingreso_decil1_pct, h.ingreso_quintil1_pct, h.ingreso_quintil2_pct, h.ingreso_quintil3_pct, h.ingreso_quintil4_pct, h.ingreso_quintil5_pct, h.ingreso_decil10_pct, h.lorenz_acum_10, h.lorenz_acum_20, h.lorenz_acum_40, h.lorenz_acum_60, h.lorenz_acum_80, h.lorenz_acum_90, h.gini_aprox_desde_lorenz, h.ratio_quintil5_quintil1, h.ratio_palma, h.dieta_saludable_lcu_dia, h.dieta_saludable_ppa_dia, h.pct_no_puede_pagar_dieta_saludable, h.dieta_saludable_usd_mes, h.dieta_saludable_lcu_mes, h.salario_promedio_mensual_lcu, h.salario_promedio_mensual_usd, h.salario_promedio_mensual_ppa, h.felicidad, h.felicidad_ranking, r.n_igos_cow_total, r.n_acuerdos_comerciales_en_vigor, r.n_aliados_defensa, r.n_aliados_cualquier_pacto, n0.saldo_migratorio_neto, n0.stock_migrantes_pct_poblacion, n0.remesas_recibidas_usd, n0.remesas_recibidas_pct_pib, n0.remesas_enviadas_usd, n1.emisiones_gei_per_capita_tco2e, n1.emisiones_gei_total_mtco2e, n1.emisiones_co2_per_capita_tco2e, n1.energia_renovable_pct_consumo_final, n1.electricidad_renovable_pct, n1.electricidad_hidro_pct, n1.electricidad_solar_eolica_pct, n1.personas_afectadas_desastres_climaticos, n1.muertes_desastres_climaticos, n2.confianza_interpersonal_pct, n2.desconfianza_poder_judicial_pct, n2.desconfianza_partidos_congreso_pct, n2.confianza_policia_pct, n2.confianza_interpersonal_wvs_pct, n2.indice_sociedad_civil_0_1, n2.sociedad_civil_participacion_vdem, n3.es_proteccion_lenguas_constitucion, n3.es_derechos_indigenas_constitucion, n3.es_derechos_culturales_constitucion, n4.indice_control_corrupcion, n4.indice_control_corrupcion_0_100, n4.indice_estado_derecho, n4.indice_estado_derecho_0_100, n4.estabilidad_politica_ausencia_violencia, n4.efectividad_gobierno, n4.calidad_regulatoria, n4.voz_rendicion_cuentas, n4.veto_players_count, n4.indice_democracia_electoral_0_1, n4.indice_democracia_liberal_0_1, n4.indice_estado_derecho_vdem_0_1, n4.indice_corrupcion_politica_vdem_0_1, n4.restricciones_judiciales_ejecutivo_0_1, n4.restricciones_legislativas_ejecutivo_0_1, n5.pib_usd, n5.deuda_externa_ids_usd, n5.deuda_externa_pct_ingreso_nacional, n5.deuda_externa_corto_plazo_pct, n5.servicio_deuda_pct_exportaciones, n5.servicio_deuda_pct_ingreso_nacional, n5.deuda_gobierno_central_pct_pib, n5.intereses_pct_ingresos_fiscales, n5.reservas_internacionales_usd, n5.reservas_internacionales_meses_importacion, n5.deuda_externa_usd, n5.spread_embi_pb, n5.spread_embi_meses, n6.diabetes_prevalencia_pct, n6.mortalidad_ent_30_70_pct, n6.muertes_ent_pct, n6.hipertension_prevalencia_pct, n6.obesidad_adultos_pct, n6.avad_total, n7.banda_ancha_fija_x100, n7.usuarios_internet_pct, n7.gasto_en_i_d_pct_pib, n7.hogares_con_conectividad_pct, n8.crecimiento_poblacion_pct, n8.natalidad_x1000, n8.mortalidad_general_x1000, n8.fecundidad_hijos_por_mujer, n8.esperanza_vida_hombres_anios, n8.esperanza_vida_mujeres_anios, n8.supervivencia_hasta_65_hombres_pct, n8.supervivencia_hasta_65_mujeres_pct, n8.mortalidad_menores_5_por_1000_nacidos, n8.mortalidad_neonatal_por_1000_nacidos, n9.crecimiento_pib_pct, n9.crecimiento_pib_pc_pct, n9.ingreso_nacional_pc_atlas_usd, n9.ingreso_nacional_pc_ppa, n9.consumo_hogares_pc_usd_constantes_2015, n9.ingreso_medio_encuesta_ppa_dia, n9.ingreso_mediano_encuesta_ppa_dia, n9.encuesta_mide, n9.encuesta_cobertura, n10.afiliacion_sindical_pct, n10.cobertura_negociacion_colectiva_pct, n10.incumplimiento_libertad_sindical_0_10, n11.suscripciones_celular_x100_hab, n11.importaciones_autos_usd, n11.importaciones_autos_unidades, n11.importaciones_celulares_usd, n11.importaciones_celulares_unidades, n12.farmaceuticos_cada_10000_hab, n12.farmaceuticos_total, n13.n_conflictos_interestatales, n13.n_conflictos_intraestatales, n13.n_conflictos_extrasistemicos, n13.n_conflictos_no_estatales, n13.n_violencia_unilateral, n13.muertes_conflictos_armados, n14.multimillonarios_forbes,
        (SELECT COUNT(*) FROM v_pais_membresia_anual m
          WHERE m.pais_id = h.pais_id AND m.anio = h.anio AND m.estado = 'pleno') AS n_organizaciones_clave
 FROM hecho_pais_anual h
@@ -1003,7 +1111,14 @@ LEFT JOIN hecho_pais_diversidad_cultural n3 ON n3.pais_id = h.pais_id AND n3.ani
 LEFT JOIN hecho_pais_institucional_gobernanza n4 ON n4.pais_id = h.pais_id AND n4.anio = h.anio
 LEFT JOIN hecho_pais_financiero_deuda n5 ON n5.pais_id = h.pais_id AND n5.anio = h.anio
 LEFT JOIN hecho_pais_salud_cronica n6 ON n6.pais_id = h.pais_id AND n6.anio = h.anio
-LEFT JOIN hecho_pais_tecnologia n7 ON n7.pais_id = h.pais_id AND n7.anio = h.anio;
+LEFT JOIN hecho_pais_tecnologia n7 ON n7.pais_id = h.pais_id AND n7.anio = h.anio
+LEFT JOIN hecho_pais_demografia n8 ON n8.pais_id = h.pais_id AND n8.anio = h.anio
+LEFT JOIN hecho_pais_ingreso_crecimiento n9 ON n9.pais_id = h.pais_id AND n9.anio = h.anio
+LEFT JOIN hecho_pais_sindicatos n10 ON n10.pais_id = h.pais_id AND n10.anio = h.anio
+LEFT JOIN hecho_pais_consumo_bienes n11 ON n11.pais_id = h.pais_id AND n11.anio = h.anio
+LEFT JOIN hecho_pais_farmacia n12 ON n12.pais_id = h.pais_id AND n12.anio = h.anio
+LEFT JOIN hecho_pais_conflictos n13 ON n13.pais_id = h.pais_id AND n13.anio = h.anio
+LEFT JOIN hecho_pais_multimillonarios n14 ON n14.pais_id = h.pais_id AND n14.anio = h.anio;
 
 CREATE VIEW v_subdivision_anual AS
 WITH esqueleto AS (
@@ -1173,3 +1288,37 @@ LEFT JOIN hecho_subdivision_financiero t14 ON t14.subdivision_id = e.subdivision
 LEFT JOIN hecho_subdivision_finanzas_publicas t15 ON t15.subdivision_id = e.subdivision_id AND t15.anio = e.anio
 LEFT JOIN hecho_subdivision_ambiental t16 ON t16.subdivision_id = e.subdivision_id AND t16.anio = e.anio
 LEFT JOIN hecho_subdivision_tecnologia t17 ON t17.subdivision_id = e.subdivision_id AND t17.anio = e.anio;
+
+CREATE VIEW v_pais_demografia_bienestar AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_demografia UNION SELECT pais_id, anio FROM hecho_pais_ingreso_crecimiento
+    UNION SELECT pais_id, anio FROM hecho_pais_consumo_bienes UNION SELECT pais_id, anio FROM hecho_pais_conflictos
+    UNION SELECT pais_id, anio FROM hecho_pais_multimillonarios UNION SELECT pais_id, anio FROM hecho_pais_farmacia
+), pob AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT h.poblacion FROM hecho_pais_anual h WHERE h.pais_id = b.pais_id AND h.anio <= b.anio
+              AND h.poblacion IS NOT NULL ORDER BY h.anio DESC LIMIT 1) AS poblacion
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100 - d.mortalidad_menores_5_por_1000_nacidos / 10.0 AS supervivencia_hasta_los_5_pct,
+       d.esperanza_vida_mujeres_anios - d.esperanza_vida_hombres_anios AS brecha_esperanza_vida_mujeres_menos_hombres_anios,
+       h.esperanza_vida - h2000.esperanza_vida AS esperanza_vida_ganada_desde_2000_anios,
+       d.natalidad_x1000 - d.mortalidad_general_x1000 AS crecimiento_natural_x1000,
+       m.multimillonarios_forbes * 1e7 / pob.poblacion AS multimillonarios_por_10_millones_hab,
+       c.importaciones_autos_unidades * 1000.0 / pob.poblacion AS autos_importados_x1000,
+       c.importaciones_celulares_unidades * 100.0 / pob.poblacion AS celulares_importados_x100_hab,
+       k.muertes_conflictos_armados * 1e5 / pob.poblacion AS muertes_conflictos_armados_x100k,
+       k.n_conflictos_interestatales + k.n_conflictos_intraestatales + k.n_conflictos_extrasistemicos
+           AS n_conflictos_estatales,
+       CASE WHEN k.muertes_conflictos_armados >= 1000 THEN 1 WHEN k.muertes_conflictos_armados IS NOT NULL THEN 0 END
+           AS es_anio_con_mas_de_1000_muertes_en_conflictos
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN pob ON pob.pais_id = b.pais_id AND pob.anio = b.anio
+LEFT JOIN hecho_pais_demografia d ON d.pais_id = b.pais_id AND d.anio = b.anio
+LEFT JOIN hecho_pais_anual h ON h.pais_id = b.pais_id AND h.anio = b.anio
+LEFT JOIN hecho_pais_anual h2000 ON h2000.pais_id = b.pais_id AND h2000.anio = 2000
+LEFT JOIN hecho_pais_multimillonarios m ON m.pais_id = b.pais_id AND m.anio = b.anio
+LEFT JOIN hecho_pais_consumo_bienes c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_conflictos k ON k.pais_id = b.pais_id AND k.anio = b.anio;
