@@ -94,6 +94,10 @@ PASOS = [
      "en tránsito (Enterprise Surveys), conectividad marítima, TEU, carga aérea, red y t-km por modo (ITF), "
      "emisiones de buques y vuelos (OCDE), huelgas en transporte (OIT), RAEE (Banco Mundial, OCDE, OIT, Factbook)",
      [["logistica_excom/extraer_logistica_excom.py"]], ["logistica_excom"]),  # lee maestros/, factbook/ y el panel
+    ("desarrollo_urbano", "30 KPI urbanos y territoriales: permisos de obra y control de la edificación (Doing "
+     "Business), Enterprise Surveys, PPI, agua/saneamiento urbanos, SAIDI, ODS 11 (OWID), habitabilidad en ciudades "
+     "(Eurostat) y forma urbana por país desde el GHSL (Banco Mundial, OWID, Eurostat, JRC)",
+     [["desarrollo_urbano/extraer_desarrollo_urbano.py"]], ["desarrollo_urbano"]),  # lee maestros/ y el GHSL ya bajado (R2024A, fijo) de riesgo_ciudades_mundo/crudos
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

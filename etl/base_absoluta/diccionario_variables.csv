@@ -21,7 +21,7 @@ pais,conflictos,n_conflictos_no_estatales,conflictos,UCDP (Uppsala) vía Our Wor
 pais,conflictos,n_violencia_unilateral,campañas de violencia,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
 pais,consolas_comercio,exportaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,170,0,2000,2025,2710
 pais,consolas_comercio,importaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,198,0,2000,2025,3936
-pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3681
+pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3680
 pais,consumo_bienes,importaciones_autos_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,201,0,2000,2025,4378
 pais,consumo_bienes,importaciones_celulares_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,190,0,2007,2025,2717
 pais,consumo_bienes,importaciones_celulares_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,192,0,2007,2025,2874
@@ -34,8 +34,7 @@ pais,demog_estructura,edad_mediana_anios,años,"Banco Mundial (ONU WPP: grupos d
 pais,demog_estructura,es_ventana_demografica,0/1,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
 pais,demog_estructura,indice_envejecimiento,personas de 65+ por 100 menores de 15,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
 pais,demog_estructura,indice_renovacion_activa,personas de 20-29 por 100 de 55-64,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
-pais,demog_estructura,momentum_keyfitz,cociente población final / actual,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,216,0,2000,2023,5184
-pais,demog_estructura,momentum_onu,cociente población 2100 (variante Momentum) / 2023,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,237,0,2023,2023,237
+pais,demog_estructura,momentum_keyfitz,cociente población final / actual,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,185,0,2000,2023,4440
 pais,demog_estructura,pob_0_14_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
 pais,demog_estructura,pob_15_64_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
 pais,demog_estructura,pob_65_mas_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 (momentum ONU); cálculos propios",1,217,0,2000,2025,5642
@@ -77,15 +76,11 @@ pais,demog_fecundidad_familia,necesidad_insatisfecha_anticoncepcion_pct,%,"Banco
 pais,demog_fecundidad_familia,ninos_con_un_solo_progenitor_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa neta de reproducción); cálculos propios",1,40,0,2001,2023,643
 pais,demog_fecundidad_familia,tasa_bruta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa neta de reproducción); cálculos propios",1,215,0,2000,2023,5160
 pais,demog_fecundidad_familia,tasa_neta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa neta de reproducción); cálculos propios",1,185,0,2000,2023,4440
-pais,demog_fecundidad_familia,tasa_neta_reproduccion_onu,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa neta de reproducción); cálculos propios",1,216,0,2000,2023,5184
 pais,demog_fecundidad_familia,tasa_nupcialidad_x1000,matrimonios por 1.000 hab.,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa neta de reproducción); cálculos propios",1,46,0,2000,2022,973
 pais,demog_migracion,desplazados_internos_conflicto,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,213,0,2000,2025,4950
 pais,demog_migracion,desplazados_internos_conflicto_x1000,por 1.000 hab.,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,205,0,2000,2025,4873
-pais,demog_migracion,emigrantes,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,228,0,2000,2024,1368
-pais,demog_migracion,emigrantes_pct_poblacion,%,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,228,0,2000,2024,1368
 pais,demog_migracion,nuevos_desplazamientos_conflicto,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,71,0,2009,2023,513
 pais,demog_migracion,nuevos_desplazamientos_desastres,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,199,0,2008,2023,1773
-pais,demog_migracion,razon_emigrantes_inmigrantes,emigrantes por cada inmigrante,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,228,0,2000,2024,1368
 pais,demog_migracion,refugiados_acogidos,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,191,0,2000,2025,4286
 pais,demog_migracion,refugiados_acogidos_x1000,por 1.000 hab.,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,189,0,2000,2025,4279
 pais,demog_migracion,refugiados_originarios,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA International Migrant Stock 2024 vía OWID (emigrantes) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,213,0,2000,2025,4950
@@ -120,26 +115,12 @@ pais,demog_mortalidad,razon_sobremortalidad_masculina_menores_5,cociente hombres
 pais,demog_proyecciones,dependencia_mayores_proyectada_pct,%,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,dependencia_total_proyectada_pct,%,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,edad_mediana_proyectada_anios,años,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
-pais,demog_proyecciones,fecundidad_proyectada_alta,hijos por mujer,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,fecundidad_proyectada_baja,hijos por mujer,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
 pais,demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,hijos por mujer,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
-pais,demog_proyecciones,incertidumbre_ic80_pct,% de la población proyectada (amplitud del intervalo 80 %),"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,pob_65_mas_proyectada_pct,%,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,poblacion_0_14_proyectada,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,poblacion_15_64_proyectada,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,poblacion_65_mas_proyectada,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
 pais,demog_proyecciones,poblacion_proyectada,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,236,0,2024,2050,6372
-pais,demog_proyecciones,poblacion_proyectada_alta,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_baja,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_fecundidad_constante,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_ic80_inferior,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_ic80_superior,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_ic95_inferior,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_ic95_superior,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_migracion_cero,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_momentum,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,poblacion_proyectada_sin_cambios,personas,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
-pais,demog_proyecciones,tasa_neta_reproduccion_proyectada,hijas por mujer,"ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; variantes alta, baja, intervalos 80/95 % y otras desde population.un.org",1,237,0,2024,2050,6399
 pais,demog_registro,brecha_registro_nacimientos_urbano_rural_pp,puntos porcentuales,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,120,0,2000,2021,360
 pais,demog_registro,defunciones_registradas_pct,%,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,121,0,2002,2017,414
 pais,demog_registro,es_censo_reciente,0/1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,233,0,2000,2023,5411
@@ -170,9 +151,6 @@ pais,demog_trayectorias,actividad_65_mas_pct,%,"Banco Mundial (OIT: ninis, desem
 pais,demog_trayectorias,anios_retiro_esperados_despues_65,,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2023,4343
 pais,demog_trayectorias,anios_vida_activa_despues_65,,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2023,4343
 pais,demog_trayectorias,desempleo_15_24_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,187,0,2000,2025,4848
-pais,demog_trayectorias,edad_emancipacion_anios,años,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,34,0,2000,2025,729
-pais,demog_trayectorias,edad_emancipacion_hombres_anios,años,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,34,0,2000,2025,729
-pais,demog_trayectorias,edad_emancipacion_mujeres_anios,años,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,34,0,2000,2025,729
 pais,demog_trayectorias,ninis_15_24_hombres_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,2252
 pais,demog_trayectorias,ninis_15_24_mujeres_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,2251
 pais,demog_trayectorias,ninis_15_24_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); años de retiro: cálculo propio (Sullivan)",1,183,0,2000,2025,2268
@@ -186,7 +164,7 @@ pais,demografia,mortalidad_neonatal_por_1000_nacidos,por 1.000 nacidos vivos,Ban
 pais,demografia,natalidad_x1000,por 1.000 hab.,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_hombres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_mujeres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
-pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3630
+pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3629
 pais,demografia_bienestar,brecha_esperanza_vida_mujeres_menos_hombres_anios,años,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
 pais,demografia_bienestar,celulares_importados_x100_hab,por 100 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,189,0,2007,2025,2703
 pais,demografia_bienestar,crecimiento_natural_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
@@ -202,6 +180,13 @@ pais,deporte_olimpico,juegos_olimpicos,,"Olympedia: medallero y atletas por edic
 pais,deporte_olimpico,medallas_bronce,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
 pais,deporte_olimpico,medallas_oro,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
 pais,deporte_olimpico,medallas_plata,,"Olympedia: medallero y atletas por edición (verano en años pares de JJ. OO., invierno en los otros; Tokio 2020 se jugó en 2021)",1,206,0,2000,2026,2016
+pais,desarrollo_urbano,brecha_acceso_hospital_principal_resto_pp,puntos porcentuales,cálculo propio (vista v_pais_desarrollo_urbano del master),1,158,0,2025,2025,158
+pais,desarrollo_urbano,brecha_permiso_obra_encuesta_menos_db_dias,días,cálculo propio (vista v_pais_desarrollo_urbano del master),1,139,0,2006,2020,285
+pais,desarrollo_urbano,brecha_saneamiento_vs_agua_segura_urbana_pp,puntos porcentuales,cálculo propio (vista v_pais_desarrollo_urbano del master),1,83,0,2000,2024,2045
+pais,desarrollo_urbano,es_brecha_codigo_control,1/0,cálculo propio (vista v_pais_desarrollo_urbano del master),1,186,0,2014,2019,1107
+pais,desarrollo_urbano,inversion_privada_infraestructura_urbana_usd,US$ corrientes,cálculo propio (vista v_pais_desarrollo_urbano del master),1,126,0,2000,2024,1124
+pais,desarrollo_urbano,residuos_municipales_reciclados_pct,% de lo generado,cálculo propio (vista v_pais_desarrollo_urbano del master),1,37,0,2000,2024,791
+pais,desarrollo_urbano,residuos_municipales_relleno_pct,% de lo generado,cálculo propio (vista v_pais_desarrollo_urbano del master),1,37,0,2000,2024,840
 pais,digital_ocio,compro_online_algo_16_74_pct,%,"OCDE, ICT Access and Usage by Individuals (16-74 y 16-24 años)",1,43,0,2005,2025,742
 pais,digital_ocio,compro_online_videojuegos_software_16_24_pct,%,"OCDE, ICT Access and Usage by Individuals (16-74 y 16-24 años)",1,35,0,2005,2025,563
 pais,digital_ocio,compro_online_videojuegos_software_16_74_pct,%,"OCDE, ICT Access and Usage by Individuals (16-74 y 16-24 años)",1,38,0,2005,2025,582
@@ -240,12 +225,12 @@ pais,emisiones,emisiones_gei_total_mtco2e,millones de t de CO2 equivalente,"Banc
 pais,emisiones,energia_renovable_pct_consumo_final,%,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,212,0,2000,2022,4702
 pais,emisiones,muertes_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
 pais,emisiones,personas_afectadas_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
-pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1313
-pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1195
-pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
-pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1022
-pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1409
-pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
+pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1310
+pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1192
+pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
+pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1020
+pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1406
+pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
 pais,epi_ambiente,combustibles_limpios_cocina_pct,% de la población,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,192,0,2000,2024,4800
 pais,epi_ambiente,dias_indice_calor_mayor_35,días por año,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,191,0,2000,2024,3489
 pais,epi_ambiente,es_endemica_leishmaniasis_visceral,1/0,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,194,0,2025,2025,194
@@ -442,14 +427,14 @@ pais,financiero_deuda,servicio_deuda_publica_usd,US$,"Banco Mundial (IDS, QEDS a
 pais,financiero_deuda,spread_embi_meses,,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,financiero_deuda,spread_embi_pb,puntos básicos,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,fronteras,frontera_km,km,"CIA World Factbook, foto del 22-01-2026",167,162,0,,,646
-pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
-pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1534
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1588
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
+pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
+pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1527
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1581
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
 pais,gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,millones de US$ PPA,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,37,0,2007,2025,651
-pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1096
-pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1163
-pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1161
+pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1090
+pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1155
+pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1153
 pais,identificacion,capital,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,211,0,,,211
 pais,identificacion,continente,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,250,0,,,250
 pais,identificacion,es_miembro_onu,0/1,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
@@ -466,9 +451,9 @@ pais,identificacion,subregion,,"maestros/paises_maestro.csv (ISO 3166-1, Banco M
 pais,identificacion,tipo_entidad,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
 pais,indicadores_sociales,atletas_mujeres_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,206,0,2000,2026,2016
 pais,indicadores_sociales,brecha_alfabetizacion_hombres_menos_mujeres_pp,,cálculo propio (vista v_pais_indicadores_sociales del master),1,155,0,2000,2024,916
-pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,182,0,2000,2026,4868
-pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1358
-pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1022
+pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,188,0,2000,2025,4874
+pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1355
+pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1020
 pais,indicadores_sociales,importaciones_consolas_usd_por_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,194,0,2000,2025,3897
 pais,indicadores_sociales,importaciones_netas_consolas_usd,,cálculo propio (vista v_pais_indicadores_sociales del master),1,198,0,2000,2025,3936
 pais,indicadores_sociales,medallas_por_millon_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,204,0,2000,2024,1904
@@ -958,6 +943,11 @@ pais,panel_base,dieta_saludable_lcu_dia,moneda local por día,"Banco Mundial, OM
 pais,panel_base,dieta_saludable_lcu_mes,moneda local por mes,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,174,0,2017,2025,1558
 pais,panel_base,dieta_saludable_ppa_dia,US$ PPA por día,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,167,0,2017,2025,1495
 pais,panel_base,dieta_saludable_usd_mes,US$ por mes,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,172,0,2017,2025,1498
+pais,panel_base,edad_emancipacion_anios,años,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,34,0,2000,2025,729
+pais,panel_base,edad_emancipacion_hombres_anios,años,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,34,0,2000,2025,729
+pais,panel_base,edad_emancipacion_mujeres_anios,años,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,34,0,2000,2025,729
+pais,panel_base,emigrantes,personas,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,214,0,2000,2024,1284
+pais,panel_base,emigrantes_pct_poblacion,%,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,214,0,2000,2024,1284
 pais,panel_base,esperanza_vida,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,217,0,2000,2024,5425
 pais,panel_base,felicidad,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,164,0,2011,2025,2089
 pais,panel_base,felicidad_ranking,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,164,0,2011,2025,2089
@@ -980,6 +970,7 @@ pais,panel_base,lorenz_acum_60,,"Banco Mundial, OMS, ILOSTAT, World Happiness Re
 pais,panel_base,lorenz_acum_80,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
 pais,panel_base,lorenz_acum_90,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
 pais,panel_base,medicos_x1000,por 1.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,195,0,2000,2023,2858
+pais,panel_base,momentum_onu,cociente población 2100 (variante Momentum) / 2023,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,216,0,2023,2023,216
 pais,panel_base,mortalidad_infantil,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,196,0,2000,2024,4900
 pais,panel_base,pct_no_puede_pagar_dieta_saludable,%,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,146,0,2017,2025,1314
 pais,panel_base,pib_pc_ppp,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,199,0,2000,2025,5101
@@ -987,12 +978,14 @@ pais,panel_base,poblacion,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report 
 pais,panel_base,ppa_lcu_por_usd_intl,moneda local por US$ internacional,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,205,0,2000,2025,5153
 pais,panel_base,ratio_palma,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
 pais,panel_base,ratio_quintil5_quintil1,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
+pais,panel_base,razon_emigrantes_inmigrantes,emigrantes por cada inmigrante,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,214,0,2000,2024,1284
 pais,panel_base,salario_promedio_mensual_lcu,moneda local,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,183,0,2000,2025,2353
 pais,panel_base,salario_promedio_mensual_ppa,US$ PPA,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,169,0,2000,2025,2208
 pais,panel_base,salario_promedio_mensual_usd,US$,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,175,0,2000,2025,2273
 pais,panel_base,suicidio_hombres_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070
 pais,panel_base,suicidio_mujeres_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070
 pais,panel_base,suicidio_total_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070
+pais,panel_base,tasa_neta_reproduccion_onu,hijas por mujer,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,216,0,2000,2023,5184
 pais,panel_base,tipo_cambio_lcu_por_usd,moneda local por US$,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,213,0,2000,2025,5365
 pais,perfil_factbook,anio_independencia,,"CIA World Factbook, foto del 22-01-2026 (factbook/factbook.json en GitHub)",1,193,0,,,193
 pais,perfil_factbook,clima,,"CIA World Factbook, foto del 22-01-2026 (factbook/factbook.json en GitHub)",3,243,0,,,244
@@ -1045,6 +1038,96 @@ pais,tecnologia,banda_ancha_fija_x100,por 100 hab.,"Banco Mundial (UIT, UNESCO),
 pais,tecnologia,gasto_en_i_d_pct_pib,% del PIB,"Banco Mundial (UIT, UNESCO), OCDE ICT hogares",1,155,0,2000,2024,2212
 pais,tecnologia,hogares_con_conectividad_pct,%,"Banco Mundial (UIT, UNESCO), OCDE ICT hogares",1,42,0,2005,2025,766
 pais,tecnologia,usuarios_internet_pct,%,"Banco Mundial (UIT, UNESCO), OCDE ICT hogares",1,210,0,2000,2025,4900
+pais,urb_europa,contaminacion_suciedad_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2023,554
+pais,urb_europa,delito_vandalismo_zona_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2023,553
+pais,urb_europa,hacinamiento_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2025,676
+pais,urb_europa,privacion_severa_vivienda_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2023,551
+pais,urb_europa,residuos_municipales_generados_kg_hab,kg por habitante,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,37,0,2000,2024,850
+pais,urb_europa,residuos_municipales_reciclados_kg_hab,kg por habitante,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,37,0,2000,2024,791
+pais,urb_europa,residuos_municipales_relleno_kg_hab,kg por habitante,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,37,0,2000,2024,843
+pais,urb_europa,ruido_vecinos_calle_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2023,554
+pais,urb_europa,sobrecarga_costo_vivienda_ciudades_pct,% de la población,Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun,1,34,0,2003,2025,662
+pais,urb_forma,acceso_hospital_ciudad_principal_pct,% de la población,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,186,0,2025,2025,186
+pais,urb_forma,acceso_hospital_resto_centros_pct,% de la población,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,161,0,2025,2025,161
+pais,urb_forma,altura_dosel_arboreo_m,m,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,altura_media_edificacion_m,m,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_agua,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_educacion,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_energia,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_infraestructura_critica,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_residuos,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_salud,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_telecomunicaciones,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,cisi_transporte,índice 0-1,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,co2_residencial_t_hab_centros,t CO₂ por habitante por año,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2020,1900
+pais,urb_forma,construido_2015_2025_pct,% de la superficie construida,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2025,2025,190
+pais,urb_forma,construido_antes_1975_pct,% de la superficie construida,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2025,2025,190
+pais,urb_forma,construido_inundacion_fluvial_100a_pct,% de la superficie construida,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,construido_no_residencial_pct,% de la superficie construida,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,consumo_suelo_tasa_anual_pct,% anual,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1985,2025,1710
+pais,urb_forma,crecimiento_poblacion_centros_tasa_anual_pct,% anual,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1985,2025,1710
+pais,urb_forma,densidad_centros_urbanos_hab_km2,hab/km²,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,densidad_neta_construida_hab_ha,hab por ha construida,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,densidad_vial_km_km2,km por km²,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2025,2025,190
+pais,urb_forma,dias_estres_termico_utci32,días por año,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1970,2020,1140
+pais,urb_forma,hospitales_x100k_hab_centros,por 100.000 hab.,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,188,0,2025,2025,188
+pais,urb_forma,lcz_abierto_bajo_pct,% del área de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,182,0,2025,2025,182
+pais,urb_forma,lcz_arbolado_pct,% del área de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,182,0,2025,2025,182
+pais,urb_forma,lcz_compacto_pct,% del área de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,182,0,2025,2025,182
+pais,urb_forma,lcz_industria_pesada_pct,% del área de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,182,0,2025,2025,182
+pais,urb_forma,lcz_pavimentado_pct,% del área de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,182,0,2025,2025,182
+pais,urb_forma,n_centros_urbanos,número,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2025,2025,190
+pais,urb_forma,poblacion_acceso_farmacia_1km_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,163,0,2025,2025,163
+pais,urb_forma,poblacion_acceso_hospital_1km_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,189,0,2025,2025,189
+pais,urb_forma,poblacion_centros_intermedios_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,189,0,1975,2025,2079
+pais,urb_forma,poblacion_centros_urbanos,habitantes,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_cota_menor_10m_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_inundacion_costera_100a_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_inundacion_fluvial_100a_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_inundacion_fluvial_10a_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_sismo_mmi6_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,poblacion_zonas_verdor_alto_pct,% de la población de los centros,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1985,2025,1710
+pais,urb_forma,ratio_consumo_suelo_crecimiento_poblacion,razón,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1985,2025,1502
+pais,urb_forma,residencial_1_2_pisos_pct,% de la superficie residencial,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,residencial_8_pisos_o_mas_pct,% de la superficie residencial,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,2020,2020,190
+pais,urb_forma,superficie_construida_m2_hab,m² por habitante,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,superficie_no_residencial_m2_hab,m² por habitante,"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1975,2025,2090
+pais,urb_forma,verdor_medio_ndvi,NDVI (0-1),"Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros urbanos agregados por país; años = épocas GHSL 1975-2025)",1,190,0,1985,2025,1662
+pais,urb_normativa,calidad_regulaciones_edificacion_0_2,índice 0-2,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,certificacion_profesional_0_4,índice 0-4,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,control_calidad_antes_obra_0_1,índice 0-1,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,control_calidad_despues_obra_0_3,índice 0-3,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,control_calidad_durante_obra_0_3,índice 0-3,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,control_calidad_edificacion_0_15,índice 0-15,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_normativa,empresas_acceso_suelo_principal_obstaculo_pct,% de empresas,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,146,0,2006,2020,294
+pais,urb_normativa,empresas_licencias_permisos_obstaculo_pct,% de empresas,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,146,0,2006,2020,294
+pais,urb_normativa,empresas_soborno_permiso_obra_pct,% de empresas,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,142,0,2006,2020,290
+pais,urb_normativa,inversion_privada_agua_saneamiento_usd,US$ corrientes,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,47,0,2000,2024,189
+pais,urb_normativa,inversion_privada_energia_usd,US$ corrientes,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,114,0,2000,2024,938
+pais,urb_normativa,inversion_privada_transporte_usd,US$ corrientes,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,95,0,2000,2024,486
+pais,urb_normativa,permiso_obra_costo_pct_valor,% del valor de la obra,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,187,0,2005,2019,2727
+pais,urb_normativa,permiso_obra_dias,días,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,187,0,2005,2019,2727
+pais,urb_normativa,permiso_obra_dias_encuesta_empresas,días,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,140,0,2006,2020,286
+pais,urb_normativa,permiso_obra_puntaje_db_0_100,puntaje 0-100,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,190,0,2014,2019,1135
+pais,urb_normativa,permiso_obra_tramites,número,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,187,0,2005,2019,2727
+pais,urb_normativa,regimen_responsabilidad_seguros_0_2,índice 0-2,"Banco Mundial: Doing Business, permisos de construcción y control de calidad de la edificación (2005-2019), Enterprise Surveys y PPI",1,186,0,2014,2019,1107
+pais,urb_ods11,acceso_conveniente_transporte_publico_pct,% de la población de las ciudades,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,163,0,2020,2020,163
+pais,urb_ods11,es_politica_urbana_nacional,1/0,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,245,0,2020,2023,490
+pais,urb_ods11,gasto_patrimonio_cultural_natural_usd_ppa_hab,US$ PPA por habitante,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,30,0,2017,2024,118
+pais,urb_ods11,gobiernos_locales_estrategia_riesgo_pct,% de los gobiernos locales,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,129,0,2005,2025,878
+pais,urb_ods11,poblacion_servida_recoleccion_residuos_pct,% de la población,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,38,0,2000,2025,188
+pais,urb_ods11,vivienda_inadecuada_urbana_pct,% de la población urbana,"ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data",1,45,0,2003,2025,679
+pais,urb_servicios,agua_gestion_segura_urbana_pct,% de la población urbana,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,104,0,2000,2024,2585
+pais,urb_servicios,conexion_electrica_dias,días,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,189,0,2009,2019,2039
+pais,urb_servicios,confiabilidad_suministro_tarifas_0_8,índice 0-8,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,189,0,2014,2019,1115
+pais,urb_servicios,electricidad_acceso_urbano_pct,% de la población urbana,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,213,0,2000,2024,5298
+pais,urb_servicios,empresas_cortes_electricos_mes,cortes por mes,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,145,0,2006,2020,293
+pais,urb_servicios,empresas_delito_obstaculo_pct,% de empresas,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,146,0,2006,2020,293
+pais,urb_servicios,empresas_falta_agua_pct,% de empresas,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,138,0,2006,2020,278
+pais,urb_servicios,perdidas_transmision_distribucion_pct,% de la producción,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,150,0,2000,2025,3742
+pais,urb_servicios,saidi_horas_cliente_anio,horas por cliente por año,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,156,0,2014,2019,821
+pais,urb_servicios,saifi_cortes_cliente_anio,cortes por cliente por año,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,156,0,2014,2019,819
+pais,urb_servicios,saneamiento_gestion_segura_urbano_pct,% de la población urbana,"Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business SAIDI/SAIFI, Enterprise Surveys)",1,124,0,2000,2024,3067
 subdivision,agricultura,produccion_tn,toneladas,"MAGyP, estimaciones agrícolas",358,3,82,1970,2026,127239
 subdivision,agricultura,rendimiento_kg_ha,kg por hectárea,"MAGyP, estimaciones agrícolas",41,1,23,1970,2026,12004
 subdivision,agricultura,sup_cosechada_ha,hectáreas,"MAGyP, estimaciones agrícolas",358,3,82,1970,2026,127239
@@ -1196,7 +1279,7 @@ subdivision,fiscal,recaudacion_por_habitante_pesos_2024,$ de 2024,DNAP Ministeri
 subdivision,fiscal,recaudacion_propia_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,fiscal,recaudacion_sellos_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,ganaderia,bueyes,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
-subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14308
+subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14318
 subdivision,ganaderia,novillitos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,novillos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,terneras,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437

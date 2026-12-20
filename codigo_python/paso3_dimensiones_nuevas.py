@@ -121,6 +121,18 @@ TABLAS_LOGISTICA = [
     "logistica_excom/datos/pais_logi_sostenibilidad_anual.csv",
 ]
 TABLAS += TABLAS_LOGISTICA
+# 30 KPI urbanos y territoriales (desarrollo_urbano/extraer_desarrollo_urbano.py; el GHSL trae épocas 1975-2025,
+# al panel solo entran los años que ya tiene)
+TABLAS_URBANO = [
+    "desarrollo_urbano/datos/pais_urb_normativa_permisos_anual.csv",
+    "desarrollo_urbano/datos/pais_urb_servicios_infraestructura_anual.csv",
+    "desarrollo_urbano/datos/pais_urb_ods11_habitat_anual.csv",
+    "desarrollo_urbano/datos/pais_urb_habitabilidad_europa_anual.csv",
+    "desarrollo_urbano/datos/pais_urb_forma_urbana_ghsl_anual.csv",
+]
+TABLAS += TABLAS_URBANO
+# Conteos de desarrollo_urbano/ (centros urbanos GHSL y su población)
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"n_centros_urbanos", "poblacion_centros_urbanos"}
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
                                    "trabajadores_salud_ambiental_ocupacional"}

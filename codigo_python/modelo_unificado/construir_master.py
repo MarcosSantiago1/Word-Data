@@ -64,6 +64,7 @@ SALUD_EPI = ETL / "salud_epidemiologica" / "datos"  # 30 KPI epidemiológicos
 ESTADO_DERECHO = ETL / "estado_derecho" / "datos"  # 30 KPI jurídicos
 MACRO = ETL / "macroeconomia" / "datos"  # 30 KPI macroeconómicos
 LOGISTICA = ETL / "logistica_excom" / "datos"  # 30 KPI logísticos y EXCOM
+DESARROLLO_URBANO = ETL / "desarrollo_urbano" / "datos"  # 30 KPI urbanos y territoriales
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -602,6 +603,23 @@ ENTEROS_LOGISTICA = {"lpi_general_puesto", "db_documentos_export_n", "db_documen
                      "flota_mercante_buques", "flota_mercante_portacontenedores", "despegues_aerolineas_registradas",
                      "aeropuertos_n", "helipuertos_n", "huelgas_transporte_cantidad",
                      "huelgas_transporte_dias_no_trabajados"}
+# 30 KPI urbanos y territoriales (desarrollo_urbano/extraer_desarrollo_urbano.py): archivo -> (tabla, clave, fuente)
+TABLAS_PAIS_URBANO = {
+    "pais_urb_normativa_permisos_anual.csv": ("hecho_pais_urb_normativa", ["anio"],
+                                              "Banco Mundial: Doing Business, permisos de construcción y control de "
+                                              "calidad de la edificación (2005-2019), Enterprise Surveys y PPI"),
+    "pais_urb_servicios_infraestructura_anual.csv": ("hecho_pais_urb_servicios", ["anio"],
+                                                     "Banco Mundial (OMS/UNICEF JMP, electricidad, Doing Business "
+                                                     "SAIDI/SAIFI, Enterprise Surveys)"),
+    "pais_urb_ods11_habitat_anual.csv": ("hecho_pais_urb_ods11", ["anio"],
+                                         "ONU ODS 11 y 13.1.3 (ONU-Hábitat, UNDRR, UNESCO) vía Our World in Data"),
+    "pais_urb_habitabilidad_europa_anual.csv": ("hecho_pais_urb_europa", ["anio"],
+                                                "Eurostat EU-SILC por grado de urbanización (ciudades) y env_wasmun"),
+    "pais_urb_forma_urbana_ghsl_anual.csv": ("hecho_pais_urb_forma", ["anio"],
+                                             "Comisión Europea JRC, GHSL Urban Centre Database R2024A (11.422 centros "
+                                             "urbanos agregados por país; años = épocas GHSL 1975-2025)"),
+}
+ENTEROS_URBANO = {"n_centros_urbanos", "poblacion_centros_urbanos"}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -649,6 +667,7 @@ ENTEROS_DEMOG_POBLACIONAL |= {f"poblacion_proyectada_{v}" for v in (
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_SALUD_EPI  # conteos de salud_epidemiologica/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_ESTADO_DERECHO  # conteos de estado_derecho/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_LOGISTICA  # conteos de logistica_excom/
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_URBANO  # conteos de desarrollo_urbano/
 
 
 def enteros(d):
@@ -717,6 +736,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(MACRO / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_LOGISTICA if (LOGISTICA / a).exists()
                          for c in pd.read_csv(LOGISTICA / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_URBANO if (DESARROLLO_URBANO / a).exists()
+                         for c in pd.read_csv(DESARROLLO_URBANO / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -799,7 +820,9 @@ def leer_paises(pais):
                                        | {MACRO / a: v for a, v in TABLAS_PAIS_MACRO.items()
                                           if (MACRO / a).exists()}
                                        | {LOGISTICA / a: v for a, v in TABLAS_PAIS_LOGISTICA.items()
-                                          if (LOGISTICA / a).exists()}).items():
+                                          if (LOGISTICA / a).exists()}
+                                       | {DESARROLLO_URBANO / a: v for a, v in TABLAS_PAIS_URBANO.items()
+                                          if (DESARROLLO_URBANO / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -816,7 +839,8 @@ def leer_paises(pais):
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                       | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).items():
+                                       | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
+                                       | TABLAS_PAIS_URBANO).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1450,13 +1474,57 @@ LEFT JOIN hecho_pais_logi_sostenibilidad so ON so.pais_id = b.pais_id AND so.ani
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI urbanos (desarrollo_urbano/matriz_desarrollo_urbano.py, DERIVADAS).
+# Permiso de obra: la encuesta de empresas se compara con el Doing Business del mismo año o, si no hay, con el último
+# publicado antes (Doing Business termina en 2019).
+VISTA_DESARROLLO_URBANO = """
+CREATE VIEW v_pais_desarrollo_urbano AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_urb_normativa UNION SELECT pais_id, anio FROM hecho_pais_urb_servicios
+    UNION SELECT pais_id, anio FROM hecho_pais_urb_ods11 UNION SELECT pais_id, anio FROM hecho_pais_urb_europa
+    UNION SELECT pais_id, anio FROM hecho_pais_urb_forma
+), db AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT x.permiso_obra_dias FROM hecho_pais_urb_normativa x WHERE x.pais_id = b.pais_id
+              AND x.anio <= b.anio AND x.permiso_obra_dias IS NOT NULL ORDER BY x.anio DESC LIMIT 1)
+               AS permiso_obra_dias_db
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       n.permiso_obra_dias_encuesta_empresas - db.permiso_obra_dias_db AS brecha_permiso_obra_encuesta_menos_db_dias,
+       s.agua_gestion_segura_urbana_pct - s.saneamiento_gestion_segura_urbano_pct
+           AS brecha_saneamiento_vs_agua_segura_urbana_pp,
+       f.acceso_hospital_ciudad_principal_pct - f.acceso_hospital_resto_centros_pct
+           AS brecha_acceso_hospital_principal_resto_pp,
+       100.0 * e.residuos_municipales_reciclados_kg_hab / NULLIF(e.residuos_municipales_generados_kg_hab, 0)
+           AS residuos_municipales_reciclados_pct,
+       100.0 * e.residuos_municipales_relleno_kg_hab / NULLIF(e.residuos_municipales_generados_kg_hab, 0)
+           AS residuos_municipales_relleno_pct,
+       CASE WHEN n.inversion_privada_transporte_usd IS NULL AND n.inversion_privada_agua_saneamiento_usd IS NULL
+                 AND n.inversion_privada_energia_usd IS NULL THEN NULL
+            ELSE COALESCE(n.inversion_privada_transporte_usd, 0) + COALESCE(n.inversion_privada_agua_saneamiento_usd, 0)
+                 + COALESCE(n.inversion_privada_energia_usd, 0) END AS inversion_privada_infraestructura_urbana_usd,
+       CASE WHEN n.calidad_regulaciones_edificacion_0_2 IS NULL OR n.control_calidad_edificacion_0_15 IS NULL THEN NULL
+            WHEN n.calidad_regulaciones_edificacion_0_2 = 2 AND n.control_calidad_edificacion_0_15 < 10 THEN 1
+            ELSE 0 END AS es_brecha_codigo_control
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN db ON db.pais_id = b.pais_id AND db.anio = b.anio
+LEFT JOIN hecho_pais_urb_normativa n ON n.pais_id = b.pais_id AND n.anio = b.anio
+LEFT JOIN hecho_pais_urb_servicios s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_urb_europa e ON e.pais_id = b.pais_id AND e.anio = b.anio
+LEFT JOIN hecho_pais_urb_forma f ON f.pais_id = b.pais_id AND f.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
     nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                     | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                    | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).values()
+                                    | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
+                                    | TABLAS_PAIS_URBANO).values()
               if clave == ["anio"] and t in hechos
               and t not in ("hecho_pais_demog_proyecciones", "hecho_pais_macro_proyecciones_fmi")]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
@@ -1569,6 +1637,8 @@ def main():
         con.executescript(VISTA_ESTADO_DERECHO)
     if all(t in hechos for t, _, _ in TABLAS_PAIS_LOGISTICA.values()):
         con.executescript(VISTA_LOGISTICA)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_URBANO.values()):
+        con.executescript(VISTA_DESARROLLO_URBANO)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1592,7 +1662,8 @@ def main():
         t: f"salud_epidemiologica/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_SALUD_EPI.items()} | {
         t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()} | {
         t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()} | {
-        t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()}
+        t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()} | {
+        t: f"desarrollo_urbano/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_URBANO.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1616,7 +1687,8 @@ def main():
     } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                             | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).values()} | {
+                             | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
+                             | TABLAS_PAIS_URBANO).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):

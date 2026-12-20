@@ -59,3 +59,4 @@ etl/base_absoluta/base_absoluta.sqlite
 
 # Descargas crudas de los 30 KPI logísticos (se vuelven a bajar con extraer_logistica_excom.py)
 etl/logistica_excom/crudos/
+etl/desarrollo_urbano/crudos/

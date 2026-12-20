@@ -43,6 +43,7 @@ from demografia_poblacional import extraer_demografia_poblacional as dp  # noqa:
 from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E402
 from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
+from desarrollo_urbano import extraer_desarrollo_urbano as du  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -90,6 +91,12 @@ def fuentes():
          ["https://api.worldbank.org/v2/sources/6/country/ARG/series/DT.AMT.DPPG.CD/counterpart-area/WLD/time/YR2023"
           "?format=json"], {}),
         ("OWID / Penn World Table PTF", "macroeconomia", [mac.URL_OWID.format(slug="total-factor-productivity")], {}),
+        ("Banco Mundial Doing Business: permisos de construcción (IC.CNST.PRMT.TM.DY)", "desarrollo_urbano",
+         [f"{du.URL_BM}/country/ARG/indicator/IC.CNST.PRMT.TM.DY?format=json&source=1"], {}),
+        ("OWID / ONU ODS 11.2.1 acceso al transporte público", "desarrollo_urbano",
+         [du.URL_OWID.format(slug="share-of-city-residents-with-convenient-access-to-public-transport")], {}),
+        ("Eurostat hacinamiento en ciudades (ilc_lvho05d)", "desarrollo_urbano",
+         [du.URL_EUROSTAT.format(dataset="ilc_lvho05d") + "?geo=ES&deg_urb=DEG1&sinceTimePeriod=2023"], {}),
         ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
         ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
          [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),
