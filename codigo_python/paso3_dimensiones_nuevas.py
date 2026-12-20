@@ -72,7 +72,7 @@ TABLAS += TABLAS_DEMOGRAFIA_POBLACIONAL
 # Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
 ENTEROS_DEMOGRAFIA_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                                   "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
-                                  "nuevos_desplazamientos_desastres", "poblacion_rural"}
+                                  "nuevos_desplazamientos_desastres", "poblacion_rural", "emigrantes"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",
