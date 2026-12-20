@@ -73,6 +73,9 @@ PASOS = [
      [["fuentes_nuevas/extraer_dimensiones_nuevas.py"]], ["fuentes_nuevas"]),  # lee maestros/ y argentina_provincias/
     ("suicidio", "Tasa de suicidio estandarizada por edad (OMS)",
      [["suicidio_estandarizado/extraer_suicidio_estandarizado.py"]], ["suicidio_estandarizado"]),
+    ("demografia_poblacional", "30 KPI demográficos: estructura por edad, reproducción, tablas de vida, migración "
+     "forzada, urbanización, trayectorias vitales, registro civil y proyecciones ONU WPP",
+     [["demografia_poblacional/extraer_demografia_poblacional.py"]], ["demografia_poblacional"]),  # lee maestros/
     ("datos_demograficos", "Crecimiento, mortalidad de menores de 5, ingreso, sindicatos, autos y celulares, "
      "farmacéuticos, conflictos armados y multimillonarios (documento demographics)",
      [["datos_demograficos/extraer_datos_demograficos.py"]], ["datos_demograficos"]),  # lee maestros/

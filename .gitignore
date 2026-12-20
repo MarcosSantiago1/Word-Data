@@ -11,6 +11,10 @@ etl/historial/
 # corriendo etl/riesgo_ciudades/extraer_riesgo_ciudades.py
 etl/riesgo_ciudades/crudos/
 
+# Descargas de los 30 KPI demográficos (38 MB comprimidas). Se vuelven a bajar corriendo
+# etl/demografia_poblacional/extraer_demografia_poblacional.py
+etl/demografia_poblacional/crudos/
+
 # Basura que genera Python y Jupyter
 __pycache__/
 *.pyc
