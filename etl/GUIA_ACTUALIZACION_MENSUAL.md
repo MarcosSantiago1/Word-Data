@@ -18,6 +18,7 @@ qué hace, cómo leer el resumen y cómo volver atrás si hiciera falta.
    | Latinoamérica por subdivisión | `latam_subnacional/extraer_latam_subnacional.py` |
    | Dimensiones nuevas | `fuentes_nuevas/extraer_dimensiones_nuevas.py` |
    | Datos demográficos y de bienestar (crecimiento, menores de 5, ingreso, sindicatos, autos y celulares, farmacéuticos, conflictos, multimillonarios) | `datos_demograficos/extraer_datos_demograficos.py` |
+   | 30 KPI epidemiológicos (HALE, carga de enfermedad, UHC, RSI/SPAR, vacunas, RAM, nutrición, WASH, aire, zoonosis, salud digital) | `salud_epidemiologica/extraer_salud_epidemiologica.py` |
    | Dimensiones nuevas en el panel de países | `paso3_dimensiones_nuevas.py` |
    | Riesgo de desastres en 16 ciudades | `riesgo_ciudades/extraer_riesgo_ciudades.py` + `riesgo_ciudades/cruce_scorecard.py` |
    | Scorecard UNDRR de 375 ciudades del mundo (datos y puntajes, sin los .xlsm) | `riesgo_ciudades_mundo/actualizar_mundo.py` |

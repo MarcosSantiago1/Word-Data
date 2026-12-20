@@ -73,9 +73,15 @@ PASOS = [
      [["fuentes_nuevas/extraer_dimensiones_nuevas.py"]], ["fuentes_nuevas"]),  # lee maestros/ y argentina_provincias/
     ("suicidio", "Tasa de suicidio estandarizada por edad (OMS)",
      [["suicidio_estandarizado/extraer_suicidio_estandarizado.py"]], ["suicidio_estandarizado"]),
+    ("demografia_poblacional", "30 KPI demográficos: estructura por edad, reproducción, tablas de vida, migración "
+     "forzada, urbanización, trayectorias vitales, registro civil y proyecciones ONU WPP",
+     [["demografia_poblacional/extraer_demografia_poblacional.py"]], ["demografia_poblacional"]),  # lee maestros/
     ("datos_demograficos", "Crecimiento, mortalidad de menores de 5, ingreso, sindicatos, autos y celulares, "
      "farmacéuticos, conflictos armados y multimillonarios (documento demographics)",
      [["datos_demograficos/extraer_datos_demograficos.py"]], ["datos_demograficos"]),  # lee maestros/
+    ("salud_epidemiologica", "30 KPI epidemiológicos: HALE, carga de enfermedad, cobertura UHC, RSI (SPAR), vacunas, "
+     "resistencia antimicrobiana, nutrición, WASH, aire, zoonosis, salud digital (OMS, Banco Mundial, OIT)",
+     [["salud_epidemiologica/extraer_salud_epidemiologica.py"]], ["salud_epidemiologica"]),  # lee maestros/ y el panel
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

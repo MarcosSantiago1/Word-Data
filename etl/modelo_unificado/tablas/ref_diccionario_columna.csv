@@ -249,19 +249,26 @@ hecho_pais_institucional_gobernanza,restricciones_judiciales_ejecutivo_0_1,REAL,
 hecho_pais_institucional_gobernanza,restricciones_legislativas_ejecutivo_0_1,REAL,índice 0-1,14.9
 hecho_pais_financiero_deuda,pais_id,INTEGER,,0.0
 hecho_pais_financiero_deuda,anio,INTEGER,,0.0
-hecho_pais_financiero_deuda,pib_usd,REAL,US$,1.0
-hecho_pais_financiero_deuda,deuda_externa_ids_usd,REAL,US$,43.8
-hecho_pais_financiero_deuda,deuda_externa_pct_ingreso_nacional,REAL,%,44.5
-hecho_pais_financiero_deuda,deuda_externa_corto_plazo_pct,REAL,%,43.5
-hecho_pais_financiero_deuda,servicio_deuda_pct_exportaciones,REAL,%,47.6
-hecho_pais_financiero_deuda,servicio_deuda_pct_ingreso_nacional,REAL,%,46.7
-hecho_pais_financiero_deuda,deuda_gobierno_central_pct_pib,REAL,% del PIB,79.2
-hecho_pais_financiero_deuda,intereses_pct_ingresos_fiscales,REAL,%,46.4
-hecho_pais_financiero_deuda,reservas_internacionales_usd,REAL,US$,18.9
-hecho_pais_financiero_deuda,reservas_internacionales_meses_importacion,REAL,,25.0
-hecho_pais_financiero_deuda,deuda_externa_usd,REAL,US$,58.4
-hecho_pais_financiero_deuda,spread_embi_pb,REAL,puntos básicos,97.1
-hecho_pais_financiero_deuda,spread_embi_meses,INTEGER,,97.1
+hecho_pais_financiero_deuda,pib_usd,REAL,US$,3.1
+hecho_pais_financiero_deuda,deuda_externa_ids_usd,REAL,US$,44.9
+hecho_pais_financiero_deuda,deuda_externa_pct_ingreso_nacional,REAL,%,45.7
+hecho_pais_financiero_deuda,deuda_externa_corto_plazo_pct,REAL,%,44.7
+hecho_pais_financiero_deuda,servicio_deuda_pct_exportaciones,REAL,%,48.7
+hecho_pais_financiero_deuda,servicio_deuda_pct_ingreso_nacional,REAL,%,47.8
+hecho_pais_financiero_deuda,deuda_gobierno_central_pct_pib,REAL,% del PIB,79.6
+hecho_pais_financiero_deuda,intereses_pct_ingresos_fiscales,REAL,%,47.5
+hecho_pais_financiero_deuda,reservas_internacionales_usd,REAL,US$,20.5
+hecho_pais_financiero_deuda,reservas_internacionales_meses_importacion,REAL,,26.5
+hecho_pais_financiero_deuda,deuda_externa_usd,REAL,US$,59.2
+hecho_pais_financiero_deuda,prestamos_comprometidos_usd,REAL,US$,47.0
+hecho_pais_financiero_deuda,prestamos_comprometidos_multilaterales_usd,REAL,US$,47.9
+hecho_pais_financiero_deuda,prestamos_comprometidos_bilaterales_usd,REAL,US$,56.0
+hecho_pais_financiero_deuda,prestamos_comprometidos_privados_usd,REAL,US$,68.8
+hecho_pais_financiero_deuda,desembolsos_deuda_publica_usd,REAL,US$,43.4
+hecho_pais_financiero_deuda,servicio_deuda_publica_usd,REAL,US$,43.8
+hecho_pais_financiero_deuda,credito_fmi_usd,REAL,US$,45.6
+hecho_pais_financiero_deuda,spread_embi_pb,REAL,puntos básicos,97.2
+hecho_pais_financiero_deuda,spread_embi_meses,INTEGER,,97.2
 hecho_pais_salud_cronica,pais_id,INTEGER,,0.0
 hecho_pais_salud_cronica,anio,INTEGER,,0.0
 hecho_pais_salud_cronica,diabetes_prevalencia_pct,REAL,%,91.5
@@ -304,19 +311,19 @@ hecho_pais_empleo_sectorial,pais_id,INTEGER,,0.0
 hecho_pais_empleo_sectorial,anio,INTEGER,,0.0
 hecho_pais_empleo_sectorial,empleo_total_modelado_miles_personas,REAL,miles de personas,1.1
 hecho_pais_empleo_sectorial,empleo_construccion_modelado_miles_personas,REAL,miles de personas,1.1
-hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.5
-hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.4
-hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.8
-hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.3
+hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.4
+hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.3
+hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.7
+hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.2
 hecho_pais_gasto_cultura,pais_id,INTEGER,,0.0
 hecho_pais_gasto_cultura,anio,INTEGER,,0.0
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,REAL,% del PIB,7.3
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,REAL,% del gasto público,7.1
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.3
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,32.1
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.3
-hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,36.0
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.8
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.1
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,31.9
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.2
+hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,35.9
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.9
 hecho_pais_gasto_cultura,fuente_gobierno_general,TEXT,,7.3
 hecho_pais_deporte_olimpico,pais_id,INTEGER,,0.0
 hecho_pais_deporte_olimpico,anio,INTEGER,,0.0
@@ -386,6 +393,329 @@ hecho_pais_conflictos,muertes_conflictos_armados,INTEGER,,0.0
 hecho_pais_multimillonarios,pais_id,INTEGER,,0.0
 hecho_pais_multimillonarios,anio,INTEGER,,0.0
 hecho_pais_multimillonarios,multimillonarios_forbes,INTEGER,,0.0
+hecho_pais_demog_estructura,pais_id,INTEGER,,0.0
+hecho_pais_demog_estructura,anio,INTEGER,,0.0
+hecho_pais_demog_estructura,pob_0_14_pct,REAL,%,8.2
+hecho_pais_demog_estructura,pob_15_64_pct,REAL,%,8.2
+hecho_pais_demog_estructura,pob_65_mas_pct,REAL,%,8.2
+hecho_pais_demog_estructura,pob_80_mas_pct,REAL,%,8.2
+hecho_pais_demog_estructura,edad_mediana_anios,REAL,años,7.8
+hecho_pais_demog_estructura,indice_envejecimiento,REAL,,8.2
+hecho_pais_demog_estructura,dependencia_total_pct,REAL,%,8.2
+hecho_pais_demog_estructura,dependencia_jovenes_pct,REAL,%,8.2
+hecho_pais_demog_estructura,dependencia_mayores_pct,REAL,%,8.2
+hecho_pais_demog_estructura,razon_soporte_potencial,REAL,,8.2
+hecho_pais_demog_estructura,es_ventana_demografica,INTEGER,0/1,8.2
+hecho_pais_demog_estructura,cambio_proporcion_edad_activa_pct,REAL,%,11.7
+hecho_pais_demog_estructura,momentum_keyfitz,REAL,,15.7
+hecho_pais_demog_estructura,momentum_onu,REAL,,96.1
+hecho_pais_demog_estructura,indice_renovacion_activa,REAL,,8.2
+hecho_pais_demog_estructura,poblacion_mujeres_pct,REAL,%,8.2
+hecho_pais_demog_estructura,razon_masculinidad_total,REAL,,8.2
+hecho_pais_demog_estructura,razon_masculinidad_0_14,REAL,,8.2
+hecho_pais_demog_estructura,razon_masculinidad_15_49,REAL,,8.2
+hecho_pais_demog_estructura,razon_masculinidad_65_mas,REAL,,8.2
+hecho_pais_demog_estructura,razon_sexos_nacimiento,REAL,,7.8
+hecho_pais_demog_estructura,razon_sexos_20,REAL,,7.8
+hecho_pais_demog_estructura,razon_sexos_40,REAL,,7.8
+hecho_pais_demog_estructura,razon_sexos_60,REAL,,7.8
+hecho_pais_demog_estructura,razon_sexos_80,REAL,,7.9
+hecho_pais_demog_fecundidad_familia,pais_id,INTEGER,,0.0
+hecho_pais_demog_fecundidad_familia,anio,INTEGER,,0.0
+hecho_pais_demog_fecundidad_familia,edad_media_maternidad_anios,REAL,años,4.5
+hecho_pais_demog_fecundidad_familia,fecundidad_adolescente_x1000,REAL,por 1.000 hab.,8.5
+hecho_pais_demog_fecundidad_familia,tasa_bruta_reproduccion,REAL,,13.0
+hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion,REAL,,25.2
+hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion_onu,REAL,,12.6
+hecho_pais_demog_fecundidad_familia,fecundidad_deseada_hijos_por_mujer,REAL,hijos por mujer,96.6
+hecho_pais_demog_fecundidad_familia,brecha_fecundidad_observada_menos_deseada,REAL,,96.6
+hecho_pais_demog_fecundidad_familia,edad_media_primer_matrimonio_mujeres_anios,REAL,años,82.7
+hecho_pais_demog_fecundidad_familia,edad_media_primer_matrimonio_hombres_anios,REAL,años,84.8
+hecho_pais_demog_fecundidad_familia,mujeres_15_19_unidas_pct,REAL,%,25.9
+hecho_pais_demog_fecundidad_familia,mujeres_25_29_unidas_pct,REAL,%,25.9
+hecho_pais_demog_fecundidad_familia,mujeres_45_49_unidas_pct,REAL,%,25.9
+hecho_pais_demog_fecundidad_familia,mujeres_unidas_antes_18_pct,REAL,%,94.6
+hecho_pais_demog_fecundidad_familia,mujeres_unidas_antes_15_pct,REAL,%,94.6
+hecho_pais_demog_fecundidad_familia,tasa_nupcialidad_x1000,REAL,por 1.000 hab.,83.6
+hecho_pais_demog_fecundidad_familia,nacimientos_fuera_matrimonio_pct,REAL,%,83.5
+hecho_pais_demog_fecundidad_familia,hogares_unipersonales_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,hogares_pareja_sola_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,hogares_pareja_con_hijos_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,hogares_monoparentales_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,hogares_familia_extendida_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,hogares_no_familiares_pct,REAL,%,90.4
+hecho_pais_demog_fecundidad_familia,ninos_con_un_solo_progenitor_pct,REAL,%,89.2
+hecho_pais_demog_fecundidad_familia,anticoncepcion_cualquier_metodo_pct,REAL,%,87.2
+hecho_pais_demog_fecundidad_familia,anticoncepcion_moderna_pct,REAL,%,87.8
+hecho_pais_demog_fecundidad_familia,demanda_planificacion_satisfecha_pct,REAL,%,96.4
+hecho_pais_demog_fecundidad_familia,necesidad_insatisfecha_anticoncepcion_pct,REAL,%,91.8
+hecho_pais_demog_fecundidad_familia,mujeres_deciden_salud_reproductiva_pct,REAL,%,97.6
+hecho_pais_demog_mortalidad,pais_id,INTEGER,,0.0
+hecho_pais_demog_mortalidad,anio,INTEGER,,0.0
+hecho_pais_demog_mortalidad,mortalidad_infantil_hombres_x1000,REAL,por 1.000 hab.,17.3
+hecho_pais_demog_mortalidad,mortalidad_infantil_mujeres_x1000,REAL,por 1.000 hab.,17.3
+hecho_pais_demog_mortalidad,mortalidad_menores_5_hombres_x1000,REAL,por 1.000 hab.,17.3
+hecho_pais_demog_mortalidad,mortalidad_menores_5_mujeres_x1000,REAL,por 1.000 hab.,17.3
+hecho_pais_demog_mortalidad,razon_sobremortalidad_masculina_menores_5,REAL,,17.3
+hecho_pais_demog_mortalidad,mortalidad_adulta_15_60_hombres_x1000,REAL,por 1.000 hab.,9.3
+hecho_pais_demog_mortalidad,mortalidad_adulta_15_60_mujeres_x1000,REAL,por 1.000 hab.,9.3
+hecho_pais_demog_mortalidad,razon_sobremortalidad_masculina_15_60,REAL,,9.3
+hecho_pais_demog_mortalidad,esperanza_vida_65_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,esperanza_vida_65_hombres_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,esperanza_vida_65_mujeres_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,brecha_esperanza_vida_65_mujeres_menos_hombres_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,esperanza_vida_80_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,esperanza_vida_80_hombres_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,esperanza_vida_80_mujeres_anios,REAL,años,4.4
+hecho_pais_demog_mortalidad,edad_mediana_muerte_anios,REAL,años,25.1
+hecho_pais_demog_mortalidad,rango_intercuartil_edad_muerte_anios,REAL,años,25.1
+hecho_pais_demog_mortalidad,dispersion_edad_muerte_anios,REAL,años,25.1
+hecho_pais_demog_mortalidad,entropia_keyfitz,REAL,,25.1
+hecho_pais_demog_mortalidad,entropia_keyfitz_hombres,REAL,,25.1
+hecho_pais_demog_mortalidad,entropia_keyfitz_mujeres,REAL,,25.1
+hecho_pais_demog_mortalidad,gini_duracion_vida_hombres,REAL,,4.4
+hecho_pais_demog_mortalidad,gini_duracion_vida_mujeres,REAL,,4.4
+hecho_pais_demog_mortalidad,edad_modal_muerte_hombres_anios,REAL,años,97.1
+hecho_pais_demog_mortalidad,edad_modal_muerte_mujeres_anios,REAL,años,97.1
+hecho_pais_demog_migracion,pais_id,INTEGER,,0.0
+hecho_pais_demog_migracion,anio,INTEGER,,0.0
+hecho_pais_demog_migracion,stock_inmigrantes,INTEGER,,77.1
+hecho_pais_demog_migracion,emigrantes,INTEGER,,75.8
+hecho_pais_demog_migracion,emigrantes_pct_poblacion,REAL,%,75.8
+hecho_pais_demog_migracion,razon_emigrantes_inmigrantes,REAL,,75.8
+hecho_pais_demog_migracion,refugiados_acogidos,INTEGER,,24.1
+hecho_pais_demog_migracion,refugiados_acogidos_x1000,REAL,por 1.000 hab.,24.2
+hecho_pais_demog_migracion,refugiados_originarios,INTEGER,,12.3
+hecho_pais_demog_migracion,refugiados_originarios_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,desplazados_internos_conflicto,INTEGER,,12.3
+hecho_pais_demog_migracion,desplazados_internos_conflicto_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,nuevos_desplazamientos_conflicto,INTEGER,,90.9
+hecho_pais_demog_migracion,nuevos_desplazamientos_desastres,INTEGER,,68.6
+hecho_pais_demog_migracion,volatilidad_migratoria_10a,REAL,,16.3
+hecho_pais_demog_territorio,pais_id,INTEGER,,0.0
+hecho_pais_demog_territorio,anio,INTEGER,,0.0
+hecho_pais_demog_territorio,poblacion_urbana_pct,REAL,%,1.8
+hecho_pais_demog_territorio,poblacion_urbana_degurba_pct,REAL,%,79.5
+hecho_pais_demog_territorio,crecimiento_urbano_pct,REAL,%,1.8
+hecho_pais_demog_territorio,primacia_ciudad_mayor_pct_urbana,REAL,%,30.8
+hecho_pais_demog_territorio,primacia_ciudad_mayor_degurba_pct_urbana,REAL,%,84.2
+hecho_pais_demog_territorio,poblacion_aglomeraciones_1m_pct,REAL,%,45.3
+hecho_pais_demog_territorio,densidad_hab_km2,REAL,km²,7.3
+hecho_pais_demog_territorio,poblacion_urbana_en_tugurios_pct,REAL,%,64.9
+hecho_pais_demog_territorio,poblacion_rural,INTEGER,,1.8
+hecho_pais_demog_territorio,crecimiento_rural_pct,REAL,%,7.0
+hecho_pais_demog_territorio,cambio_poblacion_rural_10a_pct,REAL,%,42.6
+hecho_pais_demog_territorio,es_despoblamiento_rural,INTEGER,0/1,7.0
+hecho_pais_demog_trayectorias,pais_id,INTEGER,,0.0
+hecho_pais_demog_trayectorias,anio,INTEGER,,0.0
+hecho_pais_demog_trayectorias,ninis_15_24_pct,REAL,%,54.0
+hecho_pais_demog_trayectorias,ninis_15_24_hombres_pct,REAL,%,54.3
+hecho_pais_demog_trayectorias,ninis_15_24_mujeres_pct,REAL,%,54.3
+hecho_pais_demog_trayectorias,desempleo_15_24_pct,REAL,%,1.6
+hecho_pais_demog_trayectorias,edad_emancipacion_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_hombres_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_mujeres_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,actividad_15_24_pct,REAL,%,4.7
+hecho_pais_demog_trayectorias,actividad_55_64_pct,REAL,%,4.7
+hecho_pais_demog_trayectorias,actividad_65_mas_pct,REAL,%,4.7
+hecho_pais_demog_trayectorias,anios_vida_activa_despues_65,REAL,,11.8
+hecho_pais_demog_trayectorias,anios_retiro_esperados_despues_65,REAL,,11.8
+hecho_pais_demog_registro,pais_id,INTEGER,,0.0
+hecho_pais_demog_registro,anio,INTEGER,,0.0
+hecho_pais_demog_registro,nacimientos_registrados_pct,REAL,%,89.5
+hecho_pais_demog_registro,nacimientos_registrados_urbano_pct,REAL,%,93.6
+hecho_pais_demog_registro,nacimientos_registrados_rural_pct,REAL,%,93.6
+hecho_pais_demog_registro,brecha_registro_nacimientos_urbano_rural_pp,REAL,,93.6
+hecho_pais_demog_registro,defunciones_registradas_pct,REAL,%,92.7
+hecho_pais_demog_registro,es_censo_reciente,INTEGER,0/1,4.0
+hecho_pais_demog_registro,spi_censo_poblacion_disponible_0_1,REAL,índice 0-1,31.9
+hecho_pais_demog_registro,spi_registro_civil_crvs_0_1,REAL,índice 0-1,23.0
+hecho_pais_demog_registro,spi_encuesta_salud_demografia_0_1,REAL,índice 0-1,30.8
+hecho_pais_demog_registro,spi_indice_censos_0_1,REAL,índice 0-1,32.6
+hecho_pais_demog_registro,spi_pilar_fuentes_datos_0_100,REAL,índice 0-100,72.3
+hecho_pais_demog_registro,spi_datos_geoespaciales_nivel1_0_1,REAL,índice 0-1,71.6
+hecho_pais_demog_proyecciones,pais_id,INTEGER,,0.0
+hecho_pais_demog_proyecciones,anio,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_proyectada_alta,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_baja,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_fecundidad_constante,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_migracion_cero,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_sin_cambios,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_momentum,INTEGER,,0.0
+hecho_pais_demog_proyecciones,incertidumbre_ic80_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,REAL,hijos por mujer,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_alta,REAL,,0.0
+hecho_pais_demog_proyecciones,fecundidad_proyectada_baja,REAL,,0.0
+hecho_pais_demog_proyecciones,tasa_neta_reproduccion_proyectada,REAL,,0.0
+hecho_pais_demog_proyecciones,edad_mediana_proyectada_anios,REAL,años,0.4
+hecho_pais_demog_proyecciones,dependencia_total_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,poblacion_0_14_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_15_64_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_65_mas_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,dependencia_mayores_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,pob_65_mas_proyectada_pct,REAL,%,0.4
+hecho_pais_epi_carga,pais_id,INTEGER,,0.0
+hecho_pais_epi_carga,anio,INTEGER,,0.0
+hecho_pais_epi_carga,hale_nacer_anios,REAL,años,18.3
+hecho_pais_epi_carga,hale_nacer_hombres_anios,REAL,años,18.3
+hecho_pais_epi_carga,hale_nacer_mujeres_anios,REAL,años,18.3
+hecho_pais_epi_carga,hale_60_anios,REAL,años,18.3
+hecho_pais_epi_carga,esperanza_vida_oms_nacer_anios,REAL,años,18.3
+hecho_pais_epi_carga,mortalidad_adultos_15_60_x1000,REAL,por 1.000 hab.,18.3
+hecho_pais_epi_carga,muertes_lesiones_pct,INTEGER,%,72.8
+hecho_pais_epi_carga,mortalidad_transito_x100k,REAL,por 100.000 hab.,18.3
+hecho_pais_epi_carga,mortalidad_materna_x100k_nacidos,REAL,por 100.000 hab.,14.3
+hecho_pais_epi_carga,mortinatalidad_x1000_nacimientos,REAL,por 1.000 hab.,11.7
+hecho_pais_epi_carga,bajo_peso_al_nacer_pct,REAL,%,39.3
+hecho_pais_epi_carga,parto_asistido_personal_calificado_pct,REAL,%,58.7
+hecho_pais_epi_carga,control_prenatal_4_visitas_pct,REAL,%,81.4
+hecho_pais_epi_carga,mortalidad_ent_estandarizada_x100k,REAL,por 100.000 hab.,18.3
+hecho_pais_epi_carga,tabaquismo_estandarizado_pct,REAL,%,69.3
+hecho_pais_epi_carga,inactividad_fisica_adultos_pct,REAL,%,17.5
+hecho_pais_epi_carga,incidencia_tuberculosis_x100k,REAL,por 100.000 hab.,7.8
+hecho_pais_epi_carga,mortalidad_tuberculosis_vih_negativos_x100k,REAL,por 100.000 hab.,16.3
+hecho_pais_epi_carga,nuevas_infecciones_vih_x1000_no_infectados,REAL,por 1.000 hab.,33.6
+hecho_pais_epi_carga,incidencia_malaria_x1000_en_riesgo,REAL,por 1.000 hab.,49.7
+hecho_pais_epi_carga,hepatitis_b_prevalencia_menores_5_pct,REAL,%,64.1
+hecho_pais_epi_carga,personas_requieren_intervenciones_etd,INTEGER,,46.5
+hecho_pais_epi_carga,casos_sarampion_notificados,INTEGER,,9.5
+hecho_pais_epi_carga,muertes_transmisibles_maternas_nutricionales_pct,INTEGER,%,72.8
+hecho_pais_epi_salud_mental,pais_id,INTEGER,,0.0
+hecho_pais_epi_salud_mental,anio,INTEGER,,0.0
+hecho_pais_epi_salud_mental,lesiones_fatales_trabajo_migrantes_x100k,REAL,por 100.000 hab.,96.8
+hecho_pais_epi_salud_mental,alcohol_litros_puros_per_capita,REAL,,6.0
+hecho_pais_epi_salud_mental,psiquiatras_x100k,REAL,por 100.000 hab.,96.5
+hecho_pais_epi_salud_mental,camas_salud_mental_hospital_general_x100k,REAL,por 100.000 hab.,96.8
+hecho_pais_epi_salud_mental,camas_hospital_psiquiatrico_x100k,REAL,por 100.000 hab.,96.8
+hecho_pais_epi_salud_mental,violencia_pareja_ultimo_anio_mujeres_pct,REAL,%,96.0
+hecho_pais_epi_sistema,pais_id,INTEGER,,0.0
+hecho_pais_epi_sistema,anio,INTEGER,,0.0
+hecho_pais_epi_sistema,uhc_subindice_ent,REAL,,2.4
+hecho_pais_epi_sistema,indice_cobertura_uhc,REAL,,2.4
+hecho_pais_epi_sistema,uhc_subindice_materno_infantil,REAL,,2.4
+hecho_pais_epi_sistema,uhc_subindice_infecciosas,REAL,,2.4
+hecho_pais_epi_sistema,uhc_subindice_capacidad_acceso,REAL,,2.4
+hecho_pais_epi_sistema,gasto_bolsillo_pct_gasto_salud,REAL,%,4.9
+hecho_pais_epi_sistema,gasto_salud_per_capita_usd,REAL,US$,4.9
+hecho_pais_epi_sistema,gasto_catastrofico_10_pct_poblacion,REAL,%,81.6
+hecho_pais_epi_sistema,gasto_catastrofico_25_pct_poblacion,REAL,%,81.6
+hecho_pais_epi_sistema,riesgo_gasto_catastrofico_cirugia_pct,REAL,%,50.2
+hecho_pais_epi_sistema,camas_hospital_oms_x10000,REAL,,38.3
+hecho_pais_epi_sistema,tomografos_x_millon,REAL,,93.3
+hecho_pais_epi_sistema,resonadores_x_millon,REAL,,93.4
+hecho_pais_epi_sistema,procedimientos_quirurgicos_x100k,REAL,por 100.000 hab.,96.5
+hecho_pais_epi_sistema,enfermeria_parteria_x10000,REAL,,36.3
+hecho_pais_epi_sistema,cirujanos_especialistas_x100k,REAL,por 100.000 hab.,93.8
+hecho_pais_epi_sistema,tecnicos_laboratorio,INTEGER,,87.0
+hecho_pais_epi_sistema,trabajadores_salud_ambiental_ocupacional,INTEGER,,89.8
+hecho_pais_epi_sistema,cesareas_pct,REAL,%,96.4
+hecho_pais_epi_rsi,pais_id,INTEGER,,0.0
+hecho_pais_epi_rsi,anio,INTEGER,,0.0
+hecho_pais_epi_rsi,spar_totl_promedio_15_capacidades,REAL,,63.9
+hecho_pais_epi_rsi,spar_c01_instrumentos_legales,REAL,,63.9
+hecho_pais_epi_rsi,spar_c02_coordinacion_cne,REAL,,63.9
+hecho_pais_epi_rsi,spar_c03_financiamiento,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_laboratorio,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_1_transporte_muestras,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_2_bioseguridad_laboratorio,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_3_calidad_laboratorio,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_4_modalidades_diagnostico,REAL,,63.9
+hecho_pais_epi_rsi,spar_c04_5_red_diagnostica,REAL,,63.9
+hecho_pais_epi_rsi,spar_c05_vigilancia,REAL,,63.9
+hecho_pais_epi_rsi,spar_c05_1_alerta_temprana,REAL,,63.9
+hecho_pais_epi_rsi,spar_c05_2_gestion_eventos,REAL,,63.9
+hecho_pais_epi_rsi,spar_c06_recursos_humanos,REAL,,63.9
+hecho_pais_epi_rsi,spar_c07_gestion_emergencias,REAL,,63.9
+hecho_pais_epi_rsi,spar_c07_3_logistica_suministros,REAL,,63.9
+hecho_pais_epi_rsi,spar_c08_prestacion_servicios,REAL,,63.9
+hecho_pais_epi_rsi,spar_c08_3_continuidad_servicios_esenciales,REAL,,63.9
+hecho_pais_epi_rsi,spar_c09_prevencion_control_infecciones,REAL,,63.9
+hecho_pais_epi_rsi,spar_c09_2_vigilancia_iaas,REAL,,63.9
+hecho_pais_epi_rsi,spar_c10_comunicacion_riesgos,REAL,,63.9
+hecho_pais_epi_rsi,spar_c11_puntos_entrada,REAL,,63.9
+hecho_pais_epi_rsi,spar_c12_zoonosis,REAL,,63.9
+hecho_pais_epi_rsi,spar_c13_inocuidad_alimentos,REAL,,63.9
+hecho_pais_epi_rsi,spar_c14_eventos_quimicos,REAL,,63.9
+hecho_pais_epi_rsi,spar_c15_emergencias_radiologicas,REAL,,63.9
+hecho_pais_epi_rsi,spar_1ra_edicion_promedio_13_capacidades,REAL,,79.9
+hecho_pais_epi_rsi,rsi_cuestionario_2010_2017_promedio,REAL,,56.3
+hecho_pais_epi_inmunizacion_ram,pais_id,INTEGER,,0.0
+hecho_pais_epi_inmunizacion_ram,anio,INTEGER,,0.0
+hecho_pais_epi_inmunizacion_ram,ram_e_coli_resistente_cefalosporinas_pct,REAL,%,87.8
+hecho_pais_epi_inmunizacion_ram,ram_staphylococcus_meticilino_resistente_pct,REAL,%,87.9
+hecho_pais_epi_inmunizacion_ram,vacuna_dtp3_pct,REAL,%,0.3
+hecho_pais_epi_inmunizacion_ram,vacuna_sarampion_1ra_dosis_pct,REAL,%,0.3
+hecho_pais_epi_inmunizacion_ram,vacuna_sarampion_2da_dosis_pct,REAL,%,0.3
+hecho_pais_epi_inmunizacion_ram,vacuna_neumococo_pct,REAL,%,30.8
+hecho_pais_epi_inmunizacion_ram,vacuna_hepatitis_b3_pct,REAL,%,0.3
+hecho_pais_epi_inmunizacion_ram,vacuna_rotavirus_pct,REAL,%,23.1
+hecho_pais_epi_inmunizacion_ram,vacuna_bcg_pct,REAL,%,18.7
+hecho_pais_epi_inmunizacion_ram,vacuna_vph_ninas_pct,REAL,%,73.7
+hecho_pais_epi_inmunizacion_ram,es_insulina_disponible_sector_publico,INTEGER,0/1,81.8
+hecho_pais_epi_inmunizacion_ram,es_estatinas_disponibles_sector_publico,INTEGER,0/1,82.1
+hecho_pais_epi_inmunizacion_ram,es_morfina_oral_disponible_sector_publico,INTEGER,0/1,83.2
+hecho_pais_epi_inmunizacion_ram,es_metformina_disponible_sector_publico,INTEGER,0/1,82.1
+hecho_pais_epi_determinantes,pais_id,INTEGER,,0.0
+hecho_pais_epi_determinantes,anio,INTEGER,,0.0
+hecho_pais_epi_determinantes,gasto_catastrofico_10_rural_pct,REAL,%,89.8
+hecho_pais_epi_determinantes,gasto_catastrofico_10_urbano_pct,REAL,%,89.8
+hecho_pais_epi_determinantes,retraso_crecimiento_quintil_mas_pobre_pct,REAL,%,92.7
+hecho_pais_epi_determinantes,retraso_crecimiento_quintil_mas_rico_pct,REAL,%,92.7
+hecho_pais_epi_determinantes,retraso_crecimiento_rural_pct,REAL,%,90.3
+hecho_pais_epi_determinantes,retraso_crecimiento_urbano_pct,REAL,%,90.3
+hecho_pais_epi_determinantes,agua_basica_urbana_pct,REAL,%,20.9
+hecho_pais_epi_determinantes,agua_basica_rural_pct,REAL,%,24.1
+hecho_pais_epi_determinantes,saneamiento_basico_urbano_pct,REAL,%,22.2
+hecho_pais_epi_determinantes,saneamiento_basico_rural_pct,REAL,%,25.5
+hecho_pais_epi_determinantes,retraso_crecimiento_menores_5_pct,REAL,%,29.3
+hecho_pais_epi_determinantes,emaciacion_menores_5_pct,REAL,%,85.2
+hecho_pais_epi_determinantes,sobrepeso_menores_5_pct,REAL,%,28.9
+hecho_pais_epi_determinantes,sobrepeso_mujeres_adultas_pct,REAL,%,13.2
+hecho_pais_epi_determinantes,anemia_mujeres_15_49_pct,REAL,%,18.8
+hecho_pais_epi_determinantes,subalimentacion_pct,REAL,%,30.4
+hecho_pais_epi_determinantes,inseguridad_alimentaria_moderada_grave_pct,REAL,%,77.7
+hecho_pais_epi_determinantes,agua_basica_pct,REAL,%,4.6
+hecho_pais_epi_determinantes,agua_gestion_segura_pct,REAL,%,32.4
+hecho_pais_epi_determinantes,saneamiento_basico_pct,REAL,%,5.0
+hecho_pais_epi_determinantes,saneamiento_gestion_segura_pct,REAL,%,37.8
+hecho_pais_epi_determinantes,higiene_basica_pct,REAL,%,68.7
+hecho_pais_epi_determinantes,mortalidad_wash_inseguro_x100k,REAL,por 100.000 hab.,23.4
+hecho_pais_epi_determinantes,lesiones_fatales_trabajo_x100k,REAL,por 100.000 hab.,73.3
+hecho_pais_epi_determinantes,lesiones_no_fatales_trabajo_x100k,REAL,por 100.000 hab.,73.9
+hecho_pais_epi_determinantes,mortalidad_intoxicacion_no_intencional_x100k,REAL,por 100.000 hab.,22.5
+hecho_pais_epi_ambiente,pais_id,INTEGER,,0.0
+hecho_pais_epi_ambiente,anio,INTEGER,,0.0
+hecho_pais_epi_ambiente,pm25_exposicion_media_ugm3,REAL,,42.2
+hecho_pais_epi_ambiente,pm25_exposicion_urbana_ugm3,REAL,,44.5
+hecho_pais_epi_ambiente,mortalidad_contaminacion_aire_estandarizada_x100k,REAL,por 100.000 hab.,57.2
+hecho_pais_epi_ambiente,combustibles_limpios_cocina_pct,REAL,%,12.7
+hecho_pais_epi_ambiente,mortalidad_desastres_x100k,REAL,por 100.000 hab.,67.7
+hecho_pais_epi_ambiente,dias_indice_calor_mayor_35,REAL,,36.6
+hecho_pais_epi_ambiente,grados_dia_refrigeracion,REAL,,12.7
+hecho_pais_epi_ambiente,muertes_rabia_humana,INTEGER,,70.5
+hecho_pais_epi_ambiente,es_endemica_leishmaniasis_visceral,INTEGER,0/1,96.5
+hecho_pais_epi_ambiente,es_endemica_taenia_solium,INTEGER,0/1,98.1
+hecho_pais_epi_informacion,pais_id,INTEGER,,0.0
+hecho_pais_epi_informacion,anio,INTEGER,,0.0
+hecho_pais_epi_informacion,causas_muerte_mal_definidas_pct,REAL,%,97.8
+hecho_pais_epi_informacion,disponibilidad_datos_uhc_pct,REAL,%,96.3
+hecho_pais_epi_informacion,es_historia_clinica_electronica_nacional,INTEGER,0/1,97.7
+hecho_pais_epi_informacion,es_ley_historia_clinica_electronica,INTEGER,0/1,99.0
+hecho_pais_epi_informacion,es_estrategia_salud_digital,INTEGER,0/1,97.8
+hecho_pais_epi_informacion,es_politica_sistema_informacion_salud,INTEGER,0/1,97.7
+hecho_pais_epi_informacion,es_politica_telesalud,INTEGER,0/1,98.5
+hecho_pais_epi_informacion,es_politica_big_data_salud,INTEGER,0/1,97.8
+hecho_pais_epi_informacion,spi_puntaje_general,REAL,,68.9
+hecho_pais_epi_informacion,spi_pilar1_uso_datos,REAL,,12.1
+hecho_pais_epi_informacion,spi_pilar5_infraestructura_datos,REAL,,67.0
+hecho_pais_epi_informacion,es_ley_cobertura_universal,INTEGER,0/1,96.3
+hecho_pais_epi_informacion,gasto_externo_salud_pct,REAL,%,23.2
+hecho_pais_epi_informacion,ayuda_oficial_salud_recibida_per_capita_usd,REAL,US$,97.3
 hecho_pais_suicidio,pais_id,INTEGER,,0.0
 hecho_pais_suicidio,anio,INTEGER,,0.0
 hecho_pais_suicidio,sexo,TEXT,,0.0
