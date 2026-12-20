@@ -1,0 +1,201 @@
+kpi,variable,origen,fuente,codigo,filtro,unidad,sentido,tipo_dato,descripcion,paises_con_dato,primer_anio,ultimo_anio,paises_dato_reciente
+1,anios_vividos_con_mala_salud,calculada (vista v_pais_epidemiologia),,,,años,-1.0,,esperanza_vida_oms_nacer_anios - hale_nacer_anios,,,,
+1,pct_vida_con_mala_salud,calculada (vista v_pais_epidemiologia),,,,%,-1.0,,100 × (esperanza de vida OMS - HALE) / esperanza de vida OMS,,,,
+1,esperanza_vida_oms_nacer_anios,descarga nueva,OMS GHO,WHOSIS_000001,Dim1=SEX_BTSX,años,1.0,modelado,"Esperanza de vida al nacer según la OMS (GHE), solo para restarle la HALE con el mismo modelo",185.0,2000.0,2023.0,185.0
+"1, 5",hale_60_anios,descarga nueva,OMS GHO,WHOSIS_000007,Dim1=SEX_BTSX,años,1.0,modelado,"HALE a los 60 años, ambos sexos",185.0,2000.0,2023.0,185.0
+1,hale_nacer_anios,descarga nueva,OMS GHO,WHOSIS_000002,Dim1=SEX_BTSX,años,1.0,modelado,"Esperanza de vida saludable (HALE) al nacer, ambos sexos",185.0,2000.0,2023.0,185.0
+"1, 20",hale_nacer_hombres_anios,descarga nueva,OMS GHO,WHOSIS_000002,Dim1=SEX_MLE,años,1.0,modelado,"HALE al nacer, hombres",185.0,2000.0,2023.0,185.0
+"1, 20",hale_nacer_mujeres_anios,descarga nueva,OMS GHO,WHOSIS_000002,Dim1=SEX_FMLE,años,1.0,modelado,"HALE al nacer, mujeres",185.0,2000.0,2023.0,185.0
+1,mortalidad_adultos_15_60_x1000,descarga nueva,OMS GHO,WHOSIS_000004,Dim1=SEX_BTSX,por 1.000,-1.0,modelado,"Probabilidad de morir entre 15 y 60 años (45q15), ambos sexos",185.0,2000.0,2023.0,185.0
+1,mortalidad_transito_x100k,descarga nueva,OMS GHO,RS_198,Dim1=SEX_BTSX,por 100.000 hab.,-1.0,modelado,Tasa estimada de muertes por siniestros de tránsito (ODS 3.6.1),185.0,2000.0,2023.0,185.0
+1,muertes_lesiones_pct,descarga nueva,Banco Mundial,SH.DTH.INJR.ZS,,% de las muertes,-1.0,modelado,"Muertes por lesiones (intencionales y no intencionales), % del total (OMS GHE)",185.0,2000.0,2023.0,185.0
+"1, 20",brecha de esperanza de vida por sexo y rectangularización,paso demografia_poblacional (otro hilo),,,,,,,,,,,
+"1, 5",esperanza de vida a los 65 y tablas de vida (OMS LIFE_*),paso demografia_poblacional (otro hilo),,,,,,,,,,,
+1,mortalidad_general_x1000,ya en el proyecto: datos_demograficos,,,,,,,,,,,
+1,esperanza_vida,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+2,bajo_peso_al_nacer_pct,descarga nueva,Banco Mundial,SH.STA.BRTW.ZS,,% de nacidos vivos,-1.0,modelado,Nacidos con menos de 2.500 g (UNICEF-OMS),157.0,2000.0,2020.0,157.0
+2,control_prenatal_4_visitas_pct,descarga nueva,OMS GHO,WHS4_154,,% de embarazadas,1.0,observado,Cobertura de control prenatal de al menos cuatro visitas (encuestas DHS/MICS y registros),165.0,2000.0,2024.0,99.0
+2,mortalidad_materna_x100k_nacidos,descarga nueva,Banco Mundial,SH.STA.MMRT,,por 100.000 nacidos vivos,-1.0,modelado,"Razón de mortalidad materna, estimación MMEIG (ODS 3.1.1)",194.0,2000.0,2023.0,194.0
+2,mortinatalidad_x1000_nacimientos,descarga nueva,OMS GHO,WHOSIS_000014,Dim1=SEX_BTSX,por 1.000 nacimientos,-1.0,modelado,"Tasa de mortinatalidad (muertes fetales a las 28 semanas o más), UN IGME",200.0,2000.0,2023.0,200.0
+2,parto_asistido_personal_calificado_pct,descarga nueva,Banco Mundial,SH.STA.BRTC.ZS,,% de partos,1.0,observado,Partos atendidos por personal de salud calificado (ODS 3.1.2; encuestas y registros),202.0,2000.0,2022.0,67.0
+"2, 6","fecundidad adolescente, edad media a la maternidad",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+2,mortalidad_menores_5_por_1000_nacidos,ya en el proyecto: datos_demograficos,,,,,,,,,,,
+2,mortalidad_neonatal_por_1000_nacidos,ya en el proyecto: datos_demograficos,,,,,,,,,,,
+2,mortalidad_infantil,"ya en el proyecto: panel base (Banco Mundial, UN IGME)",,,,,,,,,,,
+3,inactividad_fisica_adultos_pct,descarga nueva,OMS GHO,NCD_PAA,Dim1=SEX_BTSX; Dim2=AGEGROUP_YEARS18-PLUS,% de 18+ años,-1.0,modelado,"Actividad física insuficiente en adultos, estandarizada por edad",195.0,2000.0,2022.0,195.0
+3,mortalidad_ent_estandarizada_x100k,descarga nueva,OMS GHO,WHS2_131,Dim1=SEX_BTSX,por 100.000 hab.,-1.0,modelado,Tasa de mortalidad por ENT estandarizada por edad (población estándar OMS),185.0,2000.0,2023.0,185.0
+3,tabaquismo_estandarizado_pct,descarga nueva,OMS GHO,M_Est_smk_curr_std,Dim1=SEX_BTSX,% de 15+ años,-1.0,modelado,Prevalencia de tabaquismo actual estandarizada por edad (ODS 3.a.1); la OMS publica 2000-2030: los años posteriores a la última encuesta del país son proyecciones,167.0,2000.0,2025.0,167.0
+3,uhc_subindice_ent,descarga nueva,OMS GHO,UHC_SCI_NCD,,índice 0-100,1.0,modelado,"Subíndice de cobertura de servicios para ENT del índice UHC (hipertensión tratada, glucemia, tabaco)",195.0,2000.0,2023.0,195.0
+3,diabetes_prevalencia_pct,"ya en el proyecto: fuentes_nuevas, salud crónica",,,,,,,,,,,
+3,hipertension_prevalencia_pct,"ya en el proyecto: fuentes_nuevas, salud crónica",,,,,,,,,,,
+3,muertes_ent_pct,"ya en el proyecto: fuentes_nuevas, salud crónica",,,,,,,,,,,
+"3, 21",obesidad_adultos_pct,"ya en el proyecto: fuentes_nuevas, salud crónica",,,,,,,,,,,
+"3, 12",mortalidad_ent_30_70_pct,"ya en el proyecto: fuentes_nuevas, salud crónica (OMS vía Banco Mundial, ODS 3.4.1)",,,,,,,,,,,
+"4, 18",casos_sarampion_x_millon,calculada (vista v_pais_epidemiologia),,,,por millón de hab.,-1.0,,casos notificados × 10⁶ / población,,,,
+4,personas_requieren_intervenciones_etd_pct,calculada (vista v_pais_epidemiologia),,,,% de la población,-1.0,,100 × personas que requieren intervenciones ETD / población,,,,
+"4, 18",casos_sarampion_notificados,descarga nueva,OMS GHO,WHS3_62,,casos,-1.0,notificado,Casos de sarampión notificados a la OMS,214.0,2000.0,2025.0,207.0
+4,hepatitis_b_prevalencia_menores_5_pct,descarga nueva,OMS GHO,SDGHEPHBSAGPRV,,%,-1.0,modelado,Prevalencia de HBsAg en menores de 5 años (ODS 3.3.4),195.0,2015.0,2024.0,195.0
+"4, 25",incidencia_malaria_x1000_en_riesgo,descarga nueva,OMS GHO,MALARIA_EST_INCIDENCE,,por 1.000 en riesgo,-1.0,modelado,Incidencia estimada de malaria (ODS 3.3.3); solo países endémicos (vacío ≠ cero),107.0,2000.0,2025.0,107.0
+4,incidencia_tuberculosis_x100k,descarga nueva,OMS GHO,MDG_0000000020,,por 100.000 hab.,-1.0,modelado,Incidencia estimada de tuberculosis (ODS 3.3.2),196.0,2000.0,2025.0,196.0
+"4, 12",mortalidad_tuberculosis_vih_negativos_x100k,descarga nueva,OMS GHO,MDG_0000000017,,por 100.000 hab.,-1.0,modelado,Muertes por tuberculosis en personas sin VIH,177.0,2000.0,2025.0,177.0
+4,muertes_transmisibles_maternas_nutricionales_pct,descarga nueva,Banco Mundial,SH.DTH.COMM.ZS,,% de las muertes,-1.0,modelado,"Muertes por enfermedades transmisibles, maternas, perinatales y nutricionales, % del total (OMS GHE)",185.0,2000.0,2023.0,185.0
+4,nuevas_infecciones_vih_x1000_no_infectados,descarga nueva,OMS GHO,SDGHIV,Dim1=SEX_BTSX,por 1.000 no infectados,-1.0,modelado,"Nuevas infecciones por VIH (ODS 3.3.1), ONUSIDA",142.0,2000.0,2025.0,142.0
+4,personas_requieren_intervenciones_etd,descarga nueva,OMS GHO,SDGNTDTREATMENT,,personas,-1.0,notificado,Personas que requieren intervenciones contra enfermedades tropicales desatendidas (ODS 3.3.5),194.0,2010.0,2024.0,194.0
+5,"relaciones de dependencia joven, de vejez y total",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+5,"índice de envejecimiento, edad mediana, población 65+ y 80+",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+6,"urbanización, densidad y concentración territorial",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+6,fecundidad_hijos_por_mujer,ya en el proyecto: datos_demograficos,,,,,,,,,,,
+6,natalidad_x1000,ya en el proyecto: datos_demograficos,,,,,,,,,,,
+7,razon_lesiones_fatales_migrantes_total,calculada (vista v_pais_epidemiologia),,,,razón,-1.0,,lesiones fatales en migrantes / en el total de trabajadores,,,,
+7,lesiones_fatales_trabajo_migrantes_x100k,descarga nueva,OIT ILOSTAT,SDG_F881_SEX_MIG_RT_A,sex=SEX_T; classif1=MIG_STATUS_MIGRANT,por 100.000 trabajadores,-1.0,observado,Lesiones ocupacionales mortales en trabajadores migrantes (ODS 8.8.1),30.0,2007.0,2025.0,28.0
+7,"refugiados, desplazados internos y tasas de migración",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+7,saldo_migratorio_neto,"ya en el proyecto: fuentes_nuevas, migración",,,,,,,,,,,
+7,stock_migrantes_pct_poblacion,"ya en el proyecto: fuentes_nuevas, migración",,,,,,,,,,,
+8,camas_salud_mental_x100k,calculada (vista v_pais_epidemiologia),,,,por 100.000 hab.,0.0,,camas en hospital general + hospital psiquiátrico,,,,
+8,alcohol_litros_puros_per_capita,descarga nueva,Banco Mundial,SH.ALC.PCAP.LI,,litros por persona 15+,-1.0,estimado,Consumo total de alcohol puro por persona de 15 años o más (registrado y no registrado),187.0,2000.0,2020.0,185.0
+8,camas_hospital_psiquiatrico_x100k,descarga nueva,OMS GHO,MH_16,,por 100.000 hab.,0.0,autoevaluacion,Camas en hospitales psiquiátricos monovalentes,131.0,2013.0,2017.0,0.0
+8,camas_salud_mental_hospital_general_x100k,descarga nueva,OMS GHO,MH_13,,por 100.000 hab.,0.0,autoevaluacion,Camas de salud mental en hospitales generales (modelo comunitario: preferibles),132.0,2013.0,2017.0,0.0
+8,psiquiatras_x100k,descarga nueva,OMS GHO,MH_6,,por 100.000 hab.,1.0,autoevaluacion,Psiquiatras que trabajan en salud mental (Atlas de Salud Mental),146.0,2013.0,2017.0,0.0
+"8, 20",violencia_pareja_ultimo_anio_mujeres_pct,descarga nueva,OMS GHO,SDGIPV12M,Dim2=AGEGROUP_YEARS15-49,% de mujeres 15-49,-1.0,modelado,Mujeres que sufrieron violencia física o sexual de la pareja en los últimos 12 meses (ODS 5.2.1),164.0,2023.0,2023.0,164.0
+8,suicidio_estandarizado_hombres_x100k,ya en el proyecto: suicidio_estandarizado,,,,,,,,,,,
+8,suicidio_estandarizado_mujeres_x100k,ya en el proyecto: suicidio_estandarizado,,,,,,,,,,,
+8,suicidio_estandarizado_total_x100k,ya en el proyecto: suicidio_estandarizado (OMS MH_12),,,,,,,,,,,
+9,gasto_bolsillo_pct_gasto_salud,descarga nueva,Banco Mundial,SH.XPD.OOPC.CH.ZS,,% del gasto corriente en salud,-1.0,observado,"Gasto de bolsillo de los hogares (cuentas de salud, OMS GHED)",193.0,2000.0,2024.0,193.0
+9,gasto_catastrofico_10_pct_poblacion,descarga nueva,OMS GHO,FINPROTECTION_CATA_TOT_10_POP,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,-1.0,observado,Población con gasto en salud mayor al 10 % del presupuesto del hogar (ODS 3.8.2),160.0,2000.0,2021.0,23.0
+9,gasto_catastrofico_25_pct_poblacion,descarga nueva,OMS GHO,FINPROTECTION_CATA_TOT_25_POP,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,-1.0,observado,Población con gasto en salud mayor al 25 % del presupuesto del hogar,160.0,2000.0,2021.0,23.0
+9,gasto_salud_per_capita_usd,descarga nueva,Banco Mundial,SH.XPD.CHEX.PC.CD,,US$ corrientes por hab.,1.0,observado,Gasto corriente en salud por habitante (OMS GHED),193.0,2000.0,2024.0,193.0
+9,indice_cobertura_uhc,descarga nueva,OMS GHO,UHC_INDEX_REPORTED,,índice 0-100,1.0,modelado,Índice de cobertura de servicios esenciales (ODS 3.8.1),195.0,2000.0,2023.0,195.0
+9,riesgo_gasto_catastrofico_cirugia_pct,descarga nueva,Banco Mundial,SH.SGR.CRSK.ZS,,% de la población,-1.0,modelado,Riesgo de gasto catastrófico si se necesita cirugía (Lancet Commission on Global Surgery),141.0,2003.0,2022.0,120.0
+"9, 10",uhc_subindice_capacidad_acceso,descarga nueva,OMS GHO,UHC_SCI_CAPACITY,,índice 0-100,1.0,modelado,"Subíndice de capacidad y acceso del índice UHC (camas, personal, RSI)",195.0,2000.0,2023.0,195.0
+9,uhc_subindice_infecciosas,descarga nueva,OMS GHO,UHC_SCI_INFECT,,índice 0-100,1.0,modelado,Subíndice de enfermedades infecciosas del índice UHC,195.0,2000.0,2023.0,195.0
+9,uhc_subindice_materno_infantil,descarga nueva,OMS GHO,UHC_SCI_RMNCH,,índice 0-100,1.0,modelado,"Subíndice reproductivo, materno, neonatal e infantil del índice UHC",195.0,2000.0,2023.0,195.0
+"9, 29",gasto_salud_pct_gasto_pub,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+9,gasto_salud_pct_pib,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+10,camas_hospital_oms_x10000,descarga nueva,OMS GHO,WHS6_102,,por 10.000 hab.,0.0,observado,"Camas de hospital (serie OMS, más reciente que la del Banco Mundial del panel)",193.0,2000.0,2023.0,140.0
+10,procedimientos_quirurgicos_x100k,descarga nueva,Banco Mundial,SH.SGR.PROC.P5,,por 100.000 hab.,1.0,observado,Procedimientos quirúrgicos realizados (meta Lancet: 5.000 por 100.000),123.0,2002.0,2023.0,31.0
+10,resonadores_x_millon,descarga nueva,OMS GHO,DEVICES08,,por millón de hab.,1.0,autoevaluacion,Equipos de resonancia magnética,143.0,2010.0,2021.0,26.0
+10,spar_c08_3_continuidad_servicios_esenciales,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C08_3,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C08.3: continuidad de los servicios esenciales",196.0,2021.0,2025.0,196.0
+10,spar_c08_prestacion_servicios,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C08,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C08: prestación de servicios de salud (manejo de casos, continuidad)",196.0,2021.0,2025.0,196.0
+10,tomografos_x_millon,descarga nueva,OMS GHO,DEVICES09,,por millón de hab.,1.0,autoevaluacion,Tomógrafos computados (encuesta de dispositivos médicos de la OMS),146.0,2010.0,2021.0,28.0
+10,camas_hospital_x1000,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+11,cirujanos_especialistas_x100k,descarga nueva,Banco Mundial,SH.MED.SAOP.P5,,por 100.000 hab.,1.0,observado,"Cirujanos, anestesistas y obstetras especialistas (meta Lancet: 20 por 100.000)",176.0,2008.0,2018.0,0.0
+11,enfermeria_parteria_x10000,descarga nueva,OMS GHO,HWF_0006,,por 10.000 hab.,1.0,observado,Personal de enfermería y partería (cuentas nacionales de personal de salud),194.0,2000.0,2024.0,183.0
+11,spar_c06_recursos_humanos,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C06,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C06: recursos humanos para el RSI y capacidad de refuerzo",196.0,2021.0,2025.0,196.0
+"11, 19",farmaceuticos_cada_10000_hab,ya en el proyecto: datos_demograficos (OMS HWF_0014),,,,,,,,,,,
+11,medicos_x1000,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+12,razon_mortalidad_incidencia_tuberculosis_pct,calculada (vista v_pais_epidemiologia),,,,%,-1.0,,100 × mortalidad TB (sin VIH) / incidencia TB: aproximación a la letalidad,,,,
+12,cesareas_pct,descarga nueva,OMS GHO,WHS4_115,,% de nacimientos,0.0,observado,Nacimientos por cesárea (rango de referencia poblacional 10-15 %),171.0,2006.0,2017.0,0.0
+12,spar_c09_2_vigilancia_iaas,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C09_2,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C09.2: vigilancia de infecciones asociadas a la atención de la salud",196.0,2021.0,2025.0,196.0
+"12, 17",spar_c09_prevencion_control_infecciones,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C09,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C09: prevención y control de infecciones (PCI)",196.0,2021.0,2025.0,196.0
+13,spar_c05_1_alerta_temprana,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C05_1,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C05.1: función de vigilancia de alerta temprana",196.0,2021.0,2025.0,196.0
+13,spar_c05_2_gestion_eventos,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C05_2,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C05.2: gestión de eventos (verificación, investigación, análisis, difusión)",196.0,2021.0,2025.0,196.0
+13,spar_c05_vigilancia,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C05,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C05: vigilancia (capacidad global)",196.0,2021.0,2025.0,196.0
+"13, 15",spar_totl_promedio_15_capacidades,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_TOTL,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR TOTL: promedio de las 15 capacidades básicas (ODS 3.d.1)",196.0,2021.0,2025.0,196.0
+14,tecnicos_laboratorio_x100k,calculada (vista v_pais_epidemiologia),,,,por 100.000 hab.,1.0,,técnicos de laboratorio × 10⁵ / población,,,,
+14,spar_c04_1_transporte_muestras,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04_1,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04.1: sistema de derivación y transporte de muestras",196.0,2021.0,2025.0,196.0
+14,spar_c04_3_calidad_laboratorio,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04_3,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04.3: sistema de calidad de laboratorio",196.0,2021.0,2025.0,196.0
+14,spar_c04_4_modalidades_diagnostico,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04_4,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04.4: modalidades de capacidad de diagnóstico",196.0,2021.0,2025.0,196.0
+14,spar_c04_5_red_diagnostica,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04_5,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04.5: red nacional de diagnóstico efectiva",196.0,2021.0,2025.0,196.0
+14,spar_c04_laboratorio,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04: laboratorio (capacidad global)",196.0,2021.0,2025.0,196.0
+14,tecnicos_laboratorio,descarga nueva,OMS GHO,HWF_0020,,personas,1.0,observado,Técnicos de laboratorio médico y de patología (número),135.0,2000.0,2024.0,94.0
+15,rsi_cuestionario_2010_2017_promedio,descarga nueva,OMS GHO,SDGIHR,,puntaje 0-100,1.0,autoevaluacion,"RSI, cuestionario de seguimiento 2010-2017: promedio de 13 capacidades (serie histórica)",194.0,2010.0,2017.0,0.0
+15,spar_1ra_edicion_promedio_13_capacidades,descarga nueva,OMS GHO,SDGIHR2018,,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR 1.ª edición (2018-2020): promedio de 13 capacidades; no comparable 1 a 1 con la 2.ª",192.0,2018.0,2020.0,172.0
+15,spar_c03_financiamiento,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C03,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C03: financiamiento de la preparación y la respuesta",196.0,2021.0,2025.0,196.0
+15,spar_c07_gestion_emergencias,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C07,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C07: gestión de emergencias sanitarias",196.0,2021.0,2025.0,196.0
+15,spar_c10_comunicacion_riesgos,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C10,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C10: comunicación de riesgos y participación comunitaria",196.0,2021.0,2025.0,196.0
+16,spar_c04_2_bioseguridad_laboratorio,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C04_2,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C04.2: bioseguridad y bioprotección de laboratorio",196.0,2021.0,2025.0,196.0
+16,spar_c11_puntos_entrada,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C11,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C11: puntos de entrada y salud en fronteras",196.0,2021.0,2025.0,196.0
+16,spar_c14_eventos_quimicos,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C14,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C14: eventos químicos",196.0,2021.0,2025.0,196.0
+16,spar_c15_emergencias_radiologicas,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C15,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C15: emergencias radiológicas",196.0,2021.0,2025.0,196.0
+17,ram_e_coli_resistente_cefalosporinas_pct,descarga nueva,OMS GHO,AMR_INFECT_ECOLI,,% de bacteriemias por E. coli,-1.0,notificado,"Bacteriemias por E. coli resistente a cefalosporinas de 3.ª generación (ODS 3.d.2, GLASS)",105.0,2016.0,2024.0,103.0
+17,ram_staphylococcus_meticilino_resistente_pct,descarga nueva,OMS GHO,AMR_INFECT_MRSA,,% de bacteriemias por S. aureus,-1.0,notificado,"Bacteriemias por S. aureus resistente a meticilina, SARM (ODS 3.d.2, GLASS)",107.0,2016.0,2024.0,106.0
+18,abandono_sarampion_mcv1_mcv2_pp,calculada (vista v_pais_epidemiologia),,,,puntos porcentuales,-1.0,,MCV1 - MCV2 (deserción del esquema),,,,
+18,vacuna_bcg_pct,descarga nueva,OMS GHO,WHS4_543,,% de niños de 1 año,1.0,estimado,Cobertura de BCG (solo países que la aplican de rutina),164.0,2000.0,2025.0,157.0
+18,vacuna_dtp3_pct,descarga nueva,OMS GHO,WHS4_100,,% de niños de 1 año,1.0,estimado,Cobertura de 3 dosis de difteria-tétanos-tos convulsa (WUENIC),195.0,2000.0,2025.0,195.0
+18,vacuna_hepatitis_b3_pct,descarga nueva,OMS GHO,WHS4_117,,% de niños de 1 año,1.0,estimado,Cobertura de 3 dosis de hepatitis B (WUENIC),195.0,2000.0,2025.0,195.0
+18,vacuna_neumococo_pct,descarga nueva,OMS GHO,PCV3,,% en la edad recomendada,1.0,estimado,"Cobertura de vacuna conjugada contra neumococo, esquema completo (WUENIC); 0 = no introducida",195.0,2008.0,2025.0,195.0
+18,vacuna_rotavirus_pct,descarga nueva,OMS GHO,ROTAC,,% de niños de 1 año,1.0,estimado,"Cobertura de vacuna contra rotavirus, esquema completo (WUENIC); 0 = no introducida",195.0,2006.0,2025.0,195.0
+18,vacuna_sarampion_1ra_dosis_pct,descarga nueva,OMS GHO,WHS8_110,,% de niños de 1 año,1.0,estimado,"Cobertura de la 1.ª dosis de vacuna con componente sarampión, MCV1 (WUENIC)",195.0,2000.0,2025.0,195.0
+18,vacuna_sarampion_2da_dosis_pct,descarga nueva,OMS GHO,MCV2,,% en la edad recomendada,1.0,estimado,"Cobertura de la 2.ª dosis de vacuna con componente sarampión, MCV2 (WUENIC)",195.0,2000.0,2025.0,195.0
+18,vacuna_vph_ninas_pct,descarga nueva,OMS GHO,SDGHPVRECEIVED,,% de niñas 9-14,1.0,estimado,Cobertura de vacuna contra VPH en la cohorte objetivo de niñas,160.0,2010.0,2025.0,160.0
+19,es_estatinas_disponibles_sector_publico,descarga nueva,OMS GHO,NCD_CCS_Statins,,1/0,1.0,autoevaluacion,Disponibilidad general de estatinas en el sector público,194.0,2013.0,2021.0,182.0
+19,es_insulina_disponible_sector_publico,descarga nueva,OMS GHO,NCD_CCS_Insulin,,1/0,1.0,autoevaluacion,Disponibilidad general de insulina en el sector público (encuesta de capacidad ENT),194.0,2013.0,2021.0,187.0
+19,es_metformina_disponible_sector_publico,descarga nueva,OMS GHO,NCD_CCS_Metformin,,1/0,1.0,autoevaluacion,Disponibilidad general de metformina en el sector público,194.0,2013.0,2021.0,187.0
+19,es_morfina_oral_disponible_sector_publico,descarga nueva,OMS GHO,NCD_CCS_OralMorph,,1/0,1.0,autoevaluacion,Disponibilidad general de morfina oral (cuidados paliativos) en el sector público,194.0,2013.0,2021.0,177.0
+19,spar_c07_3_logistica_suministros,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C07_3,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C07.3: logística y cadena de suministros en emergencias",196.0,2021.0,2025.0,196.0
+20,brecha_agua_basica_urbano_rural_pp,calculada (vista v_pais_epidemiologia),,,,puntos porcentuales,-1.0,,agua básica urbana - rural,,,,
+20,brecha_gasto_catastrofico_rural_urbano_pp,calculada (vista v_pais_epidemiologia),,,,puntos porcentuales,-1.0,,gasto catastrófico rural - urbano,,,,
+20,brecha_hale_mujeres_menos_hombres_anios,calculada (vista v_pais_epidemiologia),,,,años,0.0,,hale_nacer_mujeres_anios - hale_nacer_hombres_anios,,,,
+20,brecha_retraso_crecimiento_rural_urbano_pp,calculada (vista v_pais_epidemiologia),,,,puntos porcentuales,-1.0,,retraso de crecimiento rural - urbano,,,,
+20,brecha_saneamiento_basico_urbano_rural_pp,calculada (vista v_pais_epidemiologia),,,,puntos porcentuales,-1.0,,saneamiento básico urbano - rural,,,,
+20,razon_retraso_crecimiento_pobre_rico,calculada (vista v_pais_epidemiologia),,,,razón,-1.0,,retraso de crecimiento quintil 1 / quintil 5,,,,
+20,agua_basica_rural_pct,descarga nueva,OMS GHO,WSH_WATER_BASIC,Dim1=RESIDENCEAREATYPE_RUR,% de la población rural,1.0,modelado,"Agua potable al menos básica, zona rural (JMP)",178.0,2000.0,2024.0,174.0
+20,agua_basica_urbana_pct,descarga nueva,OMS GHO,WSH_WATER_BASIC,Dim1=RESIDENCEAREATYPE_URB,% de la población urbana,1.0,modelado,"Agua potable al menos básica, zona urbana (JMP)",184.0,2000.0,2024.0,179.0
+20,gasto_catastrofico_10_rural_pct,descarga nueva,OMS GHO,FINPROTECTION_CATA_TOT_10_POP,Dim1=RESIDENCEAREATYPE_RUR,% de la población rural,-1.0,observado,Gasto catastrófico (>10 %) en hogares rurales,119.0,2000.0,2021.0,14.0
+20,gasto_catastrofico_10_urbano_pct,descarga nueva,OMS GHO,FINPROTECTION_CATA_TOT_10_POP,Dim1=RESIDENCEAREATYPE_URB,% de la población urbana,-1.0,observado,Gasto catastrófico (>10 %) en hogares urbanos,119.0,2000.0,2021.0,14.0
+20,retraso_crecimiento_quintil_mas_pobre_pct,descarga nueva,OMS GHO,NUTRITION_ANT_HAZ_NE2,Dim1=WEALTHQUINTILE_WQ1,% de menores de 5,-1.0,observado,Retraso de crecimiento en el 20 % más pobre (encuestas),127.0,2000.0,2024.0,44.0
+20,retraso_crecimiento_quintil_mas_rico_pct,descarga nueva,OMS GHO,NUTRITION_ANT_HAZ_NE2,Dim1=WEALTHQUINTILE_WQ5,% de menores de 5,-1.0,observado,Retraso de crecimiento en el 20 % más rico (encuestas),127.0,2000.0,2024.0,45.0
+20,retraso_crecimiento_rural_pct,descarga nueva,OMS GHO,NUTRITION_ANT_HAZ_NE2,Dim1=RESIDENCEAREATYPE_RUR,% de menores de 5,-1.0,observado,Retraso de crecimiento en zona rural (encuestas),132.0,2000.0,2024.0,51.0
+20,retraso_crecimiento_urbano_pct,descarga nueva,OMS GHO,NUTRITION_ANT_HAZ_NE2,Dim1=RESIDENCEAREATYPE_URB,% de menores de 5,-1.0,observado,Retraso de crecimiento en zona urbana (encuestas),132.0,2000.0,2024.0,51.0
+20,saneamiento_basico_rural_pct,descarga nueva,OMS GHO,WSH_SANITATION_BASIC,Dim1=RESIDENCEAREATYPE_RUR,% de la población rural,1.0,modelado,"Saneamiento al menos básico, zona rural (JMP)",175.0,2000.0,2024.0,170.0
+20,saneamiento_basico_urbano_pct,descarga nueva,OMS GHO,WSH_SANITATION_BASIC,Dim1=RESIDENCEAREATYPE_URB,% de la población urbana,1.0,modelado,"Saneamiento al menos básico, zona urbana (JMP)",182.0,2000.0,2024.0,177.0
+20,gini,ya en el proyecto: panel base (Banco Mundial),,,,,,,,,,,
+20,ratio_palma,ya en el proyecto: paso 2,,,,,,,,,,,
+21,es_doble_carga_malnutricion,calculada (vista v_pais_epidemiologia),,,,1/0,-1.0,,"(retraso ≥ 30 % o emaciación ≥ 15 %) y (sobrepeso en mujeres ≥ 20 % o en menores de 5 ≥ 15 %), umbrales de Popkin y col., Lancet 2020 (versión simplificada)",,,,
+21,anemia_mujeres_15_49_pct,descarga nueva,OMS GHO,NUTRITION_ANAEMIA_REPRODUCTIVEAGE_PREV,Dim2=PREGNANCYSTATUS_TOTAL,% de mujeres 15-49,-1.0,modelado,Prevalencia de anemia en mujeres en edad reproductiva (ODS 2.2.3),194.0,2000.0,2023.0,194.0
+21,emaciacion_menores_5_pct,descarga nueva,OMS GHO,NUTRITION_WH_2,Dim1=None; Dim2=None,% de menores de 5,-1.0,observado,"Emaciación (peso/talla < -2 DE), encuestas",162.0,2000.0,2024.0,74.0
+21,inseguridad_alimentaria_moderada_grave_pct,descarga nueva,Banco Mundial,SN.ITK.MSFI.ZS,,% de la población,-1.0,observado,"Inseguridad alimentaria moderada o grave, escala FIES (ODS 2.1.2)",157.0,2015.0,2024.0,153.0
+21,retraso_crecimiento_menores_5_pct,descarga nueva,OMS GHO,NUTSTUNTINGPREV,Dim1=SEX_BTSX,% de menores de 5,-1.0,modelado,"Retraso de crecimiento (talla/edad < -2 DE), estimación modelada JME",162.0,2000.0,2024.0,162.0
+21,sobrepeso_menores_5_pct,descarga nueva,OMS GHO,NUTOVERWEIGHTPREV,Dim1=SEX_BTSX,% de menores de 5,-1.0,modelado,"Sobrepeso (peso/talla > +2 DE), estimación modelada JME",163.0,2000.0,2024.0,163.0
+21,sobrepeso_mujeres_adultas_pct,descarga nueva,OMS GHO,NCD_BMI_25A,Dim1=SEX_FMLE; Dim2=AGEGROUP_YEARS18-PLUS,% de mujeres 18+,-1.0,modelado,"Sobrepeso u obesidad (IMC ≥ 25) en mujeres adultas, estandarizado por edad (NCD-RisC)",199.0,2000.0,2024.0,199.0
+21,subalimentacion_pct,descarga nueva,Banco Mundial,SN.ITK.DEFC.ZS,,% de la población,-1.0,modelado,"Prevalencia de subalimentación (ODS 2.1.1, FAO)",168.0,2001.0,2024.0,167.0
+21,pct_no_puede_pagar_dieta_saludable,ya en el proyecto: paso 2 (Banco Mundial/FAO),,,,,,,,,,,
+22,agua_basica_pct,descarga nueva,OMS GHO,WSH_WATER_BASIC,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,1.0,modelado,Agua potable al menos básica (JMP),226.0,2000.0,2024.0,216.0
+22,agua_gestion_segura_pct,descarga nueva,OMS GHO,WSH_WATER_SAFELY_MANAGED,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,1.0,modelado,Agua gestionada de forma segura (ODS 6.1.1),158.0,2000.0,2024.0,157.0
+22,higiene_basica_pct,descarga nueva,OMS GHO,WSH_HYGIENE_BASIC,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,1.0,modelado,Instalación básica para lavarse las manos en el hogar (ODS 6.2.1b),120.0,2000.0,2024.0,109.0
+22,mortalidad_wash_inseguro_x100k,descarga nueva,OMS GHO,SDGWSHBOD,Dim1=SEX_BTSX; Dim2=AGEGROUP_YEARSALL,por 100.000 hab.,-1.0,modelado,"Mortalidad atribuida a agua, saneamiento e higiene inseguros (ODS 3.9.2)",183.0,2000.0,2023.0,183.0
+22,saneamiento_basico_pct,descarga nueva,OMS GHO,WSH_SANITATION_BASIC,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,1.0,modelado,Saneamiento al menos básico (JMP),226.0,2000.0,2024.0,213.0
+22,saneamiento_gestion_segura_pct,descarga nueva,OMS GHO,WSH_SANITATION_SAFELY_MANAGED,Dim1=RESIDENCEAREATYPE_TOTL,% de la población,1.0,modelado,Saneamiento gestionado de forma segura (ODS 6.2.1a),146.0,2000.0,2024.0,144.0
+23,trabajadores_salud_ambiental_ocupacional_x100k,calculada (vista v_pais_epidemiologia),,,,por 100.000 hab.,1.0,,profesionales × 10⁵ / población,,,,
+23,lesiones_fatales_trabajo_x100k,descarga nueva,OIT ILOSTAT,SDG_F881_SEX_MIG_RT_A,sex=SEX_T; classif1=MIG_STATUS_TOTAL,por 100.000 trabajadores,-1.0,observado,"Lesiones ocupacionales mortales (ODS 8.8.1), total",111.0,2000.0,2025.0,82.0
+23,lesiones_no_fatales_trabajo_x100k,descarga nueva,OIT ILOSTAT,SDG_N881_SEX_MIG_RT_A,sex=SEX_T; classif1=MIG_STATUS_TOTAL,por 100.000 trabajadores,0.0,observado,Lesiones ocupacionales no mortales (ODS 8.8.1); valores bajos pueden ser subregistro,109.0,2000.0,2025.0,83.0
+23,mortalidad_intoxicacion_no_intencional_x100k,descarga nueva,OMS GHO,SDGPOISON,Dim1=SEX_BTSX,por 100.000 hab.,-1.0,modelado,Mortalidad por intoxicación no intencional (ODS 3.9.3),185.0,2000.0,2023.0,185.0
+23,trabajadores_salud_ambiental_ocupacional,descarga nueva,OMS GHO,HWF_0017,,personas,1.0,observado,"Profesionales de salud ambiental, ocupacional e higiene (número)",121.0,2000.0,2024.0,74.0
+24,combustibles_limpios_cocina_pct,descarga nueva,Banco Mundial,EG.CFT.ACCS.ZS,,% de la población,1.0,modelado,Acceso a combustibles y tecnologías limpias para cocinar (ODS 7.1.2),192.0,2000.0,2024.0,192.0
+24,mortalidad_contaminacion_aire_estandarizada_x100k,descarga nueva,OMS GHO,SDGAIRBODA,Dim1=SEX_BTSX; Dim2=GHECAUSE_GHE000000,por 100.000 hab.,-1.0,modelado,"Mortalidad atribuida a contaminación del aire ambiental y doméstica, estandarizada por edad (ODS 3.9.1)",184.0,2010.0,2023.0,184.0
+24,pm25_exposicion_media_ugm3,descarga nueva,OMS GHO,SDGPM25,Dim1=RESIDENCEAREATYPE_TOTL,µg/m³,-1.0,modelado,Concentración media anual de PM2.5 ponderada por población (ODS 11.6.2),227.0,2010.0,2023.0,227.0
+"24, 20",pm25_exposicion_urbana_ugm3,descarga nueva,OMS GHO,SDGPM25,Dim1=RESIDENCEAREATYPE_URB,µg/m³,-1.0,modelado,PM2.5 en zonas urbanas,218.0,2010.0,2023.0,218.0
+25,dias_indice_calor_mayor_35,descarga nueva,Banco Mundial,EN.CLC.HEAT.XD,,días por año,-1.0,modelado,Días del año con índice de calor (temperatura + humedad) medio diario mayor a 35 °C,191.0,2000.0,2024.0,187.0
+25,grados_dia_refrigeracion,descarga nueva,Banco Mundial,EN.CLC.CDDY.XD,,grados-día,-1.0,modelado,Grados-día de refrigeración (carga térmica anual),193.0,2000.0,2024.0,193.0
+25,mortalidad_desastres_x100k,descarga nueva,OMS GHO,SDGDISASTER,,por 100.000 hab.,-1.0,observado,Tasa media de muertes por desastres naturales (ODS 1.5.1/11.5.1/13.1.1),164.0,2005.0,2021.0,94.0
+25,muertes_desastres_climaticos,"ya en el proyecto: fuentes_nuevas, emisiones y clima (EM-DAT)",,,,,,,,,,,
+25,personas_afectadas_desastres_climaticos,"ya en el proyecto: fuentes_nuevas, emisiones y clima (EM-DAT)",,,,,,,,,,,
+26,es_endemica_leishmaniasis_visceral,descarga nueva,OMS GHO,NTD_LEISHVEND,,1/0,-1.0,notificado,Leishmaniasis visceral endémica (zoonosis con reservorio canino en América),194.0,2025.0,2025.0,194.0
+26,es_endemica_taenia_solium,descarga nueva,OMS GHO,NTD_TSOL1,,1/0,-1.0,notificado,"Taenia solium (teniasis/cisticercosis, ciclo cerdo-humano) endémica",106.0,2022.0,2022.0,106.0
+26,muertes_rabia_humana,descarga nueva,OMS GHO,NTD_RAB2,,muertes,-1.0,notificado,Muertes humanas por rabia notificadas (meta Zero by 30),170.0,2010.0,2024.0,150.0
+26,spar_c12_zoonosis,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C12,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C12: enfermedades zoonóticas (interfaz humano-animal)",196.0,2021.0,2025.0,196.0
+26,spar_c13_inocuidad_alimentos,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C13,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C13: inocuidad de los alimentos",196.0,2021.0,2025.0,196.0
+27,causas_muerte_mal_definidas_pct,descarga nueva,OMS GHO,WHS10_9,,% de las muertes registradas,-1.0,observado,Causas mal definidas en el registro de causas de muerte (códigos basura R00-R99),114.0,2007.0,2016.0,0.0
+27,disponibilidad_datos_uhc_pct,descarga nueva,OMS GHO,UHC_AVAILABILITY_SCORE,,%,1.0,observado,Disponibilidad de datos primarios para el índice UHC,194.0,2023.0,2023.0,194.0
+27,"nacimientos y defunciones registrados (% del registro civil), SPI pilares 2-4",paso demografia_poblacional (otro hilo),,,,,,,,,,,
+28,es_estrategia_salud_digital,descarga nueva,OMS GHO,GOE_Q003,,1/0,1.0,politica,Estrategia nacional de salud digital (eHealth) (2015),116.0,2015.0,2015.0,0.0
+28,es_historia_clinica_electronica_nacional,descarga nueva,OMS GHO,GOE_Q144,,1/0,1.0,politica,"El país tiene historia clínica electrónica nacional (encuesta mundial de salud digital, 2015)",119.0,2015.0,2015.0,0.0
+28,es_ley_historia_clinica_electronica,descarga nueva,OMS GHO,GOE_Q146,,1/0,1.0,politica,Legislación específica sobre el uso de la historia clínica electrónica nacional (2015),54.0,2015.0,2015.0,0.0
+28,es_politica_big_data_salud,descarga nueva,OMS GHO,GOE_Q196,,1/0,1.0,politica,Política que regula el uso de big data en salud (2015),113.0,2015.0,2015.0,0.0
+28,es_politica_sistema_informacion_salud,descarga nueva,OMS GHO,GOE_Q006,,1/0,1.0,politica,Política o estrategia nacional de sistema de información de salud (2015),118.0,2015.0,2015.0,0.0
+28,es_politica_telesalud,descarga nueva,OMS GHO,GOE_Q069,,1/0,1.0,politica,Política o estrategia de telesalud (2015),77.0,2015.0,2015.0,0.0
+28,spi_pilar1_uso_datos,descarga nueva,Banco Mundial,IQ.SPI.PIL1,,puntaje 0-100,1.0,observado,SPI pilar 1: uso de los datos,217.0,2004.0,2024.0,217.0
+28,spi_pilar5_infraestructura_datos,descarga nueva,Banco Mundial,IQ.SPI.PIL5,,puntaje 0-100,1.0,observado,SPI pilar 5: infraestructura de datos,191.0,2016.0,2024.0,191.0
+"28, 29",spi_puntaje_general,descarga nueva,Banco Mundial,IQ.SPI.OVRL,,puntaje 0-100,1.0,observado,"Desempeño estadístico del país (SPI), puntaje general",188.0,2016.0,2024.0,188.0
+28,usuarios_internet_pct,"ya en el proyecto: fuentes_nuevas, tecnología",,,,,,,,,,,
+29,es_ley_cobertura_universal,descarga nueva,OMS GHO,HSS_UHCLEGISLATION,,1/0,1.0,politica,El país sancionó legislación de cobertura universal de salud (relevamiento 2017),194.0,2017.0,2017.0,0.0
+29,spar_c01_instrumentos_legales,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C01,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C01: instrumentos de política, legales y normativos",196.0,2021.0,2025.0,196.0
+"29, 30",spar_c02_coordinacion_cne,descarga nueva,OMS GHO,SDGIHR2021,Dim2=IHRSPARINDICATORSCORE_C02,puntaje 0-100,1.0,autoevaluacion,"RSI, SPAR C02: coordinación del RSI, funciones del Centro Nacional de Enlace",196.0,2021.0,2025.0,196.0
+29,calidad_regulatoria,"ya en el proyecto: fuentes_nuevas, gobernanza (WGI)",,,,,,,,,,,
+29,efectividad_gobierno,"ya en el proyecto: fuentes_nuevas, gobernanza (WGI)",,,,,,,,,,,
+29,indice_control_corrupcion,"ya en el proyecto: fuentes_nuevas, gobernanza (WGI)",,,,,,,,,,,
+29,voz_rendicion_cuentas,"ya en el proyecto: fuentes_nuevas, gobernanza (WGI)",,,,,,,,,,,
+30,es_informo_spar,calculada (vista v_pais_epidemiologia),,,,1/0,1.0,,1 si el país presentó la autoevaluación SPAR ese año (desde 2021),,,,
+30,ayuda_oficial_salud_recibida_per_capita_usd,descarga nueva,OMS GHO,SDGODA01,,US$ por hab.,0.0,observado,Ayuda oficial al desarrollo neta para investigación médica y salud básica (ODS 3.b.2),140.0,2023.0,2023.0,140.0
+30,gasto_externo_salud_pct,descarga nueva,Banco Mundial,SH.XPD.EHEX.CH.ZS,,% del gasto corriente en salud,0.0,observado,Gasto en salud financiado por fuentes externas (cooperación y donantes),181.0,2000.0,2024.0,177.0
+30,n_organizaciones_clave,ya en el proyecto: alianzas (vista v_pais_anual),,,,,,,,,,,

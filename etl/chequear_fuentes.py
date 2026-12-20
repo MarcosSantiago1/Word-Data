@@ -39,6 +39,9 @@ import paso2_distribucion_precios_bienestar as p2  # noqa: E402
 from paso1_extraer_banco_mundial import URL_BASE  # noqa: E402
 from metro_ciudades import extraer_metro as me  # noqa: E402
 from datos_demograficos import extraer_datos_demograficos as dd  # noqa: E402
+from demografia_poblacional import extraer_demografia_poblacional as dp  # noqa: E402
+from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E402
+from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -58,6 +61,31 @@ def fuentes():
         ("ILOSTAT salario promedio", "paso2", [p2.URL_ILOSTAT], {"headers": p2.CABECERAS}),
         ("World Happiness Report", "paso2", [p2.URL_FELICIDAD], {}),
         ("OMS GHO suicidio estandarizado (MH_12)", "suicidio", [f"{su.URL_BASE}/MH_12?$top=1"], {}),
+        ("OMS GHO tablas de vida (LIFE_0000000031)", "demografia_poblacional",
+         [f"{dp.URL_OMS}/LIFE_0000000031?$top=1"], {}),
+        ("Banco Mundial SPI (censos y registro civil)", "demografia_poblacional",
+         [f"{dp.URL_BM}/country/ARG/indicator/SPI.D4.1.1.POPU?format=json&source=83"], {}),
+        ("OWID / ONU WPP edad mediana", "demografia_poblacional", [dp.URL_OWID.format(slug="median-age")], {}),
+        ("OIT tasa de actividad por edad (modelada)", "demografia_poblacional",
+         [f"{dp.URL_OIT}?id=EAP_2WAP_SEX_AGE_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": dp.NAVEGADOR}),
+        ("OMS GHO RSI / SPAR (SDGIHR2021)", "salud_epidemiologica", [f"{se.URL_OMS}/SDGIHR2021?$top=1"], {}),
+        ("V-Dem v16 (vdemdata en GitHub)", "estado_derecho", [ed.URL_VDEM], {}),
+        ("Banco Mundial Doing Business: cumplimiento de contratos (ENF.CONT.DURS.DY)", "estado_derecho",
+         [f"{ed.URL_BM}/country/ARG/indicator/ENF.CONT.DURS.DY?format=json&source=1"], {}),
+        ("OWID / World Prison Brief presos sin condena", "estado_derecho",
+         [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
+        ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
+         [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
+        ("World Justice Project Rule of Law Index", "estado_derecho",
+         [ed.URL_WJP.format(anio=a) for a in (datetime.now().year + 1, datetime.now().year, datetime.now().year - 1)],
+         {"headers": ed.NAVEGADOR}),
+        ("ONU OHCHR ratificaciones de tratados", "estado_derecho", [ed.URL_OHCHR + "GetRatifications"], {}),
+        ("CIADI casos (Banco Mundial)", "estado_derecho", [ed.URL_CIADI], {}),
+        ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
+        ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
+         [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),
+        ("OIT lesiones ocupacionales mortales (ODS 8.8.1)", "salud_epidemiologica",
+         [f"{se.URL_OIT}?id=SDG_F881_SEX_MIG_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": se.NAVEGADOR}),
         ("Wikipedia lista de metros del mundo", "metro", [me.URL_TABLA], {"headers": me.UA}),
         ("Banco Mundial PIP (ingreso medio de encuestas)", "demograficos",
          [f"{dd.URL_PIP}?country=ARG&year=2021&povline=3&ppp_version=2021&format=json"], {}),

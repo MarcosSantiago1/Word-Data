@@ -383,6 +383,13 @@ CREATE TABLE hecho_pais_financiero_deuda (
     reservas_internacionales_usd REAL,
     reservas_internacionales_meses_importacion REAL,
     deuda_externa_usd REAL,
+    prestamos_comprometidos_usd REAL,
+    prestamos_comprometidos_multilaterales_usd REAL,
+    prestamos_comprometidos_bilaterales_usd REAL,
+    prestamos_comprometidos_privados_usd REAL,
+    desembolsos_deuda_publica_usd REAL,
+    servicio_deuda_publica_usd REAL,
+    credito_fmi_usd REAL,
     spread_embi_pb REAL,
     spread_embi_meses INTEGER,
     PRIMARY KEY (pais_id, anio)
@@ -573,6 +580,640 @@ CREATE TABLE hecho_pais_multimillonarios (
     pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
     anio INTEGER NOT NULL,
     multimillonarios_forbes INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_estructura (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    pob_0_14_pct REAL,
+    pob_15_64_pct REAL,
+    pob_65_mas_pct REAL,
+    pob_80_mas_pct REAL,
+    edad_mediana_anios REAL,
+    indice_envejecimiento REAL,
+    dependencia_total_pct REAL,
+    dependencia_jovenes_pct REAL,
+    dependencia_mayores_pct REAL,
+    razon_soporte_potencial REAL,
+    es_ventana_demografica INTEGER,
+    cambio_proporcion_edad_activa_pct REAL,
+    momentum_keyfitz REAL,
+    indice_renovacion_activa REAL,
+    poblacion_mujeres_pct REAL,
+    razon_masculinidad_total REAL,
+    razon_masculinidad_0_14 REAL,
+    razon_masculinidad_15_49 REAL,
+    razon_masculinidad_65_mas REAL,
+    razon_sexos_nacimiento REAL,
+    razon_sexos_20 REAL,
+    razon_sexos_40 REAL,
+    razon_sexos_60 REAL,
+    razon_sexos_80 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_fecundidad_familia (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    edad_media_maternidad_anios REAL,
+    fecundidad_adolescente_x1000 REAL,
+    tasa_bruta_reproduccion REAL,
+    tasa_neta_reproduccion REAL,
+    fecundidad_deseada_hijos_por_mujer REAL,
+    brecha_fecundidad_observada_menos_deseada REAL,
+    edad_media_primer_matrimonio_mujeres_anios REAL,
+    edad_media_primer_matrimonio_hombres_anios REAL,
+    mujeres_15_19_unidas_pct REAL,
+    mujeres_25_29_unidas_pct REAL,
+    mujeres_45_49_unidas_pct REAL,
+    mujeres_unidas_antes_18_pct REAL,
+    mujeres_unidas_antes_15_pct REAL,
+    tasa_nupcialidad_x1000 REAL,
+    nacimientos_fuera_matrimonio_pct REAL,
+    hogares_unipersonales_pct REAL,
+    hogares_pareja_sola_pct REAL,
+    hogares_pareja_con_hijos_pct REAL,
+    hogares_monoparentales_pct REAL,
+    hogares_familia_extendida_pct REAL,
+    hogares_no_familiares_pct REAL,
+    ninos_con_un_solo_progenitor_pct REAL,
+    anticoncepcion_cualquier_metodo_pct REAL,
+    anticoncepcion_moderna_pct REAL,
+    demanda_planificacion_satisfecha_pct REAL,
+    necesidad_insatisfecha_anticoncepcion_pct REAL,
+    mujeres_deciden_salud_reproductiva_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_mortalidad (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    mortalidad_infantil_hombres_x1000 REAL,
+    mortalidad_infantil_mujeres_x1000 REAL,
+    mortalidad_menores_5_hombres_x1000 REAL,
+    mortalidad_menores_5_mujeres_x1000 REAL,
+    razon_sobremortalidad_masculina_menores_5 REAL,
+    mortalidad_adulta_15_60_hombres_x1000 REAL,
+    mortalidad_adulta_15_60_mujeres_x1000 REAL,
+    razon_sobremortalidad_masculina_15_60 REAL,
+    esperanza_vida_65_anios REAL,
+    esperanza_vida_65_hombres_anios REAL,
+    esperanza_vida_65_mujeres_anios REAL,
+    brecha_esperanza_vida_65_mujeres_menos_hombres_anios REAL,
+    esperanza_vida_80_anios REAL,
+    esperanza_vida_80_hombres_anios REAL,
+    esperanza_vida_80_mujeres_anios REAL,
+    edad_mediana_muerte_anios REAL,
+    rango_intercuartil_edad_muerte_anios REAL,
+    dispersion_edad_muerte_anios REAL,
+    entropia_keyfitz REAL,
+    entropia_keyfitz_hombres REAL,
+    entropia_keyfitz_mujeres REAL,
+    gini_duracion_vida_hombres REAL,
+    gini_duracion_vida_mujeres REAL,
+    edad_modal_muerte_hombres_anios REAL,
+    edad_modal_muerte_mujeres_anios REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_migracion (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    stock_inmigrantes INTEGER,
+    refugiados_acogidos INTEGER,
+    refugiados_acogidos_x1000 REAL,
+    refugiados_originarios INTEGER,
+    refugiados_originarios_x1000 REAL,
+    desplazados_internos_conflicto INTEGER,
+    desplazados_internos_conflicto_x1000 REAL,
+    nuevos_desplazamientos_conflicto INTEGER,
+    nuevos_desplazamientos_desastres INTEGER,
+    volatilidad_migratoria_10a REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_territorio (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    poblacion_urbana_pct REAL,
+    poblacion_urbana_degurba_pct REAL,
+    crecimiento_urbano_pct REAL,
+    primacia_ciudad_mayor_pct_urbana REAL,
+    primacia_ciudad_mayor_degurba_pct_urbana REAL,
+    poblacion_aglomeraciones_1m_pct REAL,
+    densidad_hab_km2 REAL,
+    poblacion_urbana_en_tugurios_pct REAL,
+    poblacion_rural INTEGER,
+    crecimiento_rural_pct REAL,
+    cambio_poblacion_rural_10a_pct REAL,
+    es_despoblamiento_rural INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_trayectorias (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    ninis_15_24_pct REAL,
+    ninis_15_24_hombres_pct REAL,
+    ninis_15_24_mujeres_pct REAL,
+    desempleo_15_24_pct REAL,
+    actividad_15_24_pct REAL,
+    actividad_55_64_pct REAL,
+    actividad_65_mas_pct REAL,
+    anios_vida_activa_despues_65 REAL,
+    anios_retiro_esperados_despues_65 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_registro (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    nacimientos_registrados_pct REAL,
+    nacimientos_registrados_urbano_pct REAL,
+    nacimientos_registrados_rural_pct REAL,
+    brecha_registro_nacimientos_urbano_rural_pp REAL,
+    defunciones_registradas_pct REAL,
+    es_censo_reciente INTEGER,
+    spi_censo_poblacion_disponible_0_1 REAL,
+    spi_registro_civil_crvs_0_1 REAL,
+    spi_encuesta_salud_demografia_0_1 REAL,
+    spi_indice_censos_0_1 REAL,
+    spi_pilar_fuentes_datos_0_100 REAL,
+    spi_datos_geoespaciales_nivel1_0_1 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_demog_proyecciones (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    poblacion_proyectada INTEGER,
+    edad_mediana_proyectada_anios REAL,
+    fecundidad_proyectada_hijos_por_mujer REAL,
+    dependencia_total_proyectada_pct REAL,
+    poblacion_0_14_proyectada INTEGER,
+    poblacion_15_64_proyectada INTEGER,
+    poblacion_65_mas_proyectada INTEGER,
+    dependencia_mayores_proyectada_pct REAL,
+    pob_65_mas_proyectada_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_carga (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    hale_nacer_anios REAL,
+    hale_nacer_hombres_anios REAL,
+    hale_nacer_mujeres_anios REAL,
+    hale_60_anios REAL,
+    esperanza_vida_oms_nacer_anios REAL,
+    mortalidad_adultos_15_60_x1000 REAL,
+    muertes_lesiones_pct INTEGER,
+    mortalidad_transito_x100k REAL,
+    mortalidad_materna_x100k_nacidos REAL,
+    mortinatalidad_x1000_nacimientos REAL,
+    bajo_peso_al_nacer_pct REAL,
+    parto_asistido_personal_calificado_pct REAL,
+    control_prenatal_4_visitas_pct REAL,
+    mortalidad_ent_estandarizada_x100k REAL,
+    tabaquismo_estandarizado_pct REAL,
+    inactividad_fisica_adultos_pct REAL,
+    incidencia_tuberculosis_x100k REAL,
+    mortalidad_tuberculosis_vih_negativos_x100k REAL,
+    nuevas_infecciones_vih_x1000_no_infectados REAL,
+    incidencia_malaria_x1000_en_riesgo REAL,
+    hepatitis_b_prevalencia_menores_5_pct REAL,
+    personas_requieren_intervenciones_etd INTEGER,
+    casos_sarampion_notificados INTEGER,
+    muertes_transmisibles_maternas_nutricionales_pct INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_salud_mental (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    lesiones_fatales_trabajo_migrantes_x100k REAL,
+    alcohol_litros_puros_per_capita REAL,
+    psiquiatras_x100k REAL,
+    camas_salud_mental_hospital_general_x100k REAL,
+    camas_hospital_psiquiatrico_x100k REAL,
+    violencia_pareja_ultimo_anio_mujeres_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_sistema (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    uhc_subindice_ent REAL,
+    indice_cobertura_uhc REAL,
+    uhc_subindice_materno_infantil REAL,
+    uhc_subindice_infecciosas REAL,
+    uhc_subindice_capacidad_acceso REAL,
+    gasto_bolsillo_pct_gasto_salud REAL,
+    gasto_salud_per_capita_usd REAL,
+    gasto_catastrofico_10_pct_poblacion REAL,
+    gasto_catastrofico_25_pct_poblacion REAL,
+    riesgo_gasto_catastrofico_cirugia_pct REAL,
+    camas_hospital_oms_x10000 REAL,
+    tomografos_x_millon REAL,
+    resonadores_x_millon REAL,
+    procedimientos_quirurgicos_x100k REAL,
+    enfermeria_parteria_x10000 REAL,
+    cirujanos_especialistas_x100k REAL,
+    tecnicos_laboratorio INTEGER,
+    trabajadores_salud_ambiental_ocupacional INTEGER,
+    cesareas_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_rsi (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    spar_totl_promedio_15_capacidades REAL,
+    spar_c01_instrumentos_legales REAL,
+    spar_c02_coordinacion_cne REAL,
+    spar_c03_financiamiento REAL,
+    spar_c04_laboratorio REAL,
+    spar_c04_1_transporte_muestras REAL,
+    spar_c04_2_bioseguridad_laboratorio REAL,
+    spar_c04_3_calidad_laboratorio REAL,
+    spar_c04_4_modalidades_diagnostico REAL,
+    spar_c04_5_red_diagnostica REAL,
+    spar_c05_vigilancia REAL,
+    spar_c05_1_alerta_temprana REAL,
+    spar_c05_2_gestion_eventos REAL,
+    spar_c06_recursos_humanos REAL,
+    spar_c07_gestion_emergencias REAL,
+    spar_c07_3_logistica_suministros REAL,
+    spar_c08_prestacion_servicios REAL,
+    spar_c08_3_continuidad_servicios_esenciales REAL,
+    spar_c09_prevencion_control_infecciones REAL,
+    spar_c09_2_vigilancia_iaas REAL,
+    spar_c10_comunicacion_riesgos REAL,
+    spar_c11_puntos_entrada REAL,
+    spar_c12_zoonosis REAL,
+    spar_c13_inocuidad_alimentos REAL,
+    spar_c14_eventos_quimicos REAL,
+    spar_c15_emergencias_radiologicas REAL,
+    spar_1ra_edicion_promedio_13_capacidades REAL,
+    rsi_cuestionario_2010_2017_promedio REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_inmunizacion_ram (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    ram_e_coli_resistente_cefalosporinas_pct REAL,
+    ram_staphylococcus_meticilino_resistente_pct REAL,
+    vacuna_dtp3_pct REAL,
+    vacuna_sarampion_1ra_dosis_pct REAL,
+    vacuna_sarampion_2da_dosis_pct REAL,
+    vacuna_neumococo_pct REAL,
+    vacuna_hepatitis_b3_pct REAL,
+    vacuna_rotavirus_pct REAL,
+    vacuna_bcg_pct REAL,
+    vacuna_vph_ninas_pct REAL,
+    es_insulina_disponible_sector_publico INTEGER,
+    es_estatinas_disponibles_sector_publico INTEGER,
+    es_morfina_oral_disponible_sector_publico INTEGER,
+    es_metformina_disponible_sector_publico INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_determinantes (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    gasto_catastrofico_10_rural_pct REAL,
+    gasto_catastrofico_10_urbano_pct REAL,
+    retraso_crecimiento_quintil_mas_pobre_pct REAL,
+    retraso_crecimiento_quintil_mas_rico_pct REAL,
+    retraso_crecimiento_rural_pct REAL,
+    retraso_crecimiento_urbano_pct REAL,
+    agua_basica_urbana_pct REAL,
+    agua_basica_rural_pct REAL,
+    saneamiento_basico_urbano_pct REAL,
+    saneamiento_basico_rural_pct REAL,
+    retraso_crecimiento_menores_5_pct REAL,
+    emaciacion_menores_5_pct REAL,
+    sobrepeso_menores_5_pct REAL,
+    sobrepeso_mujeres_adultas_pct REAL,
+    anemia_mujeres_15_49_pct REAL,
+    subalimentacion_pct REAL,
+    inseguridad_alimentaria_moderada_grave_pct REAL,
+    agua_basica_pct REAL,
+    agua_gestion_segura_pct REAL,
+    saneamiento_basico_pct REAL,
+    saneamiento_gestion_segura_pct REAL,
+    higiene_basica_pct REAL,
+    mortalidad_wash_inseguro_x100k REAL,
+    lesiones_fatales_trabajo_x100k REAL,
+    lesiones_no_fatales_trabajo_x100k REAL,
+    mortalidad_intoxicacion_no_intencional_x100k REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_ambiente (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    pm25_exposicion_media_ugm3 REAL,
+    pm25_exposicion_urbana_ugm3 REAL,
+    mortalidad_contaminacion_aire_estandarizada_x100k REAL,
+    combustibles_limpios_cocina_pct REAL,
+    mortalidad_desastres_x100k REAL,
+    dias_indice_calor_mayor_35 REAL,
+    grados_dia_refrigeracion REAL,
+    muertes_rabia_humana INTEGER,
+    es_endemica_leishmaniasis_visceral INTEGER,
+    es_endemica_taenia_solium INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_epi_informacion (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    causas_muerte_mal_definidas_pct REAL,
+    disponibilidad_datos_uhc_pct REAL,
+    es_historia_clinica_electronica_nacional INTEGER,
+    es_ley_historia_clinica_electronica INTEGER,
+    es_estrategia_salud_digital INTEGER,
+    es_politica_sistema_informacion_salud INTEGER,
+    es_politica_telesalud INTEGER,
+    es_politica_big_data_salud INTEGER,
+    spi_puntaje_general REAL,
+    spi_pilar1_uso_datos REAL,
+    spi_pilar5_infraestructura_datos REAL,
+    es_ley_cobertura_universal INTEGER,
+    gasto_externo_salud_pct REAL,
+    ayuda_oficial_salud_recibida_per_capita_usd REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_constitucional (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    edad_constitucion_anios INTEGER,
+    es_anio_enmienda_constitucional INTEGER,
+    enmiendas_constitucionales_10a INTEGER,
+    reemplazos_constitucionales_30a INTEGER,
+    es_constitucion_suspendida INTEGER,
+    es_clausulas_petreas INTEGER,
+    es_tribunal_constitucional INTEGER,
+    es_control_difuso_tribunales_ordinarios INTEGER,
+    n_legitimados_inconstitucionalidad INTEGER,
+    es_accion_publica_inconstitucionalidad INTEGER,
+    es_clausula_estado_derecho INTEGER,
+    control_judicial_constitucionalidad_vdem REAL,
+    ejecutivo_respeta_constitucion_vdem REAL,
+    cumplimiento_fallos_corte_suprema_vdem REAL,
+    leyes_transparentes_aplicacion_predecible_vdem REAL,
+    estado_derecho_bti_1_10 REAL,
+    es_decreto_jefe_estado INTEGER,
+    es_decreto_jefe_gobierno INTEGER,
+    es_estado_emergencia_previsto INTEGER,
+    es_suspension_derechos_emergencia INTEGER,
+    n_actores_aprueban_emergencia INTEGER,
+    jefe_estado_propone_leyes_vdem REAL,
+    indice_estado_derecho_wjp_0_1 REAL,
+    wjp_limites_al_poder_gobierno_0_1 REAL,
+    wjp_transicion_poder_sujeta_ley_0_1 REAL,
+    wjp_leyes_y_datos_publicados_0_1 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_judicial (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    es_independencia_judicial_declarada INTEGER,
+    independencia_corte_suprema_vdem REAL,
+    independencia_tribunales_inferiores_vdem REAL,
+    estado_derecho_freedom_house_0_16 REAL,
+    ausencia_purgas_judiciales_vdem REAL,
+    ausencia_ataques_gobierno_judicial_vdem REAL,
+    ausencia_ampliacion_cortes_vdem REAL,
+    rendicion_cuentas_judicial_vdem REAL,
+    es_consejo_magistratura INTEGER,
+    es_consejo_nomina_corte_suprema INTEGER,
+    n_actores_nominacion_corte_suprema INTEGER,
+    n_actores_aprobacion_corte_suprema INTEGER,
+    es_destitucion_jueces_discrecional INTEGER,
+    es_salarios_judiciales_protegidos INTEGER,
+    es_fallos_corte_suprema_definitivos INTEGER,
+    reforma_judicial_vdem REAL,
+    ausencia_corrupcion_judicial_vdem REAL,
+    acceso_justicia_hombres_vdem REAL,
+    acceso_justicia_mujeres_vdem REAL,
+    indice_acceso_justicia_vdem_0_1 REAL,
+    es_derecho_abogado INTEGER,
+    es_defensa_publica_gratuita INTEGER,
+    denuncia_violencia_fisica_pct REAL,
+    denuncia_robo_pct REAL,
+    contratos_tiempo_total_dias REAL,
+    contratos_tiempo_juicio_sentencia_dias REAL,
+    contratos_tiempo_presentacion_notificacion_dias REAL,
+    contratos_costo_pct_reclamo REAL,
+    contratos_honorarios_abogado_pct_reclamo REAL,
+    contratos_tasas_judiciales_pct_reclamo REAL,
+    contratos_tiempo_ejecucion_sentencia_dias REAL,
+    contratos_gestion_casos_0_6 REAL,
+    contratos_automatizacion_tribunales_0_4 REAL,
+    contratos_estructura_tribunales_0_5 REAL,
+    empresas_tribunales_restriccion_grave_pct REAL,
+    wjp_limites_judiciales_al_gobierno_0_1 REAL,
+    wjp_ausencia_corrupcion_judicial_0_1 REAL,
+    wjp_justicia_civil_accesible_asequible_0_1 REAL,
+    wjp_justicia_civil_sin_discriminacion_0_1 REAL,
+    wjp_justicia_civil_sin_influencia_gobierno_0_1 REAL,
+    wjp_justicia_civil_sin_demoras_0_1 REAL,
+    wjp_justicia_civil_ejecucion_efectiva_0_1 REAL,
+    wjp_justicia_penal_sin_influencia_gobierno_0_1 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_civil (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    contratos_calidad_procesos_judiciales_0_18 REAL,
+    contratos_tramites_n REAL,
+    indice_corrupcion_sector_publico_vdem_0_1 REAL,
+    registro_propiedad_calidad_administracion_tierras_0_30 REAL,
+    registro_propiedad_confiabilidad_infraestructura_0_8 REAL,
+    registro_propiedad_transparencia_0_6 REAL,
+    registro_propiedad_cobertura_geografica_0_8 REAL,
+    registro_propiedad_resolucion_disputas_0_8 REAL,
+    registro_propiedad_igualdad_acceso_menos2_0 REAL,
+    registro_propiedad_tiempo_dias REAL,
+    registro_propiedad_costo_pct_valor REAL,
+    registro_propiedad_tramites_n REAL,
+    indice_derechos_propiedad_vdem_0_1 REAL,
+    cpia_derechos_propiedad_1_6 REAL,
+    derechos_tierra_documentados_pct REAL,
+    es_derecho_propiedad_constitucional INTEGER,
+    es_expropiacion_con_indemnizacion INTEGER,
+    insolvencia_tasa_recupero_centavos_dolar REAL,
+    insolvencia_tiempo_anios REAL,
+    insolvencia_costo_pct_patrimonio REAL,
+    insolvencia_solidez_marco_0_16 REAL,
+    insolvencia_continuidad_empresa REAL,
+    garantias_derechos_legales_0_12 REAL,
+    minoritarios_proteccion_0_50 REAL,
+    minoritarios_facilidad_demandas_0_10 REAL,
+    contratos_resolucion_alternativa_0_3 REAL,
+    wjp_sin_expropiacion_sin_indemnizacion_0_1 REAL,
+    wjp_justicia_civil_0_1 REAL,
+    wjp_justicia_civil_sin_corrupcion_0_1 REAL,
+    wjp_adr_accesible_imparcial_efectivo_0_1 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_administrativo (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    administracion_publica_imparcial_vdem REAL,
+    meritocracia_administracion_vdem REAL,
+    es_servicio_civil_meritocratico INTEGER,
+    es_agencias_regulatorias_independientes INTEGER,
+    es_tribunales_contencioso_administrativos INTEGER,
+    empresas_regalo_contrato_publico_pct REAL,
+    empresas_valor_regalo_contrato_pct REAL,
+    ausencia_malversacion_ejecutivo_vdem REAL,
+    control_legislativo_ejecutivo_vdem REAL,
+    investigaciones_legislativas_vdem REAL,
+    rendicion_cuentas_horizontal_vdem REAL,
+    es_defensor_pueblo INTEGER,
+    cpia_transparencia_rendicion_1_6 REAL,
+    satisfaccion_servicios_publicos_pct REAL,
+    ausencia_soborno_ejecutivo_vdem REAL,
+    ausencia_corrupcion_legislativa_vdem REAL,
+    indice_corrupcion_ejecutivo_vdem_0_1 REAL,
+    es_comision_anticorrupcion_constitucional INTEGER,
+    es_procurador_general_constitucional INTEGER,
+    indice_percepcion_corrupcion_ti_0_100 REAL,
+    soborno_prevalencia_pct REAL,
+    empresas_soborno_incidencia_pct REAL,
+    es_declaracion_patrimonial_legisladores INTEGER,
+    es_derecho_acceso_informacion_constitucional INTEGER,
+    es_garantias_acceso_informacion INTEGER,
+    wjp_limites_legislativos_al_gobierno_0_1 REAL,
+    wjp_control_auditoria_independiente_0_1 REAL,
+    wjp_sancion_funcionarios_mala_conducta_0_1 REAL,
+    wjp_ausencia_corrupcion_0_1 REAL,
+    wjp_ausencia_corrupcion_ejecutivo_0_1 REAL,
+    wjp_ausencia_corrupcion_policia_fuerzas_0_1 REAL,
+    wjp_ausencia_corrupcion_legislativo_0_1 REAL,
+    wjp_gobierno_abierto_0_1 REAL,
+    wjp_derecho_informacion_0_1 REAL,
+    wjp_mecanismos_reclamo_0_1 REAL,
+    wjp_cumplimiento_regulatorio_0_1 REAL,
+    wjp_regulaciones_aplicadas_0_1 REAL,
+    wjp_regulacion_sin_influencia_indebida_0_1 REAL,
+    wjp_procedimientos_admin_sin_demora_0_1 REAL,
+    wjp_debido_proceso_administrativo_0_1 REAL,
+    indice_presupuesto_abierto_obs_0_100 REAL,
+    supervision_legislativa_presupuesto_obs_0_100 REAL,
+    supervision_efs_presupuesto_obs_0_100 REAL,
+    participacion_publica_presupuesto_obs_0_100 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_penal (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    homicidios_intencionales_x100k REAL,
+    victimas_trata_detectadas INTEGER,
+    ausencia_asesinatos_politicos_vdem REAL,
+    presos_sin_condena_pct REAL,
+    presos_prision_preventiva_wpb_pct REAL,
+    ausencia_tortura_vdem REAL,
+    es_presuncion_inocencia INTEGER,
+    es_juicio_justo INTEGER,
+    es_juicio_rapido INTEGER,
+    es_libertad_durante_proceso INTEGER,
+    es_regulacion_prueba INTEGER,
+    presos_x100k REAL,
+    ocupacion_carcelaria_pct REAL,
+    es_registro_publico_presos INTEGER,
+    wjp_debido_proceso_0_1 REAL,
+    wjp_orden_seguridad_0_1 REAL,
+    wjp_delito_controlado_0_1 REAL,
+    wjp_conflicto_civil_limitado_0_1 REAL,
+    wjp_violencia_no_aceptada_0_1 REAL,
+    wjp_justicia_penal_0_1 REAL,
+    wjp_investigacion_penal_efectiva_0_1 REAL,
+    wjp_juzgamiento_penal_oportuno_0_1 REAL,
+    wjp_sistema_penitenciario_efectivo_0_1 REAL,
+    wjp_justicia_penal_imparcial_0_1 REAL,
+    wjp_justicia_penal_sin_corrupcion_0_1 REAL,
+    wjp_debido_proceso_acusado_0_1 REAL,
+    es_parte_protocolo_contra_tortura INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_derechos (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    es_habeas_corpus INTEGER,
+    es_amparo INTEGER,
+    es_comision_derechos_humanos_constitucional INTEGER,
+    indice_libertades_civiles_vdem_0_1 REAL,
+    indice_integridad_fisica_vdem_0_1 REAL,
+    libertades_civiles_freedom_house_0_60 REAL,
+    institucion_nacional_ddhh_paris REAL,
+    indice_libertad_expresion_vdem_0_1 REAL,
+    ausencia_censura_medios_vdem REAL,
+    ausencia_hostigamiento_periodistas_vdem REAL,
+    ausencia_autocensura_medios_vdem REAL,
+    ausencia_abuso_difamacion_vdem REAL,
+    ausencia_arrestos_contenido_online_vdem REAL,
+    libertad_prensa_rsf_0_100 REAL,
+    es_libertad_prensa_constitucional INTEGER,
+    prohibicion_censura_constitucion REAL,
+    indice_proteccion_igualitaria_vdem_0_1 REAL,
+    indice_igualdad_ante_ley_vdem_0_1 REAL,
+    igualdad_civil_grupos_sociales_vdem REAL,
+    igualdad_civil_genero_vdem REAL,
+    es_igualdad_ante_ley_constitucional INTEGER,
+    n_grupos_protegidos_constitucion INTEGER,
+    mujeres_empresa_ley_wbl_0_100 REAL,
+    marco_legal_violencia_mujeres_0_100 REAL,
+    discriminacion_percibida_pct REAL,
+    mujeres_judicatura_razon REAL,
+    wjp_controles_no_gubernamentales_0_1 REAL,
+    wjp_participacion_civica_0_1 REAL,
+    wjp_derechos_fundamentales_0_1 REAL,
+    wjp_igualdad_trato_no_discriminacion_0_1 REAL,
+    wjp_derecho_vida_seguridad_0_1 REAL,
+    wjp_libertad_opinion_expresion_0_1 REAL,
+    wjp_libertad_creencia_religion_0_1 REAL,
+    wjp_libertad_reunion_asociacion_0_1 REAL,
+    wjp_derechos_laborales_0_1 REAL,
+    es_parte_convencion_desaparicion_forzada INTEGER,
+    es_parte_protocolo_denuncias_pidcp INTEGER,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_jur_digital (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    es_derecho_privacidad_constitucional INTEGER,
+    proteccion_datos_existe_vdem REAL,
+    proteccion_datos_frente_gobierno_vdem REAL,
+    ausencia_monitoreo_redes_gobierno_vdem REAL,
+    capacidad_ciberseguridad_gobierno_vdem REAL,
+    ausencia_cortes_internet_vdem REAL,
+    capacidad_regular_contenido_online_vdem REAL,
+    es_propiedad_intelectual_constitucional INTEGER,
+    patentes_residentes INTEGER,
+    patentes_no_residentes INTEGER,
+    es_derecho_internacional_en_constitucion INTEGER,
+    es_tratados_supralegales INTEGER,
+    es_derecho_consuetudinario_internacional INTEGER,
+    legislativo_aprueba_tratados_vdem REAL,
+    extradicion_constitucion REAL,
+    wjp_privacidad_sin_injerencia_arbitraria_0_1 REAL,
+    n_tratados_ddhh_ratificados INTEGER,
+    n_tratados_ddhh_nucleo_ratificados INTEGER,
+    n_casos_ciadi_demandado INTEGER,
+    n_casos_ciadi_demandado_10a INTEGER,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -980,7 +1621,10 @@ CREATE VIEW v_pais_financiero_deuda AS
 SELECT p.iso3, f.*,
        ROUND(100.0 * COALESCE(f.deuda_externa_usd, f.deuda_externa_ids_usd) / f.pib_usd, 2) AS deuda_externa_pct_pib,
        ROUND(100.0 * f.reservas_internacionales_usd / COALESCE(f.deuda_externa_usd, f.deuda_externa_ids_usd), 2)
-           AS reservas_pct_deuda_externa
+           AS reservas_pct_deuda_externa,
+       ROUND(100.0 * f.prestamos_comprometidos_usd / f.pib_usd, 3) AS prestamos_comprometidos_pct_pib,
+       ROUND(100.0 * f.credito_fmi_usd / f.pib_usd, 3) AS credito_fmi_pct_pib,
+       ROUND(100.0 * f.servicio_deuda_publica_usd / f.pib_usd, 3) AS servicio_deuda_publica_pct_pib
 FROM hecho_pais_financiero_deuda f
 JOIN dim_pais p ON p.pais_id = f.pais_id;
 
@@ -1098,7 +1742,7 @@ FROM hecho_subdivision_finanzas_publicas f
 JOIN dim_subdivision s ON s.subdivision_id = f.subdivision_id;
 
 CREATE VIEW v_pais_anual AS
-SELECT v.iso3, v.nombre_es AS pais, v.continente, v.region_bm, v.nivel_ingreso, h.anio, h.poblacion, h.pib_pc_ppp, h.esperanza_vida, h.mortalidad_infantil, h.camas_hospital_x1000, h.medicos_x1000, h.suicidio_total_x100k, h.suicidio_hombres_x100k, h.suicidio_mujeres_x100k, h.gasto_salud_pct_pib, h.gasto_salud_pct_gasto_pub, h.gasto_educacion_pct_pib, h.tipo_cambio_lcu_por_usd, h.ppa_lcu_por_usd_intl, h.gini, h.ingreso_decil1_pct, h.ingreso_quintil1_pct, h.ingreso_quintil2_pct, h.ingreso_quintil3_pct, h.ingreso_quintil4_pct, h.ingreso_quintil5_pct, h.ingreso_decil10_pct, h.lorenz_acum_10, h.lorenz_acum_20, h.lorenz_acum_40, h.lorenz_acum_60, h.lorenz_acum_80, h.lorenz_acum_90, h.gini_aprox_desde_lorenz, h.ratio_quintil5_quintil1, h.ratio_palma, h.dieta_saludable_lcu_dia, h.dieta_saludable_ppa_dia, h.pct_no_puede_pagar_dieta_saludable, h.dieta_saludable_usd_mes, h.dieta_saludable_lcu_mes, h.salario_promedio_mensual_lcu, h.salario_promedio_mensual_usd, h.salario_promedio_mensual_ppa, h.felicidad, h.felicidad_ranking, r.n_igos_cow_total, r.n_acuerdos_comerciales_en_vigor, r.n_aliados_defensa, r.n_aliados_cualquier_pacto, n0.saldo_migratorio_neto, n0.stock_migrantes_pct_poblacion, n0.remesas_recibidas_usd, n0.remesas_recibidas_pct_pib, n0.remesas_enviadas_usd, n1.emisiones_gei_per_capita_tco2e, n1.emisiones_gei_total_mtco2e, n1.emisiones_co2_per_capita_tco2e, n1.energia_renovable_pct_consumo_final, n1.electricidad_renovable_pct, n1.electricidad_hidro_pct, n1.electricidad_solar_eolica_pct, n1.personas_afectadas_desastres_climaticos, n1.muertes_desastres_climaticos, n2.confianza_interpersonal_pct, n2.desconfianza_poder_judicial_pct, n2.desconfianza_partidos_congreso_pct, n2.confianza_policia_pct, n2.confianza_interpersonal_wvs_pct, n2.indice_sociedad_civil_0_1, n2.sociedad_civil_participacion_vdem, n3.es_proteccion_lenguas_constitucion, n3.es_derechos_indigenas_constitucion, n3.es_derechos_culturales_constitucion, n4.indice_control_corrupcion, n4.indice_control_corrupcion_0_100, n4.indice_estado_derecho, n4.indice_estado_derecho_0_100, n4.estabilidad_politica_ausencia_violencia, n4.efectividad_gobierno, n4.calidad_regulatoria, n4.voz_rendicion_cuentas, n4.veto_players_count, n4.indice_democracia_electoral_0_1, n4.indice_democracia_liberal_0_1, n4.indice_estado_derecho_vdem_0_1, n4.indice_corrupcion_politica_vdem_0_1, n4.restricciones_judiciales_ejecutivo_0_1, n4.restricciones_legislativas_ejecutivo_0_1, n5.pib_usd, n5.deuda_externa_ids_usd, n5.deuda_externa_pct_ingreso_nacional, n5.deuda_externa_corto_plazo_pct, n5.servicio_deuda_pct_exportaciones, n5.servicio_deuda_pct_ingreso_nacional, n5.deuda_gobierno_central_pct_pib, n5.intereses_pct_ingresos_fiscales, n5.reservas_internacionales_usd, n5.reservas_internacionales_meses_importacion, n5.deuda_externa_usd, n5.spread_embi_pb, n5.spread_embi_meses, n6.diabetes_prevalencia_pct, n6.mortalidad_ent_30_70_pct, n6.muertes_ent_pct, n6.hipertension_prevalencia_pct, n6.obesidad_adultos_pct, n6.avad_total, n7.banda_ancha_fija_x100, n7.usuarios_internet_pct, n7.gasto_en_i_d_pct_pib, n7.hogares_con_conectividad_pct, n8.crecimiento_poblacion_pct, n8.natalidad_x1000, n8.mortalidad_general_x1000, n8.fecundidad_hijos_por_mujer, n8.esperanza_vida_hombres_anios, n8.esperanza_vida_mujeres_anios, n8.supervivencia_hasta_65_hombres_pct, n8.supervivencia_hasta_65_mujeres_pct, n8.mortalidad_menores_5_por_1000_nacidos, n8.mortalidad_neonatal_por_1000_nacidos, n9.crecimiento_pib_pct, n9.crecimiento_pib_pc_pct, n9.ingreso_nacional_pc_atlas_usd, n9.ingreso_nacional_pc_ppa, n9.consumo_hogares_pc_usd_constantes_2015, n9.ingreso_medio_encuesta_ppa_dia, n9.ingreso_mediano_encuesta_ppa_dia, n9.encuesta_mide, n9.encuesta_cobertura, n10.afiliacion_sindical_pct, n10.cobertura_negociacion_colectiva_pct, n10.incumplimiento_libertad_sindical_0_10, n11.suscripciones_celular_x100_hab, n11.importaciones_autos_usd, n11.importaciones_autos_unidades, n11.importaciones_celulares_usd, n11.importaciones_celulares_unidades, n12.farmaceuticos_cada_10000_hab, n12.farmaceuticos_total, n13.n_conflictos_interestatales, n13.n_conflictos_intraestatales, n13.n_conflictos_extrasistemicos, n13.n_conflictos_no_estatales, n13.n_violencia_unilateral, n13.muertes_conflictos_armados, n14.multimillonarios_forbes,
+SELECT v.iso3, v.nombre_es AS pais, v.continente, v.region_bm, v.nivel_ingreso, h.anio, h.poblacion, h.pib_pc_ppp, h.esperanza_vida, h.mortalidad_infantil, h.camas_hospital_x1000, h.medicos_x1000, h.suicidio_total_x100k, h.suicidio_hombres_x100k, h.suicidio_mujeres_x100k, h.gasto_salud_pct_pib, h.gasto_salud_pct_gasto_pub, h.gasto_educacion_pct_pib, h.tipo_cambio_lcu_por_usd, h.ppa_lcu_por_usd_intl, h.gini, h.ingreso_decil1_pct, h.ingreso_quintil1_pct, h.ingreso_quintil2_pct, h.ingreso_quintil3_pct, h.ingreso_quintil4_pct, h.ingreso_quintil5_pct, h.ingreso_decil10_pct, h.lorenz_acum_10, h.lorenz_acum_20, h.lorenz_acum_40, h.lorenz_acum_60, h.lorenz_acum_80, h.lorenz_acum_90, h.gini_aprox_desde_lorenz, h.ratio_quintil5_quintil1, h.ratio_palma, h.dieta_saludable_lcu_dia, h.dieta_saludable_ppa_dia, h.pct_no_puede_pagar_dieta_saludable, h.dieta_saludable_usd_mes, h.dieta_saludable_lcu_mes, h.salario_promedio_mensual_lcu, h.salario_promedio_mensual_usd, h.salario_promedio_mensual_ppa, h.felicidad, h.felicidad_ranking, r.n_igos_cow_total, r.n_acuerdos_comerciales_en_vigor, r.n_aliados_defensa, r.n_aliados_cualquier_pacto, n0.saldo_migratorio_neto, n0.stock_migrantes_pct_poblacion, n0.remesas_recibidas_usd, n0.remesas_recibidas_pct_pib, n0.remesas_enviadas_usd, n1.emisiones_gei_per_capita_tco2e, n1.emisiones_gei_total_mtco2e, n1.emisiones_co2_per_capita_tco2e, n1.energia_renovable_pct_consumo_final, n1.electricidad_renovable_pct, n1.electricidad_hidro_pct, n1.electricidad_solar_eolica_pct, n1.personas_afectadas_desastres_climaticos, n1.muertes_desastres_climaticos, n2.confianza_interpersonal_pct, n2.desconfianza_poder_judicial_pct, n2.desconfianza_partidos_congreso_pct, n2.confianza_policia_pct, n2.confianza_interpersonal_wvs_pct, n2.indice_sociedad_civil_0_1, n2.sociedad_civil_participacion_vdem, n3.es_proteccion_lenguas_constitucion, n3.es_derechos_indigenas_constitucion, n3.es_derechos_culturales_constitucion, n4.indice_control_corrupcion, n4.indice_control_corrupcion_0_100, n4.indice_estado_derecho, n4.indice_estado_derecho_0_100, n4.estabilidad_politica_ausencia_violencia, n4.efectividad_gobierno, n4.calidad_regulatoria, n4.voz_rendicion_cuentas, n4.veto_players_count, n4.indice_democracia_electoral_0_1, n4.indice_democracia_liberal_0_1, n4.indice_estado_derecho_vdem_0_1, n4.indice_corrupcion_politica_vdem_0_1, n4.restricciones_judiciales_ejecutivo_0_1, n4.restricciones_legislativas_ejecutivo_0_1, n5.pib_usd, n5.deuda_externa_ids_usd, n5.deuda_externa_pct_ingreso_nacional, n5.deuda_externa_corto_plazo_pct, n5.servicio_deuda_pct_exportaciones, n5.servicio_deuda_pct_ingreso_nacional, n5.deuda_gobierno_central_pct_pib, n5.intereses_pct_ingresos_fiscales, n5.reservas_internacionales_usd, n5.reservas_internacionales_meses_importacion, n5.deuda_externa_usd, n5.prestamos_comprometidos_usd, n5.prestamos_comprometidos_multilaterales_usd, n5.prestamos_comprometidos_bilaterales_usd, n5.prestamos_comprometidos_privados_usd, n5.desembolsos_deuda_publica_usd, n5.servicio_deuda_publica_usd, n5.credito_fmi_usd, n5.spread_embi_pb, n5.spread_embi_meses, n6.diabetes_prevalencia_pct, n6.mortalidad_ent_30_70_pct, n6.muertes_ent_pct, n6.hipertension_prevalencia_pct, n6.obesidad_adultos_pct, n6.avad_total, n7.banda_ancha_fija_x100, n7.usuarios_internet_pct, n7.gasto_en_i_d_pct_pib, n7.hogares_con_conectividad_pct, n8.crecimiento_poblacion_pct, n8.natalidad_x1000, n8.mortalidad_general_x1000, n8.fecundidad_hijos_por_mujer, n8.esperanza_vida_hombres_anios, n8.esperanza_vida_mujeres_anios, n8.supervivencia_hasta_65_hombres_pct, n8.supervivencia_hasta_65_mujeres_pct, n8.mortalidad_menores_5_por_1000_nacidos, n8.mortalidad_neonatal_por_1000_nacidos, n9.crecimiento_pib_pct, n9.crecimiento_pib_pc_pct, n9.ingreso_nacional_pc_atlas_usd, n9.ingreso_nacional_pc_ppa, n9.consumo_hogares_pc_usd_constantes_2015, n9.ingreso_medio_encuesta_ppa_dia, n9.ingreso_mediano_encuesta_ppa_dia, n9.encuesta_mide, n9.encuesta_cobertura, n10.afiliacion_sindical_pct, n10.cobertura_negociacion_colectiva_pct, n10.incumplimiento_libertad_sindical_0_10, n11.suscripciones_celular_x100_hab, n11.importaciones_autos_usd, n11.importaciones_autos_unidades, n11.importaciones_celulares_usd, n11.importaciones_celulares_unidades, n12.farmaceuticos_cada_10000_hab, n12.farmaceuticos_total, n13.n_conflictos_interestatales, n13.n_conflictos_intraestatales, n13.n_conflictos_extrasistemicos, n13.n_conflictos_no_estatales, n13.n_violencia_unilateral, n13.muertes_conflictos_armados, n14.multimillonarios_forbes, n15.pob_0_14_pct, n15.pob_15_64_pct, n15.pob_65_mas_pct, n15.pob_80_mas_pct, n15.edad_mediana_anios, n15.indice_envejecimiento, n15.dependencia_total_pct, n15.dependencia_jovenes_pct, n15.dependencia_mayores_pct, n15.razon_soporte_potencial, n15.es_ventana_demografica, n15.cambio_proporcion_edad_activa_pct, n15.momentum_keyfitz, n15.indice_renovacion_activa, n15.poblacion_mujeres_pct, n15.razon_masculinidad_total, n15.razon_masculinidad_0_14, n15.razon_masculinidad_15_49, n15.razon_masculinidad_65_mas, n15.razon_sexos_nacimiento, n15.razon_sexos_20, n15.razon_sexos_40, n15.razon_sexos_60, n15.razon_sexos_80, n16.edad_media_maternidad_anios, n16.fecundidad_adolescente_x1000, n16.tasa_bruta_reproduccion, n16.tasa_neta_reproduccion, n16.fecundidad_deseada_hijos_por_mujer, n16.brecha_fecundidad_observada_menos_deseada, n16.edad_media_primer_matrimonio_mujeres_anios, n16.edad_media_primer_matrimonio_hombres_anios, n16.mujeres_15_19_unidas_pct, n16.mujeres_25_29_unidas_pct, n16.mujeres_45_49_unidas_pct, n16.mujeres_unidas_antes_18_pct, n16.mujeres_unidas_antes_15_pct, n16.tasa_nupcialidad_x1000, n16.nacimientos_fuera_matrimonio_pct, n16.hogares_unipersonales_pct, n16.hogares_pareja_sola_pct, n16.hogares_pareja_con_hijos_pct, n16.hogares_monoparentales_pct, n16.hogares_familia_extendida_pct, n16.hogares_no_familiares_pct, n16.ninos_con_un_solo_progenitor_pct, n16.anticoncepcion_cualquier_metodo_pct, n16.anticoncepcion_moderna_pct, n16.demanda_planificacion_satisfecha_pct, n16.necesidad_insatisfecha_anticoncepcion_pct, n16.mujeres_deciden_salud_reproductiva_pct, n17.mortalidad_infantil_hombres_x1000, n17.mortalidad_infantil_mujeres_x1000, n17.mortalidad_menores_5_hombres_x1000, n17.mortalidad_menores_5_mujeres_x1000, n17.razon_sobremortalidad_masculina_menores_5, n17.mortalidad_adulta_15_60_hombres_x1000, n17.mortalidad_adulta_15_60_mujeres_x1000, n17.razon_sobremortalidad_masculina_15_60, n17.esperanza_vida_65_anios, n17.esperanza_vida_65_hombres_anios, n17.esperanza_vida_65_mujeres_anios, n17.brecha_esperanza_vida_65_mujeres_menos_hombres_anios, n17.esperanza_vida_80_anios, n17.esperanza_vida_80_hombres_anios, n17.esperanza_vida_80_mujeres_anios, n17.edad_mediana_muerte_anios, n17.rango_intercuartil_edad_muerte_anios, n17.dispersion_edad_muerte_anios, n17.entropia_keyfitz, n17.entropia_keyfitz_hombres, n17.entropia_keyfitz_mujeres, n17.gini_duracion_vida_hombres, n17.gini_duracion_vida_mujeres, n17.edad_modal_muerte_hombres_anios, n17.edad_modal_muerte_mujeres_anios, n18.stock_inmigrantes, n18.refugiados_acogidos, n18.refugiados_acogidos_x1000, n18.refugiados_originarios, n18.refugiados_originarios_x1000, n18.desplazados_internos_conflicto, n18.desplazados_internos_conflicto_x1000, n18.nuevos_desplazamientos_conflicto, n18.nuevos_desplazamientos_desastres, n18.volatilidad_migratoria_10a, n19.poblacion_urbana_pct, n19.poblacion_urbana_degurba_pct, n19.crecimiento_urbano_pct, n19.primacia_ciudad_mayor_pct_urbana, n19.primacia_ciudad_mayor_degurba_pct_urbana, n19.poblacion_aglomeraciones_1m_pct, n19.densidad_hab_km2, n19.poblacion_urbana_en_tugurios_pct, n19.poblacion_rural, n19.crecimiento_rural_pct, n19.cambio_poblacion_rural_10a_pct, n19.es_despoblamiento_rural, n20.ninis_15_24_pct, n20.ninis_15_24_hombres_pct, n20.ninis_15_24_mujeres_pct, n20.desempleo_15_24_pct, n20.actividad_15_24_pct, n20.actividad_55_64_pct, n20.actividad_65_mas_pct, n20.anios_vida_activa_despues_65, n20.anios_retiro_esperados_despues_65, n21.nacimientos_registrados_pct, n21.nacimientos_registrados_urbano_pct, n21.nacimientos_registrados_rural_pct, n21.brecha_registro_nacimientos_urbano_rural_pp, n21.defunciones_registradas_pct, n21.es_censo_reciente, n21.spi_censo_poblacion_disponible_0_1, n21.spi_registro_civil_crvs_0_1, n21.spi_encuesta_salud_demografia_0_1, n21.spi_indice_censos_0_1, n21.spi_pilar_fuentes_datos_0_100, n21.spi_datos_geoespaciales_nivel1_0_1, n22.hale_nacer_anios, n22.hale_nacer_hombres_anios, n22.hale_nacer_mujeres_anios, n22.hale_60_anios, n22.esperanza_vida_oms_nacer_anios, n22.mortalidad_adultos_15_60_x1000, n22.muertes_lesiones_pct, n22.mortalidad_transito_x100k, n22.mortalidad_materna_x100k_nacidos, n22.mortinatalidad_x1000_nacimientos, n22.bajo_peso_al_nacer_pct, n22.parto_asistido_personal_calificado_pct, n22.control_prenatal_4_visitas_pct, n22.mortalidad_ent_estandarizada_x100k, n22.tabaquismo_estandarizado_pct, n22.inactividad_fisica_adultos_pct, n22.incidencia_tuberculosis_x100k, n22.mortalidad_tuberculosis_vih_negativos_x100k, n22.nuevas_infecciones_vih_x1000_no_infectados, n22.incidencia_malaria_x1000_en_riesgo, n22.hepatitis_b_prevalencia_menores_5_pct, n22.personas_requieren_intervenciones_etd, n22.casos_sarampion_notificados, n22.muertes_transmisibles_maternas_nutricionales_pct, n23.lesiones_fatales_trabajo_migrantes_x100k, n23.alcohol_litros_puros_per_capita, n23.psiquiatras_x100k, n23.camas_salud_mental_hospital_general_x100k, n23.camas_hospital_psiquiatrico_x100k, n23.violencia_pareja_ultimo_anio_mujeres_pct, n24.uhc_subindice_ent, n24.indice_cobertura_uhc, n24.uhc_subindice_materno_infantil, n24.uhc_subindice_infecciosas, n24.uhc_subindice_capacidad_acceso, n24.gasto_bolsillo_pct_gasto_salud, n24.gasto_salud_per_capita_usd, n24.gasto_catastrofico_10_pct_poblacion, n24.gasto_catastrofico_25_pct_poblacion, n24.riesgo_gasto_catastrofico_cirugia_pct, n24.camas_hospital_oms_x10000, n24.tomografos_x_millon, n24.resonadores_x_millon, n24.procedimientos_quirurgicos_x100k, n24.enfermeria_parteria_x10000, n24.cirujanos_especialistas_x100k, n24.tecnicos_laboratorio, n24.trabajadores_salud_ambiental_ocupacional, n24.cesareas_pct, n25.spar_totl_promedio_15_capacidades, n25.spar_c01_instrumentos_legales, n25.spar_c02_coordinacion_cne, n25.spar_c03_financiamiento, n25.spar_c04_laboratorio, n25.spar_c04_1_transporte_muestras, n25.spar_c04_2_bioseguridad_laboratorio, n25.spar_c04_3_calidad_laboratorio, n25.spar_c04_4_modalidades_diagnostico, n25.spar_c04_5_red_diagnostica, n25.spar_c05_vigilancia, n25.spar_c05_1_alerta_temprana, n25.spar_c05_2_gestion_eventos, n25.spar_c06_recursos_humanos, n25.spar_c07_gestion_emergencias, n25.spar_c07_3_logistica_suministros, n25.spar_c08_prestacion_servicios, n25.spar_c08_3_continuidad_servicios_esenciales, n25.spar_c09_prevencion_control_infecciones, n25.spar_c09_2_vigilancia_iaas, n25.spar_c10_comunicacion_riesgos, n25.spar_c11_puntos_entrada, n25.spar_c12_zoonosis, n25.spar_c13_inocuidad_alimentos, n25.spar_c14_eventos_quimicos, n25.spar_c15_emergencias_radiologicas, n25.spar_1ra_edicion_promedio_13_capacidades, n25.rsi_cuestionario_2010_2017_promedio, n26.ram_e_coli_resistente_cefalosporinas_pct, n26.ram_staphylococcus_meticilino_resistente_pct, n26.vacuna_dtp3_pct, n26.vacuna_sarampion_1ra_dosis_pct, n26.vacuna_sarampion_2da_dosis_pct, n26.vacuna_neumococo_pct, n26.vacuna_hepatitis_b3_pct, n26.vacuna_rotavirus_pct, n26.vacuna_bcg_pct, n26.vacuna_vph_ninas_pct, n26.es_insulina_disponible_sector_publico, n26.es_estatinas_disponibles_sector_publico, n26.es_morfina_oral_disponible_sector_publico, n26.es_metformina_disponible_sector_publico, n27.gasto_catastrofico_10_rural_pct, n27.gasto_catastrofico_10_urbano_pct, n27.retraso_crecimiento_quintil_mas_pobre_pct, n27.retraso_crecimiento_quintil_mas_rico_pct, n27.retraso_crecimiento_rural_pct, n27.retraso_crecimiento_urbano_pct, n27.agua_basica_urbana_pct, n27.agua_basica_rural_pct, n27.saneamiento_basico_urbano_pct, n27.saneamiento_basico_rural_pct, n27.retraso_crecimiento_menores_5_pct, n27.emaciacion_menores_5_pct, n27.sobrepeso_menores_5_pct, n27.sobrepeso_mujeres_adultas_pct, n27.anemia_mujeres_15_49_pct, n27.subalimentacion_pct, n27.inseguridad_alimentaria_moderada_grave_pct, n27.agua_basica_pct, n27.agua_gestion_segura_pct, n27.saneamiento_basico_pct, n27.saneamiento_gestion_segura_pct, n27.higiene_basica_pct, n27.mortalidad_wash_inseguro_x100k, n27.lesiones_fatales_trabajo_x100k, n27.lesiones_no_fatales_trabajo_x100k, n27.mortalidad_intoxicacion_no_intencional_x100k, n28.pm25_exposicion_media_ugm3, n28.pm25_exposicion_urbana_ugm3, n28.mortalidad_contaminacion_aire_estandarizada_x100k, n28.combustibles_limpios_cocina_pct, n28.mortalidad_desastres_x100k, n28.dias_indice_calor_mayor_35, n28.grados_dia_refrigeracion, n28.muertes_rabia_humana, n28.es_endemica_leishmaniasis_visceral, n28.es_endemica_taenia_solium, n29.causas_muerte_mal_definidas_pct, n29.disponibilidad_datos_uhc_pct, n29.es_historia_clinica_electronica_nacional, n29.es_ley_historia_clinica_electronica, n29.es_estrategia_salud_digital, n29.es_politica_sistema_informacion_salud, n29.es_politica_telesalud, n29.es_politica_big_data_salud, n29.spi_puntaje_general, n29.spi_pilar1_uso_datos, n29.spi_pilar5_infraestructura_datos, n29.es_ley_cobertura_universal, n29.gasto_externo_salud_pct, n29.ayuda_oficial_salud_recibida_per_capita_usd, n30.edad_constitucion_anios, n30.es_anio_enmienda_constitucional, n30.enmiendas_constitucionales_10a, n30.reemplazos_constitucionales_30a, n30.es_constitucion_suspendida, n30.es_clausulas_petreas, n30.es_tribunal_constitucional, n30.es_control_difuso_tribunales_ordinarios, n30.n_legitimados_inconstitucionalidad, n30.es_accion_publica_inconstitucionalidad, n30.es_clausula_estado_derecho, n30.control_judicial_constitucionalidad_vdem, n30.ejecutivo_respeta_constitucion_vdem, n30.cumplimiento_fallos_corte_suprema_vdem, n30.leyes_transparentes_aplicacion_predecible_vdem, n30.estado_derecho_bti_1_10, n30.es_decreto_jefe_estado, n30.es_decreto_jefe_gobierno, n30.es_estado_emergencia_previsto, n30.es_suspension_derechos_emergencia, n30.n_actores_aprueban_emergencia, n30.jefe_estado_propone_leyes_vdem, n30.indice_estado_derecho_wjp_0_1, n30.wjp_limites_al_poder_gobierno_0_1, n30.wjp_transicion_poder_sujeta_ley_0_1, n30.wjp_leyes_y_datos_publicados_0_1, n31.es_independencia_judicial_declarada, n31.independencia_corte_suprema_vdem, n31.independencia_tribunales_inferiores_vdem, n31.estado_derecho_freedom_house_0_16, n31.ausencia_purgas_judiciales_vdem, n31.ausencia_ataques_gobierno_judicial_vdem, n31.ausencia_ampliacion_cortes_vdem, n31.rendicion_cuentas_judicial_vdem, n31.es_consejo_magistratura, n31.es_consejo_nomina_corte_suprema, n31.n_actores_nominacion_corte_suprema, n31.n_actores_aprobacion_corte_suprema, n31.es_destitucion_jueces_discrecional, n31.es_salarios_judiciales_protegidos, n31.es_fallos_corte_suprema_definitivos, n31.reforma_judicial_vdem, n31.ausencia_corrupcion_judicial_vdem, n31.acceso_justicia_hombres_vdem, n31.acceso_justicia_mujeres_vdem, n31.indice_acceso_justicia_vdem_0_1, n31.es_derecho_abogado, n31.es_defensa_publica_gratuita, n31.denuncia_violencia_fisica_pct, n31.denuncia_robo_pct, n31.contratos_tiempo_total_dias, n31.contratos_tiempo_juicio_sentencia_dias, n31.contratos_tiempo_presentacion_notificacion_dias, n31.contratos_costo_pct_reclamo, n31.contratos_honorarios_abogado_pct_reclamo, n31.contratos_tasas_judiciales_pct_reclamo, n31.contratos_tiempo_ejecucion_sentencia_dias, n31.contratos_gestion_casos_0_6, n31.contratos_automatizacion_tribunales_0_4, n31.contratos_estructura_tribunales_0_5, n31.empresas_tribunales_restriccion_grave_pct, n31.wjp_limites_judiciales_al_gobierno_0_1, n31.wjp_ausencia_corrupcion_judicial_0_1, n31.wjp_justicia_civil_accesible_asequible_0_1, n31.wjp_justicia_civil_sin_discriminacion_0_1, n31.wjp_justicia_civil_sin_influencia_gobierno_0_1, n31.wjp_justicia_civil_sin_demoras_0_1, n31.wjp_justicia_civil_ejecucion_efectiva_0_1, n31.wjp_justicia_penal_sin_influencia_gobierno_0_1, n32.contratos_calidad_procesos_judiciales_0_18, n32.contratos_tramites_n, n32.indice_corrupcion_sector_publico_vdem_0_1, n32.registro_propiedad_calidad_administracion_tierras_0_30, n32.registro_propiedad_confiabilidad_infraestructura_0_8, n32.registro_propiedad_transparencia_0_6, n32.registro_propiedad_cobertura_geografica_0_8, n32.registro_propiedad_resolucion_disputas_0_8, n32.registro_propiedad_igualdad_acceso_menos2_0, n32.registro_propiedad_tiempo_dias, n32.registro_propiedad_costo_pct_valor, n32.registro_propiedad_tramites_n, n32.indice_derechos_propiedad_vdem_0_1, n32.cpia_derechos_propiedad_1_6, n32.derechos_tierra_documentados_pct, n32.es_derecho_propiedad_constitucional, n32.es_expropiacion_con_indemnizacion, n32.insolvencia_tasa_recupero_centavos_dolar, n32.insolvencia_tiempo_anios, n32.insolvencia_costo_pct_patrimonio, n32.insolvencia_solidez_marco_0_16, n32.insolvencia_continuidad_empresa, n32.garantias_derechos_legales_0_12, n32.minoritarios_proteccion_0_50, n32.minoritarios_facilidad_demandas_0_10, n32.contratos_resolucion_alternativa_0_3, n32.wjp_sin_expropiacion_sin_indemnizacion_0_1, n32.wjp_justicia_civil_0_1, n32.wjp_justicia_civil_sin_corrupcion_0_1, n32.wjp_adr_accesible_imparcial_efectivo_0_1, n33.administracion_publica_imparcial_vdem, n33.meritocracia_administracion_vdem, n33.es_servicio_civil_meritocratico, n33.es_agencias_regulatorias_independientes, n33.es_tribunales_contencioso_administrativos, n33.empresas_regalo_contrato_publico_pct, n33.empresas_valor_regalo_contrato_pct, n33.ausencia_malversacion_ejecutivo_vdem, n33.control_legislativo_ejecutivo_vdem, n33.investigaciones_legislativas_vdem, n33.rendicion_cuentas_horizontal_vdem, n33.es_defensor_pueblo, n33.cpia_transparencia_rendicion_1_6, n33.satisfaccion_servicios_publicos_pct, n33.ausencia_soborno_ejecutivo_vdem, n33.ausencia_corrupcion_legislativa_vdem, n33.indice_corrupcion_ejecutivo_vdem_0_1, n33.es_comision_anticorrupcion_constitucional, n33.es_procurador_general_constitucional, n33.indice_percepcion_corrupcion_ti_0_100, n33.soborno_prevalencia_pct, n33.empresas_soborno_incidencia_pct, n33.es_declaracion_patrimonial_legisladores, n33.es_derecho_acceso_informacion_constitucional, n33.es_garantias_acceso_informacion, n33.wjp_limites_legislativos_al_gobierno_0_1, n33.wjp_control_auditoria_independiente_0_1, n33.wjp_sancion_funcionarios_mala_conducta_0_1, n33.wjp_ausencia_corrupcion_0_1, n33.wjp_ausencia_corrupcion_ejecutivo_0_1, n33.wjp_ausencia_corrupcion_policia_fuerzas_0_1, n33.wjp_ausencia_corrupcion_legislativo_0_1, n33.wjp_gobierno_abierto_0_1, n33.wjp_derecho_informacion_0_1, n33.wjp_mecanismos_reclamo_0_1, n33.wjp_cumplimiento_regulatorio_0_1, n33.wjp_regulaciones_aplicadas_0_1, n33.wjp_regulacion_sin_influencia_indebida_0_1, n33.wjp_procedimientos_admin_sin_demora_0_1, n33.wjp_debido_proceso_administrativo_0_1, n33.indice_presupuesto_abierto_obs_0_100, n33.supervision_legislativa_presupuesto_obs_0_100, n33.supervision_efs_presupuesto_obs_0_100, n33.participacion_publica_presupuesto_obs_0_100, n34.homicidios_intencionales_x100k, n34.victimas_trata_detectadas, n34.ausencia_asesinatos_politicos_vdem, n34.presos_sin_condena_pct, n34.presos_prision_preventiva_wpb_pct, n34.ausencia_tortura_vdem, n34.es_presuncion_inocencia, n34.es_juicio_justo, n34.es_juicio_rapido, n34.es_libertad_durante_proceso, n34.es_regulacion_prueba, n34.presos_x100k, n34.ocupacion_carcelaria_pct, n34.es_registro_publico_presos, n34.wjp_debido_proceso_0_1, n34.wjp_orden_seguridad_0_1, n34.wjp_delito_controlado_0_1, n34.wjp_conflicto_civil_limitado_0_1, n34.wjp_violencia_no_aceptada_0_1, n34.wjp_justicia_penal_0_1, n34.wjp_investigacion_penal_efectiva_0_1, n34.wjp_juzgamiento_penal_oportuno_0_1, n34.wjp_sistema_penitenciario_efectivo_0_1, n34.wjp_justicia_penal_imparcial_0_1, n34.wjp_justicia_penal_sin_corrupcion_0_1, n34.wjp_debido_proceso_acusado_0_1, n34.es_parte_protocolo_contra_tortura, n35.es_habeas_corpus, n35.es_amparo, n35.es_comision_derechos_humanos_constitucional, n35.indice_libertades_civiles_vdem_0_1, n35.indice_integridad_fisica_vdem_0_1, n35.libertades_civiles_freedom_house_0_60, n35.institucion_nacional_ddhh_paris, n35.indice_libertad_expresion_vdem_0_1, n35.ausencia_censura_medios_vdem, n35.ausencia_hostigamiento_periodistas_vdem, n35.ausencia_autocensura_medios_vdem, n35.ausencia_abuso_difamacion_vdem, n35.ausencia_arrestos_contenido_online_vdem, n35.libertad_prensa_rsf_0_100, n35.es_libertad_prensa_constitucional, n35.prohibicion_censura_constitucion, n35.indice_proteccion_igualitaria_vdem_0_1, n35.indice_igualdad_ante_ley_vdem_0_1, n35.igualdad_civil_grupos_sociales_vdem, n35.igualdad_civil_genero_vdem, n35.es_igualdad_ante_ley_constitucional, n35.n_grupos_protegidos_constitucion, n35.mujeres_empresa_ley_wbl_0_100, n35.marco_legal_violencia_mujeres_0_100, n35.discriminacion_percibida_pct, n35.mujeres_judicatura_razon, n35.wjp_controles_no_gubernamentales_0_1, n35.wjp_participacion_civica_0_1, n35.wjp_derechos_fundamentales_0_1, n35.wjp_igualdad_trato_no_discriminacion_0_1, n35.wjp_derecho_vida_seguridad_0_1, n35.wjp_libertad_opinion_expresion_0_1, n35.wjp_libertad_creencia_religion_0_1, n35.wjp_libertad_reunion_asociacion_0_1, n35.wjp_derechos_laborales_0_1, n35.es_parte_convencion_desaparicion_forzada, n35.es_parte_protocolo_denuncias_pidcp, n36.es_derecho_privacidad_constitucional, n36.proteccion_datos_existe_vdem, n36.proteccion_datos_frente_gobierno_vdem, n36.ausencia_monitoreo_redes_gobierno_vdem, n36.capacidad_ciberseguridad_gobierno_vdem, n36.ausencia_cortes_internet_vdem, n36.capacidad_regular_contenido_online_vdem, n36.es_propiedad_intelectual_constitucional, n36.patentes_residentes, n36.patentes_no_residentes, n36.es_derecho_internacional_en_constitucion, n36.es_tratados_supralegales, n36.es_derecho_consuetudinario_internacional, n36.legislativo_aprueba_tratados_vdem, n36.extradicion_constitucion, n36.wjp_privacidad_sin_injerencia_arbitraria_0_1, n36.n_tratados_ddhh_ratificados, n36.n_tratados_ddhh_nucleo_ratificados, n36.n_casos_ciadi_demandado, n36.n_casos_ciadi_demandado_10a,
        (SELECT COUNT(*) FROM v_pais_membresia_anual m
          WHERE m.pais_id = h.pais_id AND m.anio = h.anio AND m.estado = 'pleno') AS n_organizaciones_clave
 FROM hecho_pais_anual h
@@ -1118,7 +1762,29 @@ LEFT JOIN hecho_pais_sindicatos n10 ON n10.pais_id = h.pais_id AND n10.anio = h.
 LEFT JOIN hecho_pais_consumo_bienes n11 ON n11.pais_id = h.pais_id AND n11.anio = h.anio
 LEFT JOIN hecho_pais_farmacia n12 ON n12.pais_id = h.pais_id AND n12.anio = h.anio
 LEFT JOIN hecho_pais_conflictos n13 ON n13.pais_id = h.pais_id AND n13.anio = h.anio
-LEFT JOIN hecho_pais_multimillonarios n14 ON n14.pais_id = h.pais_id AND n14.anio = h.anio;
+LEFT JOIN hecho_pais_multimillonarios n14 ON n14.pais_id = h.pais_id AND n14.anio = h.anio
+LEFT JOIN hecho_pais_demog_estructura n15 ON n15.pais_id = h.pais_id AND n15.anio = h.anio
+LEFT JOIN hecho_pais_demog_fecundidad_familia n16 ON n16.pais_id = h.pais_id AND n16.anio = h.anio
+LEFT JOIN hecho_pais_demog_mortalidad n17 ON n17.pais_id = h.pais_id AND n17.anio = h.anio
+LEFT JOIN hecho_pais_demog_migracion n18 ON n18.pais_id = h.pais_id AND n18.anio = h.anio
+LEFT JOIN hecho_pais_demog_territorio n19 ON n19.pais_id = h.pais_id AND n19.anio = h.anio
+LEFT JOIN hecho_pais_demog_trayectorias n20 ON n20.pais_id = h.pais_id AND n20.anio = h.anio
+LEFT JOIN hecho_pais_demog_registro n21 ON n21.pais_id = h.pais_id AND n21.anio = h.anio
+LEFT JOIN hecho_pais_epi_carga n22 ON n22.pais_id = h.pais_id AND n22.anio = h.anio
+LEFT JOIN hecho_pais_epi_salud_mental n23 ON n23.pais_id = h.pais_id AND n23.anio = h.anio
+LEFT JOIN hecho_pais_epi_sistema n24 ON n24.pais_id = h.pais_id AND n24.anio = h.anio
+LEFT JOIN hecho_pais_epi_rsi n25 ON n25.pais_id = h.pais_id AND n25.anio = h.anio
+LEFT JOIN hecho_pais_epi_inmunizacion_ram n26 ON n26.pais_id = h.pais_id AND n26.anio = h.anio
+LEFT JOIN hecho_pais_epi_determinantes n27 ON n27.pais_id = h.pais_id AND n27.anio = h.anio
+LEFT JOIN hecho_pais_epi_ambiente n28 ON n28.pais_id = h.pais_id AND n28.anio = h.anio
+LEFT JOIN hecho_pais_epi_informacion n29 ON n29.pais_id = h.pais_id AND n29.anio = h.anio
+LEFT JOIN hecho_pais_jur_constitucional n30 ON n30.pais_id = h.pais_id AND n30.anio = h.anio
+LEFT JOIN hecho_pais_jur_judicial n31 ON n31.pais_id = h.pais_id AND n31.anio = h.anio
+LEFT JOIN hecho_pais_jur_civil n32 ON n32.pais_id = h.pais_id AND n32.anio = h.anio
+LEFT JOIN hecho_pais_jur_administrativo n33 ON n33.pais_id = h.pais_id AND n33.anio = h.anio
+LEFT JOIN hecho_pais_jur_penal n34 ON n34.pais_id = h.pais_id AND n34.anio = h.anio
+LEFT JOIN hecho_pais_jur_derechos n35 ON n35.pais_id = h.pais_id AND n35.anio = h.anio
+LEFT JOIN hecho_pais_jur_digital n36 ON n36.pais_id = h.pais_id AND n36.anio = h.anio;
 
 CREATE VIEW v_subdivision_anual AS
 WITH esqueleto AS (
@@ -1322,3 +1988,85 @@ LEFT JOIN hecho_pais_anual h2000 ON h2000.pais_id = b.pais_id AND h2000.anio = 2
 LEFT JOIN hecho_pais_multimillonarios m ON m.pais_id = b.pais_id AND m.anio = b.anio
 LEFT JOIN hecho_pais_consumo_bienes c ON c.pais_id = b.pais_id AND c.anio = b.anio
 LEFT JOIN hecho_pais_conflictos k ON k.pais_id = b.pais_id AND k.anio = b.anio;
+
+CREATE VIEW v_pais_epidemiologia AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_epi_carga UNION SELECT pais_id, anio FROM hecho_pais_epi_salud_mental
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_sistema UNION SELECT pais_id, anio FROM hecho_pais_epi_rsi
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_inmunizacion_ram
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_determinantes
+), pob AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT h.poblacion FROM hecho_pais_anual h WHERE h.pais_id = b.pais_id AND h.anio <= b.anio
+              AND h.poblacion IS NOT NULL ORDER BY h.anio DESC LIMIT 1) AS poblacion
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       c.esperanza_vida_oms_nacer_anios - c.hale_nacer_anios AS anios_vividos_con_mala_salud,
+       100.0 * (c.esperanza_vida_oms_nacer_anios - c.hale_nacer_anios) / c.esperanza_vida_oms_nacer_anios
+           AS pct_vida_con_mala_salud,
+       c.hale_nacer_mujeres_anios - c.hale_nacer_hombres_anios AS brecha_hale_mujeres_menos_hombres_anios,
+       100.0 * c.mortalidad_tuberculosis_vih_negativos_x100k / NULLIF(c.incidencia_tuberculosis_x100k, 0)
+           AS razon_mortalidad_incidencia_tuberculosis_pct,
+       c.casos_sarampion_notificados * 1e6 / pob.poblacion AS casos_sarampion_x_millon,
+       100.0 * c.personas_requieren_intervenciones_etd / pob.poblacion AS personas_requieren_intervenciones_etd_pct,
+       i.vacuna_sarampion_1ra_dosis_pct - i.vacuna_sarampion_2da_dosis_pct AS abandono_sarampion_mcv1_mcv2_pp,
+       s.tecnicos_laboratorio * 1e5 / pob.poblacion AS tecnicos_laboratorio_x100k,
+       s.trabajadores_salud_ambiental_ocupacional * 1e5 / pob.poblacion
+           AS trabajadores_salud_ambiental_ocupacional_x100k,
+       m.camas_salud_mental_hospital_general_x100k + m.camas_hospital_psiquiatrico_x100k AS camas_salud_mental_x100k,
+       m.lesiones_fatales_trabajo_migrantes_x100k / NULLIF(d.lesiones_fatales_trabajo_x100k, 0)
+           AS razon_lesiones_fatales_migrantes_total,
+       d.agua_basica_urbana_pct - d.agua_basica_rural_pct AS brecha_agua_basica_urbano_rural_pp,
+       d.saneamiento_basico_urbano_pct - d.saneamiento_basico_rural_pct AS brecha_saneamiento_basico_urbano_rural_pp,
+       d.retraso_crecimiento_quintil_mas_pobre_pct / NULLIF(d.retraso_crecimiento_quintil_mas_rico_pct, 0)
+           AS razon_retraso_crecimiento_pobre_rico,
+       d.retraso_crecimiento_rural_pct - d.retraso_crecimiento_urbano_pct AS brecha_retraso_crecimiento_rural_urbano_pp,
+       d.gasto_catastrofico_10_rural_pct - d.gasto_catastrofico_10_urbano_pct
+           AS brecha_gasto_catastrofico_rural_urbano_pp,
+       CASE WHEN (d.retraso_crecimiento_menores_5_pct IS NULL AND d.emaciacion_menores_5_pct IS NULL)
+              OR (d.sobrepeso_mujeres_adultas_pct IS NULL AND d.sobrepeso_menores_5_pct IS NULL) THEN NULL
+            WHEN (d.retraso_crecimiento_menores_5_pct >= 30 OR d.emaciacion_menores_5_pct >= 15)
+             AND (d.sobrepeso_mujeres_adultas_pct >= 20 OR d.sobrepeso_menores_5_pct >= 15) THEN 1 ELSE 0 END
+           AS es_doble_carga_malnutricion,
+       CASE WHEN b.anio >= 2021 THEN (r.spar_totl_promedio_15_capacidades IS NOT NULL) END AS es_informo_spar
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN pob ON pob.pais_id = b.pais_id AND pob.anio = b.anio
+LEFT JOIN hecho_pais_epi_carga c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_epi_salud_mental m ON m.pais_id = b.pais_id AND m.anio = b.anio
+LEFT JOIN hecho_pais_epi_sistema s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_epi_rsi r ON r.pais_id = b.pais_id AND r.anio = b.anio
+LEFT JOIN hecho_pais_epi_inmunizacion_ram i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_epi_determinantes d ON d.pais_id = b.pais_id AND d.anio = b.anio;
+
+CREATE VIEW v_pais_estado_derecho AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_jur_constitucional UNION SELECT pais_id, anio FROM hecho_pais_jur_judicial
+    UNION SELECT pais_id, anio FROM hecho_pais_jur_penal UNION SELECT pais_id, anio FROM hecho_pais_jur_derechos
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       j.es_independencia_judicial_declarada
+           - MIN(1.0, MAX(0.0, (j.independencia_corte_suprema_vdem + 3) / 6.0))
+           AS brecha_independencia_judicial_iure_facto,
+       (pe.es_presuncion_inocencia + pe.es_juicio_justo + pe.es_juicio_rapido) / 3.0
+           - (1 - pe.presos_sin_condena_pct / 100.0) AS brecha_debido_proceso_iure_facto,
+       100.0 * j.contratos_tiempo_juicio_sentencia_dias / NULLIF(j.contratos_tiempo_total_dias, 0)
+           AS contratos_tiempo_juicio_pct_total,
+       100.0 * j.contratos_tiempo_ejecucion_sentencia_dias / NULLIF(j.contratos_tiempo_total_dias, 0)
+           AS contratos_tiempo_ejecucion_pct_total,
+       j.acceso_justicia_hombres_vdem - j.acceso_justicia_mujeres_vdem AS acceso_justicia_brecha_genero_vdem,
+       pe.presos_x100k * pe.presos_sin_condena_pct / 100.0 AS presos_sin_condena_x100k,
+       CASE WHEN pe.ocupacion_carcelaria_pct IS NULL THEN NULL
+            WHEN pe.ocupacion_carcelaria_pct > 120 THEN 1 ELSE 0 END AS es_hacinamiento_critico,
+       CASE WHEN c.es_decreto_jefe_estado IS NULL AND c.es_decreto_jefe_gobierno IS NULL THEN NULL
+            WHEN COALESCE(c.es_decreto_jefe_estado, 0) = 1 OR COALESCE(c.es_decreto_jefe_gobierno, 0) = 1 THEN 1
+            ELSE 0 END AS es_poder_decreto_ejecutivo,
+       pe.es_presuncion_inocencia + pe.es_juicio_justo + pe.es_juicio_rapido + pe.es_libertad_durante_proceso
+           + d.es_habeas_corpus + j.es_derecho_abogado AS garantias_penales_constitucion_0_6
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+LEFT JOIN hecho_pais_jur_constitucional c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_jur_judicial j ON j.pais_id = b.pais_id AND j.anio = b.anio
+LEFT JOIN hecho_pais_jur_penal pe ON pe.pais_id = b.pais_id AND pe.anio = b.anio
+LEFT JOIN hecho_pais_jur_derechos d ON d.pais_id = b.pais_id AND d.anio = b.anio;

@@ -59,6 +59,9 @@ SOCIALES = ETL / "indicadores_sociales_digitales"
 SUICIDIO = ETL / "suicidio_estandarizado"
 METRO = ETL / "metro_ciudades" / "datos"
 DEMO = ETL / "datos_demograficos" / "datos"
+DEMOG_POB = ETL / "demografia_poblacional" / "datos"  # 30 KPI demográficos
+SALUD_EPI = ETL / "salud_epidemiologica" / "datos"  # 30 KPI epidemiológicos
+ESTADO_DERECHO = ETL / "estado_derecho" / "datos"  # 30 KPI jurídicos
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -457,6 +460,95 @@ TABLAS_PAIS_METRO = {
     "pais_metro_anual.csv": ("hecho_pais_metro", ["anio"],
                              "Wikipedia, List of metro systems (foto anual del largo de cada red)"),
 }
+# 30 KPI demográficos (demografia_poblacional/extraer_demografia_poblacional.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_DEMOG_POBLACIONAL = {
+    "pais_demog_estructura_anual.csv": ("hecho_pais_demog_estructura", ["anio"],
+                                        "Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y "
+                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios"),
+    "pais_demog_fecundidad_familia_anual.csv": ("hecho_pais_demog_fecundidad_familia", ["anio"],
+                                                "Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / "
+                                                "HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios"),
+    "pais_demog_mortalidad_anual.csv": ("hecho_pais_demog_mortalidad", ["anio"],
+                                        "Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de "
+                                        "la duración de la vida) y tablas de vida de la OMS (cálculos propios)"),
+    "pais_demog_migracion_anual.csv": ("hecho_pais_demog_migracion", ["anio"],
+                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco "
+                                       "Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); "
+                                       "volatilidad: cálculo propio"),
+    "pais_demog_territorio_anual.csv": ("hecho_pais_demog_territorio", ["anio"],
+                                       "Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de "
+                                       "urbanización) vía OWID"),
+    "pais_demog_trayectorias_anual.csv": ("hecho_pais_demog_trayectorias", ["anio"],
+                                          "Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas "
+                                          "(actividad por edad); años de retiro: cálculo propio (Sullivan)"),
+    "pais_demog_registro_anual.csv": ("hecho_pais_demog_registro", ["anio"],
+                                      "Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, "
+                                      "Statistical Performance Indicators) y UNSD vía OWID (censo reciente)"),
+    "pais_demog_proyecciones_anual.csv": ("hecho_pais_demog_proyecciones", ["anio"],
+                                          "ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)"),
+}
+# 30 KPI epidemiológicos (salud_epidemiologica/extraer_salud_epidemiologica.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_SALUD_EPI = {
+    "pais_epi_carga_mortalidad_anual.csv": ("hecho_pais_epi_carga", ["anio"],
+                                            "OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, "
+                                            "ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)"),
+    "pais_epi_salud_mental_anual.csv": ("hecho_pais_epi_salud_mental", ["anio"],
+                                        "OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), "
+                                        "OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)"),
+    "pais_epi_sistema_salud_anual.csv": ("hecho_pais_epi_sistema", ["anio"],
+                                         "OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) "
+                                         "y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)"),
+    "pais_epi_rsi_spar_anual.csv": ("hecho_pais_epi_rsi", ["anio"],
+                                    "OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional "
+                                    "(2.ª edición desde 2021; series 2010-2017 y 2018-2020)"),
+    "pais_epi_inmunizacion_ram_anual.csv": ("hecho_pais_epi_inmunizacion_ram", ["anio"],
+                                            "OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de "
+                                            "capacidad en ENT (medicamentos)"),
+    "pais_epi_determinantes_anual.csv": ("hecho_pais_epi_determinantes", ["anio"],
+                                         "OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, "
+                                         "FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)"),
+    "pais_epi_ambiente_one_health_anual.csv": ("hecho_pais_epi_ambiente", ["anio"],
+                                               "OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco "
+                                               "Mundial (combustibles limpios, Climate Change Knowledge Portal)"),
+    "pais_epi_informacion_gobernanza_anual.csv": ("hecho_pais_epi_informacion", ["anio"],
+                                                  "OMS (causas mal definidas, datos UHC, Global Observatory for eHealth "
+                                                  "2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)"),
+}
+ENTEROS_SALUD_EPI = {"casos_sarampion_notificados", "tecnicos_laboratorio", "trabajadores_salud_ambiental_ocupacional"}
+# 30 KPI jurídicos y de Estado de derecho (estado_derecho/extraer_estado_derecho.py): archivo -> (tabla, clave, fuente)
+TABLAS_PAIS_ESTADO_DERECHO = {
+    "pais_jur_constitucional_normativo_anual.csv": ("hecho_pais_jur_constitucional", ["anio"],
+                                                    "Comparative Constitutions Project v5 (texto constitucional), "
+                                                    "V-Dem v16, BTI vía OWID y World Justice Project"),
+    "pais_jur_judicial_procesal_anual.csv": ("hecho_pais_jur_judicial", ["anio"],
+                                             "V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing "
+                                             "Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID, "
+                                             "World Justice Project"),
+    "pais_jur_civil_patrimonial_anual.csv": ("hecho_pais_jur_civil", ["anio"],
+                                             "Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, "
+                                             "ONU ODS 1.4.2 vía OWID, World Justice Project"),
+    "pais_jur_administrativo_integridad_anual.csv": ("hecho_pais_jur_administrativo", ["anio"],
+                                                     "V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), "
+                                                     "Transparencia Internacional y ONU ODS 16 vía OWID, "
+                                                     "World Justice Project, Open Budget Survey (IBP)"),
+    "pais_jur_penal_garantias_anual.csv": ("hecho_pais_jur_penal", ["anio"],
+                                           "World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, "
+                                           "V-Dem v16, CCP v5, World Justice Project, OHCHR (ratificaciones)"),
+    "pais_jur_derechos_humanos_anual.csv": ("hecho_pais_jur_derechos", ["anio"],
+                                            "V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, "
+                                            "GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID, World Justice Project, "
+                                            "OHCHR (ratificaciones)"),
+    "pais_jur_digital_internacional_anual.csv": ("hecho_pais_jur_digital", ["anio"],
+                                                 "V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial, "
+                                                 "World Justice Project, OHCHR (ratificaciones), CIADI (casos)"),
+}
+ENTEROS_ESTADO_DERECHO = {"edad_constitucion_anios", "enmiendas_constitucionales_10a",
+                          "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
+                          "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
+                          "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
+                          "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                          "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                          "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -493,9 +585,18 @@ ENTEROS = ("es_", "saldo_", "medallas_", "atletas_", "personas_", "muertes_", "v
            "importaciones_autos_unidades", "importaciones_celulares_unidades", "farmaceuticos_total")
 
 
+# Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
+ENTEROS_DEMOG_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
+                             "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
+                             "nuevos_desplazamientos_desastres", "poblacion_rural", "poblacion_proyectada",
+                             "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada"}
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_SALUD_EPI  # conteos de salud_epidemiologica/
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_ESTADO_DERECHO  # conteos de estado_derecho/
+
+
 def enteros(d):
     for c in d.columns:
-        if c.startswith(ENTEROS) and pd.api.types.is_float_dtype(d[c]):
+        if (c.startswith(ENTEROS) or c in ENTEROS_DEMOG_POBLACIONAL) and pd.api.types.is_float_dtype(d[c]):
             d[c] = d[c].round().astype("Int64")
     return d
 
@@ -549,6 +650,12 @@ def leer_paises(pais):
                         for c in pd.read_csv(NUEVAS / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_DEMOGRAFIA if (DEMO / a).exists()
                          for c in pd.read_csv(DEMO / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_DEMOG_POBLACIONAL if (DEMOG_POB / a).exists()
+                         for c in pd.read_csv(DEMOG_POB / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_SALUD_EPI if (SALUD_EPI / a).exists()
+                         for c in pd.read_csv(SALUD_EPI / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_ESTADO_DERECHO if (ESTADO_DERECHO / a).exists()
+                         for c in pd.read_csv(ESTADO_DERECHO / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -621,7 +728,13 @@ def leer_paises(pais):
                                        | {METRO / a: v for a, v in TABLAS_PAIS_METRO.items()
                                           if (METRO / a).exists()}
                                        | {DEMO / a: v for a, v in TABLAS_PAIS_DEMOGRAFIA.items()
-                                          if (DEMO / a).exists()}).items():
+                                          if (DEMO / a).exists()}
+                                       | {DEMOG_POB / a: v for a, v in TABLAS_PAIS_DEMOG_POBLACIONAL.items()
+                                          if (DEMOG_POB / a).exists()}
+                                       | {SALUD_EPI / a: v for a, v in TABLAS_PAIS_SALUD_EPI.items()
+                                          if (SALUD_EPI / a).exists()}
+                                       | {ESTADO_DERECHO / a: v for a, v in TABLAS_PAIS_ESTADO_DERECHO.items()
+                                          if (ESTADO_DERECHO / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -636,7 +749,9 @@ def leer_paises(pais):
         hechos[tabla] = (d, ["pais_id"] + clave)
 
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
-    for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).items():
+    for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
+                                       | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
+                                       | TABLAS_PAIS_ESTADO_DERECHO).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1108,12 +1223,105 @@ LEFT JOIN hecho_pais_conflictos k ON k.pais_id = b.pais_id AND k.anio = b.anio;
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI epidemiológicos (salud_epidemiologica/matriz_kpi.py, DERIVADAS).
+# Población: la del panel; si falta el año, la última publicada.
+VISTA_SALUD_EPI = """
+CREATE VIEW v_pais_epidemiologia AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_epi_carga UNION SELECT pais_id, anio FROM hecho_pais_epi_salud_mental
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_sistema UNION SELECT pais_id, anio FROM hecho_pais_epi_rsi
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_inmunizacion_ram
+    UNION SELECT pais_id, anio FROM hecho_pais_epi_determinantes
+), pob AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT h.poblacion FROM hecho_pais_anual h WHERE h.pais_id = b.pais_id AND h.anio <= b.anio
+              AND h.poblacion IS NOT NULL ORDER BY h.anio DESC LIMIT 1) AS poblacion
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       c.esperanza_vida_oms_nacer_anios - c.hale_nacer_anios AS anios_vividos_con_mala_salud,
+       100.0 * (c.esperanza_vida_oms_nacer_anios - c.hale_nacer_anios) / c.esperanza_vida_oms_nacer_anios
+           AS pct_vida_con_mala_salud,
+       c.hale_nacer_mujeres_anios - c.hale_nacer_hombres_anios AS brecha_hale_mujeres_menos_hombres_anios,
+       100.0 * c.mortalidad_tuberculosis_vih_negativos_x100k / NULLIF(c.incidencia_tuberculosis_x100k, 0)
+           AS razon_mortalidad_incidencia_tuberculosis_pct,
+       c.casos_sarampion_notificados * 1e6 / pob.poblacion AS casos_sarampion_x_millon,
+       100.0 * c.personas_requieren_intervenciones_etd / pob.poblacion AS personas_requieren_intervenciones_etd_pct,
+       i.vacuna_sarampion_1ra_dosis_pct - i.vacuna_sarampion_2da_dosis_pct AS abandono_sarampion_mcv1_mcv2_pp,
+       s.tecnicos_laboratorio * 1e5 / pob.poblacion AS tecnicos_laboratorio_x100k,
+       s.trabajadores_salud_ambiental_ocupacional * 1e5 / pob.poblacion
+           AS trabajadores_salud_ambiental_ocupacional_x100k,
+       m.camas_salud_mental_hospital_general_x100k + m.camas_hospital_psiquiatrico_x100k AS camas_salud_mental_x100k,
+       m.lesiones_fatales_trabajo_migrantes_x100k / NULLIF(d.lesiones_fatales_trabajo_x100k, 0)
+           AS razon_lesiones_fatales_migrantes_total,
+       d.agua_basica_urbana_pct - d.agua_basica_rural_pct AS brecha_agua_basica_urbano_rural_pp,
+       d.saneamiento_basico_urbano_pct - d.saneamiento_basico_rural_pct AS brecha_saneamiento_basico_urbano_rural_pp,
+       d.retraso_crecimiento_quintil_mas_pobre_pct / NULLIF(d.retraso_crecimiento_quintil_mas_rico_pct, 0)
+           AS razon_retraso_crecimiento_pobre_rico,
+       d.retraso_crecimiento_rural_pct - d.retraso_crecimiento_urbano_pct AS brecha_retraso_crecimiento_rural_urbano_pp,
+       d.gasto_catastrofico_10_rural_pct - d.gasto_catastrofico_10_urbano_pct
+           AS brecha_gasto_catastrofico_rural_urbano_pp,
+       CASE WHEN (d.retraso_crecimiento_menores_5_pct IS NULL AND d.emaciacion_menores_5_pct IS NULL)
+              OR (d.sobrepeso_mujeres_adultas_pct IS NULL AND d.sobrepeso_menores_5_pct IS NULL) THEN NULL
+            WHEN (d.retraso_crecimiento_menores_5_pct >= 30 OR d.emaciacion_menores_5_pct >= 15)
+             AND (d.sobrepeso_mujeres_adultas_pct >= 20 OR d.sobrepeso_menores_5_pct >= 15) THEN 1 ELSE 0 END
+           AS es_doble_carga_malnutricion,
+       CASE WHEN b.anio >= 2021 THEN (r.spar_totl_promedio_15_capacidades IS NOT NULL) END AS es_informo_spar
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN pob ON pob.pais_id = b.pais_id AND pob.anio = b.anio
+LEFT JOIN hecho_pais_epi_carga c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_epi_salud_mental m ON m.pais_id = b.pais_id AND m.anio = b.anio
+LEFT JOIN hecho_pais_epi_sistema s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_epi_rsi r ON r.pais_id = b.pais_id AND r.anio = b.anio
+LEFT JOIN hecho_pais_epi_inmunizacion_ram i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_epi_determinantes d ON d.pais_id = b.pais_id AND d.anio = b.anio;
+"""
+
+
+# Cálculos sobre las tablas de los 30 KPI jurídicos (estado_derecho/matriz_estado_derecho.py, DERIVADAS)
+VISTA_ESTADO_DERECHO = """
+CREATE VIEW v_pais_estado_derecho AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_jur_constitucional UNION SELECT pais_id, anio FROM hecho_pais_jur_judicial
+    UNION SELECT pais_id, anio FROM hecho_pais_jur_penal UNION SELECT pais_id, anio FROM hecho_pais_jur_derechos
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       j.es_independencia_judicial_declarada
+           - MIN(1.0, MAX(0.0, (j.independencia_corte_suprema_vdem + 3) / 6.0))
+           AS brecha_independencia_judicial_iure_facto,
+       (pe.es_presuncion_inocencia + pe.es_juicio_justo + pe.es_juicio_rapido) / 3.0
+           - (1 - pe.presos_sin_condena_pct / 100.0) AS brecha_debido_proceso_iure_facto,
+       100.0 * j.contratos_tiempo_juicio_sentencia_dias / NULLIF(j.contratos_tiempo_total_dias, 0)
+           AS contratos_tiempo_juicio_pct_total,
+       100.0 * j.contratos_tiempo_ejecucion_sentencia_dias / NULLIF(j.contratos_tiempo_total_dias, 0)
+           AS contratos_tiempo_ejecucion_pct_total,
+       j.acceso_justicia_hombres_vdem - j.acceso_justicia_mujeres_vdem AS acceso_justicia_brecha_genero_vdem,
+       pe.presos_x100k * pe.presos_sin_condena_pct / 100.0 AS presos_sin_condena_x100k,
+       CASE WHEN pe.ocupacion_carcelaria_pct IS NULL THEN NULL
+            WHEN pe.ocupacion_carcelaria_pct > 120 THEN 1 ELSE 0 END AS es_hacinamiento_critico,
+       CASE WHEN c.es_decreto_jefe_estado IS NULL AND c.es_decreto_jefe_gobierno IS NULL THEN NULL
+            WHEN COALESCE(c.es_decreto_jefe_estado, 0) = 1 OR COALESCE(c.es_decreto_jefe_gobierno, 0) = 1 THEN 1
+            ELSE 0 END AS es_poder_decreto_ejecutivo,
+       pe.es_presuncion_inocencia + pe.es_juicio_justo + pe.es_juicio_rapido + pe.es_libertad_durante_proceso
+           + d.es_habeas_corpus + j.es_derecho_abogado AS garantias_penales_constitucion_0_6
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+LEFT JOIN hecho_pais_jur_constitucional c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_jur_judicial j ON j.pais_id = b.pais_id AND j.anio = b.anio
+LEFT JOIN hecho_pais_jur_penal pe ON pe.pais_id = b.pais_id AND pe.anio = b.anio
+LEFT JOIN hecho_pais_jur_derechos d ON d.pais_id = b.pais_id AND d.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
-    nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).values()
-              if clave == ["anio"] and t in hechos]
+    nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
+                                    | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
+                                    | TABLAS_PAIS_ESTADO_DERECHO).values()
+              if clave == ["anio"] and t in hechos and t != "hecho_pais_demog_proyecciones"]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
     joins_n = "".join(f"\nLEFT JOIN {t} n{i} ON n{i}.pais_id = h.pais_id AND n{i}.anio = h.anio"
                       for i, t in enumerate(nuevas))
@@ -1218,6 +1426,10 @@ def main():
     con.executescript(VISTAS + vista_pais_anual(hechos) + "\n" + vista_subdivision_anual(hechos))
     if all(t in hechos for t, _, _ in TABLAS_PAIS_DEMOGRAFIA.values()):
         con.executescript(VISTA_DEMOGRAFIA)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_SALUD_EPI.values()):
+        con.executescript(VISTA_SALUD_EPI)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_ESTADO_DERECHO.values()):
+        con.executescript(VISTA_ESTADO_DERECHO)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1236,7 +1448,10 @@ def main():
         t: f"indicadores_sociales_digitales/{a}" for a, (t, _, _) in TABLAS_PAIS_SOCIALES.items()} | {
         t: f"suicidio_estandarizado/{a}" for a, (t, _, _, _) in TABLAS_PAIS_SUICIDIO.items()} | {
         t: f"metro_ciudades/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_METRO.items()} | {
-        t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()}
+        t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()} | {
+        t: f"demografia_poblacional/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOG_POBLACIONAL.items()} | {
+        t: f"salud_epidemiologica/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_SALUD_EPI.items()} | {
+        t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1258,7 +1473,9 @@ def main():
         "subdivision_equivalencia": "códigos INDEC y GAUL del script de provincias + nombres en las fuentes",
         "rel_reclamo_territorial": "carga manual",
     } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
-                             | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA).values()} | {
+                             | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
+                             | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
+                             | TABLAS_PAIS_ESTADO_DERECHO).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):

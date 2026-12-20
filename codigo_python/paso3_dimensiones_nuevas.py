@@ -4,7 +4,9 @@ PASO 3 DEL ETL: sumar al dataset país-año las seis dimensiones nuevas
 gobernanza, deuda y riesgo, salud crónica y tecnología), la tasa de suicidio
 estandarizada por edad de la OMS y los datos demográficos y de bienestar del
 documento "demographics" (crecimiento, mortalidad de menores de 5, ingreso,
-sindicatos, autos y celulares, farmacéuticos, conflictos armados, multimillonarios).
+sindicatos, autos y celulares, farmacéuticos, conflictos armados, multimillonarios) y las
+variables de los 30 KPI demográficos (demografia_poblacional/: estructura por edad, reproducción,
+mortalidad, migración forzada, territorio, trayectorias vitales y registro civil).
 
 No descarga nada: toma las tablas por país que dejan
 fuentes_nuevas/extraer_dimensiones_nuevas.py,
@@ -20,6 +22,9 @@ Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python fuentes_nuevas/extraer_dimensiones_nuevas.py   # baja los datos (si no se bajaron)
     python suicidio_estandarizado/extraer_suicidio_estandarizado.py
     python datos_demograficos/extraer_datos_demograficos.py
+    python demografia_poblacional/extraer_demografia_poblacional.py
+    python salud_epidemiologica/extraer_salud_epidemiologica.py   # 30 KPI epidemiológicos
+    python estado_derecho/extraer_estado_derecho.py               # 30 KPI jurídicos
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -55,6 +60,55 @@ TABLAS = [
     "datos_demograficos/datos/pais_conflictos_anual.csv",
     "datos_demograficos/datos/pais_multimillonarios_anual.csv",
 ]
+# 30 KPI demográficos (demografia_poblacional/, diciembre 2026). Las proyecciones 2024-2050 no van al panel.
+TABLAS_DEMOGRAFIA_POBLACIONAL = [
+    "demografia_poblacional/datos/pais_demog_estructura_anual.csv",
+    "demografia_poblacional/datos/pais_demog_fecundidad_familia_anual.csv",
+    "demografia_poblacional/datos/pais_demog_mortalidad_anual.csv",
+    "demografia_poblacional/datos/pais_demog_migracion_anual.csv",
+    "demografia_poblacional/datos/pais_demog_territorio_anual.csv",
+    "demografia_poblacional/datos/pais_demog_trayectorias_anual.csv",
+    "demografia_poblacional/datos/pais_demog_registro_anual.csv",
+]
+TABLAS += TABLAS_DEMOGRAFIA_POBLACIONAL
+# Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
+ENTEROS_DEMOGRAFIA_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
+                                  "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
+                                  "nuevos_desplazamientos_desastres", "poblacion_rural"}
+# 30 KPI epidemiológicos (salud_epidemiologica/, diciembre 2026)
+TABLAS_SALUD_EPI = [
+    "salud_epidemiologica/datos/pais_epi_carga_mortalidad_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_salud_mental_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_sistema_salud_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_rsi_spar_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_inmunizacion_ram_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_determinantes_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_ambiente_one_health_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_informacion_gobernanza_anual.csv",
+]
+TABLAS += TABLAS_SALUD_EPI
+# 30 KPI jurídicos y de Estado de derecho (estado_derecho/, diciembre 2026)
+TABLAS_ESTADO_DERECHO = [
+    "estado_derecho/datos/pais_jur_constitucional_normativo_anual.csv",
+    "estado_derecho/datos/pais_jur_judicial_procesal_anual.csv",
+    "estado_derecho/datos/pais_jur_civil_patrimonial_anual.csv",
+    "estado_derecho/datos/pais_jur_administrativo_integridad_anual.csv",
+    "estado_derecho/datos/pais_jur_penal_garantias_anual.csv",
+    "estado_derecho/datos/pais_jur_derechos_humanos_anual.csv",
+    "estado_derecho/datos/pais_jur_digital_internacional_anual.csv",
+]
+TABLAS += TABLAS_ESTADO_DERECHO
+# Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
+                                   "trabajadores_salud_ambiental_ocupacional"}
+# Conteos de estado_derecho/ (años, eventos, actores, patentes)
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"edad_constitucion_anios", "enmiendas_constitucionales_10a",
+                                   "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
+                                   "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
+                                   "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
+                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                                   "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                                   "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",
@@ -87,7 +141,7 @@ def main():
         print(f"   + {Path(t).name}: {d.shape[1] - 2} columnas")
     assert len(panel) == filas
     for c in nuevas:
-        if c.startswith(ENTEROS):
+        if c.startswith(ENTEROS) or c in ENTEROS_DEMOGRAFIA_POBLACIONAL:
             panel[c] = panel[c].round().astype("Int64")
 
     panel.to_csv(ARCHIVO_PANEL, index=False)
