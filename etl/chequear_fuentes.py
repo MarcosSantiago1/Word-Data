@@ -40,6 +40,7 @@ from paso1_extraer_banco_mundial import URL_BASE  # noqa: E402
 from metro_ciudades import extraer_metro as me  # noqa: E402
 from datos_demograficos import extraer_datos_demograficos as dd  # noqa: E402
 from demografia_poblacional import extraer_demografia_poblacional as dp  # noqa: E402
+from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -66,6 +67,12 @@ def fuentes():
         ("OWID / ONU WPP edad mediana", "demografia_poblacional", [dp.URL_OWID.format(slug="median-age")], {}),
         ("OIT tasa de actividad por edad (modelada)", "demografia_poblacional",
          [f"{dp.URL_OIT}?id=EAP_2WAP_SEX_AGE_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": dp.NAVEGADOR}),
+        ("OMS GHO RSI / SPAR (SDGIHR2021)", "salud_epidemiologica", [f"{se.URL_OMS}/SDGIHR2021?$top=1"], {}),
+        ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
+        ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
+         [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),
+        ("OIT lesiones ocupacionales mortales (ODS 8.8.1)", "salud_epidemiologica",
+         [f"{se.URL_OIT}?id=SDG_F881_SEX_MIG_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": se.NAVEGADOR}),
         ("Wikipedia lista de metros del mundo", "metro", [me.URL_TABLA], {"headers": me.UA}),
         ("Banco Mundial PIP (ingreso medio de encuestas)", "demograficos",
          [f"{dd.URL_PIP}?country=ARG&year=2021&povline=3&ppp_version=2021&format=json"], {}),

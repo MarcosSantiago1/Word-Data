@@ -26,6 +26,134 @@ pais,consumo_bienes,importaciones_autos_usd,US$,Banco Mundial (UIT) y UN Comtrad
 pais,consumo_bienes,importaciones_celulares_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,190,0,2007,2025,2717
 pais,consumo_bienes,importaciones_celulares_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,192,0,2007,2025,2874
 pais,consumo_bienes,suscripciones_celular_x100_hab,por 100 hab.,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,214,0,2000,2024,5026
+pais,demog_estructura,cambio_proporcion_edad_activa_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2001,2025,5425
+pais,demog_estructura,dependencia_jovenes_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,dependencia_mayores_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,dependencia_total_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,edad_mediana_anios,años,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_estructura,es_ventana_demografica,0/1,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,indice_envejecimiento,personas de 65+ por 100 menores de 15,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,indice_renovacion_activa,personas de 20-29 por 100 de 55-64,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,momentum_keyfitz,cociente población final / actual,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,185,0,2000,2023,4440
+pais,demog_estructura,pob_0_14_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,pob_15_64_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,pob_65_mas_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,pob_80_mas_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,poblacion_mujeres_pct,%,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,razon_masculinidad_0_14,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,razon_masculinidad_15_49,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,razon_masculinidad_65_mas,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,razon_masculinidad_total,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_estructura,razon_sexos_20,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_estructura,razon_sexos_40,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_estructura,razon_sexos_60,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_estructura,razon_sexos_80,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5660
+pais,demog_estructura,razon_sexos_nacimiento,hombres por 100 mujeres,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_estructura,razon_soporte_potencial,personas de 15-64 por cada persona de 65+,"Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios",1,217,0,2000,2025,5642
+pais,demog_fecundidad_familia,anticoncepcion_cualquier_metodo_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,165,0,2000,2024,757
+pais,demog_fecundidad_familia,anticoncepcion_moderna_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,161,0,2000,2024,723
+pais,demog_fecundidad_familia,brecha_fecundidad_observada_menos_deseada,hijos por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,72,0,2000,2023,204
+pais,demog_fecundidad_familia,demanda_planificacion_satisfecha_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,73,0,2000,2024,215
+pais,demog_fecundidad_familia,edad_media_maternidad_anios,años,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,236,0,2000,2023,5664
+pais,demog_fecundidad_familia,edad_media_primer_matrimonio_hombres_anios,años,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,199,0,2000,2019,902
+pais,demog_fecundidad_familia,edad_media_primer_matrimonio_mujeres_anios,años,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,207,0,2000,2019,1029
+pais,demog_fecundidad_familia,fecundidad_adolescente_x1000,nacimientos por 1.000 mujeres de 15-19,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,217,0,2000,2024,5425
+pais,demog_fecundidad_familia,fecundidad_deseada_hijos_por_mujer,hijos por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,72,0,2000,2023,204
+pais,demog_fecundidad_familia,hogares_familia_extendida_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,hogares_monoparentales_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,hogares_no_familiares_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,hogares_pareja_con_hijos_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,hogares_pareja_sola_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,hogares_unipersonales_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,179,0,2000,2021,570
+pais,demog_fecundidad_familia,mujeres_15_19_unidas_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,220,0,2000,2024,4393
+pais,demog_fecundidad_familia,mujeres_25_29_unidas_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,220,0,2000,2024,4393
+pais,demog_fecundidad_familia,mujeres_45_49_unidas_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,220,0,2000,2024,4393
+pais,demog_fecundidad_familia,mujeres_deciden_salud_reproductiva_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,81,0,2006,2024,141
+pais,demog_fecundidad_familia,mujeres_unidas_antes_15_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,142,0,2000,2025,320
+pais,demog_fecundidad_familia,mujeres_unidas_antes_18_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,145,0,2000,2025,323
+pais,demog_fecundidad_familia,nacimientos_fuera_matrimonio_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,43,0,2000,2024,979
+pais,demog_fecundidad_familia,necesidad_insatisfecha_anticoncepcion_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,142,0,2000,2024,488
+pais,demog_fecundidad_familia,ninos_con_un_solo_progenitor_pct,%,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,40,0,2001,2023,643
+pais,demog_fecundidad_familia,tasa_bruta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,215,0,2000,2023,5160
+pais,demog_fecundidad_familia,tasa_neta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,185,0,2000,2023,4440
+pais,demog_fecundidad_familia,tasa_nupcialidad_x1000,matrimonios por 1.000 hab.,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,46,0,2000,2022,973
+pais,demog_migracion,desplazados_internos_conflicto,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,213,0,2000,2025,4950
+pais,demog_migracion,desplazados_internos_conflicto_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,205,0,2000,2025,4873
+pais,demog_migracion,nuevos_desplazamientos_conflicto,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,71,0,2009,2023,513
+pais,demog_migracion,nuevos_desplazamientos_desastres,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,199,0,2008,2023,1773
+pais,demog_migracion,refugiados_acogidos,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,191,0,2000,2025,4286
+pais,demog_migracion,refugiados_acogidos_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,189,0,2000,2025,4279
+pais,demog_migracion,refugiados_originarios,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,213,0,2000,2025,4950
+pais,demog_migracion,refugiados_originarios_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,205,0,2000,2025,4873
+pais,demog_migracion,stock_inmigrantes,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,215,0,2000,2024,1290
+pais,demog_migracion,volatilidad_migratoria_10a,desvío estándar de la tasa por 1.000 hab. (10 años),"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,217,0,2004,2025,4726
+pais,demog_mortalidad,brecha_esperanza_vida_65_mujeres_menos_hombres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,dispersion_edad_muerte_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,edad_mediana_muerte_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,edad_modal_muerte_hombres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,8,0,2000,2022,173
+pais,demog_mortalidad,edad_modal_muerte_mujeres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,8,0,2000,2022,173
+pais,demog_mortalidad,entropia_keyfitz,índice (0 = todas las muertes a la misma edad),"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,entropia_keyfitz_hombres,índice (0 = todas las muertes a la misma edad),"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,entropia_keyfitz_mujeres,índice (0 = todas las muertes a la misma edad),"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,esperanza_vida_65_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,esperanza_vida_65_hombres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,esperanza_vida_65_mujeres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,esperanza_vida_80_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,esperanza_vida_80_hombres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,esperanza_vida_80_mujeres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,gini_duracion_vida_hombres,índice de Gini (0-1),"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,gini_duracion_vida_mujeres,índice de Gini (0-1),"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
+pais,demog_mortalidad,mortalidad_adulta_15_60_hombres_x1000,por 1.000 hombres de 15 años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,217,0,2000,2024,5373
+pais,demog_mortalidad,mortalidad_adulta_15_60_mujeres_x1000,por 1.000 mujeres de 15 años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,217,0,2000,2024,5373
+pais,demog_mortalidad,mortalidad_infantil_hombres_x1000,por 1.000 nacidos vivos,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,196,0,2000,2024,4900
+pais,demog_mortalidad,mortalidad_infantil_mujeres_x1000,por 1.000 nacidos vivos,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,196,0,2000,2024,4900
+pais,demog_mortalidad,mortalidad_menores_5_hombres_x1000,por 1.000 nacidos vivos,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,196,0,2000,2024,4900
+pais,demog_mortalidad,mortalidad_menores_5_mujeres_x1000,por 1.000 nacidos vivos,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,196,0,2000,2024,4900
+pais,demog_mortalidad,rango_intercuartil_edad_muerte_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
+pais,demog_mortalidad,razon_sobremortalidad_masculina_15_60,cociente hombres / mujeres,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,217,0,2000,2024,5373
+pais,demog_mortalidad,razon_sobremortalidad_masculina_menores_5,cociente hombres / mujeres,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,196,0,2000,2024,4900
+pais,demog_proyecciones,dependencia_mayores_proyectada_pct,%,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,dependencia_total_proyectada_pct,%,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,edad_mediana_proyectada_anios,años,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,hijos por mujer,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,pob_65_mas_proyectada_pct,%,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,poblacion_0_14_proyectada,personas,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,poblacion_15_64_proyectada,personas,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,poblacion_65_mas_proyectada,personas,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_proyecciones,poblacion_proyectada,personas,"ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)",1,236,0,2024,2050,6372
+pais,demog_registro,brecha_registro_nacimientos_urbano_rural_pp,puntos porcentuales,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,120,0,2000,2021,360
+pais,demog_registro,defunciones_registradas_pct,%,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,121,0,2002,2017,414
+pais,demog_registro,es_censo_reciente,0/1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,233,0,2000,2023,5411
+pais,demog_registro,nacimientos_registrados_pct,%,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,180,0,2000,2022,591
+pais,demog_registro,nacimientos_registrados_rural_pct,%,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,120,0,2000,2021,362
+pais,demog_registro,nacimientos_registrados_urbano_pct,%,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,120,0,2000,2021,362
+pais,demog_registro,spi_censo_poblacion_disponible_0_1,índice 0-1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,192,0,2004,2023,3840
+pais,demog_registro,spi_datos_geoespaciales_nivel1_0_1,índice 0-1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,196,0,2015,2023,1603
+pais,demog_registro,spi_encuesta_salud_demografia_0_1,índice 0-1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,195,0,2004,2023,3900
+pais,demog_registro,spi_indice_censos_0_1,índice 0-1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,190,0,2004,2023,3800
+pais,demog_registro,spi_pilar_fuentes_datos_0_100,índice 0-100,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,188,0,2015,2023,1560
+pais,demog_registro,spi_registro_civil_crvs_0_1,índice 0-1,"Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, Statistical Performance Indicators) y UNSD vía OWID (censo reciente)",1,217,0,2004,2023,4340
+pais,demog_territorio,cambio_poblacion_rural_10a_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,208,0,2010,2025,3296
+pais,demog_territorio,crecimiento_rural_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,208,0,2000,2025,5346
+pais,demog_territorio,crecimiento_urbano_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,217,0,2000,2025,5642
+pais,demog_territorio,densidad_hab_km2,hab. por km²,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,216,0,2000,2024,5327
+pais,demog_territorio,es_despoblamiento_rural,0/1,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,208,0,2000,2025,5346
+pais,demog_territorio,poblacion_aglomeraciones_1m_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,121,0,2000,2025,3146
+pais,demog_territorio,poblacion_rural,personas,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,217,0,2000,2025,5642
+pais,demog_territorio,poblacion_urbana_degurba_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,236,0,2000,2020,1180
+pais,demog_territorio,poblacion_urbana_en_tugurios_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,196,0,2000,2022,2015
+pais,demog_territorio,poblacion_urbana_pct,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,217,0,2000,2025,5642
+pais,demog_territorio,primacia_ciudad_mayor_degurba_pct_urbana,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,186,0,2000,2020,907
+pais,demog_territorio,primacia_ciudad_mayor_pct_urbana,%,"Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de urbanización) vía OWID",1,153,0,2000,2025,3978
+pais,demog_trayectorias,actividad_15_24_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,4693
+pais,demog_trayectorias,actividad_55_64_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,4693
+pais,demog_trayectorias,actividad_65_mas_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,4693
+pais,demog_trayectorias,anios_retiro_esperados_despues_65,,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2023,4343
+pais,demog_trayectorias,anios_vida_activa_despues_65,,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2023,4343
+pais,demog_trayectorias,desempleo_15_24_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,187,0,2000,2025,4848
+pais,demog_trayectorias,ninis_15_24_hombres_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,2252
+pais,demog_trayectorias,ninis_15_24_mujeres_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,182,0,2000,2025,2251
+pais,demog_trayectorias,ninis_15_24_pct,%,"Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas (actividad por edad); años de retiro: cálculo propio (Sullivan)",1,183,0,2000,2025,2268
 pais,demografia,crecimiento_poblacion_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2025,5641
 pais,demografia,esperanza_vida_hombres_anios,años,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,esperanza_vida_mujeres_anios,años,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
@@ -90,12 +218,171 @@ pais,emisiones,emisiones_gei_total_mtco2e,millones de t de CO2 equivalente,"Banc
 pais,emisiones,energia_renovable_pct_consumo_final,%,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,212,0,2000,2022,4702
 pais,emisiones,muertes_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
 pais,emisiones,personas_afectadas_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
-pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1310
-pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1192
-pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
-pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1020
-pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1406
-pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
+pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1313
+pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1195
+pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
+pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1022
+pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1409
+pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
+pais,epi_ambiente,combustibles_limpios_cocina_pct,%,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,192,0,2000,2024,4800
+pais,epi_ambiente,dias_indice_calor_mayor_35,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,191,0,2000,2024,3489
+pais,epi_ambiente,es_endemica_leishmaniasis_visceral,0/1,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,194,0,2025,2025,194
+pais,epi_ambiente,es_endemica_taenia_solium,0/1,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,106,0,2022,2022,106
+pais,epi_ambiente,grados_dia_refrigeracion,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,193,0,2000,2024,4805
+pais,epi_ambiente,mortalidad_contaminacion_aire_estandarizada_x100k,por 100.000 hab.,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,184,0,2010,2023,2356
+pais,epi_ambiente,mortalidad_desastres_x100k,por 100.000 hab.,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,164,0,2005,2021,1776
+pais,epi_ambiente,muertes_rabia_humana,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,170,0,2010,2024,1623
+pais,epi_ambiente,pm25_exposicion_media_ugm3,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,227,0,2010,2023,3178
+pais,epi_ambiente,pm25_exposicion_urbana_ugm3,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,218,0,2010,2023,3052
+pais,epi_carga,bajo_peso_al_nacer_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,157,0,2000,2020,3297
+pais,epi_carga,casos_sarampion_notificados,,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,214,0,2000,2025,4919
+pais,epi_carga,control_prenatal_4_visitas_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,165,0,2000,2024,1013
+pais,epi_carga,esperanza_vida_oms_nacer_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,hale_60_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,hale_nacer_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,hale_nacer_hombres_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,hale_nacer_mujeres_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,hepatitis_b_prevalencia_menores_5_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,195,0,2015,2024,1950
+pais,epi_carga,inactividad_fisica_adultos_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,195,0,2000,2022,4485
+pais,epi_carga,incidencia_malaria_x1000_en_riesgo,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,107,0,2000,2025,2735
+pais,epi_carga,incidencia_tuberculosis_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,196,0,2000,2025,5013
+pais,epi_carga,mortalidad_adultos_15_60_x1000,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,mortalidad_ent_estandarizada_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,mortalidad_materna_x100k_nacidos,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2000,2023,4656
+pais,epi_carga,mortalidad_transito_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,mortalidad_tuberculosis_vih_negativos_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,177,0,2000,2025,4550
+pais,epi_carga,mortinatalidad_x1000_nacimientos,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,200,0,2000,2023,4800
+pais,epi_carga,muertes_lesiones_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
+pais,epi_carga,muertes_transmisibles_maternas_nutricionales_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
+pais,epi_carga,nuevas_infecciones_vih_x1000_no_infectados,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,142,0,2000,2025,3610
+pais,epi_carga,parto_asistido_personal_calificado_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,202,0,2000,2022,2244
+pais,epi_carga,personas_requieren_intervenciones_etd,,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2010,2024,2910
+pais,epi_carga,tabaquismo_estandarizado_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,167,0,2000,2025,1670
+pais,epi_determinantes,agua_basica_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5468
+pais,epi_determinantes,agua_basica_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,178,0,2000,2024,4351
+pais,epi_determinantes,agua_basica_urbana_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,184,0,2000,2024,4531
+pais,epi_determinantes,agua_gestion_segura_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,158,0,2000,2024,3873
+pais,epi_determinantes,anemia_mujeres_15_49_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,194,0,2000,2023,4656
+pais,epi_determinantes,emaciacion_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,850
+pais,epi_determinantes,gasto_catastrofico_10_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,582
+pais,epi_determinantes,gasto_catastrofico_10_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,583
+pais,epi_determinantes,higiene_basica_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,120,0,2000,2024,1792
+pais,epi_determinantes,inseguridad_alimentaria_moderada_grave_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,157,0,2015,2024,1280
+pais,epi_determinantes,lesiones_fatales_trabajo_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,111,0,2000,2025,1531
+pais,epi_determinantes,lesiones_no_fatales_trabajo_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,109,0,2000,2025,1495
+pais,epi_determinantes,mortalidad_intoxicacion_no_intencional_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,185,0,2000,2023,4440
+pais,epi_determinantes,mortalidad_wash_inseguro_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,183,0,2000,2023,4392
+pais,epi_determinantes,retraso_crecimiento_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,4050
+pais,epi_determinantes,retraso_crecimiento_quintil_mas_pobre_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,418
+pais,epi_determinantes,retraso_crecimiento_quintil_mas_rico_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,419
+pais,epi_determinantes,retraso_crecimiento_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
+pais,epi_determinantes,retraso_crecimiento_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
+pais,epi_determinantes,saneamiento_basico_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5447
+pais,epi_determinantes,saneamiento_basico_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,175,0,2000,2024,4269
+pais,epi_determinantes,saneamiento_basico_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,182,0,2000,2024,4456
+pais,epi_determinantes,saneamiento_gestion_segura_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,146,0,2000,2024,3567
+pais,epi_determinantes,sobrepeso_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,163,0,2000,2024,4075
+pais,epi_determinantes,sobrepeso_mujeres_adultas_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,199,0,2000,2024,4975
+pais,epi_determinantes,subalimentacion_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,168,0,2001,2024,3990
+pais,epi_informacion,ayuda_oficial_salud_recibida_per_capita_usd,US$,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,140,0,2023,2023,140
+pais,epi_informacion,causas_muerte_mal_definidas_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,114,0,2007,2016,114
+pais,epi_informacion,disponibilidad_datos_uhc_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,194,0,2023,2023,194
+pais,epi_informacion,es_estrategia_salud_digital,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,116,0,2015,2015,116
+pais,epi_informacion,es_historia_clinica_electronica_nacional,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,119,0,2015,2015,119
+pais,epi_informacion,es_ley_cobertura_universal,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,194,0,2017,2017,194
+pais,epi_informacion,es_ley_historia_clinica_electronica,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,54,0,2015,2015,54
+pais,epi_informacion,es_politica_big_data_salud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,113,0,2015,2015,113
+pais,epi_informacion,es_politica_sistema_informacion_salud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,118,0,2015,2015,118
+pais,epi_informacion,es_politica_telesalud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,77,0,2015,2015,77
+pais,epi_informacion,gasto_externo_salud_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,181,0,2000,2024,3982
+pais,epi_informacion,spi_pilar1_uso_datos,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,217,0,2004,2024,4557
+pais,epi_informacion,spi_pilar5_infraestructura_datos,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,191,0,2016,2024,1710
+pais,epi_informacion,spi_puntaje_general,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,188,0,2016,2024,1613
+pais,epi_inmunizacion_ram,es_estatinas_disponibles_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,905
+pais,epi_inmunizacion_ram,es_insulina_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,921
+pais,epi_inmunizacion_ram,es_metformina_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,909
+pais,epi_inmunizacion_ram,es_morfina_oral_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,850
+pais,epi_inmunizacion_ram,ram_e_coli_resistente_cefalosporinas_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,105,0,2016,2024,617
+pais,epi_inmunizacion_ram,ram_staphylococcus_meticilino_resistente_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,107,0,2016,2024,614
+pais,epi_inmunizacion_ram,vacuna_bcg_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,164,0,2000,2025,4117
+pais,epi_inmunizacion_ram,vacuna_dtp3_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_hepatitis_b3_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_neumococo_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2008,2025,3507
+pais,epi_inmunizacion_ram,vacuna_rotavirus_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2006,2025,3895
+pais,epi_inmunizacion_ram,vacuna_sarampion_1ra_dosis_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_sarampion_2da_dosis_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_vph_ninas_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,160,0,2010,2025,1335
+pais,epi_rsi,rsi_cuestionario_2010_2017_promedio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,194,0,2010,2017,1149
+pais,epi_rsi,spar_1ra_edicion_promedio_13_capacidades,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,192,0,2018,2020,528
+pais,epi_rsi,spar_c01_instrumentos_legales,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c02_coordinacion_cne,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c03_financiamiento,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_1_transporte_muestras,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_2_bioseguridad_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_3_calidad_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_4_modalidades_diagnostico,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_5_red_diagnostica,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_1_alerta_temprana,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_2_gestion_eventos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_vigilancia,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c06_recursos_humanos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c07_3_logistica_suministros,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c07_gestion_emergencias,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c08_3_continuidad_servicios_esenciales,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c08_prestacion_servicios,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c09_2_vigilancia_iaas,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c09_prevencion_control_infecciones,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c10_comunicacion_riesgos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c11_puntos_entrada,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c12_zoonosis,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c13_inocuidad_alimentos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c14_eventos_quimicos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c15_emergencias_radiologicas,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,949
+pais,epi_rsi,spar_totl_promedio_15_capacidades,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_salud_mental,alcohol_litros_puros_per_capita,,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,187,0,2000,2020,3891
+pais,epi_salud_mental,camas_hospital_psiquiatrico_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,131,0,2013,2017,131
+pais,epi_salud_mental,camas_salud_mental_hospital_general_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,132,0,2013,2017,132
+pais,epi_salud_mental,lesiones_fatales_trabajo_migrantes_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,30,0,2007,2025,134
+pais,epi_salud_mental,psiquiatras_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,146,0,2013,2017,146
+pais,epi_salud_mental,violencia_pareja_ultimo_anio_mujeres_pct,%,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,164,0,2023,2023,164
+pais,epi_sistema,camas_hospital_oms_x10000,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2023,2958
+pais,epi_sistema,cesareas_pct,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,171,0,2006,2017,171
+pais,epi_sistema,cirujanos_especialistas_x100k,por 100.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,176,0,2008,2018,295
+pais,epi_sistema,enfermeria_parteria_x10000,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,194,0,2000,2024,3056
+pais,epi_sistema,gasto_bolsillo_pct_gasto_salud,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4562
+pais,epi_sistema,gasto_catastrofico_10_pct_poblacion,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
+pais,epi_sistema,gasto_catastrofico_25_pct_poblacion,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
+pais,epi_sistema,gasto_salud_per_capita_usd,US$,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4559
+pais,epi_sistema,indice_cobertura_uhc,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,procedimientos_quirurgicos_x100k,por 100.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,123,0,2002,2023,166
+pais,epi_sistema,resonadores_x_millon,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,143,0,2010,2021,315
+pais,epi_sistema,riesgo_gasto_catastrofico_cirugia_pct,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,141,0,2003,2022,2389
+pais,epi_sistema,tecnicos_laboratorio,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,135,0,2000,2024,623
+pais,epi_sistema,tomografos_x_millon,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,146,0,2010,2021,322
+pais,epi_sistema,trabajadores_salud_ambiental_ocupacional,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,121,0,2000,2024,487
+pais,epi_sistema,uhc_subindice_capacidad_acceso,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_ent,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_infecciosas,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_materno_infantil,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epidemiologia,abandono_sarampion_mcv1_mcv2_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,195,0,2000,2025,5051
+pais,epidemiologia,anios_vividos_con_mala_salud,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,brecha_agua_basica_urbano_rural_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,175,0,2000,2024,4276
+pais,epidemiologia,brecha_gasto_catastrofico_rural_urbano_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2021,582
+pais,epidemiologia,brecha_hale_mujeres_menos_hombres_anios,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,brecha_retraso_crecimiento_rural_urbano_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,132,0,2000,2024,558
+pais,epidemiologia,brecha_saneamiento_basico_urbano_rural_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,173,0,2000,2024,4219
+pais,epidemiologia,camas_salud_mental_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,105,0,2013,2017,105
+pais,epidemiologia,casos_sarampion_x_millon,,cálculo propio (vista v_pais_epidemiologia del master),1,208,0,2000,2025,4847
+pais,epidemiologia,es_doble_carga_malnutricion,,cálculo propio (vista v_pais_epidemiologia del master),1,164,0,2000,2024,4061
+pais,epidemiologia,es_informo_spar,,cálculo propio (vista v_pais_epidemiologia del master),1,229,0,2021,2025,1123
+pais,epidemiologia,pct_vida_con_mala_salud,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,personas_requieren_intervenciones_etd_pct,,cálculo propio (vista v_pais_epidemiologia del master),1,192,0,2010,2024,2880
+pais,epidemiologia,razon_lesiones_fatales_migrantes_total,,cálculo propio (vista v_pais_epidemiologia del master),1,28,0,2007,2025,128
+pais,epidemiologia,razon_mortalidad_incidencia_tuberculosis_pct,,cálculo propio (vista v_pais_epidemiologia del master),1,176,0,2000,2025,4524
+pais,epidemiologia,razon_retraso_crecimiento_pobre_rico,,cálculo propio (vista v_pais_epidemiologia del master),1,125,0,2000,2024,416
+pais,epidemiologia,tecnicos_laboratorio_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,133,0,2000,2024,619
+pais,epidemiologia,trabajadores_salud_ambiental_ocupacional_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2024,484
 pais,farmacia,farmaceuticos_cada_10000_hab,por 10.000 hab.,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1990,2024,3074
 pais,farmacia,farmaceuticos_total,personas,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1971,2024,3458
 pais,financiero_deuda,credito_fmi_pct_pib,,cálculo propio (vista v_pais_financiero_deuda del master),1,120,0,2000,2025,3013
@@ -124,14 +411,14 @@ pais,financiero_deuda,servicio_deuda_publica_usd,US$,"Banco Mundial (IDS, QEDS a
 pais,financiero_deuda,spread_embi_meses,,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,financiero_deuda,spread_embi_pb,puntos básicos,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,fronteras,frontera_km,km,"CIA World Factbook, foto del 22-01-2026",167,162,0,,,646
-pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
-pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1527
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1581
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
+pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
+pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1534
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1588
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
 pais,gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,millones de US$ PPA,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,37,0,2007,2025,651
-pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1090
-pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1155
-pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1153
+pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1096
+pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1163
+pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1161
 pais,identificacion,capital,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,211,0,,,211
 pais,identificacion,continente,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,250,0,,,250
 pais,identificacion,es_miembro_onu,0/1,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
@@ -148,9 +435,9 @@ pais,identificacion,subregion,,"maestros/paises_maestro.csv (ISO 3166-1, Banco M
 pais,identificacion,tipo_entidad,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
 pais,indicadores_sociales,atletas_mujeres_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,206,0,2000,2026,2016
 pais,indicadores_sociales,brecha_alfabetizacion_hombres_menos_mujeres_pp,,cálculo propio (vista v_pais_indicadores_sociales del master),1,155,0,2000,2024,916
-pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,188,0,2000,2025,4874
-pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1355
-pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1020
+pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,182,0,2000,2026,4868
+pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1358
+pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1022
 pais,indicadores_sociales,importaciones_consolas_usd_por_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,194,0,2000,2025,3897
 pais,indicadores_sociales,importaciones_netas_consolas_usd,,cálculo propio (vista v_pais_indicadores_sociales del master),1,198,0,2000,2025,3936
 pais,indicadores_sociales,medallas_por_millon_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,204,0,2000,2024,1904
@@ -251,9 +538,9 @@ pais,panel_base,poblacion,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report 
 pais,panel_base,ppa_lcu_por_usd_intl,moneda local por US$ internacional,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,205,0,2000,2025,5153
 pais,panel_base,ratio_palma,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
 pais,panel_base,ratio_quintil5_quintil1,,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,168,0,2000,2025,1866
-pais,panel_base,salario_promedio_mensual_lcu,moneda local,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,183,0,2000,2025,2350
-pais,panel_base,salario_promedio_mensual_ppa,US$ PPA,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,169,0,2000,2025,2206
-pais,panel_base,salario_promedio_mensual_usd,US$,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,175,0,2000,2025,2271
+pais,panel_base,salario_promedio_mensual_lcu,moneda local,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,183,0,2000,2025,2353
+pais,panel_base,salario_promedio_mensual_ppa,US$ PPA,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,169,0,2000,2025,2208
+pais,panel_base,salario_promedio_mensual_usd,US$,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,175,0,2000,2025,2273
 pais,panel_base,suicidio_hombres_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070
 pais,panel_base,suicidio_mujeres_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070
 pais,panel_base,suicidio_total_x100k,por 100.000 hab.,"Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",1,185,0,2000,2021,4070

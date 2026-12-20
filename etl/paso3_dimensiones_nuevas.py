@@ -23,6 +23,7 @@ Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python suicidio_estandarizado/extraer_suicidio_estandarizado.py
     python datos_demograficos/extraer_datos_demograficos.py
     python demografia_poblacional/extraer_demografia_poblacional.py
+    python salud_epidemiologica/extraer_salud_epidemiologica.py   # 30 KPI epidemiológicos
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -73,6 +74,21 @@ TABLAS += TABLAS_DEMOGRAFIA_POBLACIONAL
 ENTEROS_DEMOGRAFIA_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                                   "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
                                   "nuevos_desplazamientos_desastres", "poblacion_rural"}
+# 30 KPI epidemiológicos (salud_epidemiologica/, diciembre 2026)
+TABLAS_SALUD_EPI = [
+    "salud_epidemiologica/datos/pais_epi_carga_mortalidad_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_salud_mental_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_sistema_salud_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_rsi_spar_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_inmunizacion_ram_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_determinantes_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_ambiente_one_health_anual.csv",
+    "salud_epidemiologica/datos/pais_epi_informacion_gobernanza_anual.csv",
+]
+TABLAS += TABLAS_SALUD_EPI
+# Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
+                                   "trabajadores_salud_ambiental_ocupacional"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",

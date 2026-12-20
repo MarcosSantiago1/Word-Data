@@ -40,3 +40,6 @@ etl/riesgo_ciudades_mundo/crudos/ghsl/
 consultas/**/*.xlsm
 consultas/**/*.zip
 consultas/**/trabajo/
+
+# Respuestas crudas comprimidas de la OMS, el Banco Mundial y la OIT (se vuelven a bajar)
+etl/salud_epidemiologica/crudos/
