@@ -51,3 +51,11 @@ etl/estado_derecho/crudos/
 # Descargas de los 30 KPI macroeconómicos (FMI, Banco Mundial, OCDE, OIT). Se vuelven a bajar corriendo
 # etl/macroeconomia/extraer_macroeconomia.py
 etl/macroeconomia/crudos/
+
+# Base absoluta sin comprimir (90 y 105 MB, en el límite de GitHub). En el repositorio van
+# base_absoluta.csv.gz y base_absoluta.sqlite.gz, que escribe etl/base_absoluta/construir_base_absoluta.py
+etl/base_absoluta/base_absoluta.csv
+etl/base_absoluta/base_absoluta.sqlite
+
+# Descargas crudas de los 30 KPI logísticos (se vuelven a bajar con extraer_logistica_excom.py)
+etl/logistica_excom/crudos/
