@@ -42,6 +42,7 @@ from datos_demograficos import extraer_datos_demograficos as dd  # noqa: E402
 from demografia_poblacional import extraer_demografia_poblacional as dp  # noqa: E402
 from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E402
 from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
+from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -76,6 +77,19 @@ def fuentes():
          [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
         ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
+        ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
+         [mac.URL_FMI.format(flujo="IMF.RES,WEO", clave="ARG.NGAP_NPGDP+GGXWDG_NGDP.A") + "?detail=dataonly"],
+         {"headers": mac.CSV_SDMX}),
+        ("FMI Financial Soundness Indicators (FSIBSIS)", "macroeconomia",
+         [mac.URL_FMI.format(flujo="IMF.STA,FSIBSIS", clave="ARG.S12CFSI.NPF4_XDC.A") + "?detail=dataonly"],
+         {"headers": mac.CSV_SDMX}),
+        ("OCDE IPC subyacente (DF_PRICES_ALL)", "macroeconomia",
+         [mac.URL_OCDE.format(codigo="OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/USA.M.N.CPI.IX._TXCP01_NRG.N._Z")
+          + "?startPeriod=2025-01&format=csvfile"], {}),
+        ("Banco Mundial IDS amortizaciones (fuente 6)", "macroeconomia",
+         ["https://api.worldbank.org/v2/sources/6/country/ARG/series/DT.AMT.DPPG.CD/counterpart-area/WLD/time/YR2023"
+          "?format=json"], {}),
+        ("OWID / Penn World Table PTF", "macroeconomia", [mac.URL_OWID.format(slug="total-factor-productivity")], {}),
         ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
         ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
          [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),

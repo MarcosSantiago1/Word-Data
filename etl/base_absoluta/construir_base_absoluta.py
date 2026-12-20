@@ -164,6 +164,22 @@ def _unidades_estado_derecho():
 
 UNIDADES_CORREGIDAS |= _unidades_estado_derecho()
 
+
+def _unidades_macro():
+    """macroeconomia/ (30 KPI macroeconómicos): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "macroeconomia" / "matriz_macro.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_macro", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    unidades = {v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA + m.CALCULADAS}
+    return unidades | {f"{c}_proyeccion": u for c, u in unidades.items()}
+
+
+UNIDADES_CORREGIDAS |= _unidades_macro()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

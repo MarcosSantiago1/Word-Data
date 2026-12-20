@@ -62,6 +62,7 @@ DEMO = ETL / "datos_demograficos" / "datos"
 DEMOG_POB = ETL / "demografia_poblacional" / "datos"  # 30 KPI demográficos
 SALUD_EPI = ETL / "salud_epidemiologica" / "datos"  # 30 KPI epidemiológicos
 ESTADO_DERECHO = ETL / "estado_derecho" / "datos"  # 30 KPI jurídicos
+MACRO = ETL / "macroeconomia" / "datos"  # 30 KPI macroeconómicos
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -515,6 +516,30 @@ TABLAS_PAIS_SALUD_EPI = {
                                                   "2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)"),
 }
 ENTEROS_SALUD_EPI = {"casos_sarampion_notificados", "tecnicos_laboratorio", "trabajadores_salud_ambiental_ocupacional"}
+# 30 KPI macroeconómicos (macroeconomia/extraer_macroeconomia.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_MACRO = {
+    "pais_macro_actividad_anual.csv": ("hecho_pais_macro_actividad", ["anio"],
+                                       "Banco Mundial (WDI), FMI (WEO, ICSD, diversificación de exportaciones), "
+                                       "Penn World Table 11 vía OWID (PTF); brechas HP calculadas"),
+    "pais_macro_monetario_financiero_anual.csv": ("hecho_pais_macro_monetario_financiero", ["anio"],
+                                                  "FMI (WEO, MFS tasas, FSI balance bancario), OCDE (IPC subyacente), "
+                                                  "Banco Mundial (WDI); tasa real ex ante y brecha de crédito calculadas"),
+    "pais_macro_fiscal_anual.csv": ("hecho_pais_macro_fiscal", ["anio"],
+                                    "FMI (WEO, Fiscal Monitor), Banco Mundial (WDI, International Debt Statistics); "
+                                    "r - g, superávit estabilizador y necesidades de financiamiento calculadas"),
+    "pais_macro_externo_anual.csv": ("hecho_pais_macro_externo", ["anio"],
+                                     "Banco Mundial (WDI, IDS), FMI (IMTS por socio, EER, IIP, CTOT); HHI, balance "
+                                     "básico, Guidotti-Greenspan y desalineación del TCRE calculados"),
+    "pais_macro_laboral_social_anual.csv": ("hecho_pais_macro_laboral_social", ["anio"],
+                                            "OIT ILOSTAT (informalidad, subempleo, participación salarial), OCDE "
+                                            "(distribución del ingreso, precios de vivienda), Banco Mundial (HCI, PISA)"),
+    "pais_macro_institucional_riesgo_anual.csv": ("hecho_pais_macro_institucional_riesgo", ["anio"],
+                                                  "Banco Mundial (Doing Business archivado, WDI), FMI (MPFT, RSUI, "
+                                                  "ND-GAIN); percentiles WGI e índice de exposición calculados"),
+    "pais_macro_proyecciones_fmi_anual.csv": ("hecho_pais_macro_proyecciones_fmi", ["anio"],
+                                              "FMI World Economic Outlook y Fiscal Monitor: años posteriores al "
+                                              "último dato real de cada país y serie"),
+}
 # 30 KPI jurídicos y de Estado de derecho (estado_derecho/extraer_estado_derecho.py): archivo -> (tabla, clave, fuente)
 TABLAS_PAIS_ESTADO_DERECHO = {
     "pais_jur_constitucional_normativo_anual.csv": ("hecho_pais_jur_constitucional", ["anio"],
@@ -650,6 +675,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(SALUD_EPI / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_ESTADO_DERECHO if (ESTADO_DERECHO / a).exists()
                          for c in pd.read_csv(ESTADO_DERECHO / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_MACRO if (MACRO / a).exists()
+                         for c in pd.read_csv(MACRO / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -728,7 +755,9 @@ def leer_paises(pais):
                                        | {SALUD_EPI / a: v for a, v in TABLAS_PAIS_SALUD_EPI.items()
                                           if (SALUD_EPI / a).exists()}
                                        | {ESTADO_DERECHO / a: v for a, v in TABLAS_PAIS_ESTADO_DERECHO.items()
-                                          if (ESTADO_DERECHO / a).exists()}).items():
+                                          if (ESTADO_DERECHO / a).exists()}
+                                       | {MACRO / a: v for a, v in TABLAS_PAIS_MACRO.items()
+                                          if (MACRO / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -745,7 +774,7 @@ def leer_paises(pais):
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                       | TABLAS_PAIS_ESTADO_DERECHO).items():
+                                       | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1314,8 +1343,9 @@ def vista_pais_anual(hechos):
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
     nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                     | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                    | TABLAS_PAIS_ESTADO_DERECHO).values()
-              if clave == ["anio"] and t in hechos and t != "hecho_pais_demog_proyecciones"]
+                                    | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).values()
+              if clave == ["anio"] and t in hechos
+              and t not in ("hecho_pais_demog_proyecciones", "hecho_pais_macro_proyecciones_fmi")]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
     joins_n = "".join(f"\nLEFT JOIN {t} n{i} ON n{i}.pais_id = h.pais_id AND n{i}.anio = h.anio"
                       for i, t in enumerate(nuevas))
@@ -1445,7 +1475,8 @@ def main():
         t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()} | {
         t: f"demografia_poblacional/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOG_POBLACIONAL.items()} | {
         t: f"salud_epidemiologica/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_SALUD_EPI.items()} | {
-        t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()}
+        t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()} | {
+        t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1469,7 +1500,7 @@ def main():
     } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                             | TABLAS_PAIS_ESTADO_DERECHO).values()} | {
+                             | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):
