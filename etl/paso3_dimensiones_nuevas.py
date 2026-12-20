@@ -106,7 +106,9 @@ ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"edad_constitucion_anios", "enmiendas_constit
                                    "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
                                    "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
                                    "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
-                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion"}
+                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                                   "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                                   "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",

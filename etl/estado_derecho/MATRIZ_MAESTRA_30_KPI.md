@@ -2,7 +2,7 @@
 
 Proyecto *Country Legal & Rule of Law Intelligence*. Archivo generado por `estado_derecho/extraer_estado_derecho.py` desde `matriz_estado_derecho.py` (no editar a mano).
 
-- 30 KPI en 10 dimensiones; 163 variables nuevas descargadas (69 de iure, 69 de facto, 25 mixtas), 15 que el proyecto ya tenía y 9 calculadas.
+- 30 KPI en 10 dimensiones; 227 variables nuevas descargadas (74 de iure, 128 de facto, 25 mixtas), 15 que el proyecto ya tenía y 9 calculadas.
 - Detalle por variable (código, plano, tipo de dato, países con dato, primer y último año): `variables_kpi.csv` y la hoja *Variables* de `matriz_maestra_30_kpi.xlsx`.
 - Cómo se actualiza: `python estado_derecho/extraer_estado_derecho.py` (desde `etl/`) baja los datos a `datos/pais_jur_*_anual.csv` (clave iso3 + anio) y reescribe esta matriz; después `paso3_dimensiones_nuevas.py` los suma al panel y `modelo_unificado/construir_master.py` a la base (tablas `hecho_pais_jur_*`, vista `v_pais_estado_derecho` con las calculadas). La rutina mensual lo hace sola.
 
@@ -99,45 +99,48 @@ entran son las jurídicas (procesos, registro, insolvencia, garantías, minorita
 del sistema de propiedad intelectual. Apertura de empresas, permisos, impuestos y comercio son del hilo
 macroeconómico; permisos de construcción y electricidad, del urbano.
 
-**Fuentes no habilitadas todavía (vacíos declarados).** World Justice Project Rule of Law Index, GAFI y Basel
-AML Index, UNCTAD Cyberlaw Tracker, UNODC (jueces, fiscales, condenas, cárceles), CEPEJ (Consejo de Europa),
-OHCHR (ratificaciones), CIADI y CNUDMI, RTI Rating, Open Budget Survey, RSF 2022 en adelante. Cada ficha dice
-cuál cubriría su vacío.
+**Fuentes sumadas el 2026-12-20.** World Justice Project Rule of Law Index (índice, 8 factores y 44
+subfactores, 143 países, 2013-2026), ratificaciones de los 18 instrumentos de derechos humanos (OHCHR), casos
+del CIADI por Estado demandado y Open Budget Survey (128 países, 2006-2025).
+
+**Vacíos que siguen (declarados).** GAFI (el sitio rechaza la descarga) y Basel AML Index (requiere cuenta):
+el KPI 20 sigue sin datos. UNCTAD Cyberlaw Tracker y CNUDMI (rechazan la descarga), UNODC (no responde), CEPEJ
+(Consejo de Europa), RTI Rating, RSF 2022 en adelante. Cada ficha dice cuál cubriría su vacío.
 
 ## Resumen de la matriz
 
 | KPI | Dimensión | Indicador | Variables (nuevas) | iure / facto / mixto | Temporalidad |
 |---|---|---|---|---|---|
-| 1 | Supremacía constitucional y calidad normativa | Estabilidad constitucional y rigor del control de constitucionalidad | 14 (13) | 10 / 4 / 0 | estructural (diseño) y adelantado (cumplimiento de fallos, respeto del ejecutivo) |
-| 2 | Supremacía constitucional y calidad normativa | Calidad técnica legislativa y seguridad jurídica | 6 (3) | 1 / 4 / 1 | intermedio |
+| 1 | Supremacía constitucional y calidad normativa | Estabilidad constitucional y rigor del control de constitucionalidad | 16 (15) | 10 / 6 / 0 | estructural (diseño) y adelantado (cumplimiento de fallos, respeto del ejecutivo) |
+| 2 | Supremacía constitucional y calidad normativa | Calidad técnica legislativa y seguridad jurídica | 8 (5) | 1 / 6 / 1 | intermedio |
 | 3 | Supremacía constitucional y calidad normativa | Uso y abuso de decretos de necesidad, emergencia o facultades delegadas | 8 (6) | 5 / 3 / 0 | adelantado |
-| 4 | Independencia y gobierno judicial | Independencia judicial de iure y de facto | 9 (4) | 1 / 6 / 1 | intermedio |
+| 4 | Independencia y gobierno judicial | Independencia judicial de iure y de facto | 12 (7) | 1 / 9 / 1 | intermedio |
 | 5 | Independencia y gobierno judicial | Imparcialidad y mecanismos de designación, evaluación y remoción de jueces | 9 (9) | 5 / 4 / 0 | adelantado |
-| 6 | Independencia y gobierno judicial | Autarquía presupuestaria y gobierno del Poder Judicial | 4 (4) | 2 / 2 / 0 | intermedio |
-| 7 | Acceso a la justicia y eficiencia procesal | Acceso efectivo a la justicia, defensa pública y litigiosidad | 9 (7) | 2 / 7 / 0 | intermedio |
-| 8 | Acceso a la justicia y eficiencia procesal | Duración efectiva de procesos civiles, comerciales y laborales | 7 (6) | 0 / 1 / 6 | rezagado |
-| 9 | Acceso a la justicia y eficiencia procesal | Congestión judicial, tasa de resolución (clearance rate) y ejecución de sentencias | 8 (6) | 1 / 4 / 3 | rezagado (clearance) y adelantado (automatización, gestión) |
-| 10 | Derecho civil, patrimonial y contractual | Exigibilidad y cumplimiento efectivo de contratos | 4 (3) | 1 / 2 / 1 | rezagado |
-| 11 | Derecho civil, patrimonial y contractual | Seguridad registral y certeza de derechos de propiedad | 14 (14) | 3 / 2 / 9 | estructural |
+| 6 | Independencia y gobierno judicial | Autarquía presupuestaria y gobierno del Poder Judicial | 5 (5) | 2 / 3 / 0 | intermedio |
+| 7 | Acceso a la justicia y eficiencia procesal | Acceso efectivo a la justicia, defensa pública y litigiosidad | 11 (9) | 2 / 9 / 0 | intermedio |
+| 8 | Acceso a la justicia y eficiencia procesal | Duración efectiva de procesos civiles, comerciales y laborales | 8 (7) | 0 / 2 / 6 | rezagado |
+| 9 | Acceso a la justicia y eficiencia procesal | Congestión judicial, tasa de resolución (clearance rate) y ejecución de sentencias | 9 (7) | 1 / 5 / 3 | rezagado (clearance) y adelantado (automatización, gestión) |
+| 10 | Derecho civil, patrimonial y contractual | Exigibilidad y cumplimiento efectivo de contratos | 6 (5) | 1 / 4 / 1 | rezagado |
+| 11 | Derecho civil, patrimonial y contractual | Seguridad registral y certeza de derechos de propiedad | 15 (15) | 3 / 3 / 9 | estructural |
 | 12 | Derecho civil, patrimonial y contractual | Eficacia de regímenes de insolvencia, concursos y garantías | 8 (8) | 4 / 2 / 2 | rezagado |
-| 13 | Derecho administrativo y control estatal | Legalidad, previsibilidad y estabilidad regulatoria | 9 (7) | 3 / 6 / 0 | intermedio |
+| 13 | Derecho administrativo y control estatal | Legalidad, previsibilidad y estabilidad regulatoria | 14 (12) | 3 / 11 / 0 | intermedio |
 | 14 | Derecho administrativo y control estatal | Transparencia y competencia en contratación pública | 3 (3) | 0 / 3 / 0 | adelantado |
-| 15 | Derecho administrativo y control estatal | Eficacia del control administrativo, auditorías y responsabilidad del Estado | 9 (6) | 1 / 7 / 1 | adelantado |
-| 16 | Justicia penal y garantías | Eficacia de la investigación penal y tasa de impunidad | 3 (3) | 0 / 3 / 0 | rezagado |
-| 17 | Justicia penal y garantías | Debido proceso, presunción de inocencia y abuso de prisión preventiva | 12 (9) | 5 / 5 / 1 | intermedio |
-| 18 | Justicia penal y garantías | Capacidad penitenciaria, hacinamiento y reinserción | 5 (3) | 1 / 4 / 0 | rezagado |
-| 19 | Integridad, corrupción y compliance | Independencia y eficacia de fiscalías anticorrupción | 11 (9) | 2 / 9 / 0 | intermedio |
+| 15 | Derecho administrativo y control estatal | Eficacia del control administrativo, auditorías y responsabilidad del Estado | 15 (12) | 1 / 13 / 1 | adelantado |
+| 16 | Justicia penal y garantías | Eficacia de la investigación penal y tasa de impunidad | 10 (10) | 0 / 10 / 0 | rezagado |
+| 17 | Justicia penal y garantías | Debido proceso, presunción de inocencia y abuso de prisión preventiva | 16 (13) | 5 / 9 / 1 | intermedio |
+| 18 | Justicia penal y garantías | Capacidad penitenciaria, hacinamiento y reinserción | 7 (5) | 2 / 5 / 0 | rezagado |
+| 19 | Integridad, corrupción y compliance | Independencia y eficacia de fiscalías anticorrupción | 17 (15) | 2 / 15 / 0 | intermedio |
 | 20 | Integridad, corrupción y compliance | Efectividad del marco antilavado (ALA/CFT) y extinción de dominio | 0 (0) | 0 / 0 / 0 | intermedio |
-| 21 | Integridad, corrupción y compliance | Protección de denunciantes y regulación de lobbies y conflictos de interés | 4 (4) | 3 / 1 / 0 | adelantado |
-| 22 | Derechos humanos y tutela efectiva | Cumplimiento de garantías constitucionales y recursos de amparo/hábeas corpus | 9 (8) | 5 / 4 / 0 | intermedio |
-| 23 | Derechos humanos y tutela efectiva | Libertad de expresión, prensa y protección frente al acoso judicial (SLAPP) | 10 (9) | 2 / 8 / 0 | adelantado |
-| 24 | Derechos humanos y tutela efectiva | No discriminación, igualdad ante la ley y protección de minorías | 11 (10) | 4 / 7 / 0 | estructural |
-| 25 | Derecho digital, privacidad e innovación legal | Marco y autoridad de protección de datos personales y privacidad | 4 (4) | 3 / 1 / 0 | adelantado |
+| 21 | Integridad, corrupción y compliance | Protección de denunciantes y regulación de lobbies y conflictos de interés | 8 (8) | 3 / 5 / 0 | adelantado |
+| 22 | Derechos humanos y tutela efectiva | Cumplimiento de garantías constitucionales y recursos de amparo/hábeas corpus | 15 (14) | 8 / 7 / 0 | intermedio |
+| 23 | Derechos humanos y tutela efectiva | Libertad de expresión, prensa y protección frente al acoso judicial (SLAPP) | 14 (13) | 2 / 12 / 0 | adelantado |
+| 24 | Derechos humanos y tutela efectiva | No discriminación, igualdad ante la ley y protección de minorías | 13 (12) | 4 / 9 / 0 | estructural |
+| 25 | Derecho digital, privacidad e innovación legal | Marco y autoridad de protección de datos personales y privacidad | 5 (5) | 3 / 2 / 0 | adelantado |
 | 26 | Derecho digital, privacidad e innovación legal | Regulación de ciberdelitos, evidencia digital y firma electrónica | 2 (2) | 0 / 2 / 0 | adelantado |
 | 27 | Derecho digital, privacidad e innovación legal | Gobernanza regulatoria de tecnologías emergentes y propiedad intelectual | 4 (4) | 1 / 3 / 0 | adelantado |
-| 28 | Derecho internacional y cooperación jurídica | Ratificación, jerarquía y cumplimiento de tratados y fallos internacionales | 7 (4) | 5 / 1 / 1 | estructural |
-| 29 | Derecho internacional y cooperación jurídica | Eficacia de la cooperación jurídica internacional, extradición y arbitraje | 1 (1) | 1 / 0 / 0 | intermedio |
-| 30 | Derecho internacional y cooperación jurídica | Seguridad jurídica para la resolución alternativa de conflictos (ADR) | 1 (1) | 1 / 0 / 0 | estructural |
+| 28 | Derecho internacional y cooperación jurídica | Ratificación, jerarquía y cumplimiento de tratados y fallos internacionales | 10 (7) | 8 / 1 / 1 | estructural |
+| 29 | Derecho internacional y cooperación jurídica | Eficacia de la cooperación jurídica internacional, extradición y arbitraje | 3 (3) | 1 / 2 / 0 | intermedio |
+| 30 | Derecho internacional y cooperación jurídica | Seguridad jurídica para la resolución alternativa de conflictos (ADR) | 2 (2) | 1 / 1 / 0 | estructural |
 
 ## Fichas por KPI
 
@@ -151,7 +154,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: enmiendas y cumplimiento de fallos (coyuntural). 10 años: cambio de diseño del tribunal o de su composición. 20 años: reemplazos constitucionales (estructural). Señales tempranas: caída de v2exrescon y v2juhccomp antes que la de los índices agregados; enmiendas sobre mandatos o reelección; estados de excepción prolongados.
 - **F. Fuentes.** Comparative Constitutions Project (Elkins y Ginsburg, CCP v5, 1789-2023); V-Dem v16 (2025); Comisión de Venecia (opiniones por país); Constitute Project; tribunales constitucionales (estadísticas de acciones y sentencias).
 - **Temporalidad:** estructural (diseño) y adelantado (cumplimiento de fallos, respeto del ejecutivo)
-- **Variables en la base:** `control_judicial_constitucionalidad_vdem`, `cumplimiento_fallos_corte_suprema_vdem`, `edad_constitucion_anios`, `ejecutivo_respeta_constitucion_vdem`, `enmiendas_constitucionales_10a`, `es_accion_publica_inconstitucionalidad`, `es_anio_enmienda_constitucional`, `es_clausulas_petreas`, `es_constitucion_suspendida`, `es_control_difuso_tribunales_ordinarios`, `es_tribunal_constitucional`, `n_legitimados_inconstitucionalidad`, `reemplazos_constitucionales_30a`, `indice_democracia_liberal_0_1`
+- **Variables en la base:** `control_judicial_constitucionalidad_vdem`, `cumplimiento_fallos_corte_suprema_vdem`, `edad_constitucion_anios`, `ejecutivo_respeta_constitucion_vdem`, `enmiendas_constitucionales_10a`, `es_accion_publica_inconstitucionalidad`, `es_anio_enmienda_constitucional`, `es_clausulas_petreas`, `es_constitucion_suspendida`, `es_control_difuso_tribunales_ordinarios`, `es_tribunal_constitucional`, `n_legitimados_inconstitucionalidad`, `reemplazos_constitucionales_30a`, `wjp_limites_al_poder_gobierno_0_1`, `wjp_transicion_poder_sujeta_ley_0_1`, `indice_democracia_liberal_0_1`
 - **Vacíos de datos:** Tasa de cumplimiento de sentencias de inconstitucionalidad y cantidad de normas anuladas por año (no hay base comparada; requiere estadísticas de cada tribunal constitucional).
 
 ### 2. Calidad técnica legislativa y seguridad jurídica
@@ -164,8 +167,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: cambios en v2cltrnslw tras reformas exprés. 10 años: programas de simplificación o digesto (Digesto Jurídico Argentino 2014, codificaciones). 20 años: tradición de técnica legislativa. Señal temprana: caída de previsibilidad junto con aumento de decretos (KPI 3).
 - **F. Fuentes.** V-Dem v16; BTI (vía OWID); WGI (Banco Mundial); CCP; OCDE iREG; boletines oficiales y digestos nacionales.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `es_clausula_estado_derecho`, `estado_derecho_bti_1_10`, `leyes_transparentes_aplicacion_predecible_vdem`, `indice_estado_derecho_vdem_0_1`, `indice_estado_derecho`, `indice_estado_derecho_0_100`
-- **Vacíos de datos:** Cantidad de normas sancionadas por año, normas vigentes, reformas por código, plazo medio de reglamentación (boletines oficiales); OCDE iREG solo para miembros; WJP factor 6 (requiere habilitar worldjusticeproject.org).
+- **Variables en la base:** `es_clausula_estado_derecho`, `estado_derecho_bti_1_10`, `indice_estado_derecho_wjp_0_1`, `leyes_transparentes_aplicacion_predecible_vdem`, `wjp_leyes_y_datos_publicados_0_1`, `indice_estado_derecho_vdem_0_1`, `indice_estado_derecho`, `indice_estado_derecho_0_100`
+- **Vacíos de datos:** Cantidad de normas sancionadas por año, normas vigentes, reformas por código, plazo medio de reglamentación (boletines oficiales); OCDE iREG solo para miembros.
 
 ### 3. Uso y abuso de decretos de necesidad, emergencia o facultades delegadas
 *Supremacía constitucional y calidad normativa*
@@ -188,10 +191,10 @@ cuál cubriría su vacío.
 - **C. Interpretación.** Favorable: Alta independencia de facto en ambos niveles; brecha cercana a 0 o negativa (práctica mejor que la letra, típico de democracias antiguas con poca garantía escrita). Desfavorable: Independencia de facto baja, especialmente si cae en la corte suprema y no en los inferiores (captura desde arriba); brecha positiva grande. Referencias y estándares: Principios Básicos de la ONU relativos a la Independencia de la Judicatura (1985); Carta Europea sobre el Estatuto de los Jueces (1998); Estatuto del Juez Iberoamericano (2001); Linzer y Staton (2015, índice latente LJI). Familias jurídicas: Common Law: independencia apoyada en cultura profesional, inamovibilidad y nombramientos con escrutinio. Civil Law: carrera judicial burocrática y consejos de la magistratura; la independencia interna (frente a superiores) importa tanto como la externa. Limitaciones: Las garantías escritas casi no predicen la independencia real (Melton y Ginsburg 2014). Los expertos pueden confundir independencia con resultados que les agradan.
 - **D. Poder y gobernabilidad.** Es la pieza que hace exigible todo lo demás: sin jueces independientes los límites al poder son declaraciones. Su erosión anticipa captura del Estado, persecución judicial de opositores (lawfare) y pérdida de confianza en la ley.
 - **E. Evolución histórica.** 5 años: cambios en v2juhcind tras reformas o cambio de gobierno. 10 años: composición de la corte. 20 años: cultura judicial. Señales tempranas: purgas, ataques retóricos y ampliación de cortes (KPI 5) preceden a la caída de independencia.
-- **F. Fuentes.** V-Dem; CCP; Freedom House; WGI; WJP 1.2 y 7.4 (pendiente); CEPEJ (Europa); Justice Barometer de la UE.
+- **F. Fuentes.** V-Dem; CCP; Freedom House; WGI; WJP 1.2, 7.4 y 8.6; CEPEJ (Europa); Justice Barometer de la UE.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `indice_estado_derecho_vdem_0_1`, `indice_estado_derecho`, `brecha_independencia_judicial_iure_facto`, `es_independencia_judicial_declarada`, `estado_derecho_freedom_house_0_16`, `independencia_corte_suprema_vdem`, `independencia_tribunales_inferiores_vdem`, `desconfianza_poder_judicial_pct`, `restricciones_judiciales_ejecutivo_0_1`
-- **Vacíos de datos:** WJP Rule of Law Index (subfactores de independencia, 142 países; requiere habilitar worldjusticeproject.org); EU Justice Scoreboard (percepción de independencia, UE).
+- **Variables en la base:** `indice_estado_derecho_vdem_0_1`, `indice_estado_derecho`, `brecha_independencia_judicial_iure_facto`, `es_independencia_judicial_declarada`, `estado_derecho_freedom_house_0_16`, `independencia_corte_suprema_vdem`, `independencia_tribunales_inferiores_vdem`, `wjp_justicia_civil_sin_influencia_gobierno_0_1`, `wjp_justicia_penal_sin_influencia_gobierno_0_1`, `wjp_limites_judiciales_al_gobierno_0_1`, `desconfianza_poder_judicial_pct`, `restricciones_judiciales_ejecutivo_0_1`
+- **Vacíos de datos:** EU Justice Scoreboard (percepción de independencia, solo UE). WJP sumado el 2026-12-20 (143 países, 2013-2026).
 
 ### 5. Imparcialidad y mecanismos de designación, evaluación y remoción de jueces
 *Independencia y gobierno judicial*
@@ -216,7 +219,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: ejecución presupuestaria y salarios reales. 10 años: reformas de gobierno judicial. Señal temprana: recortes concentrados en tribunales que fallaron contra el gobierno.
 - **F. Fuentes.** CCP; V-Dem; CEPEJ (European judicial systems, bienal); CEJA; leyes de presupuesto.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `ausencia_corrupcion_judicial_vdem`, `es_fallos_corte_suprema_definitivos`, `es_salarios_judiciales_protegidos`, `reforma_judicial_vdem`
+- **Variables en la base:** `ausencia_corrupcion_judicial_vdem`, `es_fallos_corte_suprema_definitivos`, `es_salarios_judiciales_protegidos`, `reforma_judicial_vdem`, `wjp_ausencia_corrupcion_judicial_0_1`
 - **Vacíos de datos:** Presupuesto judicial (% del gasto, por habitante) y jueces por 100.000 habitantes: CEPEJ (www.coe.int) y UNODC (dataunodc.un.org), ambos por habilitar.
 
 ### 7. Acceso efectivo a la justicia, defensa pública y litigiosidad
@@ -229,8 +232,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: tasas de denuncia y litigiosidad. 10 años: creación o fortalecimiento de defensorías. 20 años: reformas procesales (oralidad). Señal temprana: brecha de género o territorial creciente; caída de la denuncia junto con suba de homicidios.
 - **F. Fuentes.** V-Dem; CCP; ONU (ODS 16.3.1, encuestas de victimización); WJP; UNODC; CEJA; defensorías públicas nacionales.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `desconfianza_poder_judicial_pct`, `acceso_justicia_brecha_genero_vdem`, `acceso_justicia_hombres_vdem`, `acceso_justicia_mujeres_vdem`, `denuncia_robo_pct`, `denuncia_violencia_fisica_pct`, `es_defensa_publica_gratuita`, `es_derecho_abogado`, `indice_acceso_justicia_vdem_0_1`
-- **Vacíos de datos:** Defensores públicos y abogados por 100.000 hab. (UNODC CTS, por habilitar); WJP factor 7.1 y encuesta de necesidades legales; casos ingresados por 100 habitantes (CEPEJ, CEJA).
+- **Variables en la base:** `desconfianza_poder_judicial_pct`, `acceso_justicia_brecha_genero_vdem`, `acceso_justicia_hombres_vdem`, `acceso_justicia_mujeres_vdem`, `denuncia_robo_pct`, `denuncia_violencia_fisica_pct`, `es_defensa_publica_gratuita`, `es_derecho_abogado`, `indice_acceso_justicia_vdem_0_1`, `wjp_justicia_civil_accesible_asequible_0_1`, `wjp_justicia_civil_sin_discriminacion_0_1`
+- **Vacíos de datos:** Defensores públicos y abogados por 100.000 hab. (UNODC CTS: el sitio no responde a este entorno); encuesta de necesidades legales del WJP; casos ingresados por 100 habitantes (CEPEJ, CEJA).
 
 ### 8. Duración efectiva de procesos civiles, comerciales y laborales
 *Acceso a la justicia y eficiencia procesal*
@@ -242,7 +245,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: efectos de digitalización y pandemia. 10 años: reformas procesales. 20 años: cultura litigiosa. Señal temprana: crecimiento de pendientes (backlog) por encima de los resueltos.
 - **F. Fuentes.** Banco Mundial, Doing Business (2004-2020, fuente 1 de la API); CEPEJ; EU Justice Scoreboard; CEJA; estadísticas de cortes supremas.
 - **Temporalidad:** rezagado
-- **Variables en la base:** `contratos_tiempo_juicio_pct_total`, `contratos_costo_pct_reclamo`, `contratos_honorarios_abogado_pct_reclamo`, `contratos_tasas_judiciales_pct_reclamo`, `contratos_tiempo_juicio_sentencia_dias`, `contratos_tiempo_presentacion_notificacion_dias`, `contratos_tiempo_total_dias`
+- **Variables en la base:** `contratos_tiempo_juicio_pct_total`, `contratos_costo_pct_reclamo`, `contratos_honorarios_abogado_pct_reclamo`, `contratos_tasas_judiciales_pct_reclamo`, `contratos_tiempo_juicio_sentencia_dias`, `contratos_tiempo_presentacion_notificacion_dias`, `contratos_tiempo_total_dias`, `wjp_justicia_civil_sin_demoras_0_1`
 - **Vacíos de datos:** Disposition time y clearance rate reales por materia (CEPEJ, por habilitar www.coe.int); B-READY 2024 (pilar Dispute Resolution) cuando se habilite su descarga; laboral no tiene base comparada.
 
 ### 9. Congestión judicial, tasa de resolución (clearance rate) y ejecución de sentencias
@@ -255,7 +258,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: acumulación de causas tras crisis (pandemia, crisis económicas que disparan litigios). 10 años: digitalización (expediente electrónico). Señal temprana: clearance < 100 % tres años seguidos.
 - **F. Fuentes.** Doing Business; V-Dem; Enterprise Surveys (Banco Mundial); CEPEJ; CEJA; poderes judiciales.
 - **Temporalidad:** rezagado (clearance) y adelantado (automatización, gestión)
-- **Variables en la base:** `cumplimiento_fallos_corte_suprema_vdem`, `contratos_tiempo_juicio_pct_total`, `contratos_tiempo_ejecucion_pct_total`, `contratos_automatizacion_tribunales_0_4`, `contratos_estructura_tribunales_0_5`, `contratos_gestion_casos_0_6`, `contratos_tiempo_ejecucion_sentencia_dias`, `empresas_tribunales_restriccion_grave_pct`
+- **Variables en la base:** `cumplimiento_fallos_corte_suprema_vdem`, `contratos_tiempo_juicio_pct_total`, `contratos_tiempo_ejecucion_pct_total`, `contratos_automatizacion_tribunales_0_4`, `contratos_estructura_tribunales_0_5`, `contratos_gestion_casos_0_6`, `contratos_tiempo_ejecucion_sentencia_dias`, `empresas_tribunales_restriccion_grave_pct`, `wjp_justicia_civil_ejecucion_efectiva_0_1`
 - **Vacíos de datos:** Clearance rate y pendientes por 100 habitantes (CEPEJ, por habilitar); pago de sentencias contra el Estado (presupuestos nacionales).
 
 ### 10. Exigibilidad y cumplimiento efectivo de contratos
@@ -266,10 +269,10 @@ cuál cubriría su vacío.
 - **C. Interpretación.** Favorable: Procesos con calidad ≥ 12/18, tiempo < 1 año y costo < 20 %, poca corrupción. Desfavorable: Calidad < 6/18, ejecución incierta, sobornos para acelerar o torcer fallos. Referencias y estándares: UNIDROIT, Principios sobre los contratos comerciales internacionales (2016); Doing Business 2020: mejor práctica en calidad 18/18; puntaje medio mundial ≈ 8,8. Familias jurídicas: Common Law: amplia libertad contractual, remedios en dinero, ejecución específica excepcional. Civil Law: buena fe objetiva y normas supletorias de códigos; ejecución específica como regla. La eficacia depende más del tribunal que de la familia. Limitaciones: Doing Business evalúa contratos comerciales entre empresas en la ciudad principal; no cubre consumidores, Estado ni zonas rurales.
 - **D. Poder y gobernabilidad.** Cuando el contrato no es exigible, los actores con poder (económico o político) imponen condiciones; la previsibilidad se reemplaza por relaciones personales o protección política.
 - **E. Evolución histórica.** 5 años: reformas procesales comerciales. 10 años: tribunales comerciales especializados. Señal temprana: aumento de cláusulas de arbitraje extranjero (huida de la jurisdicción local).
-- **F. Fuentes.** Doing Business; V-Dem; WGI; WJP 7 (justicia civil, pendiente); Enterprise Surveys.
+- **F. Fuentes.** Doing Business; V-Dem; WGI; WJP factor 7 (justicia civil); Enterprise Surveys.
 - **Temporalidad:** rezagado
-- **Variables en la base:** `indice_estado_derecho`, `contratos_calidad_procesos_judiciales_0_18`, `contratos_tramites_n`, `indice_corrupcion_sector_publico_vdem_0_1`
-- **Vacíos de datos:** Serie posterior a 2019: B-READY 2024-2026 (Banco Mundial) por habilitar; WJP 7.
+- **Variables en la base:** `indice_estado_derecho`, `contratos_calidad_procesos_judiciales_0_18`, `contratos_tramites_n`, `indice_corrupcion_sector_publico_vdem_0_1`, `wjp_justicia_civil_0_1`, `wjp_justicia_civil_sin_corrupcion_0_1`
+- **Vacíos de datos:** Serie posterior a 2019: B-READY 2024-2026 (Banco Mundial); el WJP 7 la cubre desde 2013 como percepción.
 
 ### 11. Seguridad registral y certeza de derechos de propiedad
 *Derecho civil, patrimonial y contractual*
@@ -281,7 +284,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: digitalización de registros. 10 años: catastros multifinalitarios y programas de titulación. 20 años: formalización de la tenencia. Señal temprana: aumento de conflictos de tierras y expropiaciones sin indemnización.
 - **F. Fuentes.** Doing Business; V-Dem; CPIA (Banco Mundial); ONU (ODS 1.4.2, vía OWID); CCP; Prindex (encuesta de percepción de seguridad de tenencia).
 - **Temporalidad:** estructural
-- **Variables en la base:** `cpia_derechos_propiedad_1_6`, `derechos_tierra_documentados_pct`, `es_derecho_propiedad_constitucional`, `es_expropiacion_con_indemnizacion`, `indice_derechos_propiedad_vdem_0_1`, `registro_propiedad_calidad_administracion_tierras_0_30`, `registro_propiedad_cobertura_geografica_0_8`, `registro_propiedad_confiabilidad_infraestructura_0_8`, `registro_propiedad_costo_pct_valor`, `registro_propiedad_igualdad_acceso_menos2_0`, `registro_propiedad_resolucion_disputas_0_8`, `registro_propiedad_tiempo_dias`, `registro_propiedad_tramites_n`, `registro_propiedad_transparencia_0_6`
+- **Variables en la base:** `cpia_derechos_propiedad_1_6`, `derechos_tierra_documentados_pct`, `es_derecho_propiedad_constitucional`, `es_expropiacion_con_indemnizacion`, `indice_derechos_propiedad_vdem_0_1`, `registro_propiedad_calidad_administracion_tierras_0_30`, `registro_propiedad_cobertura_geografica_0_8`, `registro_propiedad_confiabilidad_infraestructura_0_8`, `registro_propiedad_costo_pct_valor`, `registro_propiedad_igualdad_acceso_menos2_0`, `registro_propiedad_resolucion_disputas_0_8`, `registro_propiedad_tiempo_dias`, `registro_propiedad_tramites_n`, `registro_propiedad_transparencia_0_6`, `wjp_sin_expropiacion_sin_indemnizacion_0_1`
 - **Vacíos de datos:** Prindex (percepción de inseguridad de la tenencia, 140 países); International Property Rights Index; B-READY.
 
 ### 12. Eficacia de regímenes de insolvencia, concursos y garantías
@@ -307,7 +310,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: cambios en v2clrspct tras cambios de gobierno. 10 años: reformas del servicio civil. Señal temprana: despidos masivos o designaciones políticas en agencias técnicas.
 - **F. Fuentes.** V-Dem; CCP; WGI; OCDE iREG; Banco Mundial GIRG.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `ejecutivo_respeta_constitucion_vdem`, `leyes_transparentes_aplicacion_predecible_vdem`, `administracion_publica_imparcial_vdem`, `es_agencias_regulatorias_independientes`, `es_servicio_civil_meritocratico`, `es_tribunales_contencioso_administrativos`, `meritocracia_administracion_vdem`, `calidad_regulatoria`, `efectividad_gobierno`
+- **Variables en la base:** `ejecutivo_respeta_constitucion_vdem`, `leyes_transparentes_aplicacion_predecible_vdem`, `administracion_publica_imparcial_vdem`, `es_agencias_regulatorias_independientes`, `es_servicio_civil_meritocratico`, `es_tribunales_contencioso_administrativos`, `meritocracia_administracion_vdem`, `wjp_cumplimiento_regulatorio_0_1`, `wjp_debido_proceso_administrativo_0_1`, `wjp_procedimientos_admin_sin_demora_0_1`, `wjp_regulacion_sin_influencia_indebida_0_1`, `wjp_regulaciones_aplicadas_0_1`, `calidad_regulatoria`, `efectividad_gobierno`
 - **Vacíos de datos:** Banco Mundial Global Indicators of Regulatory Governance (consulta pública, análisis de impacto); WJP factor 6 (cumplimiento regulatorio).
 
 ### 14. Transparencia y competencia en contratación pública
@@ -333,8 +336,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: bloqueos de comisiones y auditorías. 10 años: reformas de EFS. Señal temprana: remoción de auditores o recortes a la EFS.
 - **F. Fuentes.** V-Dem; CCP; CPIA; ONU (ODS 16.6.2); Open Budget Survey (International Budget Partnership); INTOSAI.
 - **Temporalidad:** adelantado
-- **Variables en la base:** `restricciones_legislativas_ejecutivo_0_1`, `efectividad_gobierno`, `control_legislativo_ejecutivo_vdem`, `cpia_transparencia_rendicion_1_6`, `es_defensor_pueblo`, `investigaciones_legislativas_vdem`, `rendicion_cuentas_horizontal_vdem`, `satisfaccion_servicios_publicos_pct`, `voz_rendicion_cuentas`
-- **Vacíos de datos:** Open Budget Survey (internationalbudget.org, por habilitar); SAI PMF de INTOSAI.
+- **Variables en la base:** `restricciones_legislativas_ejecutivo_0_1`, `efectividad_gobierno`, `control_legislativo_ejecutivo_vdem`, `cpia_transparencia_rendicion_1_6`, `es_defensor_pueblo`, `indice_presupuesto_abierto_obs_0_100`, `investigaciones_legislativas_vdem`, `rendicion_cuentas_horizontal_vdem`, `satisfaccion_servicios_publicos_pct`, `supervision_efs_presupuesto_obs_0_100`, `supervision_legislativa_presupuesto_obs_0_100`, `wjp_control_auditoria_independiente_0_1`, `wjp_limites_legislativos_al_gobierno_0_1`, `wjp_mecanismos_reclamo_0_1`, `voz_rendicion_cuentas`
+- **Vacíos de datos:** SAI PMF de INTOSAI (no comparable entre países). Open Budget Survey sumado el 2026-12-20 (128 países, bienal 2006-2025).
 
 ### 16. Eficacia de la investigación penal y tasa de impunidad
 *Justicia penal y garantías*
@@ -346,8 +349,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: homicidios y esclarecimiento (coyuntural: crimen organizado). 10 años: reformas procesales penales. Señal temprana: suba de homicidios con caída de condenas.
 - **F. Fuentes.** UNODC (vía Banco Mundial y OWID); V-Dem; Índice Global de Impunidad (UDLAP); fiscalías y poderes judiciales.
 - **Temporalidad:** rezagado
-- **Variables en la base:** `ausencia_asesinatos_politicos_vdem`, `homicidios_intencionales_x100k`, `victimas_trata_detectadas`
-- **Vacíos de datos:** Condenados por homicidio por 100 víctimas y personas en contacto formal con el sistema penal (UNODC CTS, dataunodc.un.org por habilitar); WJP 8.2.
+- **Variables en la base:** `ausencia_asesinatos_politicos_vdem`, `homicidios_intencionales_x100k`, `victimas_trata_detectadas`, `wjp_conflicto_civil_limitado_0_1`, `wjp_delito_controlado_0_1`, `wjp_investigacion_penal_efectiva_0_1`, `wjp_justicia_penal_0_1`, `wjp_juzgamiento_penal_oportuno_0_1`, `wjp_orden_seguridad_0_1`, `wjp_violencia_no_aceptada_0_1`
+- **Vacíos de datos:** Condenados por homicidio por 100 víctimas y personas en contacto formal con el sistema penal (UNODC CTS: el sitio no responde a este entorno).
 
 ### 17. Debido proceso, presunción de inocencia y abuso de prisión preventiva
 *Justicia penal y garantías*
@@ -359,8 +362,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: leyes de 'mano dura' y emergencias de seguridad. 10 años: reformas procesales. Señal temprana: suba de presos sin condena con población carcelaria en alza.
 - **F. Fuentes.** ONU (ODS 16.3.2); World Prison Brief (ICPR, vía OWID); V-Dem; CCP; Freedom House; CIDH; Comité contra la Tortura.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `estado_derecho_freedom_house_0_16`, `brecha_debido_proceso_iure_facto`, `garantias_penales_constitucion_0_6`, `presos_sin_condena_x100k`, `ausencia_tortura_vdem`, `es_juicio_justo`, `es_juicio_rapido`, `es_libertad_durante_proceso`, `es_presuncion_inocencia`, `es_regulacion_prueba`, `presos_prision_preventiva_wpb_pct`, `presos_sin_condena_pct`
-- **Vacíos de datos:** Duración media de la prisión preventiva; WJP 8.7 (debido proceso).
+- **Variables en la base:** `estado_derecho_freedom_house_0_16`, `brecha_debido_proceso_iure_facto`, `garantias_penales_constitucion_0_6`, `presos_sin_condena_x100k`, `ausencia_tortura_vdem`, `es_juicio_justo`, `es_juicio_rapido`, `es_libertad_durante_proceso`, `es_presuncion_inocencia`, `es_regulacion_prueba`, `presos_prision_preventiva_wpb_pct`, `presos_sin_condena_pct`, `wjp_debido_proceso_0_1`, `wjp_debido_proceso_acusado_0_1`, `wjp_justicia_penal_imparcial_0_1`, `wjp_justicia_penal_sin_corrupcion_0_1`
+- **Vacíos de datos:** Duración media de la prisión preventiva.
 
 ### 18. Capacidad penitenciaria, hacinamiento y reinserción
 *Justicia penal y garantías*
@@ -372,7 +375,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: crecimiento de la población penal tras leyes punitivas. 10 años: construcción de plazas. Señal temprana: ocupación en alza > 5 puntos por año.
 - **F. Fuentes.** World Prison Brief (ICPR, vía OWID); UNODC; CCP; comités de prevención de la tortura.
 - **Temporalidad:** rezagado
-- **Variables en la base:** `presos_sin_condena_x100k`, `es_hacinamiento_critico`, `es_registro_publico_presos`, `ocupacion_carcelaria_pct`, `presos_x100k`
+- **Variables en la base:** `presos_sin_condena_x100k`, `es_hacinamiento_critico`, `es_parte_protocolo_contra_tortura`, `es_registro_publico_presos`, `ocupacion_carcelaria_pct`, `presos_x100k`, `wjp_sistema_penitenciario_efectivo_0_1`
 - **Vacíos de datos:** Reincidencia, muertes bajo custodia, presos por personal penitenciario (UNODC CTS, por habilitar; World Prison Brief directo).
 
 ### 19. Independencia y eficacia de fiscalías anticorrupción
@@ -385,7 +388,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: grandes casos (Lava Jato) y reacciones (disolución de la CICIG 2019). 10 años: creación de agencias. Señal temprana: remoción del fiscal o cambios a la ley de la fiscalía.
 - **F. Fuentes.** V-Dem; Transparencia Internacional (vía OWID); ONU (ODS 16.5); Enterprise Surveys; CCP; Mecanismo de examen de la UNCAC; GRECO (Consejo de Europa); MESICIC (OEA).
 - **Temporalidad:** intermedio
-- **Variables en la base:** `ausencia_corrupcion_judicial_vdem`, `ausencia_corrupcion_legislativa_vdem`, `ausencia_soborno_ejecutivo_vdem`, `empresas_soborno_incidencia_pct`, `es_comision_anticorrupcion_constitucional`, `es_procurador_general_constitucional`, `indice_corrupcion_ejecutivo_vdem_0_1`, `indice_percepcion_corrupcion_ti_0_100`, `soborno_prevalencia_pct`, `indice_corrupcion_politica_vdem_0_1`, `indice_control_corrupcion`
+- **Variables en la base:** `ausencia_corrupcion_judicial_vdem`, `wjp_ausencia_corrupcion_judicial_0_1`, `ausencia_corrupcion_legislativa_vdem`, `ausencia_soborno_ejecutivo_vdem`, `empresas_soborno_incidencia_pct`, `es_comision_anticorrupcion_constitucional`, `es_procurador_general_constitucional`, `indice_corrupcion_ejecutivo_vdem_0_1`, `indice_percepcion_corrupcion_ti_0_100`, `soborno_prevalencia_pct`, `wjp_ausencia_corrupcion_0_1`, `wjp_ausencia_corrupcion_ejecutivo_0_1`, `wjp_ausencia_corrupcion_legislativo_0_1`, `wjp_ausencia_corrupcion_policia_fuerzas_0_1`, `wjp_sancion_funcionarios_mala_conducta_0_1`, `indice_corrupcion_politica_vdem_0_1`, `indice_control_corrupcion`
 - **Vacíos de datos:** Condenas por corrupción y casos de alto nivel (no hay base comparada); informes GRECO y MESICIC por país.
 
 ### 20. Efectividad del marco antilavado (ALA/CFT) y extinción de dominio
@@ -399,7 +402,7 @@ cuál cubriría su vacío.
 - **F. Fuentes.** GAFI / FATF (evaluaciones mutuas y calificaciones consolidadas); GAFILAT; Basel Institute on Governance (Basel AML Index).
 - **Temporalidad:** intermedio
 - **Variables en la base:** ``
-- **Vacíos de datos:** Todo el KPI espera habilitar www.fatf-gafi.org e index.baselgovernance.org (no hay espejo abierto en los sitios ya permitidos).
+- **Vacíos de datos:** Todo el KPI: www.fatf-gafi.org rechaza la descarga aun habilitado (403) e index.baselgovernance.org exige cuenta registrada. Cargar a mano la lista gris/negra del GAFI.
 
 ### 21. Protección de denunciantes y regulación de lobbies y conflictos de interés
 *Integridad, corrupción y compliance*
@@ -411,8 +414,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: transposición de la directiva europea y leyes de acceso. 10 años: consolidación de oficinas de ética. Señal temprana: represalias públicas a denunciantes o periodistas.
 - **F. Fuentes.** CCP; ONU (ODS 16.10.2, vía OWID); RTI Rating; OCDE; Transparency International.
 - **Temporalidad:** adelantado
-- **Variables en la base:** `satisfaccion_servicios_publicos_pct`, `es_declaracion_patrimonial_legisladores`, `es_derecho_acceso_informacion_constitucional`, `es_garantias_acceso_informacion`
-- **Vacíos de datos:** RTI Rating (www.rti-rating.org) y existencia de leyes de denunciantes y lobby (OCDE), por habilitar.
+- **Variables en la base:** `indice_presupuesto_abierto_obs_0_100`, `satisfaccion_servicios_publicos_pct`, `es_declaracion_patrimonial_legisladores`, `es_derecho_acceso_informacion_constitucional`, `es_garantias_acceso_informacion`, `participacion_publica_presupuesto_obs_0_100`, `wjp_derecho_informacion_0_1`, `wjp_gobierno_abierto_0_1`
+- **Vacíos de datos:** RTI Rating (www.rti-rating.org no responde a este entorno) y leyes de denunciantes y lobby (OCDE).
 
 ### 22. Cumplimiento de garantías constitucionales y recursos de amparo/hábeas corpus
 *Derechos humanos y tutela efectiva*
@@ -424,8 +427,8 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: estados de excepción y suspensión de garantías. 10 años: creación de instituciones. Señal temprana: caída de v2x_clphy y aumento de detenciones arbitrarias.
 - **F. Fuentes.** CCP; V-Dem; Freedom House (vía OWID); GANHRI/ONU (ODS 16.a.1); CIDH; Corte IDH; TEDH.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `es_accion_publica_inconstitucionalidad`, `garantias_penales_constitucion_0_6`, `es_amparo`, `es_comision_derechos_humanos_constitucional`, `es_habeas_corpus`, `indice_integridad_fisica_vdem_0_1`, `indice_libertades_civiles_vdem_0_1`, `institucion_nacional_ddhh_paris`, `libertades_civiles_freedom_house_0_60`
-- **Vacíos de datos:** Amparos y hábeas presentados y resueltos (poderes judiciales); WJP factor 4.
+- **Variables en la base:** `es_accion_publica_inconstitucionalidad`, `garantias_penales_constitucion_0_6`, `es_parte_protocolo_contra_tortura`, `es_amparo`, `es_comision_derechos_humanos_constitucional`, `es_habeas_corpus`, `es_parte_convencion_desaparicion_forzada`, `es_parte_protocolo_denuncias_pidcp`, `indice_integridad_fisica_vdem_0_1`, `indice_libertades_civiles_vdem_0_1`, `institucion_nacional_ddhh_paris`, `libertades_civiles_freedom_house_0_60`, `wjp_derecho_vida_seguridad_0_1`, `wjp_derechos_fundamentales_0_1`, `wjp_derechos_laborales_0_1`
+- **Vacíos de datos:** Amparos y hábeas presentados y resueltos (poderes judiciales).
 
 ### 23. Libertad de expresión, prensa y protección frente al acoso judicial (SLAPP)
 *Derechos humanos y tutela efectiva*
@@ -437,7 +440,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: leyes de medios y de 'desinformación'. 10 años: concentración de medios. Señal temprana: hostigamiento y uso de la difamación contra periodistas (v2meharjrn, v2smdefabu).
 - **F. Fuentes.** V-Dem (incluido el Digital Society Project); RSF (vía OWID); CCP; UNESCO (periodistas asesinados, ODS 16.10.1); CPJ; CASE (Coalition Against SLAPPs in Europe).
 - **Temporalidad:** adelantado
-- **Variables en la base:** `voz_rendicion_cuentas`, `ausencia_abuso_difamacion_vdem`, `ausencia_arrestos_contenido_online_vdem`, `ausencia_autocensura_medios_vdem`, `ausencia_censura_medios_vdem`, `ausencia_hostigamiento_periodistas_vdem`, `es_libertad_prensa_constitucional`, `indice_libertad_expresion_vdem_0_1`, `libertad_prensa_rsf_0_100`, `prohibicion_censura_constitucion`
+- **Variables en la base:** `voz_rendicion_cuentas`, `ausencia_abuso_difamacion_vdem`, `ausencia_arrestos_contenido_online_vdem`, `ausencia_autocensura_medios_vdem`, `ausencia_censura_medios_vdem`, `ausencia_hostigamiento_periodistas_vdem`, `es_libertad_prensa_constitucional`, `indice_libertad_expresion_vdem_0_1`, `libertad_prensa_rsf_0_100`, `prohibicion_censura_constitucion`, `wjp_controles_no_gubernamentales_0_1`, `wjp_libertad_opinion_expresion_0_1`, `wjp_libertad_reunion_asociacion_0_1`, `wjp_participacion_civica_0_1`
 - **Vacíos de datos:** RSF 2022-2026 con la escala nueva (rsf.org, por habilitar); casos SLAPP (CASE, solo Europa).
 
 ### 24. No discriminación, igualdad ante la ley y protección de minorías
@@ -450,7 +453,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: reformas de igualdad de género. 10 años: matrimonio igualitario, leyes antidiscriminación. Señal temprana: leyes que restringen derechos de minorías.
 - **F. Fuentes.** V-Dem; CCP; Banco Mundial (WBL, vía OWID); ONU (ODS 5.1.1, 16.7.1, 16.b.1).
 - **Temporalidad:** estructural
-- **Variables en la base:** `acceso_justicia_brecha_genero_vdem`, `discriminacion_percibida_pct`, `es_igualdad_ante_ley_constitucional`, `igualdad_civil_genero_vdem`, `igualdad_civil_grupos_sociales_vdem`, `indice_igualdad_ante_ley_vdem_0_1`, `indice_proteccion_igualitaria_vdem_0_1`, `marco_legal_violencia_mujeres_0_100`, `mujeres_empresa_ley_wbl_0_100`, `mujeres_judicatura_razon`, `n_grupos_protegidos_constitucion`
+- **Variables en la base:** `acceso_justicia_brecha_genero_vdem`, `discriminacion_percibida_pct`, `es_igualdad_ante_ley_constitucional`, `igualdad_civil_genero_vdem`, `igualdad_civil_grupos_sociales_vdem`, `indice_igualdad_ante_ley_vdem_0_1`, `indice_proteccion_igualitaria_vdem_0_1`, `marco_legal_violencia_mujeres_0_100`, `mujeres_empresa_ley_wbl_0_100`, `mujeres_judicatura_razon`, `n_grupos_protegidos_constitucion`, `wjp_igualdad_trato_no_discriminacion_0_1`, `wjp_libertad_creencia_religion_0_1`
 - **Vacíos de datos:** Indicadores de discriminación en el sistema penal (sobrerrepresentación de minorías en cárceles).
 
 ### 25. Marco y autoridad de protección de datos personales y privacidad
@@ -463,7 +466,7 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: leyes nuevas y autoridades. 10 años: adecuación al RGPD. Señal temprana: leyes de retención de datos o acceso sin orden judicial.
 - **F. Fuentes.** CCP; V-Dem (Digital Society Project); UNCTAD (Data Protection and Privacy Legislation Worldwide); Consejo de Europa (Convenio 108+); autoridades nacionales.
 - **Temporalidad:** adelantado
-- **Variables en la base:** `ausencia_monitoreo_redes_gobierno_vdem`, `es_derecho_privacidad_constitucional`, `proteccion_datos_existe_vdem`, `proteccion_datos_frente_gobierno_vdem`
+- **Variables en la base:** `ausencia_monitoreo_redes_gobierno_vdem`, `es_derecho_privacidad_constitucional`, `proteccion_datos_existe_vdem`, `proteccion_datos_frente_gobierno_vdem`, `wjp_privacidad_sin_injerencia_arbitraria_0_1`
 - **Vacíos de datos:** Ley de protección de datos y autoridad (UNCTAD Global Cyberlaw Tracker, unctad.org por habilitar); sanciones aplicadas.
 
 ### 26. Regulación de ciberdelitos, evidencia digital y firma electrónica
@@ -502,21 +505,21 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: denuncias de tratados. 10 años: reformas que dan jerarquía constitucional (Argentina 1994). Señal temprana: desacato a medidas provisionales de tribunales internacionales.
 - **F. Fuentes.** CCP; V-Dem; alianzas del proyecto; OHCHR (ratificaciones); HUDOC-EXEC; Corte IDH (supervisión de cumplimiento).
 - **Temporalidad:** estructural
-- **Variables en la base:** `es_derecho_consuetudinario_internacional`, `es_derecho_internacional_en_constitucion`, `es_tratados_supralegales`, `legislativo_aprueba_tratados_vdem`, `miembro_oea`, `miembro_consejo_europa`, `n_organizaciones_clave`
-- **Vacíos de datos:** Ratificaciones de los 18 tratados de DD. HH. (OHCHR, indicators.ohchr.org) y ejecución de sentencias (HUDOC-EXEC, www.coe.int), por habilitar.
+- **Variables en la base:** `es_parte_protocolo_denuncias_pidcp`, `es_derecho_consuetudinario_internacional`, `es_derecho_internacional_en_constitucion`, `es_tratados_supralegales`, `legislativo_aprueba_tratados_vdem`, `n_tratados_ddhh_nucleo_ratificados`, `n_tratados_ddhh_ratificados`, `miembro_oea`, `miembro_consejo_europa`, `n_organizaciones_clave`
+- **Vacíos de datos:** Ejecución de sentencias del TEDH (HUDOC-EXEC) y de la Corte IDH (sin base descargable). Ratificaciones OHCHR sumadas el 2026-12-20.
 
 ### 29. Eficacia de la cooperación jurídica internacional, extradición y arbitraje
 *Derecho internacional y cooperación jurídica*
 
 - **A. Conceptualización.** Capacidad de cooperar con otros Estados en materia judicial (exhortos, asistencia penal, extradición) y de respetar el arbitraje internacional de inversiones y comercial.
-- **B. Variables y métricas.** De iure: Regulación constitucional de la extradición (CCP). De facto: (Laudos cumplidos, casos CIADI, extradiciones concedidas: sin base abierta.) Fórmulas y unidades: Membresía CIADI y Convención de Nueva York (1/0); casos CIADI como demandado por década; % de laudos cumplidos; tiempo medio de respuesta a exhortos.
+- **B. Variables y métricas.** De iure: Regulación constitucional de la extradición (CCP). De facto: Casos CIADI registrados contra el Estado por año y en 10 años (CIADI); laudos cumplidos y extradiciones concedidas: sin base abierta. Fórmulas y unidades: Membresía CIADI y Convención de Nueva York (1/0); casos CIADI como demandado por década; % de laudos cumplidos; tiempo medio de respuesta a exhortos.
 - **C. Interpretación.** Favorable: Miembro de CIADI y Nueva York, laudos cumplidos, cooperación penal ágil. Desfavorable: Laudos impagos, denuncia del CIADI (Bolivia 2007, Ecuador 2009, Venezuela 2012), negativa sistemática a extraditar. Referencias y estándares: Convención de Nueva York (1958); Convenio CIADI (1965); Convención Interamericana sobre Asistencia Mutua en Materia Penal (1992). Familias jurídicas: Common Law: extradición con control judicial fuerte (prima facie). Civil Law: control de legalidad y doble incriminación; muchas constituciones prohíben extraditar nacionales. Limitaciones: Sin base global abierta en los sitios permitidos.
 - **D. Poder y gobernabilidad.** Mide el sometimiento del Estado a compromisos frente a inversores y otros Estados; los laudos impagos elevan el riesgo jurídico percibido.
 - **E. Evolución histórica.** 5 años: casos y laudos. 10 años: denuncias o reingresos al CIADI (Ecuador 2021). Señal temprana: incumplimiento de laudos firmes.
 - **F. Fuentes.** CCP; CIADI (icsid.worldbank.org); CNUDMI (estado de la Convención de Nueva York); UNCTAD Investment Policy Hub.
 - **Temporalidad:** intermedio
-- **Variables en la base:** `extradicion_constitucion`
-- **Vacíos de datos:** Membresía CIADI y casos (icsid.worldbank.org), Nueva York (uncitral.un.org) y tratados de inversión por país (UNCTAD), por habilitar.
+- **Variables en la base:** `extradicion_constitucion`, `n_casos_ciadi_demandado`, `n_casos_ciadi_demandado_10a`
+- **Vacíos de datos:** Membresía CIADI, Convención de Nueva York (uncitral.un.org y unctad.org rechazan la descarga desde este entorno) y cumplimiento de laudos. Casos CIADI sumados el 2026-12-20.
 
 ### 30. Seguridad jurídica para la resolución alternativa de conflictos (ADR)
 *Derecho internacional y cooperación jurídica*
@@ -528,5 +531,5 @@ cuál cubriría su vacío.
 - **E. Evolución histórica.** 5 años: leyes de mediación. 10 años: adopción de la Ley Modelo. Señal temprana: anulaciones de laudos por motivos de orden público ampliados.
 - **F. Fuentes.** Doing Business; CNUDMI (estado de los textos); centros de arbitraje.
 - **Temporalidad:** estructural
-- **Variables en la base:** `contratos_resolucion_alternativa_0_3`
+- **Variables en la base:** `contratos_resolucion_alternativa_0_3`, `wjp_adr_accesible_imparcial_efectivo_0_1`
 - **Vacíos de datos:** Adopción de la Ley Modelo y Convención de Singapur (uncitral.un.org, por habilitar).
