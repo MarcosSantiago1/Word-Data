@@ -24,14 +24,14 @@ La actualización mensual (`actualizar_mensual.py`) ya tiene el paso `demografia
 
 | Archivo (datos/) | Tabla del master | Qué tiene |
 | --- | --- | --- |
-| pais_demog_estructura_anual.csv | hecho_pais_demog_estructura | 0-14, 15-64, 65+, 80+, edad mediana, envejecimiento, dependencia, soporte potencial, ventana demográfica, momentum, renovación activa, razón de sexos por edad |
-| pais_demog_fecundidad_familia_anual.csv | hecho_pais_demog_fecundidad_familia | edad media a la maternidad, fecundidad adolescente y deseada, TBR, TNR, nupcialidad, uniones, hogares, anticoncepción, ODS 5.6.1 |
+| pais_demog_estructura_anual.csv | hecho_pais_demog_estructura | 0-14, 15-64, 65+, 80+, edad mediana, envejecimiento, dependencia, soporte potencial, ventana demográfica, momentum (Keyfitz y ONU), renovación activa, razón de sexos por edad |
+| pais_demog_fecundidad_familia_anual.csv | hecho_pais_demog_fecundidad_familia | edad media a la maternidad, fecundidad adolescente y deseada, TBR, TNR (aproximada y oficial WPP), nupcialidad, uniones, hogares, anticoncepción, ODS 5.6.1 |
 | pais_demog_mortalidad_anual.csv | hecho_pais_demog_mortalidad | mortalidad infantil, menores de 5 y adulta por sexo, e65 y e80, sobremortalidad masculina, entropía de Keyfitz, rango intercuartil de la edad de muerte, Gini de la duración de la vida |
-| pais_demog_migracion_anual.csv | hecho_pais_demog_migracion | stock de inmigrantes, refugiados (asilo y origen), desplazados internos, nuevos desplazamientos, volatilidad migratoria |
+| pais_demog_migracion_anual.csv | hecho_pais_demog_migracion | stock de inmigrantes, emigrantes (diáspora, ONU DESA 2000-2024 cada 5 años) y emigrantes por inmigrante, refugiados (asilo y origen), desplazados internos, nuevos desplazamientos, volatilidad migratoria |
 | pais_demog_territorio_anual.csv | hecho_pais_demog_territorio | urbanización (ONU y armonizada JRC), primacía, aglomeraciones, densidad, tugurios, población rural y su cambio |
-| pais_demog_trayectorias_anual.csv | hecho_pais_demog_trayectorias | ninis, desempleo juvenil, actividad 15-24 / 55-64 / 65+, años activos y de retiro después de los 65 |
+| pais_demog_trayectorias_anual.csv | hecho_pais_demog_trayectorias | ninis, desempleo juvenil, edad de emancipación (34 países europeos, Eurostat), actividad 15-24 / 55-64 / 65+, años activos y de retiro después de los 65 |
 | pais_demog_registro_anual.csv | hecho_pais_demog_registro | nacimientos y defunciones registrados, censo reciente, puntajes SPI de censos, CRVS y encuestas |
-| pais_demog_proyecciones_anual.csv | hecho_pais_demog_proyecciones | ONU WPP 2024 variante media, 2024-2050 (no va al panel) |
+| pais_demog_proyecciones_anual.csv | hecho_pais_demog_proyecciones | ONU WPP 2024, 2024-2050 (no va al panel): variante media y población en las variantes alta, baja, intervalos probabilísticos 80/95 %, fecundidad constante, migración cero, sin cambios y momentum; TGF alta/baja; TNR proyectada; amplitud del intervalo 80 % |
 | pais_piramide_quinquenal.csv | (solo CSV) | población por sexo y grupo de 5 años |
 
 ## Cálculos propios
@@ -39,8 +39,11 @@ La actualización mensual (`actualizar_mensual.py`) ya tiene el paso `demografia
 | Variable | Fórmula | Supuesto |
 | --- | --- | --- |
 | tasa_bruta_reproduccion | TGF × 100 / (100 + razón de sexos al nacer) | |
-| tasa_neta_reproduccion | TBR × l_f(EMM) / l_0 | supervivencia femenina hasta la edad media a la maternidad (tabla de vida OMS; si falta el año, la del último año previo, hasta 3) |
-| momentum_keyfitz | b · e0 · (TNR − 1) / (TNR · ln TNR) | población estable; si TNR = 1, b · e0 |
+| tasa_neta_reproduccion | TBR × l_f(EMM) / l_0 (control; la principal es tasa_neta_reproduccion_onu de WPP) | supervivencia femenina hasta la edad media a la maternidad (tabla de vida OMS; si falta el año, la del último año previo, hasta 3) |
+| momentum_keyfitz | b · e0 · (TNR − 1) / (TNR · ln TNR) | población estable; si TNR = 1, b · e0; usa la TNR de WPP y si falta la aproximada |
+| momentum_onu | población 2100 variante Momentum / población 2023 (WPP 2024) | fecundidad de reemplazo desde 2024, mortalidad constante, migración cero; un valor por país (fila 2023) |
+| razon_emigrantes_inmigrantes | emigrantes / inmigrantes (ONU DESA, mismo año) | |
+| incertidumbre_ic80_pct | (IC80 superior − IC80 inferior) / variante media × 100 | |
 | entropia_keyfitz | e† / e0, e† = Σ d_x · ē_x / l_0 | tabla abreviada, grupo abierto 85+ con e_85 |
 | rango_intercuartil_edad_muerte_anios | edad con l = 25 % − edad con l = 75 % | lineal entre grupos; exponencial con e_85 en 85+ |
 | indice_envejecimiento | P65+ / P0-14 × 100 | |
@@ -49,14 +52,19 @@ La actualización mensual (`actualizar_mensual.py`) ya tiene el paso `demografia
 | volatilidad_migratoria_10a | desvío estándar de la tasa de migración neta en 10 años (mínimo 5) | |
 | anios_retiro_esperados_despues_65 | e65 × (1 − actividad 65+ / 100) | Sullivan con una sola tasa |
 
-## Pendientes (dependen de sitios bloqueados en el entorno)
+## Pendientes (sin fuente abierta alcanzable)
 
-- KPI 30, índice de Whipple y de Myers: población censal por edad simple (ONU Demographic Yearbook, data.un.org).
-- KPI 14 y 15, emigración calificada y diáspora: ONU DESA migrant stock por origen (population.un.org / un.org)
-  u OCDE DIOC. El Banco Mundial archivó SM.EMI.TERT.ZS.
-- Escenarios alto y bajo de las proyecciones: ONU WPP (population.un.org). OWID publica solo la variante media.
-- Edad de emancipación y edad media a la paternidad: Eurostat (ec.europa.eu), solo Europa.
+- KPI 30, índice de Whipple y de Myers: población censal por edad simple. data.un.org cambió de plataforma en
+  2026 y ya no sirve las descargas del Demographic Yearbook; los anuarios están en unstats.un.org (no habilitado
+  en el entorno). WPP viene suavizado y no sirve.
+- KPI 14, emigración calificada: el Banco Mundial archivó SM.EMI.TERT.ZS; OCDE DIOC no tiene API abierta y
+  www.un.org responde 403 desde el propio sitio.
+- KPI 3, edad media a la paternidad: Eurostat solo publica nacimientos por edad de la madre (demo_fagec).
 - KPI 23, segregación residencial: no hay base internacional; requiere microdatos censales por radio.
+
+Fuentes de diciembre 2026 (tras habilitar population.un.org y ec.europa.eu): archivos completos de WPP 2024
+(`WPP2024_Demographic_Indicators_Medium/OtherVariants.csv.gz`; en crudos/ se guarda solo lo usado), Eurostat
+`yth_demo_030` (API SDMX-CSV) y emigrantes de ONU DESA vía OWID (`migrant-populations` con `metric=emigrants`).
 
 ## Reparto con el hilo de indicadores epidemiológicos
 

@@ -407,7 +407,8 @@ hecho_pais_demog_estructura,dependencia_mayores_pct,REAL,%,8.2
 hecho_pais_demog_estructura,razon_soporte_potencial,REAL,,8.2
 hecho_pais_demog_estructura,es_ventana_demografica,INTEGER,0/1,8.2
 hecho_pais_demog_estructura,cambio_proporcion_edad_activa_pct,REAL,%,11.7
-hecho_pais_demog_estructura,momentum_keyfitz,REAL,,27.8
+hecho_pais_demog_estructura,momentum_keyfitz,REAL,,15.7
+hecho_pais_demog_estructura,momentum_onu,REAL,,96.1
 hecho_pais_demog_estructura,indice_renovacion_activa,REAL,,8.2
 hecho_pais_demog_estructura,poblacion_mujeres_pct,REAL,%,8.2
 hecho_pais_demog_estructura,razon_masculinidad_total,REAL,,8.2
@@ -425,6 +426,7 @@ hecho_pais_demog_fecundidad_familia,edad_media_maternidad_anios,REAL,años,4.5
 hecho_pais_demog_fecundidad_familia,fecundidad_adolescente_x1000,REAL,por 1.000 hab.,8.5
 hecho_pais_demog_fecundidad_familia,tasa_bruta_reproduccion,REAL,,13.0
 hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion,REAL,,25.2
+hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion_onu,REAL,,12.6
 hecho_pais_demog_fecundidad_familia,fecundidad_deseada_hijos_por_mujer,REAL,hijos por mujer,96.6
 hecho_pais_demog_fecundidad_familia,brecha_fecundidad_observada_menos_deseada,REAL,,96.6
 hecho_pais_demog_fecundidad_familia,edad_media_primer_matrimonio_mujeres_anios,REAL,años,82.7
@@ -477,16 +479,19 @@ hecho_pais_demog_mortalidad,edad_modal_muerte_hombres_anios,REAL,años,97.1
 hecho_pais_demog_mortalidad,edad_modal_muerte_mujeres_anios,REAL,años,97.1
 hecho_pais_demog_migracion,pais_id,INTEGER,,0.0
 hecho_pais_demog_migracion,anio,INTEGER,,0.0
-hecho_pais_demog_migracion,stock_inmigrantes,INTEGER,,76.9
-hecho_pais_demog_migracion,refugiados_acogidos,INTEGER,,23.1
-hecho_pais_demog_migracion,refugiados_acogidos_x1000,REAL,por 1.000 hab.,23.3
-hecho_pais_demog_migracion,refugiados_originarios,INTEGER,,11.2
-hecho_pais_demog_migracion,refugiados_originarios_x1000,REAL,por 1.000 hab.,12.6
-hecho_pais_demog_migracion,desplazados_internos_conflicto,INTEGER,,11.2
-hecho_pais_demog_migracion,desplazados_internos_conflicto_x1000,REAL,por 1.000 hab.,12.6
-hecho_pais_demog_migracion,nuevos_desplazamientos_conflicto,INTEGER,,90.8
-hecho_pais_demog_migracion,nuevos_desplazamientos_desastres,INTEGER,,68.2
-hecho_pais_demog_migracion,volatilidad_migratoria_10a,REAL,,15.3
+hecho_pais_demog_migracion,stock_inmigrantes,INTEGER,,77.1
+hecho_pais_demog_migracion,emigrantes,INTEGER,,75.8
+hecho_pais_demog_migracion,emigrantes_pct_poblacion,REAL,%,75.8
+hecho_pais_demog_migracion,razon_emigrantes_inmigrantes,REAL,,75.8
+hecho_pais_demog_migracion,refugiados_acogidos,INTEGER,,24.1
+hecho_pais_demog_migracion,refugiados_acogidos_x1000,REAL,por 1.000 hab.,24.2
+hecho_pais_demog_migracion,refugiados_originarios,INTEGER,,12.3
+hecho_pais_demog_migracion,refugiados_originarios_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,desplazados_internos_conflicto,INTEGER,,12.3
+hecho_pais_demog_migracion,desplazados_internos_conflicto_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,nuevos_desplazamientos_conflicto,INTEGER,,90.9
+hecho_pais_demog_migracion,nuevos_desplazamientos_desastres,INTEGER,,68.6
+hecho_pais_demog_migracion,volatilidad_migratoria_10a,REAL,,16.3
 hecho_pais_demog_territorio,pais_id,INTEGER,,0.0
 hecho_pais_demog_territorio,anio,INTEGER,,0.0
 hecho_pais_demog_territorio,poblacion_urbana_pct,REAL,%,1.8
@@ -507,6 +512,9 @@ hecho_pais_demog_trayectorias,ninis_15_24_pct,REAL,%,54.0
 hecho_pais_demog_trayectorias,ninis_15_24_hombres_pct,REAL,%,54.3
 hecho_pais_demog_trayectorias,ninis_15_24_mujeres_pct,REAL,%,54.3
 hecho_pais_demog_trayectorias,desempleo_15_24_pct,REAL,%,1.6
+hecho_pais_demog_trayectorias,edad_emancipacion_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_hombres_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_mujeres_anios,REAL,años,85.2
 hecho_pais_demog_trayectorias,actividad_15_24_pct,REAL,%,4.7
 hecho_pais_demog_trayectorias,actividad_55_64_pct,REAL,%,4.7
 hecho_pais_demog_trayectorias,actividad_65_mas_pct,REAL,%,4.7
@@ -528,15 +536,29 @@ hecho_pais_demog_registro,spi_pilar_fuentes_datos_0_100,REAL,índice 0-100,72.3
 hecho_pais_demog_registro,spi_datos_geoespaciales_nivel1_0_1,REAL,índice 0-1,71.6
 hecho_pais_demog_proyecciones,pais_id,INTEGER,,0.0
 hecho_pais_demog_proyecciones,anio,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,edad_mediana_proyectada_anios,REAL,años,0.0
-hecho_pais_demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,REAL,hijos por mujer,0.0
-hecho_pais_demog_proyecciones,dependencia_total_proyectada_pct,REAL,%,0.0
-hecho_pais_demog_proyecciones,poblacion_0_14_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_15_64_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_65_mas_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,dependencia_mayores_proyectada_pct,REAL,%,0.0
-hecho_pais_demog_proyecciones,pob_65_mas_proyectada_pct,REAL,%,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_proyectada_alta,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_baja,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_fecundidad_constante,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_migracion_cero,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_sin_cambios,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_momentum,INTEGER,,0.0
+hecho_pais_demog_proyecciones,incertidumbre_ic80_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,REAL,hijos por mujer,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_alta,REAL,,0.0
+hecho_pais_demog_proyecciones,fecundidad_proyectada_baja,REAL,,0.0
+hecho_pais_demog_proyecciones,tasa_neta_reproduccion_proyectada,REAL,,0.0
+hecho_pais_demog_proyecciones,edad_mediana_proyectada_anios,REAL,años,0.4
+hecho_pais_demog_proyecciones,dependencia_total_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,poblacion_0_14_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_15_64_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_65_mas_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,dependencia_mayores_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,pob_65_mas_proyectada_pct,REAL,%,0.4
 hecho_pais_epi_carga,pais_id,INTEGER,,0.0
 hecho_pais_epi_carga,anio,INTEGER,,0.0
 hecho_pais_epi_carga,hale_nacer_anios,REAL,años,18.3

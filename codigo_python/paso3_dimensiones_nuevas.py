@@ -73,7 +73,7 @@ TABLAS += TABLAS_DEMOGRAFIA_POBLACIONAL
 # Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
 ENTEROS_DEMOGRAFIA_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                                   "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
-                                  "nuevos_desplazamientos_desastres", "poblacion_rural"}
+                                  "nuevos_desplazamientos_desastres", "poblacion_rural", "emigrantes"}
 # 30 KPI epidemiológicos (salud_epidemiologica/, diciembre 2026)
 TABLAS_SALUD_EPI = [
     "salud_epidemiologica/datos/pais_epi_carga_mortalidad_anual.csv",

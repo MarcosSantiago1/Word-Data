@@ -10,26 +10,30 @@ insumo de cálculos (quedan en crudos/), pero en datos/ solo salen columnas nuev
 Tablas nuevas (clave iso3 + anio) en datos/:
   pais_demog_estructura_anual.csv           grupos de edad, dependencia, edad mediana, envejecimiento,
                                             renovación de la población activa, razón de sexos por edad,
-                                            ventana demográfica, momentum (Keyfitz)
+                                            ventana demográfica, momentum (Keyfitz y variante ONU)
   pais_demog_fecundidad_familia_anual.csv   fecundidad adolescente y deseada, edad media a la maternidad,
-                                            tasas bruta y neta de reproducción, nupcialidad, uniones,
-                                            hogares, anticoncepción y autonomía reproductiva
+                                            tasas bruta y neta de reproducción (aprox. y ONU), nupcialidad,
+                                            uniones, hogares, anticoncepción y autonomía reproductiva
   pais_demog_mortalidad_anual.csv           mortalidad infantil y en la niñez por sexo, mortalidad adulta,
                                             esperanza de vida a 65 y 80 por sexo, sobremortalidad masculina,
                                             dispersión de la edad de muerte (rectangularización)
-  pais_demog_migracion_anual.csv            refugiados (asilo y origen), desplazados internos, volatilidad
+  pais_demog_migracion_anual.csv            emigrantes (diáspora, ONU DESA), refugiados (asilo y origen),
+                                            desplazados internos, volatilidad
                                             del saldo migratorio
   pais_demog_territorio_anual.csv           urbanización (ONU y grado de urbanización armonizado), primacía,
                                             aglomeraciones, densidad, tugurios, crecimiento rural
-  pais_demog_trayectorias_anual.csv         ninis, desempleo juvenil, participación laboral por edad, años de
-                                            vida activa y de retiro después de los 65 (Sullivan)
+  pais_demog_trayectorias_anual.csv         ninis, desempleo juvenil, edad de emancipación (Europa), participación
+                                            laboral por edad, años de vida activa y de retiro después de los 65
   pais_demog_registro_anual.csv             registro de nacimientos y defunciones, censos y encuestas (SPI)
-  pais_demog_proyecciones_anual.csv         ONU WPP 2024 variante media, 2024-2050
+  pais_demog_proyecciones_anual.csv         ONU WPP 2024, 2024-2050: variante media y población en las variantes
+                                            alta, baja, intervalos 80/95 %, fecundidad constante, migración cero,
+                                            sin cambios y momentum
 Y además (solo CSV, no va al master):
   pais_piramide_quinquenal.csv              población por sexo y grupo quinquenal (formato largo)
 
 Fuentes: Banco Mundial (WDI, ONU WPP, UN IGME, IDMC, UNICEF, SPI), OMS (tablas de vida GHO),
-ONU WPP / HMD / ONU DESA / OCDE / JRC / ACNUR vía Our World in Data, OIT (estimaciones modeladas).
+ONU WPP / HMD / ONU DESA / OCDE / JRC / ACNUR vía Our World in Data, OIT (estimaciones modeladas),
+ONU WPP 2024 (archivos completos de population.un.org) y Eurostat (yth_demo_030).
 El Banco Mundial archivó en 2026 las series de refugiados (SM.POP.REFG, SM.POP.REFG.OR), desplazados
 internos totales (VC.IDP.TOCV) y emigración terciaria (SM.EMI.TERT.ZS): las tres primeras salen de ACNUR
 vía OWID; la emigración calificada queda pendiente (OCDE DIOC o ONU DESA).
@@ -37,7 +41,9 @@ vía OWID; la emigración calificada queda pendiente (OCDE DIOC o ONU DESA).
 Cálculos propios (fórmulas en la guía y en cada función):
   tasa bruta de reproducción  TBR = TGF × 100 / (100 + razón de sexos al nacer)
   tasa neta de reproducción   TNR ≈ TBR × l_f(edad media a la maternidad) / l_0  (tabla de vida femenina OMS)
-  momentum de Keyfitz         M = b · e0 · (TNR − 1) / (TNR · ln TNR)   (si TNR = 1, M = b · e0)
+  momentum de Keyfitz         M = b · e0 · (TNR − 1) / (TNR · ln TNR)   (si TNR = 1, M = b · e0; usa la TNR de
+                              WPP y, si falta, la aproximada)
+  momentum ONU                población 2100 de la variante "Momentum" de WPP / población 2023
   entropía de Keyfitz         H = e† / e0, con e† = Σ d_x · ē_x / l_0  (tabla de vida OMS, ambos sexos)
   edad de muerte p25/p50/p75  interpolación lineal de l_x; en el grupo abierto 85+, l_x exponencial con e_85
   vida activa después de 65   e65 × tasa de actividad 65+ / 100 (método de Sullivan con una sola tasa)
@@ -82,6 +88,9 @@ URL_BM = "https://api.worldbank.org/v2"
 URL_OMS = "https://ghoapi.azureedge.net/api"
 URL_OIT = "https://rplumber.ilo.org/data/indicator/"
 URL_OWID = "https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true"
+URL_WPP = ("https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/"
+           "WPP2024_Demographic_Indicators_{archivo}.csv.gz")
+URL_EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{codigo}/"
 
 # ---------------------------------------------------------------------------
 # Banco Mundial: código -> (columna, tabla). Tabla "insumo" = solo para cálculos (no sale en datos/).
@@ -223,6 +232,11 @@ OWID = {
     "refugee-population-by-country-or-territory-of-asylum": {"refugees": "refugiados_acogidos"},
     "refugee-population-by-country-or-territory-of-origin": {"refugees": "refugiados_originarios"},
     "internally-displaced-people-due-to-conflict": {"idps": "desplazados_internos_conflicto"},
+    # ONU DESA International Migrant Stock 2024 (1990-2020 cada 5 años y 2024); gráfico con vistas: "?vista"
+    "migrant-populations?metric=emigrants&unit=number": {"emigrants_all": "emigrantes"},
+    "migrant-populations?metric=emigrants&unit=share": {
+        "emigrants_share_of_total_population": "emigrantes_pct_poblacion"},
+    "migrant-populations?metric=immigrants&unit=number": {"immigrants_all": "_inmigrantes_onu"},
 }
 # Proyecciones ONU WPP 2024, variante media (OWID publica solo la media; en el CSV la columna lleva "__projected")
 OWID_PROYECCIONES = {
@@ -238,6 +252,17 @@ OWID_PROYECCIONES = {
         "population__sex_all__age_65plus__variant_medium__projected": "poblacion_65_mas_proyectada",
     },
 }
+# ONU WPP 2024 (archivos completos): variantes de proyección -> sufijo de nuestra columna de población.
+# "Momentum": fecundidad de reemplazo desde 2024, mortalidad constante y migración cero (el crecimiento que queda
+# es solo inercia de la estructura por edad); las PI son intervalos probabilísticos (bayesianos) del 80 y 95 %.
+WPP_VARIANTES = {
+    "High": "alta", "Low": "baja", "Lower 80 PI": "ic80_inferior", "Upper 80 PI": "ic80_superior",
+    "Lower 95 PI": "ic95_inferior", "Upper 95 PI": "ic95_superior", "Constant fertility": "fecundidad_constante",
+    "Zero migration": "migracion_cero", "No change": "sin_cambios", "Momentum": "momentum",
+}
+WPP_ANIO_BASE = 2023  # último año estimado (no proyectado) de WPP 2024
+# Eurostat (países europeos): edad de emancipación
+EUROSTAT_GEO = {"EL": "GR", "UK": "GB", "XK": "XK"}  # códigos propios de Eurostat -> ISO 3166-1 alfa-2
 TABLAS_OWID = {  # nuestra columna -> tabla de salida
     **{c: "estructura" for c in ("edad_mediana_anios", "razon_sexos_nacimiento", "razon_sexos_20",
                                  "razon_sexos_40", "razon_sexos_60", "razon_sexos_80")},
@@ -252,7 +277,7 @@ TABLAS_OWID = {  # nuestra columna -> tabla de salida
     "poblacion_urbana_degurba_pct": "territorio", "primacia_ciudad_mayor_degurba_pct_urbana": "territorio",
     "es_censo_reciente": "registro",
     "refugiados_acogidos": "migracion", "refugiados_originarios": "migracion",
-    "desplazados_internos_conflicto": "migracion",
+    "desplazados_internos_conflicto": "migracion", "emigrantes": "migracion", "emigrantes_pct_poblacion": "migracion",
 }
 ARCHIVOS = {
     "estructura": "pais_demog_estructura_anual.csv",
@@ -265,10 +290,11 @@ ARCHIVOS = {
     "proyecciones": "pais_demog_proyecciones_anual.csv",
 }
 # Conteos y 0/1 (enteros aunque haya vacíos)
-ENTERAS = ["stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios", "desplazados_internos_conflicto",
+ENTERAS = ["stock_inmigrantes", "emigrantes", "refugiados_acogidos", "refugiados_originarios", "desplazados_internos_conflicto",
            "nuevos_desplazamientos_conflicto", "nuevos_desplazamientos_desastres", "poblacion_rural",
            "es_ventana_demografica", "es_despoblamiento_rural", "es_censo_reciente", "poblacion_proyectada",
-           "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada"]
+           "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada",
+           *[f"poblacion_proyectada_{v}" for v in WPP_VARIANTES.values()]]
 
 
 # ---------------------------------------------------------------------------
@@ -451,7 +477,10 @@ def supervivencia_femenina_a(tv, edad_por_pais_anio):
 def owid(catalogo, anio_min, anio_max):
     validos, partes = paises(), []
     for slug, columnas in catalogo.items():
-        d = pd.read_csv(io.BytesIO(bajar(URL_OWID.format(slug=slug), f"owid/{slug}.csv")))
+        base, _, vista = slug.partition("?")  # gráficos con varias vistas: la vista va como parámetros extra
+        url = URL_OWID.format(slug=base) + (f"&{vista}" if vista else "")
+        nombre = base + ("__" + vista.replace("&", "_").replace("=", "-") if vista else "")
+        d = pd.read_csv(io.BytesIO(bajar(url, f"owid/{nombre}.csv")))
         faltan = set(columnas) - set(d.columns)
         assert not faltan, (slug, faltan)
         d = d[d.code.isin(validos) & d.year.between(anio_min, anio_max)]
@@ -482,7 +511,88 @@ def oit():
 
 
 # ---------------------------------------------------------------------------
-# 5. Armado de las tablas
+# 5. ONU WPP 2024: tasa neta de reproducción oficial, variantes de proyección y momentum
+# ---------------------------------------------------------------------------
+def bajar_wpp(archivo, columnas, variantes=None):
+    """Baja un archivo de indicadores de WPP 2024 (16-75 MB) y guarda en crudos/ solo lo que se usa."""
+    destino = CRUDOS / f"wpp_{archivo.lower()}.csv.gz"
+    if destino.exists() and not REFRESCAR:
+        return pd.read_csv(destino)
+    try:
+        cuerpo = bajar(URL_WPP.format(archivo=archivo), f"_temporal_wpp_{archivo}.csv")
+        d = pd.read_csv(io.BytesIO(gzip.decompress(cuerpo)), usecols=columnas, low_memory=False)
+    except (requests.RequestException, ValueError, OSError) as error:
+        if destino.exists():
+            print(f"   AVISO_FUENTE WPP {archivo}: falló la descarga ({error}); se usa la copia anterior")
+            return pd.read_csv(destino)
+        raise
+    finally:
+        (CRUDOS / f"_temporal_wpp_{archivo}.csv.gz").unlink(missing_ok=True)
+    anios = d.Time.between(ANIO_INICIO, ANIO_PROYECCION_FIN)
+    if variantes:  # la variante "Momentum" se guarda hasta 2100: el momentum se mide cuando la población se estabiliza
+        anios |= d.Variant.eq("Momentum") & d.Time.eq(2100)
+        d = d[d.Variant.isin(variantes)]
+        anios = anios[d.index]
+    d = d[d.ISO3_code.isin(paises()) & anios]
+    d.to_csv(destino, index=False, compression="gzip")
+    return d
+
+
+def wpp():
+    """Devuelve (medio, variantes) con iso3 y anio; población en personas (WPP publica miles)."""
+    medio = bajar_wpp("Medium", ["ISO3_code", "Time", "TPopulation1July", "NRR"])
+    variantes = bajar_wpp("OtherVariants", ["ISO3_code", "Variant", "Time", "TPopulation1July", "TFR"],
+                          list(WPP_VARIANTES))
+    for d in (medio, variantes):
+        d.rename(columns={"ISO3_code": "iso3", "Time": "anio"}, inplace=True)
+        d["poblacion"] = pd.to_numeric(d.pop("TPopulation1July"), errors="coerce") * 1000
+    print(f"   WPP 2024: variante media {medio.iso3.nunique()} países, "
+          f"{variantes.Variant.nunique()} variantes de proyección")
+    return medio, variantes
+
+
+def momentum_onu(medio, variantes):
+    """Momentum poblacional (Keyfitz): población de la variante "Momentum" en 2100 / población de 2023.
+
+    La variante lleva la fecundidad al reemplazo en 2024, deja la mortalidad constante y la migración en cero:
+    en 2100 la población ya es casi estacionaria, y el cociente mide cuánto crecería (o caería) solo por su
+    estructura por edad. Un solo valor por país, en la fila del año base (2023).
+    """
+    base = medio[medio.anio == WPP_ANIO_BASE].set_index("iso3").poblacion
+    final = variantes[(variantes.Variant == "Momentum") & (variantes.anio == 2100)].set_index("iso3").poblacion
+    r = (final / base).dropna().rename("momentum_onu").reset_index()
+    r["anio"] = WPP_ANIO_BASE
+    return r
+
+
+# ---------------------------------------------------------------------------
+# 6. Eurostat: edad de emancipación (solo Europa)
+# (Eurostat no publica la edad del padre: demo_fagec es por edad de la madre; la paternidad queda pendiente)
+# ---------------------------------------------------------------------------
+def eurostat(codigo, desde=ANIO_INICIO):
+    d = pd.read_csv(io.BytesIO(bajar(URL_EUROSTAT.format(codigo=codigo), f"eurostat_{codigo}.csv",
+                                     params={"format": "SDMX-CSV", "compressed": "false",
+                                             "startPeriod": str(desde)})))
+    iso2 = pd.read_csv(MAESTRO, usecols=["iso3", "iso2"], keep_default_na=False).set_index("iso2").iso3
+    d["iso3"] = d.geo.replace(EUROSTAT_GEO).map(iso2)  # agregados (EU27_2020, EA20...) quedan sin iso3
+    d = d[d.iso3.notna() & d.OBS_VALUE.notna()].rename(columns={"TIME_PERIOD": "anio"})
+    d["anio"] = d.anio.astype(int)
+    return d
+
+
+def emancipacion():
+    d = eurostat("yth_demo_030")
+    d = d[d.unit == "AVG"]
+    ancho = d.pivot_table(index=["iso3", "anio"], columns="sex", values="OBS_VALUE").reset_index()
+    ancho = ancho.rename(columns={"T": "edad_emancipacion_anios", "M": "edad_emancipacion_hombres_anios",
+                                  "F": "edad_emancipacion_mujeres_anios"})
+    ancho.columns.name = None
+    print(f"   yth_demo_030 edad de emancipación: {ancho.iso3.nunique()} países")
+    return ancho
+
+
+# ---------------------------------------------------------------------------
+# 7. Armado de las tablas
 # ---------------------------------------------------------------------------
 def piramide(bm):
     """Población por sexo y grupo quinquenal (personas) en formato largo + agregados para la estructura."""
@@ -518,10 +628,10 @@ def piramide(bm):
     return agregados
 
 
-def tabla_estructura(bm, agregados, ow, reproduccion):
+def tabla_estructura(bm, agregados, ow, reproduccion, momentum):
     e = unir([bm["estructura"], agregados, ow[["iso3", "anio"] + [c for c, t in TABLAS_OWID.items()
                                                                      if t == "estructura" and c in ow]],
-              reproduccion[["iso3", "anio", "momentum_keyfitz"]]])
+              reproduccion[["iso3", "anio", "momentum_keyfitz"]], momentum])
     e["indice_envejecimiento"] = 100 * e.pob_65_mas_pct / e.pob_0_14_pct
     e["razon_soporte_potencial"] = e.pob_15_64_pct / e.pob_65_mas_pct
     # Ventana demográfica (definición de ONU DESA): menores de 15 < 30 % y 65+ < 15 %
@@ -533,14 +643,17 @@ def tabla_estructura(bm, agregados, ow, reproduccion):
     orden = ["pob_0_14_pct", "pob_15_64_pct", "pob_65_mas_pct", "pob_80_mas_pct", "edad_mediana_anios",
              "indice_envejecimiento", "dependencia_total_pct", "dependencia_jovenes_pct", "dependencia_mayores_pct",
              "razon_soporte_potencial", "es_ventana_demografica", "cambio_proporcion_edad_activa_pct",
-             "momentum_keyfitz", "indice_renovacion_activa", "poblacion_mujeres_pct", "razon_masculinidad_total",
+             "momentum_keyfitz", "momentum_onu", "indice_renovacion_activa", "poblacion_mujeres_pct", "razon_masculinidad_total",
              "razon_masculinidad_0_14", "razon_masculinidad_15_49", "razon_masculinidad_65_mas",
              "razon_sexos_nacimiento", "razon_sexos_20", "razon_sexos_40", "razon_sexos_60", "razon_sexos_80"]
     return e[["iso3", "anio"] + [c for c in orden if c in e]]
 
 
-def reproduccion_y_momentum(bm, ow, tv):
-    """Tasas bruta y neta de reproducción (aproximadas) y momentum de Keyfitz."""
+def reproduccion_y_momentum(bm, ow, tv, medio):
+    """Tasas bruta y neta de reproducción (la neta aproximada y la oficial de WPP) y momentum de Keyfitz.
+
+    El momentum usa la TNR de WPP (suma por edad de f_x·L_x) y, si falta, la aproximada.
+    """
     r = bm["insumo"][["iso3", "anio", "_fecundidad", "_natalidad_x1000", "_e0"]].merge(
         ow[["iso3", "anio", "razon_sexos_nacimiento", "edad_media_maternidad_anios"]], on=["iso3", "anio"], how="left")
     r["tasa_bruta_reproduccion"] = r._fecundidad * 100 / (100 + r.razon_sexos_nacimiento)
@@ -548,20 +661,24 @@ def reproduccion_y_momentum(bm, ow, tv):
     lmac = supervivencia_femenina_a(tv, edades)
     r["supervivencia_mujeres_a_edad_maternidad"] = r.set_index(["iso3", "anio"]).index.map(lmac)
     r["tasa_neta_reproduccion"] = r.tasa_bruta_reproduccion * r.supervivencia_mujeres_a_edad_maternidad
-    b, e0, tnr = r._natalidad_x1000 / 1000, r._e0, r.tasa_neta_reproduccion
+    onu = medio[medio.anio <= WPP_ANIO_BASE][["iso3", "anio", "NRR"]].rename(columns={"NRR": "tasa_neta_reproduccion_onu"})
+    r = r.merge(onu, on=["iso3", "anio"], how="left")
+    b, e0, tnr = r._natalidad_x1000 / 1000, r._e0, r.tasa_neta_reproduccion_onu.fillna(r.tasa_neta_reproduccion)
     factor = np.where((tnr - 1).abs() < 1e-6, 1.0, (tnr - 1) / (tnr * np.log(tnr)))
     r["momentum_keyfitz"] = b * e0 * factor
-    return r[["iso3", "anio", "tasa_bruta_reproduccion", "tasa_neta_reproduccion", "momentum_keyfitz"]]
+    return r[["iso3", "anio", "tasa_bruta_reproduccion", "tasa_neta_reproduccion", "tasa_neta_reproduccion_onu",
+              "momentum_keyfitz"]]
 
 
 def tabla_fecundidad(bm, ow, reproduccion):
-    f = unir([bm["fecundidad"], reproduccion[["iso3", "anio", "tasa_bruta_reproduccion", "tasa_neta_reproduccion"]],
+    f = unir([bm["fecundidad"], reproduccion[["iso3", "anio", "tasa_bruta_reproduccion", "tasa_neta_reproduccion",
+                                                      "tasa_neta_reproduccion_onu"]],
               ow[["iso3", "anio"] + [c for c, t in TABLAS_OWID.items() if t == "fecundidad" and c in ow]]])
     f = f.merge(bm["insumo"][["iso3", "anio", "_fecundidad"]], on=["iso3", "anio"], how="left")
     # Brecha entre fecundidad observada y deseada (encuestas DHS): >0 = más hijos que los deseados
     f["brecha_fecundidad_observada_menos_deseada"] = f._fecundidad - f.fecundidad_deseada_hijos_por_mujer
     orden = ["edad_media_maternidad_anios", "fecundidad_adolescente_x1000", "tasa_bruta_reproduccion",
-             "tasa_neta_reproduccion", "fecundidad_deseada_hijos_por_mujer",
+             "tasa_neta_reproduccion", "tasa_neta_reproduccion_onu", "fecundidad_deseada_hijos_por_mujer",
              "brecha_fecundidad_observada_menos_deseada", "edad_media_primer_matrimonio_mujeres_anios",
              "edad_media_primer_matrimonio_hombres_anios", "mujeres_15_19_unidas_pct", "mujeres_25_29_unidas_pct",
              "mujeres_45_49_unidas_pct", "mujeres_unidas_antes_18_pct", "mujeres_unidas_antes_15_pct",
@@ -611,7 +728,10 @@ def tabla_mortalidad(bm, ow, indicadores_tv):
 
 
 def tabla_migracion(bm, ow):
-    g = unir([bm["migracion"], ow[["iso3", "anio"] + [c for c, t in TABLAS_OWID.items() if t == "migracion" and c in ow]]])
+    g = unir([bm["migracion"], ow[["iso3", "anio", "_inmigrantes_onu"]
+                                  + [c for c, t in TABLAS_OWID.items() if t == "migracion" and c in ow]]])
+    # Diáspora frente a inmigración (misma fuente y año, ONU DESA): >1 = país de emigración neta acumulada
+    g["razon_emigrantes_inmigrantes"] = g.emigrantes / g._inmigrantes_onu.where(g._inmigrantes_onu > 0)
     g = g.merge(bm["insumo"][["iso3", "anio", "_poblacion", "_saldo_migratorio"]],
                               on=["iso3", "anio"], how="left")
     for c in ("refugiados_acogidos", "refugiados_originarios", "desplazados_internos_conflicto"):
@@ -621,7 +741,8 @@ def tabla_migracion(bm, ow):
             .sort_values(["iso3", "anio"])[["iso3", "anio", "t"]])
     tasa["volatilidad_migratoria_10a"] = tasa.groupby("iso3").t.transform(lambda s: s.rolling(10, min_periods=5).std())
     g = g.merge(tasa[["iso3", "anio", "volatilidad_migratoria_10a"]], on=["iso3", "anio"], how="left")
-    orden = ["stock_inmigrantes", "refugiados_acogidos", "refugiados_acogidos_x1000", "refugiados_originarios",
+    orden = ["stock_inmigrantes", "emigrantes", "emigrantes_pct_poblacion", "razon_emigrantes_inmigrantes",
+             "refugiados_acogidos", "refugiados_acogidos_x1000", "refugiados_originarios",
              "refugiados_originarios_x1000", "desplazados_internos_conflicto", "desplazados_internos_conflicto_x1000",
              "nuevos_desplazamientos_conflicto", "nuevos_desplazamientos_desastres", "volatilidad_migratoria_10a"]
     return g[["iso3", "anio"] + [c for c in orden if c in g]]
@@ -640,12 +761,13 @@ def tabla_territorio(bm, ow):
     return t[["iso3", "anio"] + [c for c in orden if c in t]]
 
 
-def tabla_trayectorias(bm, actividad, mortalidad):
-    t = unir([bm["trayectorias"], actividad])
+def tabla_trayectorias(bm, actividad, mortalidad, emancipa):
+    t = unir([bm["trayectorias"], actividad, emancipa])
     t = t.merge(mortalidad[["iso3", "anio", "esperanza_vida_65_anios"]], on=["iso3", "anio"], how="left")
     t["anios_vida_activa_despues_65"] = t.esperanza_vida_65_anios * t.actividad_65_mas_pct / 100
     t["anios_retiro_esperados_despues_65"] = t.esperanza_vida_65_anios - t.anios_vida_activa_despues_65
     orden = ["ninis_15_24_pct", "ninis_15_24_hombres_pct", "ninis_15_24_mujeres_pct", "desempleo_15_24_pct",
+             "edad_emancipacion_anios", "edad_emancipacion_hombres_anios", "edad_emancipacion_mujeres_anios",
              "actividad_15_24_pct", "actividad_55_64_pct", "actividad_65_mas_pct", "anios_vida_activa_despues_65",
              "anios_retiro_esperados_despues_65"]
     return t[["iso3", "anio"] + [c for c in orden if c in t]]
@@ -661,12 +783,30 @@ def tabla_registro(bm, spi_tabla, ow):
     return r[["iso3", "anio"] + [c for c in orden if c in r]]
 
 
-def tabla_proyecciones():
+def tabla_proyecciones(medio, variantes):
     p = owid(OWID_PROYECCIONES, ANIO_FIN - 2, ANIO_PROYECCION_FIN)
-    p = p[p.anio >= 2024]
+    p = p[p.anio > WPP_ANIO_BASE]
+    v = variantes[variantes.anio.between(WPP_ANIO_BASE + 1, ANIO_PROYECCION_FIN)]
+    pob = v.pivot_table(index=["iso3", "anio"], columns="Variant", values="poblacion").reset_index()
+    pob = pob.rename(columns={k: f"poblacion_proyectada_{s}" for k, s in WPP_VARIANTES.items()})
+    tgf = v[v.Variant.isin(["High", "Low"])].pivot_table(index=["iso3", "anio"], columns="Variant", values="TFR")
+    tgf = tgf.rename(columns={"High": "fecundidad_proyectada_alta", "Low": "fecundidad_proyectada_baja"}).reset_index()
+    tnr = medio[medio.anio > WPP_ANIO_BASE][["iso3", "anio", "NRR"]].rename(
+        columns={"NRR": "tasa_neta_reproduccion_proyectada"})
+    p = unir([p, pob, tgf, tnr])
+    p.columns.name = None
     p["dependencia_mayores_proyectada_pct"] = 100 * p.poblacion_65_mas_proyectada / p.poblacion_15_64_proyectada
     p["pob_65_mas_proyectada_pct"] = 100 * p.poblacion_65_mas_proyectada / p.poblacion_proyectada
-    return p
+    # amplitud del intervalo probabilístico del 80 % como % de la variante media: incertidumbre de la proyección
+    p["incertidumbre_ic80_pct"] = (100 * (p.poblacion_proyectada_ic80_superior - p.poblacion_proyectada_ic80_inferior)
+                                   / p.poblacion_proyectada)
+    orden = ["poblacion_proyectada", *[f"poblacion_proyectada_{s}" for s in WPP_VARIANTES.values()],
+             "incertidumbre_ic80_pct", "fecundidad_proyectada_hijos_por_mujer", "fecundidad_proyectada_alta",
+             "fecundidad_proyectada_baja", "tasa_neta_reproduccion_proyectada", "edad_mediana_proyectada_anios",
+             "dependencia_total_proyectada_pct", "poblacion_0_14_proyectada", "poblacion_15_64_proyectada",
+             "poblacion_65_mas_proyectada", "dependencia_mayores_proyectada_pct", "pob_65_mas_proyectada_pct"]
+    assert set(orden) == set(p.columns) - {"iso3", "anio"}, set(p.columns) ^ set(orden)
+    return p[["iso3", "anio"] + orden]
 
 
 def main():
@@ -682,21 +822,25 @@ def main():
     ow = owid(OWID, ANIO_INICIO, ANIO_FIN)
     print("OIT...")
     actividad = oit()
+    print("ONU WPP 2024 (archivos completos)...")
+    medio, variantes = wpp()
+    print("Eurostat...")
+    emancipa = emancipacion()
     if pedidos:
         print(f"(pasos pedidos: {', '.join(sorted(pedidos))}; igual se rearman todas las tablas con lo bajado)")
 
     print("Armando tablas...")
     agregados = piramide(bm)
-    reproduccion = reproduccion_y_momentum(bm, ow, tv)
-    guardar(tabla_estructura(bm, agregados, ow, reproduccion), "estructura")
+    reproduccion = reproduccion_y_momentum(bm, ow, tv, medio)
+    guardar(tabla_estructura(bm, agregados, ow, reproduccion, momentum_onu(medio, variantes)), "estructura")
     guardar(tabla_fecundidad(bm, ow, reproduccion), "fecundidad")
     mortalidad = guardar(tabla_mortalidad(bm, ow, ind_tv), "mortalidad")
     guardar(tabla_migracion(bm, ow), "migracion")
     guardar(tabla_territorio(bm, ow), "territorio")
-    guardar(tabla_trayectorias(bm, actividad, mortalidad), "trayectorias")
+    guardar(tabla_trayectorias(bm, actividad, mortalidad, emancipa), "trayectorias")
     guardar(tabla_registro(bm, spi_tabla, ow), "registro")
-    print("Proyecciones (ONU WPP 2024, variante media)...")
-    guardar(tabla_proyecciones(), "proyecciones")
+    print("Proyecciones (ONU WPP 2024: variante media, variantes alta/baja/otras e intervalos 80 y 95 %)...")
+    guardar(tabla_proyecciones(medio, variantes), "proyecciones")
 
 
 if __name__ == "__main__":

@@ -463,15 +463,18 @@ TABLAS_PAIS_METRO = {
 TABLAS_PAIS_DEMOG_POBLACIONAL = {
     "pais_demog_estructura_anual.csv": ("hecho_pais_demog_estructura", ["anio"],
                                         "Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y "
-                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios"),
+                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 "
+                                        "(momentum ONU); cálculos propios"),
     "pais_demog_fecundidad_familia_anual.csv": ("hecho_pais_demog_fecundidad_familia", ["anio"],
                                                 "Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / "
-                                                "HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios"),
+                                                "HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa "
+                                                "neta de reproducción); cálculos propios"),
     "pais_demog_mortalidad_anual.csv": ("hecho_pais_demog_mortalidad", ["anio"],
                                         "Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de "
                                         "la duración de la vida) y tablas de vida de la OMS (cálculos propios)"),
     "pais_demog_migracion_anual.csv": ("hecho_pais_demog_migracion", ["anio"],
-                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco "
+                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA "
+                                       "International Migrant Stock 2024 vía OWID (emigrantes) y Banco "
                                        "Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); "
                                        "volatilidad: cálculo propio"),
     "pais_demog_territorio_anual.csv": ("hecho_pais_demog_territorio", ["anio"],
@@ -479,12 +482,14 @@ TABLAS_PAIS_DEMOG_POBLACIONAL = {
                                        "urbanización) vía OWID"),
     "pais_demog_trayectorias_anual.csv": ("hecho_pais_demog_trayectorias", ["anio"],
                                           "Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas "
-                                          "(actividad por edad); años de retiro: cálculo propio (Sullivan)"),
+                                          "(actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); "
+                                          "años de retiro: cálculo propio (Sullivan)"),
     "pais_demog_registro_anual.csv": ("hecho_pais_demog_registro", ["anio"],
                                       "Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, "
                                       "Statistical Performance Indicators) y UNSD vía OWID (censo reciente)"),
     "pais_demog_proyecciones_anual.csv": ("hecho_pais_demog_proyecciones", ["anio"],
-                                          "ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)"),
+                                          "ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; "
+                                          "variantes alta, baja, intervalos 80/95 % y otras desde population.un.org"),
 }
 # 30 KPI epidemiológicos (salud_epidemiologica/extraer_salud_epidemiologica.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_SALUD_EPI = {
@@ -553,8 +558,11 @@ ENTEROS = ("es_", "saldo_", "medallas_", "atletas_", "personas_", "muertes_", "v
 # Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
 ENTEROS_DEMOG_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                              "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
-                             "nuevos_desplazamientos_desastres", "poblacion_rural", "poblacion_proyectada",
+                             "nuevos_desplazamientos_desastres", "poblacion_rural", "emigrantes", "poblacion_proyectada",
                              "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada"}
+# población de las variantes de WPP 2024 (alta, baja, intervalos 80/95 %, momentum...)
+ENTEROS_DEMOG_POBLACIONAL |= {f"poblacion_proyectada_{v}" for v in (
+    "alta", "baja", "ic80_inferior", "ic80_superior", "ic95_inferior", "ic95_superior", "fecundidad_constante", "migracion_cero", "sin_cambios", "momentum")}
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_SALUD_EPI  # conteos de salud_epidemiologica/
 
 
