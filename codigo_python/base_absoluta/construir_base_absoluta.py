@@ -97,6 +97,57 @@ UNIDADES_CORREGIDAS = {
     "es_anio_con_mas_de_1000_muertes_en_conflictos": "0/1",
 }
 
+# demografia_poblacional/ (30 KPI demográficos): unidades que el sufijo no dice bien
+UNIDADES_DEMOG_POBLACIONAL = {
+    "mortalidad_infantil_hombres_x1000": "por 1.000 nacidos vivos",
+    "mortalidad_infantil_mujeres_x1000": "por 1.000 nacidos vivos",
+    "mortalidad_menores_5_hombres_x1000": "por 1.000 nacidos vivos",
+    "mortalidad_menores_5_mujeres_x1000": "por 1.000 nacidos vivos",
+    "mortalidad_adulta_15_60_hombres_x1000": "por 1.000 hombres de 15 años",
+    "mortalidad_adulta_15_60_mujeres_x1000": "por 1.000 mujeres de 15 años",
+    "fecundidad_adolescente_x1000": "nacimientos por 1.000 mujeres de 15-19",
+    "tasa_nupcialidad_x1000": "matrimonios por 1.000 hab.",
+    "densidad_hab_km2": "hab. por km²",
+    "indice_envejecimiento": "personas de 65+ por 100 menores de 15",
+    "indice_renovacion_activa": "personas de 20-29 por 100 de 55-64",
+    "razon_soporte_potencial": "personas de 15-64 por cada persona de 65+",
+    "momentum_keyfitz": "cociente población final / actual",
+    "tasa_bruta_reproduccion": "hijas por mujer", "tasa_neta_reproduccion": "hijas por mujer",
+    "brecha_fecundidad_observada_menos_deseada": "hijos por mujer",
+    "entropia_keyfitz": "índice (0 = todas las muertes a la misma edad)",
+    "entropia_keyfitz_hombres": "índice (0 = todas las muertes a la misma edad)",
+    "entropia_keyfitz_mujeres": "índice (0 = todas las muertes a la misma edad)",
+    "gini_duracion_vida_hombres": "índice de Gini (0-1)", "gini_duracion_vida_mujeres": "índice de Gini (0-1)",
+    "razon_sobremortalidad_masculina_15_60": "cociente hombres / mujeres",
+    "razon_sobremortalidad_masculina_menores_5": "cociente hombres / mujeres",
+    "volatilidad_migratoria_10a": "desvío estándar de la tasa por 1.000 hab. (10 años)",
+    "brecha_registro_nacimientos_urbano_rural_pp": "puntos porcentuales",
+    "stock_inmigrantes": "personas", "refugiados_acogidos": "personas", "refugiados_originarios": "personas",
+    "desplazados_internos_conflicto": "personas", "nuevos_desplazamientos_conflicto": "personas",
+    "nuevos_desplazamientos_desastres": "personas", "poblacion_rural": "personas",
+    "poblacion_proyectada": "personas", "poblacion_0_14_proyectada": "personas",
+    "poblacion_15_64_proyectada": "personas", "poblacion_65_mas_proyectada": "personas",
+    **{f"razon_masculinidad_{e}": "hombres por 100 mujeres" for e in ("total", "0_14", "15_49", "65_mas")},
+    **{f"razon_sexos_{e}": "hombres por 100 mujeres" for e in ("nacimiento", "20", "40", "60", "80")},
+}
+UNIDADES_CORREGIDAS |= UNIDADES_DEMOG_POBLACIONAL
+
+
+def _unidades_salud_epi():
+    """salud_epidemiologica/ (30 KPI epidemiológicos): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "salud_epidemiologica" / "matriz_kpi.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_kpi", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA}
+            | {c: unidad for c, (_, unidad, _, _) in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_salud_epi()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

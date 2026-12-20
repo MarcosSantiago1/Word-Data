@@ -59,6 +59,7 @@ SOCIALES = ETL / "indicadores_sociales_digitales"
 SUICIDIO = ETL / "suicidio_estandarizado"
 METRO = ETL / "metro_ciudades" / "datos"
 DEMO = ETL / "datos_demograficos" / "datos"
+DEMOG_POB = ETL / "demografia_poblacional" / "datos"  # 30 KPI demográficos
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -457,6 +458,33 @@ TABLAS_PAIS_METRO = {
     "pais_metro_anual.csv": ("hecho_pais_metro", ["anio"],
                              "Wikipedia, List of metro systems (foto anual del largo de cada red)"),
 }
+# 30 KPI demográficos (demografia_poblacional/extraer_demografia_poblacional.py): archivo -> (tabla, clave extra, fuente)
+TABLAS_PAIS_DEMOG_POBLACIONAL = {
+    "pais_demog_estructura_anual.csv": ("hecho_pais_demog_estructura", ["anio"],
+                                        "Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y "
+                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios"),
+    "pais_demog_fecundidad_familia_anual.csv": ("hecho_pais_demog_fecundidad_familia", ["anio"],
+                                                "Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / "
+                                                "HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios"),
+    "pais_demog_mortalidad_anual.csv": ("hecho_pais_demog_mortalidad", ["anio"],
+                                        "Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de "
+                                        "la duración de la vida) y tablas de vida de la OMS (cálculos propios)"),
+    "pais_demog_migracion_anual.csv": ("hecho_pais_demog_migracion", ["anio"],
+                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco "
+                                       "Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); "
+                                       "volatilidad: cálculo propio"),
+    "pais_demog_territorio_anual.csv": ("hecho_pais_demog_territorio", ["anio"],
+                                       "Banco Mundial (ONU WUP, ONU-Hábitat) y Comisión Europea JRC (grado de "
+                                       "urbanización) vía OWID"),
+    "pais_demog_trayectorias_anual.csv": ("hecho_pais_demog_trayectorias", ["anio"],
+                                          "Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas "
+                                          "(actividad por edad); años de retiro: cálculo propio (Sullivan)"),
+    "pais_demog_registro_anual.csv": ("hecho_pais_demog_registro", ["anio"],
+                                      "Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, "
+                                      "Statistical Performance Indicators) y UNSD vía OWID (censo reciente)"),
+    "pais_demog_proyecciones_anual.csv": ("hecho_pais_demog_proyecciones", ["anio"],
+                                          "ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)"),
+}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -493,9 +521,16 @@ ENTEROS = ("es_", "saldo_", "medallas_", "atletas_", "personas_", "muertes_", "v
            "importaciones_autos_unidades", "importaciones_celulares_unidades", "farmaceuticos_total")
 
 
+# Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
+ENTEROS_DEMOG_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
+                             "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
+                             "nuevos_desplazamientos_desastres", "poblacion_rural", "poblacion_proyectada",
+                             "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada"}
+
+
 def enteros(d):
     for c in d.columns:
-        if c.startswith(ENTEROS) and pd.api.types.is_float_dtype(d[c]):
+        if (c.startswith(ENTEROS) or c in ENTEROS_DEMOG_POBLACIONAL) and pd.api.types.is_float_dtype(d[c]):
             d[c] = d[c].round().astype("Int64")
     return d
 
@@ -549,6 +584,8 @@ def leer_paises(pais):
                         for c in pd.read_csv(NUEVAS / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_DEMOGRAFIA if (DEMO / a).exists()
                          for c in pd.read_csv(DEMO / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_DEMOG_POBLACIONAL if (DEMOG_POB / a).exists()
+                         for c in pd.read_csv(DEMOG_POB / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -621,7 +658,9 @@ def leer_paises(pais):
                                        | {METRO / a: v for a, v in TABLAS_PAIS_METRO.items()
                                           if (METRO / a).exists()}
                                        | {DEMO / a: v for a, v in TABLAS_PAIS_DEMOGRAFIA.items()
-                                          if (DEMO / a).exists()}).items():
+                                          if (DEMO / a).exists()}
+                                       | {DEMOG_POB / a: v for a, v in TABLAS_PAIS_DEMOG_POBLACIONAL.items()
+                                          if (DEMOG_POB / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -636,7 +675,8 @@ def leer_paises(pais):
         hechos[tabla] = (d, ["pais_id"] + clave)
 
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
-    for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).items():
+    for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
+                                       | TABLAS_PAIS_DEMOG_POBLACIONAL).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1112,8 +1152,9 @@ def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
-    nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA).values()
-              if clave == ["anio"] and t in hechos]
+    nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
+                                    | TABLAS_PAIS_DEMOG_POBLACIONAL).values()
+              if clave == ["anio"] and t in hechos and t != "hecho_pais_demog_proyecciones"]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
     joins_n = "".join(f"\nLEFT JOIN {t} n{i} ON n{i}.pais_id = h.pais_id AND n{i}.anio = h.anio"
                       for i, t in enumerate(nuevas))
@@ -1236,7 +1277,8 @@ def main():
         t: f"indicadores_sociales_digitales/{a}" for a, (t, _, _) in TABLAS_PAIS_SOCIALES.items()} | {
         t: f"suicidio_estandarizado/{a}" for a, (t, _, _, _) in TABLAS_PAIS_SUICIDIO.items()} | {
         t: f"metro_ciudades/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_METRO.items()} | {
-        t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()}
+        t: f"datos_demograficos/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOGRAFIA.items()} | {
+        t: f"demografia_poblacional/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOG_POBLACIONAL.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1258,7 +1300,8 @@ def main():
         "subdivision_equivalencia": "códigos INDEC y GAUL del script de provincias + nombres en las fuentes",
         "rel_reclamo_territorial": "carga manual",
     } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
-                             | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA).values()} | {
+                             | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
+                             | TABLAS_PAIS_DEMOG_POBLACIONAL).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):
