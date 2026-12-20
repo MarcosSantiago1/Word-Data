@@ -148,7 +148,7 @@ Archivo generado por `macroeconomia/extraer_macroeconomia.py` desde `matriz_macr
 - **Umbral de alerta.** Saludable: desvío menor a ±30 pb. Alerta: más de +100 pb.
 - **Interdependencia clave.** #27 independencia del banco central: ¿dominancia fiscal o presión política?
 - **Fuente de referencia.** Bonos indexados (TIPS/CER), bancos centrales, FocusEconomics.
-- **Variables en la base:** ``
+- **Variables en la base:** ninguna todavía (ver vacíos)
 - **Vacíos de datos:** No hay 5y5y ni metas de inflación en una fuente abierta multipaís. Se guarda la inflación proyectada por el FMI a 5 años (tabla de proyecciones) como ancla de mediano plazo; la brecha contra la meta queda pendiente de cargar las metas de cada banco central.
 
 ### 9. Brecha de crédito privado / PIB (credit-to-GDP gap)

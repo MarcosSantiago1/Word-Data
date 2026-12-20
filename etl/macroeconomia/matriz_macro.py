@@ -857,7 +857,8 @@ def escribir_matriz(carpeta, cobertura, panel_cols):
                f"- **Umbral de alerta.** {r.umbral_alerta}",
                f"- **Interdependencia clave.** {r.interdependencia_clave}",
                f"- **Fuente de referencia.** {r.fuentes_de_referencia}",
-               f"- **Variables en la base:** `{'`, `'.join(r.variables.split(', '))}`",
+               "- **Variables en la base:** " + ("`" + "`, `".join(r.variables.split(", ")) + "`"
+                                                  if r.variables else "ninguna todavía (ver vacíos)"),
                f"- **Vacíos de datos:** {r.vacios_de_datos}", ""]
     md += ["## Regla de oro (test rápido de 5 minutos)", ""]
     for clave, pregunta, cols in REGLA_DE_ORO:
