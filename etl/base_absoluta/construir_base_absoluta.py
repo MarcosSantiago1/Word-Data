@@ -148,6 +148,22 @@ def _unidades_salud_epi():
 
 UNIDADES_CORREGIDAS |= _unidades_salud_epi()
 
+
+def _unidades_estado_derecho():
+    """estado_derecho/ (30 KPI jurídicos): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "estado_derecho" / "matriz_estado_derecho.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_kpi_estado_derecho", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA}
+            | {c: unidad for c, (_, unidad, _, _) in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_estado_derecho()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

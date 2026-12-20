@@ -24,6 +24,7 @@ Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python datos_demograficos/extraer_datos_demograficos.py
     python demografia_poblacional/extraer_demografia_poblacional.py
     python salud_epidemiologica/extraer_salud_epidemiologica.py   # 30 KPI epidemiológicos
+    python estado_derecho/extraer_estado_derecho.py               # 30 KPI jurídicos
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -86,9 +87,26 @@ TABLAS_SALUD_EPI = [
     "salud_epidemiologica/datos/pais_epi_informacion_gobernanza_anual.csv",
 ]
 TABLAS += TABLAS_SALUD_EPI
+# 30 KPI jurídicos y de Estado de derecho (estado_derecho/, diciembre 2026)
+TABLAS_ESTADO_DERECHO = [
+    "estado_derecho/datos/pais_jur_constitucional_normativo_anual.csv",
+    "estado_derecho/datos/pais_jur_judicial_procesal_anual.csv",
+    "estado_derecho/datos/pais_jur_civil_patrimonial_anual.csv",
+    "estado_derecho/datos/pais_jur_administrativo_integridad_anual.csv",
+    "estado_derecho/datos/pais_jur_penal_garantias_anual.csv",
+    "estado_derecho/datos/pais_jur_derechos_humanos_anual.csv",
+    "estado_derecho/datos/pais_jur_digital_internacional_anual.csv",
+]
+TABLAS += TABLAS_ESTADO_DERECHO
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
                                    "trabajadores_salud_ambiental_ocupacional"}
+# Conteos de estado_derecho/ (años, eventos, actores, patentes)
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"edad_constitucion_anios", "enmiendas_constitucionales_10a",
+                                   "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
+                                   "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
+                                   "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
+                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",

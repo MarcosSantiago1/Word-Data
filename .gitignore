@@ -43,3 +43,7 @@ consultas/**/trabajo/
 
 # Respuestas crudas comprimidas de la OMS, el Banco Mundial y la OIT (se vuelven a bajar)
 etl/salud_epidemiologica/crudos/
+
+# Descargas de los 30 KPI jurídicos (V-Dem y CCP se reusan de fuentes_nuevas). Se vuelven a bajar corriendo
+# etl/estado_derecho/extraer_estado_derecho.py
+etl/estado_derecho/crudos/

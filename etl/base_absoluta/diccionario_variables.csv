@@ -21,7 +21,7 @@ pais,conflictos,n_conflictos_no_estatales,conflictos,UCDP (Uppsala) vía Our Wor
 pais,conflictos,n_violencia_unilateral,campañas de violencia,UCDP (Uppsala) vía Our World in Data; cada conflicto cuenta en el país donde ocurre,1,197,0,1989,2025,7289
 pais,consolas_comercio,exportaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,170,0,2000,2025,2710
 pais,consolas_comercio,importaciones_consolas_usd,US$,"UN Comtrade, consolas de videojuegos HS 950450 (HS 950410 hasta 2011)",1,198,0,2000,2025,3936
-pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3681
+pais,consumo_bienes,importaciones_autos_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,199,0,2000,2025,3680
 pais,consumo_bienes,importaciones_autos_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,201,0,2000,2025,4378
 pais,consumo_bienes,importaciones_celulares_unidades,unidades,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,190,0,2007,2025,2717
 pais,consumo_bienes,importaciones_celulares_usd,US$,Banco Mundial (UIT) y UN Comtrade (importaciones HS 8703 autos; 851712/851713/851714 celulares),1,192,0,2007,2025,2874
@@ -77,16 +77,16 @@ pais,demog_fecundidad_familia,ninos_con_un_solo_progenitor_pct,%,"Banco Mundial 
 pais,demog_fecundidad_familia,tasa_bruta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,215,0,2000,2023,5160
 pais,demog_fecundidad_familia,tasa_neta_reproduccion,hijas por mujer,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,185,0,2000,2023,4440
 pais,demog_fecundidad_familia,tasa_nupcialidad_x1000,matrimonios por 1.000 hab.,"Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios",1,46,0,2000,2022,973
-pais,demog_migracion,desplazados_internos_conflicto,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,213,0,2000,2025,4950
-pais,demog_migracion,desplazados_internos_conflicto_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,205,0,2000,2025,4873
-pais,demog_migracion,nuevos_desplazamientos_conflicto,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,71,0,2009,2023,513
-pais,demog_migracion,nuevos_desplazamientos_desastres,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,199,0,2008,2023,1773
-pais,demog_migracion,refugiados_acogidos,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,191,0,2000,2025,4286
-pais,demog_migracion,refugiados_acogidos_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,189,0,2000,2025,4279
-pais,demog_migracion,refugiados_originarios,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,213,0,2000,2025,4950
-pais,demog_migracion,refugiados_originarios_x1000,por 1.000 hab.,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,205,0,2000,2025,4873
-pais,demog_migracion,stock_inmigrantes,personas,"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,215,0,2000,2024,1290
-pais,demog_migracion,volatilidad_migratoria_10a,desvío estándar de la tasa por 1.000 hab. (10 años),"Banco Mundial (UNHCR refugiados, IDMC desplazados internos, ONU DESA stock de inmigrantes, Docquier emigración terciaria); volatilidad: cálculo propio",1,217,0,2004,2025,4726
+pais,demog_migracion,desplazados_internos_conflicto,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,213,0,2000,2025,4950
+pais,demog_migracion,desplazados_internos_conflicto_x1000,por 1.000 hab.,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,205,0,2000,2025,4873
+pais,demog_migracion,nuevos_desplazamientos_conflicto,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,71,0,2009,2023,513
+pais,demog_migracion,nuevos_desplazamientos_desastres,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,199,0,2008,2023,1773
+pais,demog_migracion,refugiados_acogidos,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,191,0,2000,2025,4286
+pais,demog_migracion,refugiados_acogidos_x1000,por 1.000 hab.,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,189,0,2000,2025,4279
+pais,demog_migracion,refugiados_originarios,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,213,0,2000,2025,4950
+pais,demog_migracion,refugiados_originarios_x1000,por 1.000 hab.,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,205,0,2000,2025,4873
+pais,demog_migracion,stock_inmigrantes,personas,"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,215,0,2000,2024,1290
+pais,demog_migracion,volatilidad_migratoria_10a,desvío estándar de la tasa por 1.000 hab. (10 años),"ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); volatilidad: cálculo propio",1,217,0,2004,2025,4726
 pais,demog_mortalidad,brecha_esperanza_vida_65_mujeres_menos_hombres_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,236,0,2000,2023,5664
 pais,demog_mortalidad,dispersion_edad_muerte_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
 pais,demog_mortalidad,edad_mediana_muerte_anios,años,"Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de la duración de la vida) y tablas de vida de la OMS (cálculos propios)",1,185,0,2000,2023,4440
@@ -164,7 +164,7 @@ pais,demografia,mortalidad_neonatal_por_1000_nacidos,por 1.000 nacidos vivos,Ban
 pais,demografia,natalidad_x1000,por 1.000 hab.,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_hombres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
 pais,demografia,supervivencia_hasta_65_mujeres_pct,%,Banco Mundial (ONU WPP; UN IGME para mortalidad de menores de 5 y neonatal),1,217,0,2000,2024,5425
-pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3630
+pais,demografia_bienestar,autos_importados_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,194,0,2000,2025,3629
 pais,demografia_bienestar,brecha_esperanza_vida_mujeres_menos_hombres_anios,años,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
 pais,demografia_bienestar,celulares_importados_x100_hab,por 100 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,189,0,2007,2025,2703
 pais,demografia_bienestar,crecimiento_natural_x1000,por 1.000 hab.,cálculo propio (vista v_pais_demografia_bienestar del master),1,217,0,2000,2024,5425
@@ -218,171 +218,180 @@ pais,emisiones,emisiones_gei_total_mtco2e,millones de t de CO2 equivalente,"Banc
 pais,emisiones,energia_renovable_pct_consumo_final,%,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,212,0,2000,2022,4702
 pais,emisiones,muertes_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
 pais,emisiones,personas_afectadas_desastres_climaticos,,"Banco Mundial (EDGAR, SE4All), OWID (Ember/Energy Institute, EM-DAT)",1,214,0,2000,2025,3099
-pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1313
-pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1195
-pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
-pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1022
-pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1409
-pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,182,0,2000,2026,4868
-pais,epi_ambiente,combustibles_limpios_cocina_pct,%,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,192,0,2000,2024,4800
-pais,epi_ambiente,dias_indice_calor_mayor_35,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,191,0,2000,2024,3489
-pais,epi_ambiente,es_endemica_leishmaniasis_visceral,0/1,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,194,0,2025,2025,194
-pais,epi_ambiente,es_endemica_taenia_solium,0/1,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,106,0,2022,2022,106
-pais,epi_ambiente,grados_dia_refrigeracion,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,193,0,2000,2024,4805
+pais,empleo_sectorial,empleo_artes_espectaculos_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,139,0,2000,2025,1310
+pais,empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,125,0,2000,2025,1192
+pais,empleo_sectorial,empleo_construccion_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
+pais,empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,117,0,2000,2025,1020
+pais,empleo_sectorial,empleo_total_encuesta_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,155,0,2000,2025,1406
+pais,empleo_sectorial,empleo_total_modelado_miles_personas,miles de personas,OIT (estimaciones modeladas; encuestas de hogares a 2 dígitos CIIU rev. 4),1,188,0,2000,2025,4874
+pais,epi_ambiente,combustibles_limpios_cocina_pct,% de la población,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,192,0,2000,2024,4800
+pais,epi_ambiente,dias_indice_calor_mayor_35,días por año,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,191,0,2000,2024,3489
+pais,epi_ambiente,es_endemica_leishmaniasis_visceral,1/0,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,194,0,2025,2025,194
+pais,epi_ambiente,es_endemica_taenia_solium,1/0,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,106,0,2022,2022,106
+pais,epi_ambiente,grados_dia_refrigeracion,grados-día,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,193,0,2000,2024,4805
 pais,epi_ambiente,mortalidad_contaminacion_aire_estandarizada_x100k,por 100.000 hab.,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,184,0,2010,2023,2356
 pais,epi_ambiente,mortalidad_desastres_x100k,por 100.000 hab.,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,164,0,2005,2021,1776
-pais,epi_ambiente,muertes_rabia_humana,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,170,0,2010,2024,1623
-pais,epi_ambiente,pm25_exposicion_media_ugm3,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,227,0,2010,2023,3178
-pais,epi_ambiente,pm25_exposicion_urbana_ugm3,,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,218,0,2010,2023,3052
-pais,epi_carga,bajo_peso_al_nacer_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,157,0,2000,2020,3297
-pais,epi_carga,casos_sarampion_notificados,,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,214,0,2000,2025,4919
-pais,epi_carga,control_prenatal_4_visitas_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,165,0,2000,2024,1013
+pais,epi_ambiente,muertes_rabia_humana,muertes,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,170,0,2010,2024,1623
+pais,epi_ambiente,pm25_exposicion_media_ugm3,µg/m³,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,227,0,2010,2023,3178
+pais,epi_ambiente,pm25_exposicion_urbana_ugm3,µg/m³,"OMS GHO (PM2.5, ODS 3.9.1, desastres, rabia, endemias ETD) y Banco Mundial (combustibles limpios, Climate Change Knowledge Portal)",1,218,0,2010,2023,3052
+pais,epi_carga,bajo_peso_al_nacer_pct,% de nacidos vivos,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,157,0,2000,2020,3297
+pais,epi_carga,casos_sarampion_notificados,casos,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,214,0,2000,2025,4919
+pais,epi_carga,control_prenatal_4_visitas_pct,% de embarazadas,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,165,0,2000,2024,1013
 pais,epi_carga,esperanza_vida_oms_nacer_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,hale_60_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,hale_nacer_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,hale_nacer_hombres_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,hale_nacer_mujeres_anios,años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,hepatitis_b_prevalencia_menores_5_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,195,0,2015,2024,1950
-pais,epi_carga,inactividad_fisica_adultos_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,195,0,2000,2022,4485
-pais,epi_carga,incidencia_malaria_x1000_en_riesgo,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,107,0,2000,2025,2735
+pais,epi_carga,inactividad_fisica_adultos_pct,% de 18+ años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,195,0,2000,2022,4485
+pais,epi_carga,incidencia_malaria_x1000_en_riesgo,por 1.000 en riesgo,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,107,0,2000,2025,2735
 pais,epi_carga,incidencia_tuberculosis_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,196,0,2000,2025,5013
-pais,epi_carga,mortalidad_adultos_15_60_x1000,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
+pais,epi_carga,mortalidad_adultos_15_60_x1000,por 1.000,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,mortalidad_ent_estandarizada_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
-pais,epi_carga,mortalidad_materna_x100k_nacidos,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2000,2023,4656
+pais,epi_carga,mortalidad_materna_x100k_nacidos,por 100.000 nacidos vivos,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2000,2023,4656
 pais,epi_carga,mortalidad_transito_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,4440
 pais,epi_carga,mortalidad_tuberculosis_vih_negativos_x100k,por 100.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,177,0,2000,2025,4550
-pais,epi_carga,mortinatalidad_x1000_nacimientos,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,200,0,2000,2023,4800
-pais,epi_carga,muertes_lesiones_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
-pais,epi_carga,muertes_transmisibles_maternas_nutricionales_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
-pais,epi_carga,nuevas_infecciones_vih_x1000_no_infectados,por 1.000 hab.,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,142,0,2000,2025,3610
-pais,epi_carga,parto_asistido_personal_calificado_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,202,0,2000,2022,2244
-pais,epi_carga,personas_requieren_intervenciones_etd,,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2010,2024,2910
-pais,epi_carga,tabaquismo_estandarizado_pct,%,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,167,0,2000,2025,1670
-pais,epi_determinantes,agua_basica_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5468
-pais,epi_determinantes,agua_basica_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,178,0,2000,2024,4351
-pais,epi_determinantes,agua_basica_urbana_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,184,0,2000,2024,4531
-pais,epi_determinantes,agua_gestion_segura_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,158,0,2000,2024,3873
-pais,epi_determinantes,anemia_mujeres_15_49_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,194,0,2000,2023,4656
-pais,epi_determinantes,emaciacion_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,850
-pais,epi_determinantes,gasto_catastrofico_10_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,582
-pais,epi_determinantes,gasto_catastrofico_10_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,583
-pais,epi_determinantes,higiene_basica_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,120,0,2000,2024,1792
-pais,epi_determinantes,inseguridad_alimentaria_moderada_grave_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,157,0,2015,2024,1280
-pais,epi_determinantes,lesiones_fatales_trabajo_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,111,0,2000,2025,1531
-pais,epi_determinantes,lesiones_no_fatales_trabajo_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,109,0,2000,2025,1495
+pais,epi_carga,mortinatalidad_x1000_nacimientos,por 1.000 nacimientos,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,200,0,2000,2023,4800
+pais,epi_carga,muertes_lesiones_pct,% de las muertes,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
+pais,epi_carga,muertes_transmisibles_maternas_nutricionales_pct,% de las muertes,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,185,0,2000,2023,1480
+pais,epi_carga,nuevas_infecciones_vih_x1000_no_infectados,por 1.000 no infectados,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,142,0,2000,2025,3610
+pais,epi_carga,parto_asistido_personal_calificado_pct,% de partos,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,202,0,2000,2022,2244
+pais,epi_carga,personas_requieren_intervenciones_etd,personas,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,194,0,2010,2024,2910
+pais,epi_carga,tabaquismo_estandarizado_pct,% de 15+ años,"OMS GHO (GHE: HALE, 45q15, ENT, tránsito; TB, VIH, malaria, hepatitis, ETD, sarampión) y Banco Mundial (MMEIG, UNICEF-OMS, OMS GHE)",1,167,0,2000,2025,1670
+pais,epi_determinantes,agua_basica_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5468
+pais,epi_determinantes,agua_basica_rural_pct,% de la población rural,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,178,0,2000,2024,4351
+pais,epi_determinantes,agua_basica_urbana_pct,% de la población urbana,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,184,0,2000,2024,4531
+pais,epi_determinantes,agua_gestion_segura_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,158,0,2000,2024,3873
+pais,epi_determinantes,anemia_mujeres_15_49_pct,% de mujeres 15-49,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,194,0,2000,2023,4656
+pais,epi_determinantes,emaciacion_menores_5_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,850
+pais,epi_determinantes,gasto_catastrofico_10_rural_pct,% de la población rural,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,582
+pais,epi_determinantes,gasto_catastrofico_10_urbano_pct,% de la población urbana,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,119,0,2000,2021,583
+pais,epi_determinantes,higiene_basica_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,120,0,2000,2024,1792
+pais,epi_determinantes,inseguridad_alimentaria_moderada_grave_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,157,0,2015,2024,1280
+pais,epi_determinantes,lesiones_fatales_trabajo_x100k,por 100.000 trabajadores,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,111,0,2000,2025,1531
+pais,epi_determinantes,lesiones_no_fatales_trabajo_x100k,por 100.000 trabajadores,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,109,0,2000,2025,1495
 pais,epi_determinantes,mortalidad_intoxicacion_no_intencional_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,185,0,2000,2023,4440
 pais,epi_determinantes,mortalidad_wash_inseguro_x100k,por 100.000 hab.,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,183,0,2000,2023,4392
-pais,epi_determinantes,retraso_crecimiento_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,4050
-pais,epi_determinantes,retraso_crecimiento_quintil_mas_pobre_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,418
-pais,epi_determinantes,retraso_crecimiento_quintil_mas_rico_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,419
-pais,epi_determinantes,retraso_crecimiento_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
-pais,epi_determinantes,retraso_crecimiento_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
-pais,epi_determinantes,saneamiento_basico_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5447
-pais,epi_determinantes,saneamiento_basico_rural_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,175,0,2000,2024,4269
-pais,epi_determinantes,saneamiento_basico_urbano_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,182,0,2000,2024,4456
-pais,epi_determinantes,saneamiento_gestion_segura_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,146,0,2000,2024,3567
-pais,epi_determinantes,sobrepeso_menores_5_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,163,0,2000,2024,4075
-pais,epi_determinantes,sobrepeso_mujeres_adultas_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,199,0,2000,2024,4975
-pais,epi_determinantes,subalimentacion_pct,%,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,168,0,2001,2024,3990
-pais,epi_informacion,ayuda_oficial_salud_recibida_per_capita_usd,US$,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,140,0,2023,2023,140
-pais,epi_informacion,causas_muerte_mal_definidas_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,114,0,2007,2016,114
+pais,epi_determinantes,retraso_crecimiento_menores_5_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,162,0,2000,2024,4050
+pais,epi_determinantes,retraso_crecimiento_quintil_mas_pobre_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,418
+pais,epi_determinantes,retraso_crecimiento_quintil_mas_rico_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,127,0,2000,2024,419
+pais,epi_determinantes,retraso_crecimiento_rural_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
+pais,epi_determinantes,retraso_crecimiento_urbano_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,132,0,2000,2024,558
+pais,epi_determinantes,saneamiento_basico_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,226,0,2000,2024,5447
+pais,epi_determinantes,saneamiento_basico_rural_pct,% de la población rural,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,175,0,2000,2024,4269
+pais,epi_determinantes,saneamiento_basico_urbano_pct,% de la población urbana,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,182,0,2000,2024,4456
+pais,epi_determinantes,saneamiento_gestion_segura_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,146,0,2000,2024,3567
+pais,epi_determinantes,sobrepeso_menores_5_pct,% de menores de 5,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,163,0,2000,2024,4075
+pais,epi_determinantes,sobrepeso_mujeres_adultas_pct,% de mujeres 18+,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,199,0,2000,2024,4975
+pais,epi_determinantes,subalimentacion_pct,% de la población,"OMS/UNICEF JMP (WASH), UNICEF/OMS/BM JME y encuestas (nutrición), NCD-RisC, FAO vía Banco Mundial, OIT ILOSTAT (ODS 8.8.1), OMS (ODS 3.8.2, 3.9.2, 3.9.3)",1,168,0,2001,2024,3990
+pais,epi_informacion,ayuda_oficial_salud_recibida_per_capita_usd,US$ por hab.,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,140,0,2023,2023,140
+pais,epi_informacion,causas_muerte_mal_definidas_pct,% de las muertes registradas,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,114,0,2007,2016,114
 pais,epi_informacion,disponibilidad_datos_uhc_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,194,0,2023,2023,194
-pais,epi_informacion,es_estrategia_salud_digital,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,116,0,2015,2015,116
-pais,epi_informacion,es_historia_clinica_electronica_nacional,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,119,0,2015,2015,119
-pais,epi_informacion,es_ley_cobertura_universal,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,194,0,2017,2017,194
-pais,epi_informacion,es_ley_historia_clinica_electronica,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,54,0,2015,2015,54
-pais,epi_informacion,es_politica_big_data_salud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,113,0,2015,2015,113
-pais,epi_informacion,es_politica_sistema_informacion_salud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,118,0,2015,2015,118
-pais,epi_informacion,es_politica_telesalud,0/1,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,77,0,2015,2015,77
-pais,epi_informacion,gasto_externo_salud_pct,%,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,181,0,2000,2024,3982
-pais,epi_informacion,spi_pilar1_uso_datos,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,217,0,2004,2024,4557
-pais,epi_informacion,spi_pilar5_infraestructura_datos,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,191,0,2016,2024,1710
-pais,epi_informacion,spi_puntaje_general,,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,188,0,2016,2024,1613
-pais,epi_inmunizacion_ram,es_estatinas_disponibles_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,905
-pais,epi_inmunizacion_ram,es_insulina_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,921
-pais,epi_inmunizacion_ram,es_metformina_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,909
-pais,epi_inmunizacion_ram,es_morfina_oral_disponible_sector_publico,0/1,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,850
-pais,epi_inmunizacion_ram,ram_e_coli_resistente_cefalosporinas_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,105,0,2016,2024,617
-pais,epi_inmunizacion_ram,ram_staphylococcus_meticilino_resistente_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,107,0,2016,2024,614
-pais,epi_inmunizacion_ram,vacuna_bcg_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,164,0,2000,2025,4117
-pais,epi_inmunizacion_ram,vacuna_dtp3_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
-pais,epi_inmunizacion_ram,vacuna_hepatitis_b3_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
-pais,epi_inmunizacion_ram,vacuna_neumococo_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2008,2025,3507
-pais,epi_inmunizacion_ram,vacuna_rotavirus_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2006,2025,3895
-pais,epi_inmunizacion_ram,vacuna_sarampion_1ra_dosis_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
-pais,epi_inmunizacion_ram,vacuna_sarampion_2da_dosis_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
-pais,epi_inmunizacion_ram,vacuna_vph_ninas_pct,%,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,160,0,2010,2025,1335
-pais,epi_rsi,rsi_cuestionario_2010_2017_promedio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,194,0,2010,2017,1149
-pais,epi_rsi,spar_1ra_edicion_promedio_13_capacidades,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,192,0,2018,2020,528
-pais,epi_rsi,spar_c01_instrumentos_legales,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c02_coordinacion_cne,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c03_financiamiento,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_1_transporte_muestras,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_2_bioseguridad_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_3_calidad_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_4_modalidades_diagnostico,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_5_red_diagnostica,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c04_laboratorio,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c05_1_alerta_temprana,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c05_2_gestion_eventos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c05_vigilancia,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c06_recursos_humanos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c07_3_logistica_suministros,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c07_gestion_emergencias,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c08_3_continuidad_servicios_esenciales,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c08_prestacion_servicios,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c09_2_vigilancia_iaas,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c09_prevencion_control_infecciones,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c10_comunicacion_riesgos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c11_puntos_entrada,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c12_zoonosis,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c13_inocuidad_alimentos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c14_eventos_quimicos,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_rsi,spar_c15_emergencias_radiologicas,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,949
-pais,epi_rsi,spar_totl_promedio_15_capacidades,,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
-pais,epi_salud_mental,alcohol_litros_puros_per_capita,,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,187,0,2000,2020,3891
+pais,epi_informacion,es_estrategia_salud_digital,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,116,0,2015,2015,116
+pais,epi_informacion,es_historia_clinica_electronica_nacional,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,119,0,2015,2015,119
+pais,epi_informacion,es_ley_cobertura_universal,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,194,0,2017,2017,194
+pais,epi_informacion,es_ley_historia_clinica_electronica,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,54,0,2015,2015,54
+pais,epi_informacion,es_politica_big_data_salud,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,113,0,2015,2015,113
+pais,epi_informacion,es_politica_sistema_informacion_salud,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,118,0,2015,2015,118
+pais,epi_informacion,es_politica_telesalud,1/0,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,77,0,2015,2015,77
+pais,epi_informacion,gasto_externo_salud_pct,% del gasto corriente en salud,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,181,0,2000,2024,3982
+pais,epi_informacion,spi_pilar1_uso_datos,puntaje 0-100,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,217,0,2004,2024,4557
+pais,epi_informacion,spi_pilar5_infraestructura_datos,puntaje 0-100,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,191,0,2016,2024,1710
+pais,epi_informacion,spi_puntaje_general,puntaje 0-100,"OMS (causas mal definidas, datos UHC, Global Observatory for eHealth 2015, legislación UHC, ODS 3.b.2) y Banco Mundial (SPI, OMS GHED)",1,188,0,2016,2024,1613
+pais,epi_inmunizacion_ram,es_estatinas_disponibles_sector_publico,1/0,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,905
+pais,epi_inmunizacion_ram,es_insulina_disponible_sector_publico,1/0,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,921
+pais,epi_inmunizacion_ram,es_metformina_disponible_sector_publico,1/0,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,909
+pais,epi_inmunizacion_ram,es_morfina_oral_disponible_sector_publico,1/0,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,194,0,2013,2021,850
+pais,epi_inmunizacion_ram,ram_e_coli_resistente_cefalosporinas_pct,% de bacteriemias por E. coli,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,105,0,2016,2024,617
+pais,epi_inmunizacion_ram,ram_staphylococcus_meticilino_resistente_pct,% de bacteriemias por S. aureus,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,107,0,2016,2024,614
+pais,epi_inmunizacion_ram,vacuna_bcg_pct,% de niños de 1 año,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,164,0,2000,2025,4117
+pais,epi_inmunizacion_ram,vacuna_dtp3_pct,% de niños de 1 año,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_hepatitis_b3_pct,% de niños de 1 año,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_neumococo_pct,% en la edad recomendada,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2008,2025,3507
+pais,epi_inmunizacion_ram,vacuna_rotavirus_pct,% de niños de 1 año,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2006,2025,3895
+pais,epi_inmunizacion_ram,vacuna_sarampion_1ra_dosis_pct,% de niños de 1 año,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_sarampion_2da_dosis_pct,% en la edad recomendada,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,195,0,2000,2025,5051
+pais,epi_inmunizacion_ram,vacuna_vph_ninas_pct,% de niñas 9-14,"OMS/UNICEF WUENIC (vacunas), OMS GLASS (ODS 3.d.2) y encuesta OMS de capacidad en ENT (medicamentos)",1,160,0,2010,2025,1335
+pais,epi_rsi,rsi_cuestionario_2010_2017_promedio,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,194,0,2010,2017,1149
+pais,epi_rsi,spar_1ra_edicion_promedio_13_capacidades,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,192,0,2018,2020,528
+pais,epi_rsi,spar_c01_instrumentos_legales,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c02_coordinacion_cne,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c03_financiamiento,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_1_transporte_muestras,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_2_bioseguridad_laboratorio,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_3_calidad_laboratorio,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_4_modalidades_diagnostico,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_5_red_diagnostica,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c04_laboratorio,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_1_alerta_temprana,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_2_gestion_eventos,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c05_vigilancia,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c06_recursos_humanos,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c07_3_logistica_suministros,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c07_gestion_emergencias,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c08_3_continuidad_servicios_esenciales,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c08_prestacion_servicios,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c09_2_vigilancia_iaas,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c09_prevencion_control_infecciones,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c10_comunicacion_riesgos,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c11_puntos_entrada,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c12_zoonosis,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c13_inocuidad_alimentos,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c14_eventos_quimicos,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_rsi,spar_c15_emergencias_radiologicas,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,949
+pais,epi_rsi,spar_totl_promedio_15_capacidades,puntaje 0-100,OMS e-SPAR: autoevaluación anual del Reglamento Sanitario Internacional (2.ª edición desde 2021; series 2010-2017 y 2018-2020),1,196,0,2021,2025,950
+pais,epi_salud_mental,alcohol_litros_puros_per_capita,litros por persona 15+,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,187,0,2000,2020,3891
 pais,epi_salud_mental,camas_hospital_psiquiatrico_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,131,0,2013,2017,131
 pais,epi_salud_mental,camas_salud_mental_hospital_general_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,132,0,2013,2017,132
-pais,epi_salud_mental,lesiones_fatales_trabajo_migrantes_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,30,0,2007,2025,134
+pais,epi_salud_mental,lesiones_fatales_trabajo_migrantes_x100k,por 100.000 trabajadores,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,30,0,2007,2025,134
 pais,epi_salud_mental,psiquiatras_x100k,por 100.000 hab.,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,146,0,2013,2017,146
-pais,epi_salud_mental,violencia_pareja_ultimo_anio_mujeres_pct,%,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,164,0,2023,2023,164
-pais,epi_sistema,camas_hospital_oms_x10000,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2023,2958
-pais,epi_sistema,cesareas_pct,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,171,0,2006,2017,171
+pais,epi_salud_mental,violencia_pareja_ultimo_anio_mujeres_pct,% de mujeres 15-49,"OMS Atlas de Salud Mental y ODS 5.2.1, Banco Mundial (alcohol, OMS GISAH), OIT ILOSTAT (ODS 8.8.1, trabajadores migrantes)",1,164,0,2023,2023,164
+pais,epi_sistema,camas_hospital_oms_x10000,por 10.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2023,2958
+pais,epi_sistema,cesareas_pct,% de nacimientos,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,171,0,2006,2017,171
 pais,epi_sistema,cirujanos_especialistas_x100k,por 100.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,176,0,2008,2018,295
-pais,epi_sistema,enfermeria_parteria_x10000,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,194,0,2000,2024,3056
-pais,epi_sistema,gasto_bolsillo_pct_gasto_salud,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4562
-pais,epi_sistema,gasto_catastrofico_10_pct_poblacion,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
-pais,epi_sistema,gasto_catastrofico_25_pct_poblacion,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
-pais,epi_sistema,gasto_salud_per_capita_usd,US$,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4559
-pais,epi_sistema,indice_cobertura_uhc,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,enfermeria_parteria_x10000,por 10.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,194,0,2000,2024,3056
+pais,epi_sistema,gasto_bolsillo_pct_gasto_salud,% del gasto corriente en salud,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4562
+pais,epi_sistema,gasto_catastrofico_10_pct_poblacion,% de la población,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
+pais,epi_sistema,gasto_catastrofico_25_pct_poblacion,% de la población,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,160,0,2000,2021,882
+pais,epi_sistema,gasto_salud_per_capita_usd,US$ corrientes por hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,193,0,2000,2024,4559
+pais,epi_sistema,indice_cobertura_uhc,índice 0-100,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
 pais,epi_sistema,procedimientos_quirurgicos_x100k,por 100.000 hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,123,0,2002,2023,166
-pais,epi_sistema,resonadores_x_millon,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,143,0,2010,2021,315
-pais,epi_sistema,riesgo_gasto_catastrofico_cirugia_pct,%,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,141,0,2003,2022,2389
-pais,epi_sistema,tecnicos_laboratorio,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,135,0,2000,2024,623
-pais,epi_sistema,tomografos_x_millon,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,146,0,2010,2021,322
-pais,epi_sistema,trabajadores_salud_ambiental_ocupacional,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,121,0,2000,2024,487
-pais,epi_sistema,uhc_subindice_capacidad_acceso,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
-pais,epi_sistema,uhc_subindice_ent,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
-pais,epi_sistema,uhc_subindice_infecciosas,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
-pais,epi_sistema,uhc_subindice_materno_infantil,,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
-pais,epidemiologia,abandono_sarampion_mcv1_mcv2_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,195,0,2000,2025,5051
-pais,epidemiologia,anios_vividos_con_mala_salud,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
-pais,epidemiologia,brecha_agua_basica_urbano_rural_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,175,0,2000,2024,4276
-pais,epidemiologia,brecha_gasto_catastrofico_rural_urbano_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2021,582
-pais,epidemiologia,brecha_hale_mujeres_menos_hombres_anios,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
-pais,epidemiologia,brecha_retraso_crecimiento_rural_urbano_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,132,0,2000,2024,558
-pais,epidemiologia,brecha_saneamiento_basico_urbano_rural_pp,,cálculo propio (vista v_pais_epidemiologia del master),1,173,0,2000,2024,4219
-pais,epidemiologia,camas_salud_mental_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,105,0,2013,2017,105
-pais,epidemiologia,casos_sarampion_x_millon,,cálculo propio (vista v_pais_epidemiologia del master),1,208,0,2000,2025,4847
-pais,epidemiologia,es_doble_carga_malnutricion,,cálculo propio (vista v_pais_epidemiologia del master),1,164,0,2000,2024,4061
-pais,epidemiologia,es_informo_spar,,cálculo propio (vista v_pais_epidemiologia del master),1,229,0,2021,2025,1123
-pais,epidemiologia,pct_vida_con_mala_salud,,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
-pais,epidemiologia,personas_requieren_intervenciones_etd_pct,,cálculo propio (vista v_pais_epidemiologia del master),1,192,0,2010,2024,2880
-pais,epidemiologia,razon_lesiones_fatales_migrantes_total,,cálculo propio (vista v_pais_epidemiologia del master),1,28,0,2007,2025,128
-pais,epidemiologia,razon_mortalidad_incidencia_tuberculosis_pct,,cálculo propio (vista v_pais_epidemiologia del master),1,176,0,2000,2025,4524
-pais,epidemiologia,razon_retraso_crecimiento_pobre_rico,,cálculo propio (vista v_pais_epidemiologia del master),1,125,0,2000,2024,416
-pais,epidemiologia,tecnicos_laboratorio_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,133,0,2000,2024,619
-pais,epidemiologia,trabajadores_salud_ambiental_ocupacional_x100k,,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2024,484
+pais,epi_sistema,resonadores_x_millon,por millón de hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,143,0,2010,2021,315
+pais,epi_sistema,riesgo_gasto_catastrofico_cirugia_pct,% de la población,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,141,0,2003,2022,2389
+pais,epi_sistema,tecnicos_laboratorio,personas,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,135,0,2000,2024,623
+pais,epi_sistema,tomografos_x_millon,por millón de hab.,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,146,0,2010,2021,322
+pais,epi_sistema,trabajadores_salud_ambiental_ocupacional,personas,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,121,0,2000,2024,487
+pais,epi_sistema,uhc_subindice_capacidad_acceso,índice 0-100,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_ent,índice 0-100,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_infecciosas,índice 0-100,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epi_sistema,uhc_subindice_materno_infantil,índice 0-100,"OMS GHO (índice UHC, protección financiera, camas, dispositivos, personal) y Banco Mundial (OMS GHED, Lancet Commission on Global Surgery)",1,195,0,2000,2023,4680
+pais,epidemiologia,abandono_sarampion_mcv1_mcv2_pp,puntos porcentuales,cálculo propio (vista v_pais_epidemiologia del master),1,195,0,2000,2025,5051
+pais,epidemiologia,anios_vividos_con_mala_salud,años,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,brecha_agua_basica_urbano_rural_pp,puntos porcentuales,cálculo propio (vista v_pais_epidemiologia del master),1,175,0,2000,2024,4276
+pais,epidemiologia,brecha_gasto_catastrofico_rural_urbano_pp,puntos porcentuales,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2021,582
+pais,epidemiologia,brecha_hale_mujeres_menos_hombres_anios,años,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,brecha_retraso_crecimiento_rural_urbano_pp,puntos porcentuales,cálculo propio (vista v_pais_epidemiologia del master),1,132,0,2000,2024,558
+pais,epidemiologia,brecha_saneamiento_basico_urbano_rural_pp,puntos porcentuales,cálculo propio (vista v_pais_epidemiologia del master),1,173,0,2000,2024,4219
+pais,epidemiologia,camas_salud_mental_x100k,por 100.000 hab.,cálculo propio (vista v_pais_epidemiologia del master),1,105,0,2013,2017,105
+pais,epidemiologia,casos_sarampion_x_millon,por millón de hab.,cálculo propio (vista v_pais_epidemiologia del master),1,208,0,2000,2025,4847
+pais,epidemiologia,es_doble_carga_malnutricion,1/0,cálculo propio (vista v_pais_epidemiologia del master),1,164,0,2000,2024,4061
+pais,epidemiologia,es_informo_spar,1/0,cálculo propio (vista v_pais_epidemiologia del master),1,229,0,2021,2025,1123
+pais,epidemiologia,pct_vida_con_mala_salud,%,cálculo propio (vista v_pais_epidemiologia del master),1,185,0,2000,2023,4440
+pais,epidemiologia,personas_requieren_intervenciones_etd_pct,% de la población,cálculo propio (vista v_pais_epidemiologia del master),1,192,0,2010,2024,2880
+pais,epidemiologia,razon_lesiones_fatales_migrantes_total,razón,cálculo propio (vista v_pais_epidemiologia del master),1,28,0,2007,2025,128
+pais,epidemiologia,razon_mortalidad_incidencia_tuberculosis_pct,%,cálculo propio (vista v_pais_epidemiologia del master),1,176,0,2000,2025,4524
+pais,epidemiologia,razon_retraso_crecimiento_pobre_rico,razón,cálculo propio (vista v_pais_epidemiologia del master),1,125,0,2000,2024,416
+pais,epidemiologia,tecnicos_laboratorio_x100k,por 100.000 hab.,cálculo propio (vista v_pais_epidemiologia del master),1,133,0,2000,2024,619
+pais,epidemiologia,trabajadores_salud_ambiental_ocupacional_x100k,por 100.000 hab.,cálculo propio (vista v_pais_epidemiologia del master),1,119,0,2000,2024,484
+pais,estado_derecho,acceso_justicia_brecha_genero_vdem,escala latente,cálculo propio (vista v_pais_estado_derecho del master),1,176,0,2000,2025,4565
+pais,estado_derecho,brecha_debido_proceso_iure_facto,índice (-1 a 1),cálculo propio (vista v_pais_estado_derecho del master),1,155,0,2003,2023,1977
+pais,estado_derecho,brecha_independencia_judicial_iure_facto,índice (-1 a 1),cálculo propio (vista v_pais_estado_derecho del master),1,169,0,2000,2023,3928
+pais,estado_derecho,contratos_tiempo_ejecucion_pct_total,%,cálculo propio (vista v_pais_estado_derecho del master),1,190,0,2011,2019,1695
+pais,estado_derecho,contratos_tiempo_juicio_pct_total,%,cálculo propio (vista v_pais_estado_derecho del master),1,190,0,2011,2019,1695
+pais,estado_derecho,es_hacinamiento_critico,1/0,cálculo propio (vista v_pais_estado_derecho del master),1,202,0,2004,2026,202
+pais,estado_derecho,es_poder_decreto_ejecutivo,1/0,cálculo propio (vista v_pais_estado_derecho del master),1,193,0,2000,2023,4506
+pais,estado_derecho,garantias_penales_constitucion_0_6,conteo 0-6,cálculo propio (vista v_pais_estado_derecho del master),1,172,0,2000,2023,3829
+pais,estado_derecho,presos_sin_condena_x100k,por 100.000 hab.,cálculo propio (vista v_pais_estado_derecho del master),1,182,0,2003,2024,1131
 pais,farmacia,farmaceuticos_cada_10000_hab,por 10.000 hab.,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1990,2024,3074
 pais,farmacia,farmaceuticos_total,personas,"OMS, National Health Workforce Accounts (HWF_0014, HWF_0015)",1,191,0,1971,2024,3458
 pais,financiero_deuda,credito_fmi_pct_pib,,cálculo propio (vista v_pais_financiero_deuda del master),1,120,0,2000,2025,3013
@@ -411,14 +420,14 @@ pais,financiero_deuda,servicio_deuda_publica_usd,US$,"Banco Mundial (IDS, QEDS a
 pais,financiero_deuda,spread_embi_meses,,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,financiero_deuda,spread_embi_pb,puntos básicos,"Banco Mundial (IDS, QEDS al 4.º trimestre), BCRP (EMBIG de J.P. Morgan)",1,8,0,2006,2026,157
 pais,fronteras,frontera_km,km,"CIA World Factbook, foto del 22-01-2026",167,162,0,,,646
-pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
-pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1534
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1588
-pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1584
+pais,gasto_cultura,fuente_gobierno_general,,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
+pais,gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,93,0,2000,2025,1527
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,90,0,2000,2025,1581
+pais,gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,89,0,2000,2025,1577
 pais,gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,millones de US$ PPA,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,37,0,2007,2025,651
-pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1096
-pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1163
-pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1161
+pais,gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,77,0,2000,2025,1090
+pais,gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,% del gasto público,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,74,0,2000,2025,1155
+pais,gasto_cultura,gasto_servicios_culturales_pct_pib,% del PIB,"FMI GFS COFOG; OCDE Government at a Glance (Chile, Colombia y US$ PPA)",1,73,0,2000,2025,1153
 pais,identificacion,capital,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,211,0,,,211
 pais,identificacion,continente,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,250,0,,,250
 pais,identificacion,es_miembro_onu,0/1,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
@@ -435,9 +444,9 @@ pais,identificacion,subregion,,"maestros/paises_maestro.csv (ISO 3166-1, Banco M
 pais,identificacion,tipo_entidad,,"maestros/paises_maestro.csv (ISO 3166-1, Banco Mundial, Wikidata) + dependencias a mano",1,251,0,,,251
 pais,indicadores_sociales,atletas_mujeres_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,206,0,2000,2026,2016
 pais,indicadores_sociales,brecha_alfabetizacion_hombres_menos_mujeres_pp,,cálculo propio (vista v_pais_indicadores_sociales del master),1,155,0,2000,2024,916
-pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,182,0,2000,2026,4868
-pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1358
-pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1022
+pais,indicadores_sociales,empleo_construccion_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,188,0,2000,2025,4874
+pais,indicadores_sociales,empleo_cultura_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,147,0,2000,2025,1355
+pais,indicadores_sociales,empleo_juegos_azar_apuestas_pct,,cálculo propio (vista v_pais_indicadores_sociales del master),1,117,0,2000,2025,1020
 pais,indicadores_sociales,importaciones_consolas_usd_por_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,194,0,2000,2025,3897
 pais,indicadores_sociales,importaciones_netas_consolas_usd,,cálculo propio (vista v_pais_indicadores_sociales del master),1,198,0,2000,2025,3936
 pais,indicadores_sociales,medallas_por_millon_hab,,cálculo propio (vista v_pais_indicadores_sociales del master),1,204,0,2000,2024,1904
@@ -466,6 +475,169 @@ pais,institucional_gobernanza,restricciones_judiciales_ejecutivo_0_1,índice 0-1
 pais,institucional_gobernanza,restricciones_legislativas_ejecutivo_0_1,índice 0-1,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,176,0,2000,2025,4525
 pais,institucional_gobernanza,veto_players_count,,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,172,0,2000,2020,3507
 pais,institucional_gobernanza,voz_rendicion_cuentas,,"Banco Mundial WGI, V-Dem v16, BID DPI 2020",1,207,0,2000,2025,5091
+pais,jur_administrativo,administracion_publica_imparcial_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4565
+pais,jur_administrativo,ausencia_corrupcion_legislativa_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4427
+pais,jur_administrativo,ausencia_malversacion_ejecutivo_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4564
+pais,jur_administrativo,ausencia_soborno_ejecutivo_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4564
+pais,jur_administrativo,control_legislativo_ejecutivo_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4536
+pais,jur_administrativo,cpia_transparencia_rendicion_1_6,puntaje 1-6,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,91,0,2005,2025,1592
+pais,jur_administrativo,empresas_regalo_contrato_publico_pct,% de empresas,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,146,0,2006,2020,291
+pais,jur_administrativo,empresas_soborno_incidencia_pct,% de empresas,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,181,0,2006,2025,483
+pais,jur_administrativo,empresas_valor_regalo_contrato_pct,% del valor del contrato,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,146,0,2006,2020,291
+pais,jur_administrativo,es_agencias_regulatorias_independientes,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,192,0,2000,2023,4482
+pais,jur_administrativo,es_comision_anticorrupcion_constitucional,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,189,0,2000,2023,4358
+pais,jur_administrativo,es_declaracion_patrimonial_legisladores,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,189,0,2000,2023,4328
+pais,jur_administrativo,es_defensor_pueblo,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,192,0,2000,2023,4482
+pais,jur_administrativo,es_derecho_acceso_informacion_constitucional,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,187,0,2000,2023,4358
+pais,jur_administrativo,es_garantias_acceso_informacion,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,141,0,2025,2025,141
+pais,jur_administrativo,es_procurador_general_constitucional,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,189,0,2000,2023,4402
+pais,jur_administrativo,es_servicio_civil_meritocratico,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,170,0,2000,2023,3854
+pais,jur_administrativo,es_tribunales_contencioso_administrativos,1/0,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,193,0,2000,2023,4506
+pais,jur_administrativo,indice_corrupcion_ejecutivo_vdem_0_1,índice 0-1,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4564
+pais,jur_administrativo,indice_percepcion_corrupcion_ti_0_100,puntaje 0-100,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,181,0,2012,2024,2299
+pais,jur_administrativo,investigaciones_legislativas_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4525
+pais,jur_administrativo,meritocracia_administracion_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4525
+pais,jur_administrativo,rendicion_cuentas_horizontal_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,176,0,2000,2025,4564
+pais,jur_administrativo,satisfaccion_servicios_publicos_pct,% de la población,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,46,0,2015,2025,75
+pais,jur_administrativo,soborno_prevalencia_pct,% de la población,"V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), Transparencia Internacional y ONU ODS 16 vía OWID",1,140,0,2004,2024,279
+pais,jur_civil,contratos_calidad_procesos_judiciales_0_18,índice 0-18,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2015,2019,947
+pais,jur_civil,contratos_resolucion_alternativa_0_3,índice 0-3,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2015,2019,947
+pais,jur_civil,contratos_tramites_n,trámites,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,188,0,2003,2014,2121
+pais,jur_civil,cpia_derechos_propiedad_1_6,puntaje 1-6,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,91,0,2005,2025,1592
+pais,jur_civil,derechos_tierra_documentados_pct,% de adultos,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,62,0,2011,2024,96
+pais,jur_civil,es_derecho_propiedad_constitucional,1/0,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,189,0,2000,2023,4379
+pais,jur_civil,es_expropiacion_con_indemnizacion,1/0,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,162,0,2000,2023,3723
+pais,jur_civil,garantias_derechos_legales_0_12,índice 0-12,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2013,2019,1323
+pais,jur_civil,indice_corrupcion_sector_publico_vdem_0_1,índice 0-1,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,176,0,2000,2025,4564
+pais,jur_civil,indice_derechos_propiedad_vdem_0_1,índice 0-1,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,176,0,2000,2025,4565
+pais,jur_civil,insolvencia_continuidad_empresa,0 venta por partes / 1 empresa en marcha,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2003,2019,2928
+pais,jur_civil,insolvencia_costo_pct_patrimonio,% del patrimonio,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,167,0,2003,2019,2721
+pais,jur_civil,insolvencia_solidez_marco_0_16,índice 0-16,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2003,2019,3215
+pais,jur_civil,insolvencia_tasa_recupero_centavos_dolar,centavos por dólar,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2003,2019,3068
+pais,jur_civil,insolvencia_tiempo_anios,años,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,167,0,2003,2019,2721
+pais,jur_civil,minoritarios_facilidad_demandas_0_10,índice 0-10,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2013,2019,1325
+pais,jur_civil,minoritarios_proteccion_0_50,índice 0-50,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,190,0,2013,2019,1325
+pais,jur_civil,registro_propiedad_calidad_administracion_tierras_0_30,índice 0-30,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_civil,registro_propiedad_cobertura_geografica_0_8,índice 0-8,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_civil,registro_propiedad_confiabilidad_infraestructura_0_8,índice 0-8,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_civil,registro_propiedad_costo_pct_valor,% del valor,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2004,2019,2862
+pais,jur_civil,registro_propiedad_igualdad_acceso_menos2_0,índice -2 a 0,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_civil,registro_propiedad_resolucion_disputas_0_8,índice 0-8,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_civil,registro_propiedad_tiempo_dias,días,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2004,2019,2862
+pais,jur_civil,registro_propiedad_tramites_n,trámites,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2004,2019,2862
+pais,jur_civil,registro_propiedad_transparencia_0_6,índice 0-6,"Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, ONU ODS 1.4.2 vía OWID",1,186,0,2015,2019,927
+pais,jur_constitucional,control_judicial_constitucionalidad_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2025,4563
+pais,jur_constitucional,cumplimiento_fallos_corte_suprema_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2025,4560
+pais,jur_constitucional,edad_constitucion_anios,años,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,192,0,2000,2023,4557
+pais,jur_constitucional,ejecutivo_respeta_constitucion_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2025,4564
+pais,jur_constitucional,enmiendas_constitucionales_10a,años con enmienda en 10,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,195,0,2000,2023,4647
+pais,jur_constitucional,es_accion_publica_inconstitucionalidad,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,193,0,2000,2023,4506
+pais,jur_constitucional,es_anio_enmienda_constitucional,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,195,0,2000,2023,4647
+pais,jur_constitucional,es_clausula_estado_derecho,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,192,0,2000,2023,4444
+pais,jur_constitucional,es_clausulas_petreas,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,191,0,2000,2023,4450
+pais,jur_constitucional,es_constitucion_suspendida,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,195,0,2000,2023,4647
+pais,jur_constitucional,es_control_difuso_tribunales_ordinarios,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,193,0,2000,2023,4506
+pais,jur_constitucional,es_decreto_jefe_estado,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,193,0,2000,2023,4506
+pais,jur_constitucional,es_decreto_jefe_gobierno,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,142,0,2000,2023,3137
+pais,jur_constitucional,es_estado_emergencia_previsto,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,191,0,2000,2023,4450
+pais,jur_constitucional,es_suspension_derechos_emergencia,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2023,3980
+pais,jur_constitucional,es_tribunal_constitucional,1/0,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,193,0,2000,2023,4506
+pais,jur_constitucional,estado_derecho_bti_1_10,puntaje 1-10,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,136,0,2005,2025,1426
+pais,jur_constitucional,jefe_estado_propone_leyes_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2025,4565
+pais,jur_constitucional,leyes_transparentes_aplicacion_predecible_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,176,0,2000,2025,4565
+pais,jur_constitucional,n_actores_aprueban_emergencia,órganos (0-7),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,177,0,2000,2023,4073
+pais,jur_constitucional,n_legitimados_inconstitucionalidad,actores (0-9),"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,193,0,2000,2023,4506
+pais,jur_constitucional,reemplazos_constitucionales_30a,eventos en 30 años,"Comparative Constitutions Project v5 (texto constitucional), V-Dem v16 y BTI vía OWID",1,195,0,2000,2023,4647
+pais,jur_derechos,ausencia_abuso_difamacion_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,ausencia_arrestos_contenido_online_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,ausencia_autocensura_medios_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,ausencia_censura_medios_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,ausencia_hostigamiento_periodistas_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,discriminacion_percibida_pct,% de la población,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,90,0,2014,2025,189
+pais,jur_derechos,es_amparo,1/0,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,193,0,2000,2023,4505
+pais,jur_derechos,es_comision_derechos_humanos_constitucional,1/0,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,191,0,2000,2023,4419
+pais,jur_derechos,es_habeas_corpus,1/0,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,189,0,2000,2023,4396
+pais,jur_derechos,es_igualdad_ante_ley_constitucional,1/0,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,193,0,2000,2023,4492
+pais,jur_derechos,es_libertad_prensa_constitucional,1/0,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,183,0,2000,2023,4162
+pais,jur_derechos,igualdad_civil_genero_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2023,4209
+pais,jur_derechos,igualdad_civil_grupos_sociales_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,indice_igualdad_ante_ley_vdem_0_1,índice 0-1,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,indice_integridad_fisica_vdem_0_1,índice 0-1,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,indice_libertad_expresion_vdem_0_1,índice 0-1,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,indice_libertades_civiles_vdem_0_1,índice 0-1,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,indice_proteccion_igualitaria_vdem_0_1,índice 0-1,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,176,0,2000,2025,4565
+pais,jur_derechos,institucion_nacional_ddhh_paris,"1 plena / 0,5 parcial / 0 sin estatus","V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,194,0,2000,2025,2716
+pais,jur_derechos,libertad_prensa_rsf_0_100,puntaje 0-100,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,177,0,2013,2021,1591
+pais,jur_derechos,libertades_civiles_freedom_house_0_60,puntaje 0-60,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,197,0,2003,2025,4513
+pais,jur_derechos,marco_legal_violencia_mujeres_0_100,puntaje 0-100,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,131,0,2018,2024,399
+pais,jur_derechos,mujeres_empresa_ley_wbl_0_100,puntaje 0-100,"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,189,0,2000,2025,4725
+pais,jur_derechos,mujeres_judicatura_razon,razón (1 = paridad),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,130,0,2008,2025,514
+pais,jur_derechos,n_grupos_protegidos_constitucion,motivos (0-16),"V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,193,0,2000,2023,4506
+pais,jur_derechos,prohibicion_censura_constitucion,"1 / 0,5 / 0","V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID",1,190,0,2000,2023,4424
+pais,jur_digital,ausencia_cortes_internet_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4565
+pais,jur_digital,ausencia_monitoreo_redes_gobierno_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4565
+pais,jur_digital,capacidad_ciberseguridad_gobierno_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4565
+pais,jur_digital,capacidad_regular_contenido_online_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4565
+pais,jur_digital,es_derecho_consuetudinario_internacional,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,193,0,2000,2023,4506
+pais,jur_digital,es_derecho_internacional_en_constitucion,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,193,0,2000,2023,4506
+pais,jur_digital,es_derecho_privacidad_constitucional,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,193,0,2000,2023,4503
+pais,jur_digital,es_propiedad_intelectual_constitucional,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,193,0,2000,2023,4506
+pais,jur_digital,es_tratados_supralegales,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,189,0,2000,2023,4366
+pais,jur_digital,extradicion_constitucion,1/0,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,105,0,2000,2023,2320
+pais,jur_digital,legislativo_aprueba_tratados_vdem,0/1/2 (V-Dem ordinal),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4393
+pais,jur_digital,patentes_no_residentes,solicitudes,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,162,0,2000,2024,2876
+pais,jur_digital,patentes_residentes,solicitudes,"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,154,0,2000,2024,2686
+pais,jur_digital,proteccion_datos_existe_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,176,0,2000,2025,4565
+pais,jur_digital,proteccion_datos_frente_gobierno_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial",1,175,0,2000,2025,4439
+pais,jur_judicial,acceso_justicia_hombres_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,acceso_justicia_mujeres_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,ausencia_ampliacion_cortes_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4560
+pais,jur_judicial,ausencia_ataques_gobierno_judicial_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,ausencia_corrupcion_judicial_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4560
+pais,jur_judicial,ausencia_purgas_judiciales_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4560
+pais,jur_judicial,contratos_automatizacion_tribunales_0_4,índice 0-4,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2015,2019,947
+pais,jur_judicial,contratos_costo_pct_reclamo,% del monto reclamado,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2003,2019,3068
+pais,jur_judicial,contratos_estructura_tribunales_0_5,índice 0-5,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2015,2019,947
+pais,jur_judicial,contratos_gestion_casos_0_6,índice 0-6,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2015,2019,947
+pais,jur_judicial,contratos_honorarios_abogado_pct_reclamo,% del monto reclamado,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2011,2019,1695
+pais,jur_judicial,contratos_tasas_judiciales_pct_reclamo,% del monto reclamado,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2011,2019,1695
+pais,jur_judicial,contratos_tiempo_ejecucion_sentencia_dias,días,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2011,2019,1695
+pais,jur_judicial,contratos_tiempo_juicio_sentencia_dias,días,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2011,2019,1695
+pais,jur_judicial,contratos_tiempo_presentacion_notificacion_dias,días,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2011,2019,1695
+pais,jur_judicial,contratos_tiempo_total_dias,días,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,190,0,2003,2019,3068
+pais,jur_judicial,denuncia_robo_pct,% de víctimas,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,48,0,2004,2024,232
+pais,jur_judicial,denuncia_violencia_fisica_pct,% de víctimas,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,37,0,2010,2024,173
+pais,jur_judicial,empresas_tribunales_restriccion_grave_pct,% de empresas,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,146,0,2006,2020,293
+pais,jur_judicial,es_consejo_magistratura,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,192,0,2000,2023,4478
+pais,jur_judicial,es_consejo_nomina_corte_suprema,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,163,0,2000,2023,3636
+pais,jur_judicial,es_defensa_publica_gratuita,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,141,0,2000,2023,3127
+pais,jur_judicial,es_derecho_abogado,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,188,0,2000,2023,4309
+pais,jur_judicial,es_destitucion_jueces_discrecional,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,152,0,2000,2023,3314
+pais,jur_judicial,es_fallos_corte_suprema_definitivos,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,177,0,2000,2023,4063
+pais,jur_judicial,es_independencia_judicial_declarada,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,189,0,2000,2023,4410
+pais,jur_judicial,es_salarios_judiciales_protegidos,1/0,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,183,0,2000,2023,4158
+pais,jur_judicial,estado_derecho_freedom_house_0_16,puntaje 0-16,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,173,0,2005,2024,3439
+pais,jur_judicial,independencia_corte_suprema_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4563
+pais,jur_judicial,independencia_tribunales_inferiores_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,indice_acceso_justicia_vdem_0_1,índice 0-1,"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,n_actores_aprobacion_corte_suprema,órganos (0-7),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,163,0,2000,2023,3636
+pais,jur_judicial,n_actores_nominacion_corte_suprema,órganos (0-7),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,163,0,2000,2023,3636
+pais,jur_judicial,reforma_judicial_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4565
+pais,jur_judicial,rendicion_cuentas_judicial_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID",1,176,0,2000,2025,4564
+pais,jur_penal,ausencia_asesinatos_politicos_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,176,0,2000,2025,4565
+pais,jur_penal,ausencia_tortura_vdem,escala latente V-Dem (aprox. -5 a 5; 0 = media histórica),"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,176,0,2000,2025,4565
+pais,jur_penal,es_juicio_justo,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,184,0,2000,2023,4167
+pais,jur_penal,es_juicio_rapido,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,191,0,2000,2023,4458
+pais,jur_penal,es_libertad_durante_proceso,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,191,0,2000,2023,4446
+pais,jur_penal,es_presuncion_inocencia,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,193,0,2000,2023,4506
+pais,jur_penal,es_registro_publico_presos,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,188,0,2000,2023,4376
+pais,jur_penal,es_regulacion_prueba,1/0,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,187,0,2000,2023,4256
+pais,jur_penal,homicidios_intencionales_x100k,por 100.000 hab.,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,195,0,2000,2023,3100
+pais,jur_penal,ocupacion_carcelaria_pct,% de la capacidad oficial,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,202,0,2004,2026,202
+pais,jur_penal,presos_prision_preventiva_wpb_pct,% de la población penal,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,213,0,2000,2026,1000
+pais,jur_penal,presos_sin_condena_pct,% de la población penal,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,189,0,2003,2024,2431
+pais,jur_penal,presos_x100k,por 100.000 hab.,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,219,0,2000,2026,2169
+pais,jur_penal,victimas_trata_detectadas,personas,"World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, V-Dem v16, CCP v5",1,172,0,2007,2025,1792
 pais,kpis,kpi1_anio_gini,,calcular_kpis.py (KPI1_SAL_EFI_IESE.csv),1,145,0,,,145
 pais,kpis,kpi1_anios_sobre_curva_preston,,calcular_kpis.py (KPI1_SAL_EFI_IESE.csv),1,186,0,,,186
 pais,kpis,kpi1_cuadrante,,calcular_kpis.py (KPI1_SAL_EFI_IESE.csv),1,186,0,,,186
@@ -747,7 +919,7 @@ subdivision,fiscal,recaudacion_por_habitante_pesos_2024,$ de 2024,DNAP Ministeri
 subdivision,fiscal,recaudacion_propia_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,fiscal,recaudacion_sellos_mill_pesos,millones de $ corrientes,DNAP Ministerio de Economía (recaudación propia) + cálculo propio,1,1,24,1991,2025,839
 subdivision,ganaderia,bueyes,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
-subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14308
+subdivision,ganaderia,cabezas,,"MAGyP/SENASA, IBGE y otros (formato común)",12,2,59,1974,2026,14318
 subdivision,ganaderia,novillitos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,novillos,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437
 subdivision,ganaderia,terneras,,"MAGyP / SENASA, stock bovino al 31-12",1,1,23,2007,2025,437

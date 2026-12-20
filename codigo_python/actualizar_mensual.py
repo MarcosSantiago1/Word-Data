@@ -82,6 +82,9 @@ PASOS = [
     ("salud_epidemiologica", "30 KPI epidemiológicos: HALE, carga de enfermedad, cobertura UHC, RSI (SPAR), vacunas, "
      "resistencia antimicrobiana, nutrición, WASH, aire, zoonosis, salud digital (OMS, Banco Mundial, OIT)",
      [["salud_epidemiologica/extraer_salud_epidemiologica.py"]], ["salud_epidemiologica"]),  # lee maestros/ y el panel
+    ("estado_derecho", "30 KPI jurídicos: constitución, independencia judicial, procesos, propiedad, insolvencia, "
+     "control, corrupción, cárceles, garantías, expresión, privacidad, tratados (V-Dem, CCP, Banco Mundial, OWID)",
+     [["estado_derecho/extraer_estado_derecho.py"]], ["estado_derecho"]),  # lee maestros/, alianzas/ y el panel
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

@@ -311,19 +311,19 @@ hecho_pais_empleo_sectorial,pais_id,INTEGER,,0.0
 hecho_pais_empleo_sectorial,anio,INTEGER,,0.0
 hecho_pais_empleo_sectorial,empleo_total_modelado_miles_personas,REAL,miles de personas,1.1
 hecho_pais_empleo_sectorial,empleo_construccion_modelado_miles_personas,REAL,miles de personas,1.1
-hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.4
-hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.3
-hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.7
-hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.2
+hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.5
+hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.4
+hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.8
+hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.3
 hecho_pais_gasto_cultura,pais_id,INTEGER,,0.0
 hecho_pais_gasto_cultura,anio,INTEGER,,0.0
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,REAL,% del PIB,7.3
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,REAL,% del gasto público,7.1
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.1
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,31.9
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.2
-hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,35.9
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.9
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.3
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,32.1
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.3
+hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,36.0
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.8
 hecho_pais_gasto_cultura,fuente_gobierno_general,TEXT,,7.3
 hecho_pais_deporte_olimpico,pais_id,INTEGER,,0.0
 hecho_pais_deporte_olimpico,anio,INTEGER,,0.0
@@ -694,6 +694,183 @@ hecho_pais_epi_informacion,spi_pilar5_infraestructura_datos,REAL,,67.0
 hecho_pais_epi_informacion,es_ley_cobertura_universal,INTEGER,0/1,96.3
 hecho_pais_epi_informacion,gasto_externo_salud_pct,REAL,%,23.2
 hecho_pais_epi_informacion,ayuda_oficial_salud_recibida_per_capita_usd,REAL,US$,97.3
+hecho_pais_jur_constitucional,pais_id,INTEGER,,0.0
+hecho_pais_jur_constitucional,anio,INTEGER,,0.0
+hecho_pais_jur_constitucional,edad_constitucion_anios,INTEGER,años,10.1
+hecho_pais_jur_constitucional,es_anio_enmienda_constitucional,INTEGER,0/1,8.3
+hecho_pais_jur_constitucional,enmiendas_constitucionales_10a,INTEGER,,8.3
+hecho_pais_jur_constitucional,reemplazos_constitucionales_30a,INTEGER,,8.3
+hecho_pais_jur_constitucional,es_constitucion_suspendida,INTEGER,0/1,8.3
+hecho_pais_jur_constitucional,es_clausulas_petreas,INTEGER,0/1,12.2
+hecho_pais_jur_constitucional,es_tribunal_constitucional,INTEGER,0/1,11.1
+hecho_pais_jur_constitucional,es_control_difuso_tribunales_ordinarios,INTEGER,0/1,11.1
+hecho_pais_jur_constitucional,n_legitimados_inconstitucionalidad,INTEGER,,11.1
+hecho_pais_jur_constitucional,es_accion_publica_inconstitucionalidad,INTEGER,0/1,11.1
+hecho_pais_jur_constitucional,es_clausula_estado_derecho,INTEGER,0/1,12.3
+hecho_pais_jur_constitucional,control_judicial_constitucionalidad_vdem,REAL,,10.0
+hecho_pais_jur_constitucional,ejecutivo_respeta_constitucion_vdem,REAL,,10.0
+hecho_pais_jur_constitucional,cumplimiento_fallos_corte_suprema_vdem,REAL,,10.0
+hecho_pais_jur_constitucional,leyes_transparentes_aplicacion_predecible_vdem,REAL,,9.9
+hecho_pais_jur_constitucional,estado_derecho_bti_1_10,REAL,,71.9
+hecho_pais_jur_constitucional,es_decreto_jefe_estado,INTEGER,0/1,11.1
+hecho_pais_jur_constitucional,es_decreto_jefe_gobierno,INTEGER,0/1,38.1
+hecho_pais_jur_constitucional,es_estado_emergencia_previsto,INTEGER,0/1,12.2
+hecho_pais_jur_constitucional,es_suspension_derechos_emergencia,INTEGER,0/1,21.5
+hecho_pais_jur_constitucional,n_actores_aprueban_emergencia,INTEGER,,19.6
+hecho_pais_jur_constitucional,jefe_estado_propone_leyes_vdem,REAL,,9.9
+hecho_pais_jur_judicial,pais_id,INTEGER,,0.0
+hecho_pais_jur_judicial,anio,INTEGER,,0.0
+hecho_pais_jur_judicial,es_independencia_judicial_declarada,INTEGER,0/1,13.0
+hecho_pais_jur_judicial,independencia_corte_suprema_vdem,REAL,,10.0
+hecho_pais_jur_judicial,independencia_tribunales_inferiores_vdem,REAL,,10.0
+hecho_pais_jur_judicial,estado_derecho_freedom_house_0_16,REAL,,32.2
+hecho_pais_jur_judicial,ausencia_purgas_judiciales_vdem,REAL,,10.1
+hecho_pais_jur_judicial,ausencia_ataques_gobierno_judicial_vdem,REAL,,10.0
+hecho_pais_jur_judicial,ausencia_ampliacion_cortes_vdem,REAL,,10.1
+hecho_pais_jur_judicial,rendicion_cuentas_judicial_vdem,REAL,,10.0
+hecho_pais_jur_judicial,es_consejo_magistratura,INTEGER,0/1,11.7
+hecho_pais_jur_judicial,es_consejo_nomina_corte_suprema,INTEGER,0/1,28.3
+hecho_pais_jur_judicial,n_actores_nominacion_corte_suprema,INTEGER,,28.3
+hecho_pais_jur_judicial,n_actores_aprobacion_corte_suprema,INTEGER,,28.3
+hecho_pais_jur_judicial,es_destitucion_jueces_discrecional,INTEGER,0/1,34.6
+hecho_pais_jur_judicial,es_salarios_judiciales_protegidos,INTEGER,0/1,18.0
+hecho_pais_jur_judicial,es_fallos_corte_suprema_definitivos,INTEGER,0/1,19.9
+hecho_pais_jur_judicial,reforma_judicial_vdem,REAL,,10.0
+hecho_pais_jur_judicial,ausencia_corrupcion_judicial_vdem,REAL,,10.1
+hecho_pais_jur_judicial,acceso_justicia_hombres_vdem,REAL,,10.0
+hecho_pais_jur_judicial,acceso_justicia_mujeres_vdem,REAL,,10.0
+hecho_pais_jur_judicial,indice_acceso_justicia_vdem_0_1,REAL,índice 0-1,10.0
+hecho_pais_jur_judicial,es_derecho_abogado,INTEGER,0/1,15.0
+hecho_pais_jur_judicial,es_defensa_publica_gratuita,INTEGER,0/1,38.3
+hecho_pais_jur_judicial,denuncia_violencia_fisica_pct,REAL,%,96.6
+hecho_pais_jur_judicial,denuncia_robo_pct,REAL,%,95.4
+hecho_pais_jur_judicial,contratos_tiempo_total_dias,REAL,,39.5
+hecho_pais_jur_judicial,contratos_tiempo_juicio_sentencia_dias,REAL,,66.6
+hecho_pais_jur_judicial,contratos_tiempo_presentacion_notificacion_dias,REAL,,66.6
+hecho_pais_jur_judicial,contratos_costo_pct_reclamo,REAL,%,39.5
+hecho_pais_jur_judicial,contratos_honorarios_abogado_pct_reclamo,REAL,%,66.6
+hecho_pais_jur_judicial,contratos_tasas_judiciales_pct_reclamo,REAL,%,66.6
+hecho_pais_jur_judicial,contratos_tiempo_ejecucion_sentencia_dias,REAL,,66.6
+hecho_pais_jur_judicial,contratos_gestion_casos_0_6,REAL,,81.3
+hecho_pais_jur_judicial,contratos_automatizacion_tribunales_0_4,REAL,,81.3
+hecho_pais_jur_judicial,contratos_estructura_tribunales_0_5,REAL,,81.3
+hecho_pais_jur_judicial,empresas_tribunales_restriccion_grave_pct,REAL,%,94.2
+hecho_pais_jur_civil,pais_id,INTEGER,,0.0
+hecho_pais_jur_civil,anio,INTEGER,,0.0
+hecho_pais_jur_civil,contratos_calidad_procesos_judiciales_0_18,REAL,,81.5
+hecho_pais_jur_civil,contratos_tramites_n,REAL,,58.5
+hecho_pais_jur_civil,indice_corrupcion_sector_publico_vdem_0_1,REAL,índice 0-1,10.7
+hecho_pais_jur_civil,registro_propiedad_calidad_administracion_tierras_0_30,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_confiabilidad_infraestructura_0_8,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_transparencia_0_6,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_cobertura_geografica_0_8,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_resolucion_disputas_0_8,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_igualdad_acceso_menos2_0,REAL,,81.9
+hecho_pais_jur_civil,registro_propiedad_tiempo_dias,REAL,,44.0
+hecho_pais_jur_civil,registro_propiedad_costo_pct_valor,REAL,%,44.0
+hecho_pais_jur_civil,registro_propiedad_tramites_n,REAL,,44.0
+hecho_pais_jur_civil,indice_derechos_propiedad_vdem_0_1,REAL,índice 0-1,10.6
+hecho_pais_jur_civil,cpia_derechos_propiedad_1_6,REAL,,68.8
+hecho_pais_jur_civil,derechos_tierra_documentados_pct,REAL,%,98.1
+hecho_pais_jur_civil,es_derecho_propiedad_constitucional,INTEGER,0/1,14.3
+hecho_pais_jur_civil,es_expropiacion_con_indemnizacion,INTEGER,0/1,27.1
+hecho_pais_jur_civil,insolvencia_tasa_recupero_centavos_dolar,REAL,,39.9
+hecho_pais_jur_civil,insolvencia_tiempo_anios,REAL,años,46.7
+hecho_pais_jur_civil,insolvencia_costo_pct_patrimonio,REAL,%,46.7
+hecho_pais_jur_civil,insolvencia_solidez_marco_0_16,REAL,,37.1
+hecho_pais_jur_civil,insolvencia_continuidad_empresa,REAL,,42.7
+hecho_pais_jur_civil,garantias_derechos_legales_0_12,REAL,,74.1
+hecho_pais_jur_civil,minoritarios_proteccion_0_50,REAL,,74.1
+hecho_pais_jur_civil,minoritarios_facilidad_demandas_0_10,REAL,índice 0-10,74.1
+hecho_pais_jur_civil,contratos_resolucion_alternativa_0_3,REAL,,81.5
+hecho_pais_jur_administrativo,pais_id,INTEGER,,0.0
+hecho_pais_jur_administrativo,anio,INTEGER,,0.0
+hecho_pais_jur_administrativo,administracion_publica_imparcial_vdem,REAL,,10.2
+hecho_pais_jur_administrativo,meritocracia_administracion_vdem,REAL,,11.0
+hecho_pais_jur_administrativo,es_servicio_civil_meritocratico,INTEGER,0/1,24.2
+hecho_pais_jur_administrativo,es_agencias_regulatorias_independientes,INTEGER,0/1,11.9
+hecho_pais_jur_administrativo,es_tribunales_contencioso_administrativos,INTEGER,0/1,11.4
+hecho_pais_jur_administrativo,empresas_regalo_contrato_publico_pct,REAL,%,94.3
+hecho_pais_jur_administrativo,empresas_valor_regalo_contrato_pct,REAL,%,94.3
+hecho_pais_jur_administrativo,ausencia_malversacion_ejecutivo_vdem,REAL,,10.2
+hecho_pais_jur_administrativo,control_legislativo_ejecutivo_vdem,REAL,,10.8
+hecho_pais_jur_administrativo,investigaciones_legislativas_vdem,REAL,,11.0
+hecho_pais_jur_administrativo,rendicion_cuentas_horizontal_vdem,REAL,,10.2
+hecho_pais_jur_administrativo,es_defensor_pueblo,INTEGER,0/1,11.9
+hecho_pais_jur_administrativo,cpia_transparencia_rendicion_1_6,REAL,,68.7
+hecho_pais_jur_administrativo,satisfaccion_servicios_publicos_pct,REAL,%,98.5
+hecho_pais_jur_administrativo,ausencia_soborno_ejecutivo_vdem,REAL,,10.2
+hecho_pais_jur_administrativo,ausencia_corrupcion_legislativa_vdem,REAL,,12.9
+hecho_pais_jur_administrativo,indice_corrupcion_ejecutivo_vdem_0_1,REAL,índice 0-1,10.2
+hecho_pais_jur_administrativo,es_comision_anticorrupcion_constitucional,INTEGER,0/1,14.3
+hecho_pais_jur_administrativo,es_procurador_general_constitucional,INTEGER,0/1,13.4
+hecho_pais_jur_administrativo,indice_percepcion_corrupcion_ti_0_100,REAL,índice 0-100,54.8
+hecho_pais_jur_administrativo,soborno_prevalencia_pct,REAL,%,94.5
+hecho_pais_jur_administrativo,empresas_soborno_incidencia_pct,REAL,%,90.5
+hecho_pais_jur_administrativo,es_declaracion_patrimonial_legisladores,INTEGER,0/1,14.9
+hecho_pais_jur_administrativo,es_derecho_acceso_informacion_constitucional,INTEGER,0/1,14.3
+hecho_pais_jur_administrativo,es_garantias_acceso_informacion,INTEGER,0/1,97.2
+hecho_pais_jur_penal,pais_id,INTEGER,,0.0
+hecho_pais_jur_penal,anio,INTEGER,,0.0
+hecho_pais_jur_penal,homicidios_intencionales_x100k,REAL,por 100.000 hab.,43.8
+hecho_pais_jur_penal,victimas_trata_detectadas,INTEGER,,67.5
+hecho_pais_jur_penal,ausencia_asesinatos_politicos_vdem,REAL,,17.3
+hecho_pais_jur_penal,presos_sin_condena_pct,REAL,%,56.0
+hecho_pais_jur_penal,presos_prision_preventiva_wpb_pct,REAL,%,81.9
+hecho_pais_jur_penal,ausencia_tortura_vdem,REAL,,17.3
+hecho_pais_jur_penal,es_presuncion_inocencia,INTEGER,0/1,18.4
+hecho_pais_jur_penal,es_juicio_justo,INTEGER,0/1,24.5
+hecho_pais_jur_penal,es_juicio_rapido,INTEGER,0/1,19.2
+hecho_pais_jur_penal,es_libertad_durante_proceso,INTEGER,0/1,19.4
+hecho_pais_jur_penal,es_regulacion_prueba,INTEGER,0/1,22.9
+hecho_pais_jur_penal,presos_x100k,REAL,por 100.000 hab.,60.7
+hecho_pais_jur_penal,ocupacion_carcelaria_pct,REAL,%,96.3
+hecho_pais_jur_penal,es_registro_publico_presos,INTEGER,0/1,20.7
+hecho_pais_jur_derechos,pais_id,INTEGER,,0.0
+hecho_pais_jur_derechos,anio,INTEGER,,0.0
+hecho_pais_jur_derechos,es_habeas_corpus,INTEGER,0/1,15.1
+hecho_pais_jur_derechos,es_amparo,INTEGER,0/1,13.0
+hecho_pais_jur_derechos,es_comision_derechos_humanos_constitucional,INTEGER,0/1,14.7
+hecho_pais_jur_derechos,indice_libertades_civiles_vdem_0_1,REAL,índice 0-1,11.8
+hecho_pais_jur_derechos,indice_integridad_fisica_vdem_0_1,REAL,índice 0-1,11.8
+hecho_pais_jur_derechos,libertades_civiles_freedom_house_0_60,REAL,,12.8
+hecho_pais_jur_derechos,institucion_nacional_ddhh_paris,REAL,,47.5
+hecho_pais_jur_derechos,indice_libertad_expresion_vdem_0_1,REAL,índice 0-1,11.8
+hecho_pais_jur_derechos,ausencia_censura_medios_vdem,REAL,,11.8
+hecho_pais_jur_derechos,ausencia_hostigamiento_periodistas_vdem,REAL,,11.8
+hecho_pais_jur_derechos,ausencia_autocensura_medios_vdem,REAL,,11.8
+hecho_pais_jur_derechos,ausencia_abuso_difamacion_vdem,REAL,,11.8
+hecho_pais_jur_derechos,ausencia_arrestos_contenido_online_vdem,REAL,,11.8
+hecho_pais_jur_derechos,libertad_prensa_rsf_0_100,REAL,índice 0-100,69.3
+hecho_pais_jur_derechos,es_libertad_prensa_constitucional,INTEGER,0/1,19.6
+hecho_pais_jur_derechos,prohibicion_censura_constitucion,REAL,,14.6
+hecho_pais_jur_derechos,indice_proteccion_igualitaria_vdem_0_1,REAL,índice 0-1,11.8
+hecho_pais_jur_derechos,indice_igualdad_ante_ley_vdem_0_1,REAL,índice 0-1,11.8
+hecho_pais_jur_derechos,igualdad_civil_grupos_sociales_vdem,REAL,,11.8
+hecho_pais_jur_derechos,igualdad_civil_genero_vdem,REAL,,18.7
+hecho_pais_jur_derechos,es_igualdad_ante_ley_constitucional,INTEGER,0/1,13.2
+hecho_pais_jur_derechos,n_grupos_protegidos_constitucion,INTEGER,,13.0
+hecho_pais_jur_derechos,mujeres_empresa_ley_wbl_0_100,REAL,índice 0-100,8.7
+hecho_pais_jur_derechos,marco_legal_violencia_mujeres_0_100,REAL,índice 0-100,92.3
+hecho_pais_jur_derechos,discriminacion_percibida_pct,REAL,%,96.3
+hecho_pais_jur_derechos,mujeres_judicatura_razon,REAL,,90.1
+hecho_pais_jur_digital,pais_id,INTEGER,,0.0
+hecho_pais_jur_digital,anio,INTEGER,,0.0
+hecho_pais_jur_digital,es_derecho_privacidad_constitucional,INTEGER,0/1,11.5
+hecho_pais_jur_digital,proteccion_datos_existe_vdem,REAL,,10.3
+hecho_pais_jur_digital,proteccion_datos_frente_gobierno_vdem,REAL,,12.8
+hecho_pais_jur_digital,ausencia_monitoreo_redes_gobierno_vdem,REAL,,10.3
+hecho_pais_jur_digital,capacidad_ciberseguridad_gobierno_vdem,REAL,,10.3
+hecho_pais_jur_digital,ausencia_cortes_internet_vdem,REAL,,10.3
+hecho_pais_jur_digital,capacidad_regular_contenido_online_vdem,REAL,,10.3
+hecho_pais_jur_digital,es_propiedad_intelectual_constitucional,INTEGER,0/1,11.5
+hecho_pais_jur_digital,patentes_residentes,INTEGER,,47.2
+hecho_pais_jur_digital,patentes_no_residentes,INTEGER,,43.5
+hecho_pais_jur_digital,es_derecho_internacional_en_constitucion,INTEGER,0/1,11.5
+hecho_pais_jur_digital,es_tratados_supralegales,INTEGER,0/1,14.2
+hecho_pais_jur_digital,es_derecho_consuetudinario_internacional,INTEGER,0/1,11.5
+hecho_pais_jur_digital,legislativo_aprueba_tratados_vdem,REAL,,13.7
+hecho_pais_jur_digital,extradicion_constitucion,REAL,,54.4
 hecho_pais_suicidio,pais_id,INTEGER,,0.0
 hecho_pais_suicidio,anio,INTEGER,,0.0
 hecho_pais_suicidio,sexo,TEXT,,0.0

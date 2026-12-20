@@ -41,6 +41,7 @@ from metro_ciudades import extraer_metro as me  # noqa: E402
 from datos_demograficos import extraer_datos_demograficos as dd  # noqa: E402
 from demografia_poblacional import extraer_demografia_poblacional as dp  # noqa: E402
 from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E402
+from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -68,6 +69,13 @@ def fuentes():
         ("OIT tasa de actividad por edad (modelada)", "demografia_poblacional",
          [f"{dp.URL_OIT}?id=EAP_2WAP_SEX_AGE_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": dp.NAVEGADOR}),
         ("OMS GHO RSI / SPAR (SDGIHR2021)", "salud_epidemiologica", [f"{se.URL_OMS}/SDGIHR2021?$top=1"], {}),
+        ("V-Dem v16 (vdemdata en GitHub)", "estado_derecho", [ed.URL_VDEM], {}),
+        ("Banco Mundial Doing Business: cumplimiento de contratos (ENF.CONT.DURS.DY)", "estado_derecho",
+         [f"{ed.URL_BM}/country/ARG/indicator/ENF.CONT.DURS.DY?format=json&source=1"], {}),
+        ("OWID / World Prison Brief presos sin condena", "estado_derecho",
+         [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
+        ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
+         [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
         ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
         ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
          [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),
