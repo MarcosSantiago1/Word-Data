@@ -90,6 +90,11 @@ def fuentes():
          ["https://api.worldbank.org/v2/sources/6/country/ARG/series/DT.AMT.DPPG.CD/counterpart-area/WLD/time/YR2023"
           "?format=json"], {}),
         ("OWID / Penn World Table PTF", "macroeconomia", [mac.URL_OWID.format(slug="total-factor-productivity")], {}),
+        ("World Justice Project Rule of Law Index", "estado_derecho",
+         [ed.URL_WJP.format(anio=a) for a in (datetime.now().year + 1, datetime.now().year, datetime.now().year - 1)],
+         {"headers": ed.NAVEGADOR}),
+        ("ONU OHCHR ratificaciones de tratados", "estado_derecho", [ed.URL_OHCHR + "GetRatifications"], {}),
+        ("CIADI casos (Banco Mundial)", "estado_derecho", [ed.URL_CIADI], {}),
         ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
         ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
          [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),
