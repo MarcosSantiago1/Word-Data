@@ -550,40 +550,48 @@ TABLAS_PAIS_MACRO = {
 TABLAS_PAIS_ESTADO_DERECHO = {
     "pais_jur_constitucional_normativo_anual.csv": ("hecho_pais_jur_constitucional", ["anio"],
                                                     "Comparative Constitutions Project v5 (texto constitucional), "
-                                                    "V-Dem v16 y BTI vía OWID"),
+                                                    "V-Dem v16, BTI vía OWID y World Justice Project"),
     "pais_jur_judicial_procesal_anual.csv": ("hecho_pais_jur_judicial", ["anio"],
                                              "V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing "
-                                             "Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID"),
+                                             "Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID, "
+                                             "World Justice Project"),
     "pais_jur_civil_patrimonial_anual.csv": ("hecho_pais_jur_civil", ["anio"],
                                              "Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, "
-                                             "ONU ODS 1.4.2 vía OWID"),
+                                             "ONU ODS 1.4.2 vía OWID, World Justice Project"),
     "pais_jur_administrativo_integridad_anual.csv": ("hecho_pais_jur_administrativo", ["anio"],
                                                      "V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), "
-                                                     "Transparencia Internacional y ONU ODS 16 vía OWID"),
+                                                     "Transparencia Internacional y ONU ODS 16 vía OWID, "
+                                                     "World Justice Project, Open Budget Survey (IBP)"),
     "pais_jur_penal_garantias_anual.csv": ("hecho_pais_jur_penal", ["anio"],
                                            "World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, "
-                                           "V-Dem v16, CCP v5"),
+                                           "V-Dem v16, CCP v5, World Justice Project, OHCHR (ratificaciones)"),
     "pais_jur_derechos_humanos_anual.csv": ("hecho_pais_jur_derechos", ["anio"],
                                             "V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, "
-                                            "GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID"),
+                                            "GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID, World Justice Project, "
+                                            "OHCHR (ratificaciones)"),
     "pais_jur_digital_internacional_anual.csv": ("hecho_pais_jur_digital", ["anio"],
-                                                 "V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial"),
+                                                 "V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial, "
+                                                 "World Justice Project, OHCHR (ratificaciones), CIADI (casos)"),
 }
 ENTEROS_ESTADO_DERECHO = {"edad_constitucion_anios", "enmiendas_constitucionales_10a",
                           "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
                           "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
                           "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
-                          "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion"}
+                          "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                          "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                          "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # 30 KPI logísticos, aduaneros y multimodales (logistica_excom/extraer_logistica_excom.py): archivo -> (tabla, clave, fuente)
 TABLAS_PAIS_LOGISTICA = {
     "pais_logi_lpi_anual.csv": ("hecho_pais_logi_lpi", ["anio"],
                                 "Banco Mundial, Logistics Performance Index (ediciones 2007-2023, fuente 66 y WDI)"),
     "pais_logi_aduanas_anual.csv": ("hecho_pais_logi_aduanas", ["anio"],
                                     "Banco Mundial: Doing Business, comercio transfronterizo (2006-2019) y "
-                                    "Enterprise Surveys (aduana, licencias)"),
+                                    "Enterprise Surveys (aduana, licencias), Encuesta Global ONU de Facilitación "
+                                    "del Comercio (2015-2025) y OMC, base del AFC (implementación de compromisos)"),
     "pais_logi_maritimo_anual.csv": ("hecho_pais_logi_maritimo", ["anio"],
                                      "UNCTAD vía Banco Mundial (LSCI, TEU), ITF/OCDE (contenedores, cabotaje), OCDE "
-                                     "emisiones marítimas por AIS y CIA World Factbook (puertos, flota)"),
+                                     "emisiones marítimas por AIS, CIA World Factbook (puertos, flota) y FMI "
+                                     "PortWatch (escalas y toneladas por AIS, cuando su servidor responde)"),
     "pais_logi_aereo_anual.csv": ("hecho_pais_logi_aereo", ["anio"],
                                   "OACI vía Banco Mundial, OCDE emisiones de aviación y CIA World Factbook"),
     "pais_logi_terrestre_anual.csv": ("hecho_pais_logi_terrestre", ["anio"],

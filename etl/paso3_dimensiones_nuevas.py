@@ -129,7 +129,9 @@ ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"edad_constitucion_anios", "enmiendas_constit
                                    "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
                                    "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
                                    "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
-                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion"}
+                                   "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                                   "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                                   "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # Conteos de logistica_excom/ (puestos, documentos, TEU, nodos, flota, despegues, huelgas)
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"lpi_general_puesto", "db_documentos_export_n", "db_documentos_import_n",
                                    "trafico_contenedores_teu", "itf_contenedores_maritimos_teu",

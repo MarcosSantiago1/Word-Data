@@ -42,6 +42,7 @@ modelo unificado.
 """
 
 import gzip
+import html
 import io
 import json
 import os
@@ -52,6 +53,7 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
+import pycountry
 import requests
 
 AQUI = Path(__file__).resolve().parent
@@ -239,7 +241,177 @@ def leer_factbook(v):
     return pd.DataFrame(filas, columns=["iso3", "anio", "valor"])
 
 
-LECTORES = {"BM": leer_bm, "OCDE": leer_ocde, "OIT": leer_oit, "FACTBOOK": leer_factbook}
+# ----- Encuesta Global ONU de Facilitación del Comercio (una página por economía) -----
+URL_UNTF = "https://www.untfsurvey.org/economy"
+_cache_untf = None
+
+
+def _texto_html(contenido):
+    t = re.sub(r"<(script|style).*?</\1>", " ", contenido, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return html.unescape(re.sub(r"\s+", " ", t))
+
+
+def untf_economias():
+    """iso3 -> {"puntajes": {anio: {grupo: %}}, "medidas": {medida: {anio: estado}}}."""
+    global _cache_untf
+    if _cache_untf is not None:
+        return _cache_untf
+    indice = bajar(URL_UNTF, "untf_indice").decode("utf-8")
+    _cache_untf = {}
+    for iso3 in sorted(set(re.findall(r"/economy\?id=([A-Z]{3})", indice))):
+        t = _texto_html(bajar(URL_UNTF, f"untf_{iso3}", params={"id": iso3}).decode("utf-8"))
+        puntajes = {}
+        for m in re.finditer(r"(20\d\d) Trade facilitation score of ([\d.]+)% (.*?)\.(?= 20\d\d Trade| Measure)", t):
+            grupos = {"general": float(m.group(2))}
+            for g, x in re.findall(r"([A-Za-z\- ]+?): ([\d.]+)%", m.group(3)):
+                grupos[g.strip()] = float(x)
+            puntajes[int(m.group(1))] = grupos
+        medidas = {}
+        cab = re.search(r"Measure((?: Survey 20\d\d)+) Change", t)
+        if cab:
+            anios = [int(a) for a in re.findall(r"20\d\d", cab.group(1))]
+            estado = r"(Fully implemented|Partially implemented|Pilot stage|Planning stage|Not implemented|" \
+                     r"Not available|Don't know|Not applicable)"
+            for nombre in {c.split(":", 1)[1] for c in mk_codigos_untf()}:
+                m = re.search(re.escape(nombre) + r" \*? ?" + " ".join([estado] * len(anios)), t)
+                if m:
+                    medidas[nombre] = dict(zip(anios, m.groups()))
+        _cache_untf[iso3] = {"puntajes": puntajes, "medidas": medidas}
+        time.sleep(0.3)
+    return _cache_untf
+
+
+def mk_codigos_untf():
+    return [v["codigo"] for v in mk.VARIABLES_DESCARGA if v["fuente"] == "UNTF" and v["codigo"].startswith("medida:")]
+
+
+def leer_untf(v):
+    filas = []
+    for iso3, e in untf_economias().items():
+        if v["codigo"].startswith("medida:"):
+            for anio, estado in e["medidas"].get(v["codigo"].split(":", 1)[1], {}).items():
+                if estado not in ("Not available", "Don't know", "Not applicable"):
+                    filas.append((iso3, anio, 1.0 if estado == "Fully implemented" else 0.0))
+        else:
+            for anio, grupos in e["puntajes"].items():
+                if v["codigo"] in grupos:
+                    filas.append((iso3, anio, grupos[v["codigo"]]))
+    return pd.DataFrame(filas, columns=["iso3", "anio", "valor"])
+
+
+# ----- OMC, base del Acuerdo de Facilitación del Comercio (matriz de tasas de implementación) -----
+URL_TFA = "https://tfadatabase.org/en/implementation/matrix/rate-implementation-commitments"
+TFA_ISO3 = {"Bahrain, Kingdom of": "BHR", "Democratic Republic of the Congo": "COD", "Gambia, The": "GMB",
+            "Hong Kong, China": "HKG", "Kuwait, the State of": "KWT", "Macao, China": "MAC",
+            "Saudi Arabia, Kingdom of": "SAU", "Taipei, Chinese": "TWN", "Chinese Taipei": "TWN"}
+
+
+def leer_tfa(v):
+    contenido = bajar(URL_TFA, f"tfa_matriz_{ANIO_FIN}").decode("utf-8")
+    datos = json.loads(re.search(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', contenido, re.S).group(1))
+    articulo, _, categoria = v["codigo"].partition(":")
+    filas = []
+    for r in datos:
+        iso3 = TFA_ISO3.get(r["name"])
+        if iso3 is None:
+            try:
+                iso3 = pycountry.countries.lookup(r["name"]).alpha_3
+            except LookupError:
+                iso3 = pycountry.countries.search_fuzzy(r["name"])[0].alpha_3
+        for p in r["percentages"]:
+            if (p["article_slug"] or "total") == articulo:
+                x = p[f"percent_implemented_{categoria}"] if categoria else p["percent_today"]
+                if x is not None:
+                    filas.append((iso3, ANIO_FIN, float(x)))
+    return pd.DataFrame(filas, columns=["iso3", "anio", "valor"])
+
+
+# ----- FMI PortWatch (servicios ArcGIS públicos; cuota compartida por minuto: se reintenta) -----
+URL_PORTWATCH = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
+_cache_portwatch = None
+
+
+def arcgis(capa, params, archivo):
+    """Consulta una capa (con paginación) y guarda el JSON combinado en crudos; reintenta ante el 429 de cuota."""
+    destino = CRUDOS / f"{archivo}.json.gz"
+    if destino.exists() and not REFRESCAR:
+        return json.loads(gzip.decompress(destino.read_bytes()))
+    filas, desde = [], 0
+    while True:
+        for intento in range(3):
+            r = requests.get(f"{URL_PORTWATCH}/{capa}/FeatureServer/0/query", headers=NAVEGADOR, timeout=(20, 300),
+                             params={**params, "f": "json", "resultOffset": desde, "resultRecordCount": 2000})
+            d = r.json()
+            if "error" not in d:
+                break
+            if intento == 2:
+                raise RuntimeError(f"PortWatch {capa}: {d['error'].get('message')}")
+            time.sleep(65)  # la cuota de ArcGIS (compartida con todos sus usuarios) se mide por minuto
+        filas += [f["attributes"] for f in d.get("features", [])]
+        if not d.get("exceededTransferLimit"):
+            break
+        desde += 2000
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(gzip.compress(json.dumps(filas).encode(), 6))
+    return filas
+
+
+def portwatch_anual():
+    """Por iso3 y año: escalas, toneladas, puertos activos, concentración entre puertos y disrupciones."""
+    global _cache_portwatch
+    if isinstance(_cache_portwatch, Exception):  # ya falló en esta corrida: no se reintenta por cada variable
+        raise _cache_portwatch
+    if _cache_portwatch is not None:
+        return _cache_portwatch
+    try:
+        _cache_portwatch = _portwatch_anual()
+    except Exception as error:
+        _cache_portwatch = error
+        raise
+    return _cache_portwatch
+
+
+def _portwatch_anual():
+    sumas = ["portcalls", "portcalls_container", "import", "export"]
+    estad = [{"statisticType": "sum", "onStatisticField": c, "outStatisticFieldName": c} for c in sumas]
+    partes = []
+    for anio in range(2019, ANIO_FIN):  # el año en curso está incompleto
+        filas = arcgis("Daily_Ports_Data", {"where": f"year={anio}", "groupByFieldsForStatistics": "ISO3,portid",
+                                            "outStatistics": json.dumps(estad)}, f"portwatch_puertos_{anio}")
+        partes.append(pd.DataFrame(filas).assign(anio=anio))
+    p = pd.concat(partes, ignore_index=True).rename(columns={"ISO3": "iso3"})
+    p["ton"] = p["import"].fillna(0) + p["export"].fillna(0)
+    activos = p[p.portcalls > 0]
+    g = activos.groupby(["iso3", "anio"])
+    tabla = g[sumas].sum()
+    tabla["puertos_activos"] = g.portid.nunique()
+    cuota = activos.ton / activos.groupby(["iso3", "anio"]).ton.transform("sum")
+    tabla["hhi"] = (cuota ** 2).groupby([activos.iso3, activos.anio]).sum()
+    tabla["principal"] = cuota.groupby([activos.iso3, activos.anio]).max() * 100
+    total_ton = g.ton.sum()
+    tabla.loc[total_ton == 0, ["hhi", "principal"]] = float("nan")
+
+    eventos = arcgis("disruptions_with_ports", {"where": "1=1", "outFields": "portid,eventid,fromdate"},
+                     "portwatch_disrupciones")
+    e = pd.DataFrame(eventos)
+    puerto_pais = p.drop_duplicates("portid").set_index("portid").iso3
+    e["iso3"] = e.portid.map(puerto_pais)
+    e["anio"] = pd.to_datetime(e.fromdate, unit="ms", errors="coerce").dt.year
+    e = e.dropna(subset=["iso3", "anio"])
+    e = e[e.anio < ANIO_FIN]
+    tabla["disrupciones"] = e.groupby(["iso3", e.anio.astype(int)]).eventid.nunique()
+    tabla["disrupciones"] = tabla.disrupciones.fillna(0)
+    return tabla.reset_index()
+
+
+def leer_portwatch(v):
+    t = portwatch_anual()
+    return t[["iso3", "anio", v["codigo"]]].rename(columns={v["codigo"]: "valor"})
+
+
+LECTORES = {"BM": leer_bm, "OCDE": leer_ocde, "OIT": leer_oit, "FACTBOOK": leer_factbook, "UNTF": leer_untf,
+            "TFA": leer_tfa, "PORTWATCH": leer_portwatch}
 
 
 # ---------------------------------------------------------------------------
