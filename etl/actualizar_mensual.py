@@ -122,6 +122,9 @@ PASOS = [
      [["base_absoluta/construir_base_absoluta.py"]], ["base_absoluta"]),
     ("comparador_paises", "Página para comparar países (JSON y HTML desde la base absoluta)",  # lee base_absoluta/
      [["comparador_paises/exportar_comparador.py"]], ["comparador_paises"]),
+    ("comparador_integral", "Comparador integral: seis vistas de 30 KPI, resiliencia de ciudades y progreso en el tiempo",
+     [["graficos_progreso/preparar_datos_progreso.py"], ["comparador_integral/exportar_comparador_integral.py"]],
+     ["graficos_progreso", "comparador_integral"]),  # lee comparador_paises/, base_absoluta/, las matrices de 30 KPI y las ciudades
 ]
 
 PISTAS_ERROR = [
