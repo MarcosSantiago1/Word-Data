@@ -63,6 +63,7 @@ DEMOG_POB = ETL / "demografia_poblacional" / "datos"  # 30 KPI demográficos
 SALUD_EPI = ETL / "salud_epidemiologica" / "datos"  # 30 KPI epidemiológicos
 ESTADO_DERECHO = ETL / "estado_derecho" / "datos"  # 30 KPI jurídicos
 MACRO = ETL / "macroeconomia" / "datos"  # 30 KPI macroeconómicos
+LOGISTICA = ETL / "logistica_excom" / "datos"  # 30 KPI logísticos y EXCOM
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -465,15 +466,18 @@ TABLAS_PAIS_METRO = {
 TABLAS_PAIS_DEMOG_POBLACIONAL = {
     "pais_demog_estructura_anual.csv": ("hecho_pais_demog_estructura", ["anio"],
                                         "Banco Mundial (ONU WPP: grupos de edad, dependencia, pirámide quinquenal) y "
-                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos); cálculos propios"),
+                                        "ONU WPP 2024 vía OWID (edad mediana, razón de sexos) y archivos de WPP 2024 "
+                                        "(momentum ONU); cálculos propios"),
     "pais_demog_fecundidad_familia_anual.csv": ("hecho_pais_demog_fecundidad_familia", ["anio"],
                                                 "Banco Mundial (ONU WPP, UNFPA, DHS, MICS, UNICEF) y ONU DESA / OCDE / "
-                                                "HFD vía OWID (edad a la maternidad, uniones, hogares); cálculos propios"),
+                                                "HFD vía OWID (edad a la maternidad, uniones, hogares), ONU WPP 2024 (tasa "
+                                                "neta de reproducción); cálculos propios"),
     "pais_demog_mortalidad_anual.csv": ("hecho_pais_demog_mortalidad", ["anio"],
                                         "Banco Mundial (UN IGME, ONU WPP), HMD y ONU WPP vía OWID (e65, e80, Gini de "
                                         "la duración de la vida) y tablas de vida de la OMS (cálculos propios)"),
     "pais_demog_migracion_anual.csv": ("hecho_pais_demog_migracion", ["anio"],
-                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto) y Banco "
+                                       "ACNUR vía OWID (refugiados, desplazados internos por conflicto), ONU DESA "
+                                       "International Migrant Stock 2024 vía OWID (emigrantes) y Banco "
                                        "Mundial (IDMC nuevos desplazamientos, ONU DESA stock de inmigrantes); "
                                        "volatilidad: cálculo propio"),
     "pais_demog_territorio_anual.csv": ("hecho_pais_demog_territorio", ["anio"],
@@ -481,12 +485,14 @@ TABLAS_PAIS_DEMOG_POBLACIONAL = {
                                        "urbanización) vía OWID"),
     "pais_demog_trayectorias_anual.csv": ("hecho_pais_demog_trayectorias", ["anio"],
                                           "Banco Mundial (OIT: ninis, desempleo juvenil), OIT estimaciones modeladas "
-                                          "(actividad por edad); años de retiro: cálculo propio (Sullivan)"),
+                                          "(actividad por edad), Eurostat yth_demo_030 (edad de emancipación, Europa); "
+                                          "años de retiro: cálculo propio (Sullivan)"),
     "pais_demog_registro_anual.csv": ("hecho_pais_demog_registro", ["anio"],
                                       "Banco Mundial (UNICEF registro de nacimientos, ONU registro de defunciones, "
                                       "Statistical Performance Indicators) y UNSD vía OWID (censo reciente)"),
     "pais_demog_proyecciones_anual.csv": ("hecho_pais_demog_proyecciones", ["anio"],
-                                          "ONU World Population Prospects 2024, variante media, vía OWID (2024-2050)"),
+                                          "ONU World Population Prospects 2024 (2024-2050): variante media vía OWID; "
+                                          "variantes alta, baja, intervalos 80/95 % y otras desde population.un.org"),
 }
 # 30 KPI epidemiológicos (salud_epidemiologica/extraer_salud_epidemiologica.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_SALUD_EPI = {
@@ -574,6 +580,36 @@ ENTEROS_ESTADO_DERECHO = {"edad_constitucion_anios", "enmiendas_constitucionales
                           "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
                           "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
                           "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
+# 30 KPI logísticos, aduaneros y multimodales (logistica_excom/extraer_logistica_excom.py): archivo -> (tabla, clave, fuente)
+TABLAS_PAIS_LOGISTICA = {
+    "pais_logi_lpi_anual.csv": ("hecho_pais_logi_lpi", ["anio"],
+                                "Banco Mundial, Logistics Performance Index (ediciones 2007-2023, fuente 66 y WDI)"),
+    "pais_logi_aduanas_anual.csv": ("hecho_pais_logi_aduanas", ["anio"],
+                                    "Banco Mundial: Doing Business, comercio transfronterizo (2006-2019) y "
+                                    "Enterprise Surveys (aduana, licencias), Encuesta Global ONU de Facilitación "
+                                    "del Comercio (2015-2025) y OMC, base del AFC (implementación de compromisos)"),
+    "pais_logi_maritimo_anual.csv": ("hecho_pais_logi_maritimo", ["anio"],
+                                     "UNCTAD vía Banco Mundial (LSCI, TEU), ITF/OCDE (contenedores, cabotaje), OCDE "
+                                     "emisiones marítimas por AIS, CIA World Factbook (puertos, flota) y FMI "
+                                     "PortWatch (escalas y toneladas por AIS, cuando su servidor responde)"),
+    "pais_logi_aereo_anual.csv": ("hecho_pais_logi_aereo", ["anio"],
+                                  "OACI vía Banco Mundial, OCDE emisiones de aviación y CIA World Factbook"),
+    "pais_logi_terrestre_anual.csv": ("hecho_pais_logi_terrestre", ["anio"],
+                                      "ITF/OCDE (red, t-km por modo, inversión y mantenimiento), UIC vía Banco "
+                                      "Mundial, CIA World Factbook y Enterprise Surveys"),
+    "pais_logi_seguridad_anual.csv": ("hecho_pais_logi_seguridad", ["anio"],
+                                      "Banco Mundial Enterprise Surveys (robo, delito, cortes, certificación) y OIT "
+                                      "ILOSTAT (huelgas en transporte y almacenamiento)"),
+    "pais_logi_sostenibilidad_anual.csv": ("hecho_pais_logi_sostenibilidad", ["anio"],
+                                           "EDGAR vía Banco Mundial (CO2 del transporte) y OCDE (RAEE, residuos "
+                                           "municipales)"),
+}
+ENTEROS_LOGISTICA = {"lpi_general_puesto", "db_documentos_export_n", "db_documentos_import_n",
+                     "trafico_contenedores_teu", "itf_contenedores_maritimos_teu", "itf_contenedores_ferroviarios_teu",
+                     "puertos_total", "puertos_grandes_medianos", "puertos_terminal_petrolera",
+                     "flota_mercante_buques", "flota_mercante_portacontenedores", "despegues_aerolineas_registradas",
+                     "aeropuertos_n", "helipuertos_n", "huelgas_transporte_cantidad",
+                     "huelgas_transporte_dias_no_trabajados"}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -613,10 +649,14 @@ ENTEROS = ("es_", "saldo_", "medallas_", "atletas_", "personas_", "muertes_", "v
 # Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
 ENTEROS_DEMOG_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                              "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
-                             "nuevos_desplazamientos_desastres", "poblacion_rural", "poblacion_proyectada",
+                             "nuevos_desplazamientos_desastres", "poblacion_rural", "emigrantes", "poblacion_proyectada",
                              "poblacion_0_14_proyectada", "poblacion_15_64_proyectada", "poblacion_65_mas_proyectada"}
+# población de las variantes de WPP 2024 (alta, baja, intervalos 80/95 %, momentum...)
+ENTEROS_DEMOG_POBLACIONAL |= {f"poblacion_proyectada_{v}" for v in (
+    "alta", "baja", "ic80_inferior", "ic80_superior", "ic95_inferior", "ic95_superior", "fecundidad_constante", "migracion_cero", "sin_cambios", "momentum")}
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_SALUD_EPI  # conteos de salud_epidemiologica/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_ESTADO_DERECHO  # conteos de estado_derecho/
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_LOGISTICA  # conteos de logistica_excom/
 
 
 def enteros(d):
@@ -683,6 +723,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(ESTADO_DERECHO / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_MACRO if (MACRO / a).exists()
                          for c in pd.read_csv(MACRO / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_LOGISTICA if (LOGISTICA / a).exists()
+                         for c in pd.read_csv(LOGISTICA / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -763,7 +805,9 @@ def leer_paises(pais):
                                        | {ESTADO_DERECHO / a: v for a, v in TABLAS_PAIS_ESTADO_DERECHO.items()
                                           if (ESTADO_DERECHO / a).exists()}
                                        | {MACRO / a: v for a, v in TABLAS_PAIS_MACRO.items()
-                                          if (MACRO / a).exists()}).items():
+                                          if (MACRO / a).exists()}
+                                       | {LOGISTICA / a: v for a, v in TABLAS_PAIS_LOGISTICA.items()
+                                          if (LOGISTICA / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -780,7 +824,7 @@ def leer_paises(pais):
     copias = copias.assign(pais_id=copias.iso3.map(id_de)).drop(columns="iso3")
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                       | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).items():
+                                       | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1343,13 +1387,84 @@ LEFT JOIN hecho_pais_jur_derechos d ON d.pais_id = b.pais_id AND d.anio = b.anio
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI logísticos (logistica_excom/matriz_kpi.py, DERIVADAS).
+# Población: la del panel; si falta el año, la última publicada. Superficie y costa: Factbook (foto 2026; Palestina
+# tiene dos entradas, Cisjordania y Gaza, que se suman).
+VISTA_LOGISTICA = """
+CREATE VIEW v_pais_logistica AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_logi_lpi UNION SELECT pais_id, anio FROM hecho_pais_logi_aduanas
+    UNION SELECT pais_id, anio FROM hecho_pais_logi_maritimo UNION SELECT pais_id, anio FROM hecho_pais_logi_aereo
+    UNION SELECT pais_id, anio FROM hecho_pais_logi_terrestre UNION SELECT pais_id, anio FROM hecho_pais_logi_seguridad
+    UNION SELECT pais_id, anio FROM hecho_pais_logi_sostenibilidad
+), pob AS (
+    SELECT b.pais_id, b.anio,
+           (SELECT h.poblacion FROM hecho_pais_anual h WHERE h.pais_id = b.pais_id AND h.anio <= b.anio
+              AND h.poblacion IS NOT NULL ORDER BY h.anio DESC LIMIT 1) AS poblacion
+    FROM base b
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       l.lpi_general_lim_sup - l.lpi_general_lim_inf AS lpi_ancho_intervalo,
+       l.lpi_infraestructura_1a5 - l.lpi_aduanas_1a5 AS lpi_brecha_infraestructura_menos_aduanas,
+       l.lpi_puntualidad_1a5 - l.lpi_general_1a5 AS lpi_brecha_puntualidad_menos_general,
+       a.db_tiempo_export_frontera_h + a.db_tiempo_export_documental_h AS db_tiempo_export_total_h,
+       a.db_tiempo_import_frontera_h + a.db_tiempo_import_documental_h AS db_tiempo_import_total_h,
+       a.db_costo_export_frontera_usd + a.db_costo_export_documental_usd AS db_costo_export_total_usd,
+       a.db_costo_import_frontera_usd + a.db_costo_import_documental_usd AS db_costo_import_total_usd,
+       (a.db_tiempo_import_frontera_h + a.db_tiempo_import_documental_h)
+           - (a.db_tiempo_export_frontera_h + a.db_tiempo_export_documental_h) AS db_asimetria_import_export_h,
+       a.empresas_dias_despacho_import - a.empresas_dias_despacho_export
+           AS empresas_dias_despacho_import_menos_export,
+       m.trafico_contenedores_teu * 1000.0 / pob.poblacion AS contenedores_teu_x1000_hab,
+       ae.carga_aerea_millones_tkm * 1e6 / pob.poblacion AS carga_aerea_tkm_por_hab,
+       100.0 * ae.co2_vuelos_carga_salida_internacional_t / NULLIF(ae.co2_vuelos_salida_internacional_t, 0)
+           AS pct_co2_vuelos_cargueros_internacional,
+       100.0 * ae.co2_vuelos_carga_salida_extranjeras_t / NULLIF(ae.co2_vuelos_carga_salida_internacional_t, 0)
+           AS pct_co2_carga_aerea_operada_extranjeras,
+       100.0 * m.co2_buques_salida_operadores_extranjeros_t / NULLIF(m.co2_buques_salida_internacional_t, 0)
+           AS pct_co2_buques_operados_extranjeros,
+       COALESCE(t.red_ferroviaria_km, t.red_ferroviaria_km_factbook) * 1000.0 / NULLIF(f.superficie_tierra_km2, 0)
+           AS densidad_ferroviaria_km_x1000km2,
+       t.itf_red_vial_km * 100.0 / NULLIF(f.superficie_tierra_km2, 0) AS densidad_vial_km_x100km2,
+       100.0 * t.itf_vias_ferreas_electrificadas_km / NULLIF(t.itf_vias_ferreas_km, 0) AS pct_vias_ferreas_electrificadas,
+       100.0 * t.itf_carga_ferroviaria_millones_tkm / NULLIF(t.itf_carga_carretera_millones_tkm
+           + t.itf_carga_ferroviaria_millones_tkm + COALESCE(t.itf_carga_fluvial_millones_tkm, 0), 0)
+           AS pct_carga_interior_ferrocarril,
+       100.0 * t.itf_carga_carretera_millones_tkm / NULLIF(t.itf_carga_carretera_millones_tkm
+           + t.itf_carga_ferroviaria_millones_tkm + COALESCE(t.itf_carga_fluvial_millones_tkm, 0), 0)
+           AS pct_carga_interior_carretera,
+       100.0 * t.itf_carga_fluvial_millones_tkm / NULLIF(t.itf_carga_carretera_millones_tkm
+           + t.itf_carga_ferroviaria_millones_tkm + t.itf_carga_fluvial_millones_tkm, 0)
+           AS pct_carga_interior_fluvial,
+       t.itf_mantenimiento_vial_eur / NULLIF(t.itf_inversion_vial_eur, 0) AS razon_mantenimiento_inversion_vial,
+       t.itf_mantenimiento_ferroviario_eur / NULLIF(t.itf_inversion_ferroviaria_eur, 0)
+           AS razon_mantenimiento_inversion_ferroviaria,
+       s.huelgas_transporte_dias_x1000 / NULLIF(s.huelgas_total_dias_x1000, 0) AS huelgas_transporte_sobre_total,
+       so.co2_transporte_mt * 1e6 / pob.poblacion AS co2_transporte_t_por_hab,
+       100.0 * so.raee_recolectados_kg_hab / NULLIF(so.raee_puestos_en_mercado_kg_hab, 0) AS raee_tasa_recoleccion_pct,
+       CASE WHEN f.costa_km IS NULL THEN NULL WHEN f.costa_km = 0 THEN 1 ELSE 0 END AS es_sin_litoral
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN pob ON pob.pais_id = b.pais_id AND pob.anio = b.anio
+LEFT JOIN (SELECT pais_id, SUM(superficie_tierra_km2) AS superficie_tierra_km2, SUM(costa_km) AS costa_km
+           FROM hecho_pais_perfil_factbook GROUP BY pais_id) f ON f.pais_id = b.pais_id
+LEFT JOIN hecho_pais_logi_lpi l ON l.pais_id = b.pais_id AND l.anio = b.anio
+LEFT JOIN hecho_pais_logi_aduanas a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_logi_maritimo m ON m.pais_id = b.pais_id AND m.anio = b.anio
+LEFT JOIN hecho_pais_logi_aereo ae ON ae.pais_id = b.pais_id AND ae.anio = b.anio
+LEFT JOIN hecho_pais_logi_terrestre t ON t.pais_id = b.pais_id AND t.anio = b.anio
+LEFT JOIN hecho_pais_logi_seguridad s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_logi_sostenibilidad so ON so.pais_id = b.pais_id AND so.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
     # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
     nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                     | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                                    | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).values()
+                                    | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).values()
               if clave == ["anio"] and t in hechos
               and t not in ("hecho_pais_demog_proyecciones", "hecho_pais_macro_proyecciones_fmi")]
     cols_n = [f"n{i}.{c}" for i, t in enumerate(nuevas) for c in hechos[t][0].columns if c not in ("pais_id", "anio")]
@@ -1460,6 +1575,8 @@ def main():
         con.executescript(VISTA_SALUD_EPI)
     if all(t in hechos for t, _, _ in TABLAS_PAIS_ESTADO_DERECHO.values()):
         con.executescript(VISTA_ESTADO_DERECHO)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_LOGISTICA.values()):
+        con.executescript(VISTA_LOGISTICA)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1482,7 +1599,8 @@ def main():
         t: f"demografia_poblacional/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_DEMOG_POBLACIONAL.items()} | {
         t: f"salud_epidemiologica/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_SALUD_EPI.items()} | {
         t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()} | {
-        t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()}
+        t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()} | {
+        t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1506,7 +1624,7 @@ def main():
     } | {t: f for t, _, f in (TABLAS_PAIS_NUEVAS | TABLAS_SUBDIVISION_NUEVAS | TABLAS_PAIS_SOCIALES
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
-                             | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO).values()} | {
+                             | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):

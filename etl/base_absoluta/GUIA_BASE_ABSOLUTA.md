@@ -12,6 +12,12 @@ departamentos) en una sola tabla con esta forma:
 
 **Una fila = una variable de un lugar. Una columna = un año.**
 
+**En GitHub van comprimidas.** El `.csv` (90 MB) y el `.sqlite` (105 MB) pasan o rozan el límite de
+100 MB por archivo de GitHub, así que el repositorio guarda `base_absoluta.csv.gz` y
+`base_absoluta.sqlite.gz` (unos 18 y 24 MB), que escribe el mismo `construir_base_absoluta.py`. En la
+carpeta del proyecto siguen las dos versiones. Después de clonar: `gunzip -k base_absoluta.sqlite.gz`
+(en Python, pandas lee el `.csv.gz` directo con `pd.read_csv`).
+
 ## Qué es cada columna
 
 | Columna | Qué tiene |

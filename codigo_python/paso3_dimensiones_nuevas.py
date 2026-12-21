@@ -26,6 +26,7 @@ Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python salud_epidemiologica/extraer_salud_epidemiologica.py   # 30 KPI epidemiológicos
     python estado_derecho/extraer_estado_derecho.py               # 30 KPI jurídicos
     python macroeconomia/extraer_macroeconomia.py                 # 30 KPI macroeconómicos
+    python logistica_excom/extraer_logistica_excom.py             # 30 KPI logísticos y EXCOM
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -75,7 +76,7 @@ TABLAS += TABLAS_DEMOGRAFIA_POBLACIONAL
 # Conteos de demografia_poblacional/ (nombres exactos: "refugiados_acogidos_x1000" no es un conteo)
 ENTEROS_DEMOGRAFIA_POBLACIONAL = {"stock_inmigrantes", "refugiados_acogidos", "refugiados_originarios",
                                   "desplazados_internos_conflicto", "nuevos_desplazamientos_conflicto",
-                                  "nuevos_desplazamientos_desastres", "poblacion_rural"}
+                                  "nuevos_desplazamientos_desastres", "poblacion_rural", "emigrantes"}
 # 30 KPI epidemiológicos (salud_epidemiologica/, diciembre 2026)
 TABLAS_SALUD_EPI = [
     "salud_epidemiologica/datos/pais_epi_carga_mortalidad_anual.csv",
@@ -109,6 +110,17 @@ TABLAS_MACRO = [
     "macroeconomia/datos/pais_macro_institucional_riesgo_anual.csv",
 ]
 TABLAS += TABLAS_MACRO
+# 30 KPI logísticos, aduaneros y multimodales (logistica_excom/, diciembre 2026)
+TABLAS_LOGISTICA = [
+    "logistica_excom/datos/pais_logi_lpi_anual.csv",
+    "logistica_excom/datos/pais_logi_aduanas_anual.csv",
+    "logistica_excom/datos/pais_logi_maritimo_anual.csv",
+    "logistica_excom/datos/pais_logi_aereo_anual.csv",
+    "logistica_excom/datos/pais_logi_terrestre_anual.csv",
+    "logistica_excom/datos/pais_logi_seguridad_anual.csv",
+    "logistica_excom/datos/pais_logi_sostenibilidad_anual.csv",
+]
+TABLAS += TABLAS_LOGISTICA
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
                                    "trabajadores_salud_ambiental_ocupacional"}
@@ -120,6 +132,14 @@ ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"edad_constitucion_anios", "enmiendas_constit
                                    "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
                                    "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
                                    "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
+# Conteos de logistica_excom/ (puestos, documentos, TEU, nodos, flota, despegues, huelgas)
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"lpi_general_puesto", "db_documentos_export_n", "db_documentos_import_n",
+                                   "trafico_contenedores_teu", "itf_contenedores_maritimos_teu",
+                                   "itf_contenedores_ferroviarios_teu", "puertos_total", "puertos_grandes_medianos",
+                                   "puertos_terminal_petrolera", "flota_mercante_buques",
+                                   "flota_mercante_portacontenedores", "despegues_aerolineas_registradas",
+                                   "aeropuertos_n", "helipuertos_n", "huelgas_transporte_cantidad",
+                                   "huelgas_transporte_dias_no_trabajados"}
 # Conteos y 0/1: enteros aunque falten datos
 ENTEROS = ("es_", "saldo_", "personas_", "muertes_", "veto_", "avad_total", "spread_embi_meses", "n_conflictos_",
            "n_violencia_", "multimillonarios_", "importaciones_autos_unidades", "importaciones_celulares_unidades",

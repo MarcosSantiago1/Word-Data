@@ -311,19 +311,19 @@ hecho_pais_empleo_sectorial,pais_id,INTEGER,,0.0
 hecho_pais_empleo_sectorial,anio,INTEGER,,0.0
 hecho_pais_empleo_sectorial,empleo_total_modelado_miles_personas,REAL,miles de personas,1.1
 hecho_pais_empleo_sectorial,empleo_construccion_modelado_miles_personas,REAL,miles de personas,1.1
-hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.5
-hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.4
-hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.8
-hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.3
+hecho_pais_empleo_sectorial,empleo_total_encuesta_miles_personas,REAL,miles de personas,71.4
+hecho_pais_empleo_sectorial,empleo_artes_espectaculos_miles_personas,REAL,miles de personas,73.3
+hecho_pais_empleo_sectorial,empleo_bibliotecas_museos_patrimonio_miles_personas,REAL,miles de personas,75.7
+hecho_pais_empleo_sectorial,empleo_juegos_azar_apuestas_miles_personas,REAL,miles de personas,79.2
 hecho_pais_gasto_cultura,pais_id,INTEGER,,0.0
 hecho_pais_gasto_cultura,anio,INTEGER,,0.0
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_pib,REAL,% del PIB,7.3
 hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_pct_gasto_publico,REAL,% del gasto público,7.1
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.3
-hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,32.1
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.3
-hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,36.0
-hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.8
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_pib,REAL,% del PIB,32.1
+hecho_pais_gasto_cultura,gasto_servicios_culturales_pct_gasto_publico,REAL,% del gasto público,31.9
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_gob_central_pct_pib,REAL,% del PIB,10.2
+hecho_pais_gasto_cultura,gasto_servicios_culturales_gob_central_pct_pib,REAL,% del PIB,35.9
+hecho_pais_gasto_cultura,gasto_recreacion_cultura_religion_usd_ppa_millones,REAL,millones de US$ PPA,61.9
 hecho_pais_gasto_cultura,fuente_gobierno_general,TEXT,,7.3
 hecho_pais_deporte_olimpico,pais_id,INTEGER,,0.0
 hecho_pais_deporte_olimpico,anio,INTEGER,,0.0
@@ -407,7 +407,8 @@ hecho_pais_demog_estructura,dependencia_mayores_pct,REAL,%,8.2
 hecho_pais_demog_estructura,razon_soporte_potencial,REAL,,8.2
 hecho_pais_demog_estructura,es_ventana_demografica,INTEGER,0/1,8.2
 hecho_pais_demog_estructura,cambio_proporcion_edad_activa_pct,REAL,%,11.7
-hecho_pais_demog_estructura,momentum_keyfitz,REAL,,27.8
+hecho_pais_demog_estructura,momentum_keyfitz,REAL,,15.7
+hecho_pais_demog_estructura,momentum_onu,REAL,,96.1
 hecho_pais_demog_estructura,indice_renovacion_activa,REAL,,8.2
 hecho_pais_demog_estructura,poblacion_mujeres_pct,REAL,%,8.2
 hecho_pais_demog_estructura,razon_masculinidad_total,REAL,,8.2
@@ -425,6 +426,7 @@ hecho_pais_demog_fecundidad_familia,edad_media_maternidad_anios,REAL,años,4.5
 hecho_pais_demog_fecundidad_familia,fecundidad_adolescente_x1000,REAL,por 1.000 hab.,8.5
 hecho_pais_demog_fecundidad_familia,tasa_bruta_reproduccion,REAL,,13.0
 hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion,REAL,,25.2
+hecho_pais_demog_fecundidad_familia,tasa_neta_reproduccion_onu,REAL,,12.6
 hecho_pais_demog_fecundidad_familia,fecundidad_deseada_hijos_por_mujer,REAL,hijos por mujer,96.6
 hecho_pais_demog_fecundidad_familia,brecha_fecundidad_observada_menos_deseada,REAL,,96.6
 hecho_pais_demog_fecundidad_familia,edad_media_primer_matrimonio_mujeres_anios,REAL,años,82.7
@@ -477,16 +479,19 @@ hecho_pais_demog_mortalidad,edad_modal_muerte_hombres_anios,REAL,años,97.1
 hecho_pais_demog_mortalidad,edad_modal_muerte_mujeres_anios,REAL,años,97.1
 hecho_pais_demog_migracion,pais_id,INTEGER,,0.0
 hecho_pais_demog_migracion,anio,INTEGER,,0.0
-hecho_pais_demog_migracion,stock_inmigrantes,INTEGER,,76.9
-hecho_pais_demog_migracion,refugiados_acogidos,INTEGER,,23.1
-hecho_pais_demog_migracion,refugiados_acogidos_x1000,REAL,por 1.000 hab.,23.3
-hecho_pais_demog_migracion,refugiados_originarios,INTEGER,,11.2
-hecho_pais_demog_migracion,refugiados_originarios_x1000,REAL,por 1.000 hab.,12.6
-hecho_pais_demog_migracion,desplazados_internos_conflicto,INTEGER,,11.2
-hecho_pais_demog_migracion,desplazados_internos_conflicto_x1000,REAL,por 1.000 hab.,12.6
-hecho_pais_demog_migracion,nuevos_desplazamientos_conflicto,INTEGER,,90.8
-hecho_pais_demog_migracion,nuevos_desplazamientos_desastres,INTEGER,,68.2
-hecho_pais_demog_migracion,volatilidad_migratoria_10a,REAL,,15.3
+hecho_pais_demog_migracion,stock_inmigrantes,INTEGER,,77.1
+hecho_pais_demog_migracion,emigrantes,INTEGER,,75.8
+hecho_pais_demog_migracion,emigrantes_pct_poblacion,REAL,%,75.8
+hecho_pais_demog_migracion,razon_emigrantes_inmigrantes,REAL,,75.8
+hecho_pais_demog_migracion,refugiados_acogidos,INTEGER,,24.1
+hecho_pais_demog_migracion,refugiados_acogidos_x1000,REAL,por 1.000 hab.,24.2
+hecho_pais_demog_migracion,refugiados_originarios,INTEGER,,12.3
+hecho_pais_demog_migracion,refugiados_originarios_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,desplazados_internos_conflicto,INTEGER,,12.3
+hecho_pais_demog_migracion,desplazados_internos_conflicto_x1000,REAL,por 1.000 hab.,13.7
+hecho_pais_demog_migracion,nuevos_desplazamientos_conflicto,INTEGER,,90.9
+hecho_pais_demog_migracion,nuevos_desplazamientos_desastres,INTEGER,,68.6
+hecho_pais_demog_migracion,volatilidad_migratoria_10a,REAL,,16.3
 hecho_pais_demog_territorio,pais_id,INTEGER,,0.0
 hecho_pais_demog_territorio,anio,INTEGER,,0.0
 hecho_pais_demog_territorio,poblacion_urbana_pct,REAL,%,1.8
@@ -507,6 +512,9 @@ hecho_pais_demog_trayectorias,ninis_15_24_pct,REAL,%,54.0
 hecho_pais_demog_trayectorias,ninis_15_24_hombres_pct,REAL,%,54.3
 hecho_pais_demog_trayectorias,ninis_15_24_mujeres_pct,REAL,%,54.3
 hecho_pais_demog_trayectorias,desempleo_15_24_pct,REAL,%,1.6
+hecho_pais_demog_trayectorias,edad_emancipacion_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_hombres_anios,REAL,años,85.2
+hecho_pais_demog_trayectorias,edad_emancipacion_mujeres_anios,REAL,años,85.2
 hecho_pais_demog_trayectorias,actividad_15_24_pct,REAL,%,4.7
 hecho_pais_demog_trayectorias,actividad_55_64_pct,REAL,%,4.7
 hecho_pais_demog_trayectorias,actividad_65_mas_pct,REAL,%,4.7
@@ -528,15 +536,29 @@ hecho_pais_demog_registro,spi_pilar_fuentes_datos_0_100,REAL,índice 0-100,72.3
 hecho_pais_demog_registro,spi_datos_geoespaciales_nivel1_0_1,REAL,índice 0-1,71.6
 hecho_pais_demog_proyecciones,pais_id,INTEGER,,0.0
 hecho_pais_demog_proyecciones,anio,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,edad_mediana_proyectada_anios,REAL,años,0.0
-hecho_pais_demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,REAL,hijos por mujer,0.0
-hecho_pais_demog_proyecciones,dependencia_total_proyectada_pct,REAL,%,0.0
-hecho_pais_demog_proyecciones,poblacion_0_14_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_15_64_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,poblacion_65_mas_proyectada,INTEGER,,0.0
-hecho_pais_demog_proyecciones,dependencia_mayores_proyectada_pct,REAL,%,0.0
-hecho_pais_demog_proyecciones,pob_65_mas_proyectada_pct,REAL,%,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_proyectada_alta,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_baja,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic80_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_inferior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_ic95_superior,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_fecundidad_constante,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_migracion_cero,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_sin_cambios,INTEGER,,0.0
+hecho_pais_demog_proyecciones,poblacion_proyectada_momentum,INTEGER,,0.0
+hecho_pais_demog_proyecciones,incertidumbre_ic80_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_hijos_por_mujer,REAL,hijos por mujer,0.4
+hecho_pais_demog_proyecciones,fecundidad_proyectada_alta,REAL,,0.0
+hecho_pais_demog_proyecciones,fecundidad_proyectada_baja,REAL,,0.0
+hecho_pais_demog_proyecciones,tasa_neta_reproduccion_proyectada,REAL,,0.0
+hecho_pais_demog_proyecciones,edad_mediana_proyectada_anios,REAL,años,0.4
+hecho_pais_demog_proyecciones,dependencia_total_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,poblacion_0_14_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_15_64_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,poblacion_65_mas_proyectada,INTEGER,,0.4
+hecho_pais_demog_proyecciones,dependencia_mayores_proyectada_pct,REAL,%,0.4
+hecho_pais_demog_proyecciones,pob_65_mas_proyectada_pct,REAL,%,0.4
 hecho_pais_epi_carga,pais_id,INTEGER,,0.0
 hecho_pais_epi_carga,anio,INTEGER,,0.0
 hecho_pais_epi_carga,hale_nacer_anios,REAL,años,18.3
@@ -1083,6 +1105,238 @@ hecho_pais_macro_proyecciones_fmi,gasto_gg_pct_pib_proyeccion,REAL,% del PIB,4.3
 hecho_pais_macro_proyecciones_fmi,inflacion_ipc_fmi_pct_proyeccion,REAL,%,7.7
 hecho_pais_macro_proyecciones_fmi,ingresos_gg_pct_pib_proyeccion,REAL,% del PIB,4.3
 hecho_pais_macro_proyecciones_fmi,pib_pc_ppa_constante_fmi_proyeccion,REAL,US$ PPA,2.7
+hecho_pais_logi_lpi,pais_id,INTEGER,,0.0
+hecho_pais_logi_lpi,anio,INTEGER,,0.0
+hecho_pais_logi_lpi,lpi_general_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_general_lim_inf,REAL,,28.5
+hecho_pais_logi_lpi,lpi_general_lim_sup,REAL,,28.5
+hecho_pais_logi_lpi,lpi_general_puesto,INTEGER,,2.5
+hecho_pais_logi_lpi,lpi_aduanas_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_infraestructura_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_envios_internacionales_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_competencia_logistica_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_rastreo_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lpi_puntualidad_1a5,REAL,,2.5
+hecho_pais_logi_lpi,lead_time_export_mediana_dias,REAL,,40.0
+hecho_pais_logi_lpi,lead_time_import_mediana_dias,REAL,,41.4
+hecho_pais_logi_aduanas,pais_id,INTEGER,,0.0
+hecho_pais_logi_aduanas,anio,INTEGER,,0.0
+hecho_pais_logi_aduanas,db_tiempo_export_frontera_h,REAL,,66.2
+hecho_pais_logi_aduanas,db_tiempo_import_frontera_h,REAL,,66.2
+hecho_pais_logi_aduanas,db_tiempo_export_documental_h,REAL,,66.2
+hecho_pais_logi_aduanas,db_tiempo_import_documental_h,REAL,,66.2
+hecho_pais_logi_aduanas,db_costo_export_frontera_usd,REAL,US$,66.2
+hecho_pais_logi_aduanas,db_costo_import_frontera_usd,REAL,US$,66.2
+hecho_pais_logi_aduanas,db_costo_export_documental_usd,REAL,US$,66.2
+hecho_pais_logi_aduanas,db_costo_import_documental_usd,REAL,US$,66.2
+hecho_pais_logi_aduanas,db_puntaje_comercio_transfronterizo,REAL,,65.8
+hecho_pais_logi_aduanas,db_documentos_export_n,INTEGER,,47.7
+hecho_pais_logi_aduanas,db_documentos_import_n,INTEGER,,47.7
+hecho_pais_logi_aduanas,db_tiempo_export_dias_2006_2015,REAL,,47.7
+hecho_pais_logi_aduanas,db_tiempo_import_dias_2006_2015,REAL,,47.7
+hecho_pais_logi_aduanas,db_costo_export_contenedor_usd_2006_2015,REAL,US$,47.7
+hecho_pais_logi_aduanas,db_costo_import_contenedor_usd_2006_2015,REAL,US$,47.7
+hecho_pais_logi_aduanas,empresas_dias_despacho_export,REAL,,91.6
+hecho_pais_logi_aduanas,empresas_dias_despacho_import,REAL,,91.3
+hecho_pais_logi_aduanas,empresas_dias_licencia_import,REAL,,91.6
+hecho_pais_logi_aduanas,empresas_aduana_obstaculo_grave_pct,REAL,%,91.1
+hecho_pais_logi_aduanas,empresas_aduana_mayor_obstaculo_pct,REAL,%,91.1
+hecho_pais_logi_aduanas,empresas_regalo_licencia_import_pct,REAL,%,91.4
+hecho_pais_logi_aduanas,untf_puntaje_general_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_transparencia_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_formalidades_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_cooperacion_institucional_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_sin_papel_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_sin_papel_transfronterizo_pct,REAL,%,74.3
+hecho_pais_logi_aduanas,untf_ventanilla_unica_plena,REAL,,74.8
+hecho_pais_logi_aduanas,untf_gestion_riesgo_plena,REAL,,75.1
+hecho_pais_logi_aduanas,untf_prearribo_pleno,REAL,,75.1
+hecho_pais_logi_aduanas,untf_publica_tiempos_liberacion,REAL,,75.5
+hecho_pais_logi_aduanas,untf_oea_pleno,REAL,,74.5
+hecho_pais_logi_aduanas,untf_envios_expresos_pleno,REAL,,75.5
+hecho_pais_logi_aduanas,untf_certificado_sanitario_electronico_pleno,REAL,,78.9
+hecho_pais_logi_aduanas,untf_certificado_origen_electronico_pleno,REAL,,78.6
+hecho_pais_logi_aduanas,afc_implementacion_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_categoria_a_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_publicacion_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_gestion_riesgo_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_tiempos_liberacion_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_oea_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_envios_urgentes_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_ventanilla_unica_pct,REAL,%,96.2
+hecho_pais_logi_aduanas,afc_transito_pct,REAL,%,96.2
+hecho_pais_logi_maritimo,pais_id,INTEGER,,0.0
+hecho_pais_logi_maritimo,anio,INTEGER,,0.0
+hecho_pais_logi_maritimo,conectividad_maritima_lsci,REAL,,29.8
+hecho_pais_logi_maritimo,trafico_contenedores_teu,INTEGER,,40.4
+hecho_pais_logi_maritimo,itf_contenedores_maritimos_teu,INTEGER,,76.1
+hecho_pais_logi_maritimo,itf_contenedores_maritimos_miles_t,REAL,,76.6
+hecho_pais_logi_maritimo,itf_cabotaje_millones_tkm,REAL,,87.7
+hecho_pais_logi_maritimo,co2_buques_salida_internacional_t,REAL,,69.4
+hecho_pais_logi_maritimo,co2_navegacion_nacional_t,REAL,,69.4
+hecho_pais_logi_maritimo,co2_buques_salida_operadores_extranjeros_t,REAL,,69.5
+hecho_pais_logi_maritimo,puertos_total,INTEGER,,95.0
+hecho_pais_logi_maritimo,puertos_grandes_medianos,INTEGER,,95.0
+hecho_pais_logi_maritimo,puertos_terminal_petrolera,INTEGER,,95.0
+hecho_pais_logi_maritimo,flota_mercante_buques,INTEGER,,95.0
+hecho_pais_logi_maritimo,flota_mercante_portacontenedores,INTEGER,,95.0
+hecho_pais_logi_aereo,pais_id,INTEGER,,0.0
+hecho_pais_logi_aereo,anio,INTEGER,,0.0
+hecho_pais_logi_aereo,carga_aerea_millones_tkm,REAL,,21.0
+hecho_pais_logi_aereo,despegues_aerolineas_registradas,INTEGER,,19.1
+hecho_pais_logi_aereo,co2_vuelos_carga_salida_internacional_t,REAL,,59.1
+hecho_pais_logi_aereo,co2_vuelos_salida_internacional_t,REAL,,48.3
+hecho_pais_logi_aereo,co2_vuelos_nacionales_t,REAL,,60.2
+hecho_pais_logi_aereo,co2_vuelos_carga_salida_extranjeras_t,REAL,,59.5
+hecho_pais_logi_aereo,aeropuertos_n,INTEGER,,94.8
+hecho_pais_logi_aereo,helipuertos_n,INTEGER,,96.3
+hecho_pais_logi_terrestre,pais_id,INTEGER,,0.0
+hecho_pais_logi_terrestre,anio,INTEGER,,0.0
+hecho_pais_logi_terrestre,red_ferroviaria_km,REAL,km,29.7
+hecho_pais_logi_terrestre,carga_ferroviaria_millones_tkm,REAL,,28.7
+hecho_pais_logi_terrestre,red_ferroviaria_km_factbook,REAL,km,94.2
+hecho_pais_logi_terrestre,itf_red_vial_km,REAL,km,72.1
+hecho_pais_logi_terrestre,itf_autopistas_km,REAL,km,75.0
+hecho_pais_logi_terrestre,itf_vias_ferreas_km,REAL,km,73.0
+hecho_pais_logi_terrestre,itf_vias_ferreas_electrificadas_km,REAL,km,76.6
+hecho_pais_logi_terrestre,itf_vias_navegables_km,REAL,km,86.0
+hecho_pais_logi_terrestre,itf_carga_carretera_millones_tkm,REAL,,47.2
+hecho_pais_logi_terrestre,itf_carga_ferroviaria_millones_tkm,REAL,,45.0
+hecho_pais_logi_terrestre,itf_carga_fluvial_millones_tkm,REAL,,71.7
+hecho_pais_logi_terrestre,itf_carga_ductos_millones_tkm,REAL,,68.2
+hecho_pais_logi_terrestre,itf_carga_interior_millones_tkm,REAL,,50.0
+hecho_pais_logi_terrestre,itf_contenedores_ferroviarios_teu,INTEGER,,68.2
+hecho_pais_logi_terrestre,itf_inversion_transporte_interior_eur,REAL,,55.3
+hecho_pais_logi_terrestre,itf_inversion_vial_eur,REAL,,52.8
+hecho_pais_logi_terrestre,itf_mantenimiento_vial_eur,REAL,,60.3
+hecho_pais_logi_terrestre,itf_mantenimiento_ferroviario_eur,REAL,,68.8
+hecho_pais_logi_terrestre,itf_inversion_ferroviaria_eur,REAL,,55.9
+hecho_pais_logi_terrestre,itf_inversion_maritima_eur,REAL,,69.3
+hecho_pais_logi_terrestre,itf_inversion_aeroportuaria_eur,REAL,,58.5
+hecho_pais_logi_terrestre,empresas_transporte_obstaculo_grave_pct,REAL,%,87.5
+hecho_pais_logi_terrestre,empresas_transporte_mayor_obstaculo_pct,REAL,%,87.5
+hecho_pais_logi_seguridad,pais_id,INTEGER,,0.0
+hecho_pais_logi_seguridad,anio,INTEGER,,0.0
+hecho_pais_logi_seguridad,empresas_perdida_robo_envios_pct,REAL,%,81.0
+hecho_pais_logi_seguridad,empresas_con_perdidas_robo_pct,REAL,%,76.6
+hecho_pais_logi_seguridad,empresas_delito_obstaculo_grave_pct,REAL,%,76.4
+hecho_pais_logi_seguridad,empresas_cortes_electricos_pct,REAL,%,76.4
+hecho_pais_logi_seguridad,empresas_cortes_electricos_por_mes,REAL,,76.4
+hecho_pais_logi_seguridad,empresas_duracion_corte_electrico_h,REAL,,76.5
+hecho_pais_logi_seguridad,empresas_certificacion_calidad_pct,REAL,%,76.3
+hecho_pais_logi_seguridad,huelgas_transporte_dias_x1000,REAL,por 1.000 hab.,66.2
+hecho_pais_logi_seguridad,huelgas_transporte_dias_no_trabajados,INTEGER,,41.8
+hecho_pais_logi_seguridad,huelgas_transporte_cantidad,INTEGER,,45.5
+hecho_pais_logi_seguridad,huelgas_total_dias_x1000,REAL,por 1.000 hab.,46.2
+hecho_pais_logi_sostenibilidad,pais_id,INTEGER,,0.0
+hecho_pais_logi_sostenibilidad,anio,INTEGER,,0.0
+hecho_pais_logi_sostenibilidad,co2_transporte_mt,REAL,,1.0
+hecho_pais_logi_sostenibilidad,raee_puestos_en_mercado_kg_hab,REAL,,87.8
+hecho_pais_logi_sostenibilidad,raee_recolectados_kg_hab,REAL,,87.8
+hecho_pais_logi_sostenibilidad,raee_reciclados_kg_hab,REAL,,95.7
+hecho_pais_logi_sostenibilidad,raee_generados_kg_hab,REAL,,95.2
+hecho_pais_logi_sostenibilidad,residuos_municipales_kg_hab,REAL,,73.9
+hecho_pais_logi_sostenibilidad,residuos_municipales_reciclaje_pct,REAL,%,78.4
+hecho_pais_urb_normativa,pais_id,INTEGER,,0.0
+hecho_pais_urb_normativa,anio,INTEGER,,0.0
+hecho_pais_urb_normativa,calidad_regulaciones_edificacion_0_2,REAL,,65.4
+hecho_pais_urb_normativa,permiso_obra_dias,REAL,,14.9
+hecho_pais_urb_normativa,permiso_obra_tramites,REAL,,14.9
+hecho_pais_urb_normativa,permiso_obra_costo_pct_valor,REAL,%,14.9
+hecho_pais_urb_normativa,permiso_obra_puntaje_db_0_100,REAL,índice 0-100,64.6
+hecho_pais_urb_normativa,permiso_obra_dias_encuesta_empresas,REAL,,91.1
+hecho_pais_urb_normativa,empresas_soborno_permiso_obra_pct,REAL,%,90.9
+hecho_pais_urb_normativa,empresas_licencias_permisos_obstaculo_pct,REAL,%,90.8
+hecho_pais_urb_normativa,empresas_acceso_suelo_principal_obstaculo_pct,REAL,%,90.8
+hecho_pais_urb_normativa,inversion_privada_transporte_usd,REAL,US$,84.8
+hecho_pais_urb_normativa,inversion_privada_agua_saneamiento_usd,REAL,US$,94.1
+hecho_pais_urb_normativa,inversion_privada_energia_usd,REAL,US$,70.7
+hecho_pais_urb_normativa,control_calidad_edificacion_0_15,REAL,,65.4
+hecho_pais_urb_normativa,control_calidad_antes_obra_0_1,REAL,índice 0-1,65.4
+hecho_pais_urb_normativa,control_calidad_durante_obra_0_3,REAL,,65.4
+hecho_pais_urb_normativa,control_calidad_despues_obra_0_3,REAL,,65.4
+hecho_pais_urb_normativa,regimen_responsabilidad_seguros_0_2,REAL,,65.4
+hecho_pais_urb_normativa,certificacion_profesional_0_4,REAL,,65.4
+hecho_pais_urb_servicios,pais_id,INTEGER,,0.0
+hecho_pais_urb_servicios,anio,INTEGER,,0.0
+hecho_pais_urb_servicios,agua_gestion_segura_urbana_pct,REAL,%,52.2
+hecho_pais_urb_servicios,saneamiento_gestion_segura_urbano_pct,REAL,%,43.3
+hecho_pais_urb_servicios,empresas_falta_agua_pct,REAL,%,94.9
+hecho_pais_urb_servicios,electricidad_acceso_urbano_pct,REAL,%,2.0
+hecho_pais_urb_servicios,perdidas_transmision_distribucion_pct,REAL,%,30.8
+hecho_pais_urb_servicios,saidi_horas_cliente_anio,REAL,,84.8
+hecho_pais_urb_servicios,saifi_cortes_cliente_anio,REAL,,84.8
+hecho_pais_urb_servicios,confiabilidad_suministro_tarifas_0_8,REAL,,79.4
+hecho_pais_urb_servicios,conexion_electrica_dias,REAL,,62.3
+hecho_pais_urb_servicios,empresas_cortes_electricos_mes,REAL,,94.6
+hecho_pais_urb_servicios,empresas_delito_obstaculo_pct,REAL,%,94.6
+hecho_pais_urb_ods11,pais_id,INTEGER,,0.0
+hecho_pais_urb_ods11,anio,INTEGER,,0.0
+hecho_pais_urb_ods11,vivienda_inadecuada_urbana_pct,REAL,%,62.0
+hecho_pais_urb_ods11,acceso_conveniente_transporte_publico_pct,REAL,%,90.9
+hecho_pais_urb_ods11,poblacion_servida_recoleccion_residuos_pct,REAL,%,89.5
+hecho_pais_urb_ods11,gasto_patrimonio_cultural_natural_usd_ppa_hab,REAL,US$,93.4
+hecho_pais_urb_ods11,es_politica_urbana_nacional,INTEGER,0/1,72.6
+hecho_pais_urb_ods11,gobiernos_locales_estrategia_riesgo_pct,REAL,%,50.9
+hecho_pais_urb_europa,pais_id,INTEGER,,0.0
+hecho_pais_urb_europa,anio,INTEGER,,0.0
+hecho_pais_urb_europa,hacinamiento_ciudades_pct,REAL,%,25.1
+hecho_pais_urb_europa,privacion_severa_vivienda_ciudades_pct,REAL,%,39.0
+hecho_pais_urb_europa,sobrecarga_costo_vivienda_ciudades_pct,REAL,%,26.7
+hecho_pais_urb_europa,ruido_vecinos_calle_ciudades_pct,REAL,%,38.6
+hecho_pais_urb_europa,contaminacion_suciedad_ciudades_pct,REAL,%,38.6
+hecho_pais_urb_europa,delito_vandalismo_zona_ciudades_pct,REAL,%,38.8
+hecho_pais_urb_europa,residuos_municipales_generados_kg_hab,REAL,,5.9
+hecho_pais_urb_europa,residuos_municipales_reciclados_kg_hab,REAL,,12.4
+hecho_pais_urb_europa,residuos_municipales_relleno_kg_hab,REAL,,6.6
+hecho_pais_urb_forma,pais_id,INTEGER,,0.0
+hecho_pais_urb_forma,anio,INTEGER,,0.0
+hecho_pais_urb_forma,n_centros_urbanos,INTEGER,,91.7
+hecho_pais_urb_forma,poblacion_centros_urbanos,INTEGER,,8.3
+hecho_pais_urb_forma,densidad_centros_urbanos_hab_km2,REAL,km²,8.3
+hecho_pais_urb_forma,densidad_neta_construida_hab_ha,REAL,hectáreas,8.3
+hecho_pais_urb_forma,superficie_construida_m2_hab,REAL,,8.3
+hecho_pais_urb_forma,consumo_suelo_tasa_anual_pct,REAL,%,25.0
+hecho_pais_urb_forma,crecimiento_poblacion_centros_tasa_anual_pct,REAL,%,25.0
+hecho_pais_urb_forma,ratio_consumo_suelo_crecimiento_poblacion,REAL,,34.1
+hecho_pais_urb_forma,altura_media_edificacion_m,REAL,metros,91.7
+hecho_pais_urb_forma,residencial_8_pisos_o_mas_pct,REAL,%,91.7
+hecho_pais_urb_forma,residencial_1_2_pisos_pct,REAL,%,91.7
+hecho_pais_urb_forma,construido_no_residencial_pct,REAL,%,8.3
+hecho_pais_urb_forma,superficie_no_residencial_m2_hab,REAL,,8.3
+hecho_pais_urb_forma,verdor_medio_ndvi,REAL,,27.1
+hecho_pais_urb_forma,poblacion_zonas_verdor_alto_pct,REAL,%,25.0
+hecho_pais_urb_forma,altura_dosel_arboreo_m,REAL,metros,91.7
+hecho_pais_urb_forma,dias_estres_termico_utci32,REAL,,50.0
+hecho_pais_urb_forma,lcz_compacto_pct,REAL,%,92.0
+hecho_pais_urb_forma,lcz_abierto_bajo_pct,REAL,%,92.0
+hecho_pais_urb_forma,lcz_pavimentado_pct,REAL,%,92.0
+hecho_pais_urb_forma,lcz_arbolado_pct,REAL,%,92.0
+hecho_pais_urb_forma,lcz_industria_pesada_pct,REAL,%,92.0
+hecho_pais_urb_forma,construido_antes_1975_pct,REAL,%,91.7
+hecho_pais_urb_forma,construido_2015_2025_pct,REAL,%,91.7
+hecho_pais_urb_forma,poblacion_inundacion_fluvial_100a_pct,REAL,%,8.3
+hecho_pais_urb_forma,poblacion_inundacion_fluvial_10a_pct,REAL,%,8.3
+hecho_pais_urb_forma,construido_inundacion_fluvial_100a_pct,REAL,%,8.3
+hecho_pais_urb_forma,poblacion_inundacion_costera_100a_pct,REAL,%,8.3
+hecho_pais_urb_forma,poblacion_cota_menor_10m_pct,REAL,%,8.3
+hecho_pais_urb_forma,poblacion_sismo_mmi6_pct,REAL,%,8.3
+hecho_pais_urb_forma,poblacion_acceso_hospital_1km_pct,REAL,%,91.7
+hecho_pais_urb_forma,poblacion_acceso_farmacia_1km_pct,REAL,%,92.9
+hecho_pais_urb_forma,hospitales_x100k_hab_centros,REAL,por 100.000 hab.,91.8
+hecho_pais_urb_forma,acceso_hospital_ciudad_principal_pct,REAL,%,91.8
+hecho_pais_urb_forma,acceso_hospital_resto_centros_pct,REAL,%,92.9
+hecho_pais_urb_forma,poblacion_centros_intermedios_pct,REAL,%,8.8
+hecho_pais_urb_forma,densidad_vial_km_km2,REAL,km²,91.7
+hecho_pais_urb_forma,cisi_infraestructura_critica,REAL,,91.7
+hecho_pais_urb_forma,cisi_energia,REAL,,91.7
+hecho_pais_urb_forma,cisi_transporte,REAL,,91.7
+hecho_pais_urb_forma,cisi_agua,REAL,,91.7
+hecho_pais_urb_forma,cisi_residuos,REAL,,91.7
+hecho_pais_urb_forma,cisi_telecomunicaciones,REAL,,91.7
+hecho_pais_urb_forma,cisi_salud,REAL,,91.7
+hecho_pais_urb_forma,cisi_educacion,REAL,,91.7
+hecho_pais_urb_forma,co2_residencial_t_hab_centros,REAL,,16.7
 hecho_pais_suicidio,pais_id,INTEGER,,0.0
 hecho_pais_suicidio,anio,INTEGER,,0.0
 hecho_pais_suicidio,sexo,TEXT,,0.0

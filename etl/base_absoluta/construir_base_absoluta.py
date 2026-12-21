@@ -29,8 +29,13 @@ kpis/calcular_kpis.py.
 
 Salidas (en esta carpeta): base_absoluta.csv, base_absoluta.sqlite (tabla base_absoluta +
 diccionario_variables) y diccionario_variables.csv (una fila por variable, con cobertura).
+También escribe base_absoluta.csv.gz y base_absoluta.sqlite.gz: son las copias que van a GitHub,
+porque el .csv y el .sqlite sin comprimir pasan o rozan el límite de 100 MB por archivo de GitHub
+(están en .gitignore). Para usarlas después de clonar: gunzip -k base_absoluta.sqlite.gz
 """
 
+import gzip
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -112,7 +117,13 @@ UNIDADES_DEMOG_POBLACIONAL = {
     "indice_renovacion_activa": "personas de 20-29 por 100 de 55-64",
     "razon_soporte_potencial": "personas de 15-64 por cada persona de 65+",
     "momentum_keyfitz": "cociente población final / actual",
+    "momentum_onu": "cociente población 2100 (variante Momentum) / 2023",
     "tasa_bruta_reproduccion": "hijas por mujer", "tasa_neta_reproduccion": "hijas por mujer",
+    "tasa_neta_reproduccion_onu": "hijas por mujer", "tasa_neta_reproduccion_proyectada": "hijas por mujer",
+    "fecundidad_proyectada_alta": "hijos por mujer", "fecundidad_proyectada_baja": "hijos por mujer",
+    "incertidumbre_ic80_pct": "% de la población proyectada (amplitud del intervalo 80 %)",
+    **{f"poblacion_proyectada_{v}": "personas" for v in (
+        "alta", "baja", "ic80_inferior", "ic80_superior", "ic95_inferior", "ic95_superior", "fecundidad_constante", "migracion_cero", "sin_cambios", "momentum")},
     "brecha_fecundidad_observada_menos_deseada": "hijos por mujer",
     "entropia_keyfitz": "índice (0 = todas las muertes a la misma edad)",
     "entropia_keyfitz_hombres": "índice (0 = todas las muertes a la misma edad)",
@@ -124,7 +135,8 @@ UNIDADES_DEMOG_POBLACIONAL = {
     "brecha_registro_nacimientos_urbano_rural_pp": "puntos porcentuales",
     "stock_inmigrantes": "personas", "refugiados_acogidos": "personas", "refugiados_originarios": "personas",
     "desplazados_internos_conflicto": "personas", "nuevos_desplazamientos_conflicto": "personas",
-    "nuevos_desplazamientos_desastres": "personas", "poblacion_rural": "personas",
+    "nuevos_desplazamientos_desastres": "personas", "poblacion_rural": "personas", "emigrantes": "personas",
+    "razon_emigrantes_inmigrantes": "emigrantes por cada inmigrante",
     "poblacion_proyectada": "personas", "poblacion_0_14_proyectada": "personas",
     "poblacion_15_64_proyectada": "personas", "poblacion_65_mas_proyectada": "personas",
     **{f"razon_masculinidad_{e}": "hombres por 100 mujeres" for e in ("total", "0_14", "15_49", "65_mas")},
@@ -532,6 +544,10 @@ def main():
     con.commit()
     con.execute("VACUUM")
     con.close()
+    for nombre in ["base_absoluta.csv", "base_absoluta.sqlite"]:
+        with open(AQUI / nombre, "rb") as origen, gzip.GzipFile(AQUI / f"{nombre}.gz", "wb", compresslevel=6,
+                                                                 mtime=0) as gz:
+            shutil.copyfileobj(origen, gz)
 
     filas = ancho["nivel"].value_counts()
     print(f"   {len(ancho):,} filas ({filas.get('pais', 0):,} de país y {filas.get('subdivision', 0):,} de "
@@ -539,7 +555,8 @@ def main():
           f"{ancho.loc[ancho['nivel'] == 'subdivision', 'subdivision_codigo'].nunique()} subdivisiones")
     print(f"   {len(dic):,} variables, {len(largo):,} datos, años {[c for c in ancho.columns if c.isdigit()][0]}"
           f"-{[c for c in ancho.columns if c.isdigit()][-1]}")
-    print("   salidas: base_absoluta.csv, base_absoluta.sqlite, diccionario_variables.csv")
+    print("   salidas: base_absoluta.csv, base_absoluta.sqlite, diccionario_variables.csv (+ .csv.gz y .sqlite.gz "
+          "para GitHub)")
 
 
 if __name__ == "__main__":
