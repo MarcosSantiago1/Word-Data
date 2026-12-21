@@ -439,8 +439,8 @@ KPIS = [
                    "excepciones raras y motivadas.",
          desfavorable="Normas dispersas, interpretaciones discrecionales, reformas frecuentes o excepciones "
                       "negociadas caso por caso (urbanismo por convenio).",
-         umbrales="Sin estándar numérico internacional. Referencia práctica: DB = 2 en la mayoría de los países de "
-                  "ingreso alto. Modelos: Europa compacta con planes de largo plazo y códigos estables; "
+         umbrales="Sin estándar numérico internacional. Referencia práctica: DB = 2 en 89 % de los países de "
+                  "ingreso alto en 2019 (56 de 63; 29 % en los de ingreso bajo; cálculo propio). Modelos: Europa compacta con planes de largo plazo y códigos estables; "
                   "Estados Unidos con zonificación euclidiana rígida pero predecible; megalópolis latinoamericanas y "
                   "asiáticas con códigos modernos y alta tasa de excepciones o de informalidad que los vuelve "
                   "parcialmente irrelevantes.",
@@ -469,9 +469,11 @@ KPIS = [
                   "obstáculo. Métrica compuesta de previsibilidad: dispersión de plazos (P90/P50) cuando hay "
                   "registro municipal de expedientes. Brecha de implementación = días encuesta - días DB.",
          formula="brecha_permiso_obra_encuesta_menos_db_dias = días (empresas) - días (DB); puntaje DB 0-100",
-         favorable="Menos de 100 días y menos de 12 trámites, ventanilla única digital con plazos legales y "
+         favorable="Cuartil más rápido del mundo en Doing Business 2019 (≤ 102 días y ≤ 12 trámites, cálculo propio "
+                   "sobre 185 países), ventanilla única digital con plazos legales y "
                    "silencio positivo controlado; brecha encuesta-DB cercana a cero.",
-         desfavorable="Más de 200 días, trámites secuenciales en varias agencias, pagos informales frecuentes, "
+         desfavorable="Cuartil más lento (≥ 184 días o ≥ 17 trámites en 2019), trámites secuenciales en varias "
+                      "agencias, pagos informales frecuentes, "
                       "plazos impredecibles.",
          umbrales="Sin estándar internacional: se compara con la mediana de pares (región, ingreso) en el último "
                   "relevamiento DB, calculada en la base. Agilidad sin control es un riesgo: leer siempre junto al KPI 19.",
@@ -692,7 +694,8 @@ KPIS = [
                   "vs agua (puntos). Métricas locales: horas de servicio por día, km de red pluvial por km², % de "
                   "aguas residuales tratadas (ODS 6.3.1).",
          formula="brecha = agua segura urbana - saneamiento seguro urbano (pp)",
-         favorable="Agua y saneamiento seguros > 95 %, servicio continuo (24 h), tratamiento de efluentes.",
+         favorable="Agua y saneamiento seguros cerca del acceso universal (meta ODS 6.1 y 6.2), servicio continuo (24 h), "
+                   "tratamiento de efluentes.",
          desfavorable="Cloacas rezagadas respecto del agua (efluentes a napas y cursos), cortes estacionales.",
          umbrales="ODS 6.1 y 6.2: acceso universal a 2030. JMP define 'gestión segura' por escalera de servicio.",
          sesgos="La serie 'gestión segura' falta en muchos países (requiere datos de calidad de agua); CISI mide "
@@ -758,7 +761,7 @@ KPIS = [
                   "habitantes (metro_ciudades); CISI transporte; inversión privada en transporte. Locales: "
                   "frecuencia en hora pico, km de BRT, integración tarifaria (1/0).",
          formula="ODS 11.2.1 = población a ≤ 500 m de parada de baja capacidad o ≤ 1 km de alta capacidad / población",
-         favorable="Acceso > 80 % con frecuencias altas e integración tarifaria.",
+         favorable="Acceso en el cuartil superior de sus pares, con frecuencias altas e integración tarifaria.",
          desfavorable="Cobertura alta en papel con frecuencias bajas, o redes radiales que no sirven a la periferia.",
          umbrales="ONU-Hábitat (ODS 11.2.1). Modelos: Europa y Asia oriental con redes densas; ciudades "
                   "estadounidenses dependientes del auto; América Latina con buses informales y BRT.",
@@ -777,8 +780,10 @@ KPIS = [
                   "transporte público / auto; índice de congestión (% de tiempo extra); mortalidad vial (ya en el "
                   "proyecto) como costo de la movilidad motorizada.",
          formula="Relación TP/auto = tiempo medio TP / tiempo medio auto para el mismo par origen-destino",
-         favorable="Viajes ≤ 30 minutos y relación TP/auto ≤ 1,5.",
-         desfavorable="Viajes > 60 minutos en la periferia; relación TP/auto > 2 (castiga a quien no tiene auto).",
+         favorable="Viajes dentro del presupuesto de Marchetti (una hora diaria, unos 30 minutos por tramo) y tiempos "
+                   "en transporte público cercanos a los del auto.",
+         desfavorable="Viajes que duplican ese presupuesto en la periferia; transporte público mucho más lento que el "
+                      "auto (castiga a quien no tiene auto).",
          umbrales="Constante de Marchetti: alrededor de una hora diaria de viaje como presupuesto estable.",
          sesgos="Datos privados (TomTom, Moovit, Google) con muestras sesgadas; encuestas OD poco frecuentes.",
          gobernanza="Mide la coordinación suelo-transporte; tiempos largos reducen acceso al empleo.",
@@ -883,7 +888,7 @@ KPIS = [
                   "sísmica vigente, % de edificios con certificado final, inspecciones por obra.",
          formula="índice de control (0-15) → 0-100; es_brecha_codigo_control = calidad de regulaciones 2/2 y "
                  "control < 10/15",
-         favorable="Control ≥ 12/15 con exposición sísmica alta: inspecciones por terceros calificados, seguro "
+         favorable="Control en el cuartil superior de 2019 (≥ 13/15, cálculo propio) con exposición sísmica alta: inspecciones por terceros calificados, seguro "
                    "decenal, certificado final exigido para habitar.",
          desfavorable="Exposición alta con control bajo; normas modernas sin inspecciones en obra (lo que agrava "
                       "los daños de un sismo más que la falta de norma).",
@@ -1185,8 +1190,11 @@ variables de gestión y sin límite para estructura física (forma urbana).
 **Normalización a 0-100.** 1) Orientar con `sentido` (las de −1 se invierten). 2) Winsorizar en los percentiles 2,5 y
 97,5 del año de referencia. 3) Min-max a 0-100 contra el rango mundial; alternativa: rango percentil. 4) Las de
 sentido 0 (densidad, % no residencial, altura, inversión privada) se puntúan por **distancia a un rango de
-referencia explícito** (p. ej. densidad: puntaje máximo entre 100 y 250 hab/ha construida, decreciente fuera; mixtura:
-máximo entre 25 % y 50 % no residencial), no por "más es mejor": así el modelo no premia una tipología única.
+referencia explícito**, no por "más es mejor": así el modelo no premia una tipología única. Pisos de referencia
+publicados: densidad ≥ 150 hab/ha y ≥ 40 % de la superficie construida para usos económicos (ONU-Hábitat, *A New
+Strategy of Sustainable Neighbourhood Planning: Five Principles*, 2014). Esos pisos son de barrio: a escala de
+centro urbano GHSL se usan como orientación y el techo del rango (donde la densidad deja de sumar) se fija con la
+distribución de pares, declarado en cada corrida; no hay techo internacional publicado.
 
 **Control por escala y geografía.** Antes de comparar se controlan los factores que no son gestión: tamaño del
 sistema urbano (población en centros urbanos, peso de la ciudad principal), densidad nacional, clima (zona de
@@ -1231,7 +1239,7 @@ viaje, delito. Estructurales: densidad, forma urbana, catastro, segregación, pa
 **Contradicciones a vigilar (base del futuro sistema de alertas).**
 1. Regulación de edificación clara (DB 2/2) y control de calidad < 10/15: norma de vanguardia sin fiscalización
    (`es_brecha_codigo_control`).
-2. Permisos rápidos (< 100 días) y control de calidad bajo: agilidad a costa de la seguridad estructural.
+2. Permisos rápidos (cuartil más rápido de Doing Business) y control de calidad bajo: agilidad a costa de la seguridad estructural.
 3. Días de permiso según empresas muy superiores al caso Doing Business: la reforma no llegó a la ventanilla.
 4. Ratio ODS 11.3.1 > 1,5 y política urbana nacional declarada: plan que no contiene la expansión.
 5. Densidad alta y verdor bajo o mucha superficie pavimentada: densificación sin espacio público ni drenaje.
