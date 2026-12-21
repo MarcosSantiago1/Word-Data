@@ -51,6 +51,8 @@ TIPOS_DATO = {
     "percepcion": "encuesta a operadores logísticos y transitarios sobre sus socios (LPI del Banco Mundial)",
     "caso_estandarizado": "embarque hipotético fijo medido por expertos locales (Doing Business, 2014-2019)",
     "inventario": "conteo de nodos o flota en el CIA World Factbook (foto 22-01-2026, con el año de cada dato)",
+    "declaracion_oficial": "lo que el gobierno declara o notifica y validan organismos internacionales (Encuesta "
+                           "ONU de facilitación del comercio; notificaciones del AFC a la OMC): plano de iure",
 }
 PLANOS = {
     "estructural": "dotación física: red, nodos, flota (cambia en años)",
@@ -351,6 +353,95 @@ VARIABLES_DESCARGA = [
     _ocde([30], "residuos_municipales_reciclaje_pct", MUNW, {"MEASURE": "RECYCLING", "UNIT_MEASURE": "PT_WST_TR"},
           "sostenibilidad", "% de lo tratado", +1, "observado", "operativo",
           "Residuos municipales tratados que van a reciclaje (OCDE)"),
+
+    # ===== Encuesta Global ONU de Facilitación del Comercio Digital y Sostenible (www.untfsurvey.org): una
+    # ronda cada dos años (2015-2025). Puntaje = % del máximo posible en las 31 medidas del núcleo, cada una
+    # calificada por la ONU como plena, parcial, piloto, en planificación o nula. Medidas puntuales: 1 = plena,
+    # 0 = cualquier otro estado (código propio, para no inventar pesos intermedios) =====
+    _v([11, 27], "untf_puntaje_general_pct", "UNTF", "general", "aduanas", "% del máximo", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: puntaje de facilitación del comercio (31 medidas del núcleo)"),
+    _v([27, 12], "untf_transparencia_pct", "UNTF", "Transparency", "aduanas", "% del máximo", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: grupo transparencia (publicación, consulta, resoluciones "
+                                         "anticipadas, apelación)"),
+    _v([10], "untf_formalidades_pct", "UNTF", "Formalities", "aduanas", "% del máximo", +1, "declaracion_oficial",
+       "normativo", "Encuesta ONU: grupo formalidades (gestión de riesgo, prearribo, auditoría posterior, OEA, "
+                    "envíos expresos, tiempos de liberación)"),
+    _v([9, 24], "untf_cooperacion_institucional_pct", "UNTF", "Institutional Arrangement and Cooperation",
+       "aduanas", "% del máximo", +1, "declaracion_oficial", "normativo",
+       "Encuesta ONU: grupo arreglos institucionales y cooperación (comité nacional, cooperación entre agencias y "
+       "con vecinos en frontera)"),
+    _v([11, 25], "untf_sin_papel_pct", "UNTF", "Paperless Trade", "aduanas", "% del máximo", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: grupo comercio sin papel (sistema aduanero automatizado, "
+                                         "ventanilla única, declaraciones, permisos y manifiestos electrónicos)"),
+    _v([11, 25], "untf_sin_papel_transfronterizo_pct", "UNTF", "Cross-Border Paperless Trade", "aduanas",
+       "% del máximo", +1, "declaracion_oficial", "normativo",
+       "Encuesta ONU: grupo comercio sin papel transfronterizo (intercambio electrónico de declaraciones, "
+       "certificados de origen y sanitarios con otros países)"),
+    _v([11], "untf_ventanilla_unica_plena", "UNTF", "medida:E-Single Window System", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: ventanilla única electrónica plenamente implementada"),
+    _v([10], "untf_gestion_riesgo_plena", "UNTF", "medida:Risk management", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: gestión de riesgo plenamente implementada"),
+    _v([10, 2], "untf_prearribo_pleno", "UNTF", "medida:Pre-arrival processing", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: procesamiento previo al arribo plenamente implementado"),
+    _v([13, 27], "untf_publica_tiempos_liberacion", "UNTF",
+       "medida:Establishment and publication of average release times", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: medición y publicación de tiempos medios de liberación"),
+    _v([20], "untf_oea_pleno", "UNTF", "medida:Trade facilitation measures for authorized operators", "aduanas",
+       "1 = plena", +1, "declaracion_oficial", "normativo",
+       "Encuesta ONU: medidas de facilitación para operadores autorizados (OEA) plenamente implementadas"),
+    _v([5], "untf_envios_expresos_pleno", "UNTF", "medida:Expedited shipments", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo", "Encuesta ONU: régimen de envíos expresos plenamente implementado"),
+    _v([17, 11], "untf_certificado_sanitario_electronico_pleno", "UNTF",
+       "medida:Electronic exchange of Sanitary & Phyto-Sanitary Certificate", "aduanas", "1 = plena", +1,
+       "declaracion_oficial", "normativo",
+       "Encuesta ONU: intercambio electrónico de certificados sanitarios y fitosanitarios pleno"),
+    _v([11], "untf_certificado_origen_electronico_pleno", "UNTF",
+       "medida:Electronic exchange of Certificate of Origin", "aduanas", "1 = plena", +1, "declaracion_oficial",
+       "normativo", "Encuesta ONU: intercambio electrónico de certificados de origen pleno"),
+
+    # ===== Acuerdo de Facilitación del Comercio de la OMC (tfadatabase.org): % de los compromisos que el
+    # miembro ya implementó según sus notificaciones. Solo miembros en desarrollo y PMA (127): los desarrollados
+    # aplican todo desde 2017 y no notifican categorías, por eso no figuran (no se imputa 100). Foto del año
+    # de la descarga =====
+    _v([11, 12, 27], "afc_implementacion_pct", "TFA", "total", "aduanas", "% de compromisos", +1,
+       "declaracion_oficial", "normativo", "OMC AFC: tasa actual de implementación de compromisos (todas las medidas)"),
+    _v([12], "afc_categoria_a_pct", "TFA", "total:a", "aduanas", "% de compromisos", 0, "declaracion_oficial",
+       "normativo", "OMC AFC: % de los compromisos que el miembro ya aplicaba al entrar en vigor el acuerdo "
+                    "(categoría A); el resto de lo implementado llegó después, con plazo (B) o con asistencia (C)"),
+    _v([27], "afc_publicacion_pct", "TFA", "article-1-1", "aduanas", "% implementado", +1, "declaracion_oficial",
+       "normativo", "OMC AFC art. 1.1: publicación de información comercial"),
+    _v([10], "afc_gestion_riesgo_pct", "TFA", "article-7-4", "aduanas", "% implementado", +1,
+       "declaracion_oficial", "normativo", "OMC AFC art. 7.4: gestión de riesgo"),
+    _v([13], "afc_tiempos_liberacion_pct", "TFA", "article-7-6", "aduanas", "% implementado", +1,
+       "declaracion_oficial", "normativo", "OMC AFC art. 7.6: medición y publicación de tiempos medios de liberación"),
+    _v([20], "afc_oea_pct", "TFA", "article-7-7", "aduanas", "% implementado", +1, "declaracion_oficial",
+       "normativo", "OMC AFC art. 7.7: medidas para operadores autorizados"),
+    _v([5], "afc_envios_urgentes_pct", "TFA", "article-7-8", "aduanas", "% implementado", +1,
+       "declaracion_oficial", "normativo", "OMC AFC art. 7.8: envíos urgentes"),
+    _v([11], "afc_ventanilla_unica_pct", "TFA", "article-10-4", "aduanas", "% implementado", +1,
+       "declaracion_oficial", "normativo", "OMC AFC art. 10.4: ventanilla única"),
+    _v([9, 24], "afc_transito_pct", "TFA", "article-11", "aduanas", "% implementado", +1, "declaracion_oficial",
+       "normativo", "OMC AFC art. 11: libertad de tránsito"),
+
+    # ===== IMF PortWatch (portwatch.imf.org, datos en services9.arcgis.com): escalas y toneladas por puerto
+    # estimadas con AIS, diarias desde 2019, sumadas por año (el año en curso, incompleto, no entra) =====
+    _v([1, 2], "portwatch_escalas", "PORTWATCH", "portcalls", "maritimo", "escalas", +1, "telemetria",
+       "operativo", "IMF PortWatch: escalas de buques en los puertos del país (todas las cargas)"),
+    _v([1], "portwatch_escalas_portacontenedores", "PORTWATCH", "portcalls_container", "maritimo", "escalas", +1,
+       "telemetria", "operativo", "IMF PortWatch: escalas de portacontenedores"),
+    _v([1], "portwatch_import_t", "PORTWATCH", "import", "maritimo", "toneladas", 0, "telemetria", "operativo",
+       "IMF PortWatch: toneladas importadas por vía marítima (estimación AIS)"),
+    _v([1], "portwatch_export_t", "PORTWATCH", "export", "maritimo", "toneladas", 0, "telemetria", "operativo",
+       "IMF PortWatch: toneladas exportadas por vía marítima (estimación AIS)"),
+    _v([3, 24], "portwatch_puertos_activos", "PORTWATCH", "puertos_activos", "maritimo", "puertos", +1,
+       "telemetria", "estructural", "IMF PortWatch: puertos del país con al menos una escala en el año"),
+    _v([3, 22, 24], "portwatch_hhi_puertos", "PORTWATCH", "hhi", "maritimo", "índice 0-1", -1, "telemetria",
+       "operativo", "IMF PortWatch: concentración de las toneladas (import + export) entre puertos (Herfindahl)"),
+    _v([3, 22], "portwatch_participacion_puerto_principal_pct", "PORTWATCH", "principal", "maritimo", "%", -1,
+       "telemetria", "operativo", "IMF PortWatch: % de las toneladas que pasan por el puerto principal"),
+    _v([29, 3], "portwatch_disrupciones", "PORTWATCH", "disrupciones", "maritimo", "eventos", -1, "observado",
+       "operativo", "IMF PortWatch: eventos de disrupción (tormentas, inundaciones, sismos, conflictos) que "
+                    "alcanzaron puertos del país, por año de inicio"),
 ]
 
 # Variables que ya están en el proyecto: columna -> (KPI, tabla o carpeta de origen)
@@ -518,8 +609,9 @@ KPIS = [
                  "UNCTAD (Port call and performance statistics, AIS), LPI 2023 (indicadores de big data de dwell "
                  "time), autoridades portuarias y terminales.",
          temporalidad="adelantado",
-         vacios="CPPI, tiempos en puerto UNCTAD y dwell time del LPI 2023 no están en una API abierta habilitada "
-                "(lpi.worldbank.org, unctadstat.unctad.org); quedan pedidos."),
+         vacios="CPPI y tiempos en puerto UNCTAD: sin API abierta habilitada (unctadstat.unctad.org). El LPI 2025 (LPI "
+                "2.0, con dwell time y tiempos de puerto medidos con big data) se publica por data360api."
+                "worldbank.org, que no está habilitado; lpi.worldbank.org solo sirve la página."),
     dict(n=3, nombre="Resiliencia de rutas marítimas, cabotaje y exposición a shocks náuticos",
          definicion="Capacidad del sistema marítimo del país para seguir operando si se cierra una ruta, un "
                     "puerto o un acceso náutico, y peso del cabotaje y la navegación fluvial propios. Representa "
@@ -547,8 +639,7 @@ KPIS = [
          fuentes="ITF/OCDE (cabotaje), OCDE emisiones marítimas por AIS, CIA World Factbook (puertos, flota), "
                  "autoridades portuarias e hidrovías, prefecturas y guardacostas.",
          temporalidad="estructural",
-         vacios="TEU por puerto y días de cierre no están en fuentes abiertas habilitadas (IMF PortWatch: "
-                "portwatch.imf.org, pedido)."),
+         vacios="Días de cierre por puerto: sin base abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual."),
     # ------------------------------------------------------------------ 2. Aéreo
     dict(n=4, nombre="Conectividad aérea de carga, capacidad de hubs y slots operativos",
          definicion="Cuánta carga aérea mueve el país, con qué capacidad (bodega de pasajeros más cargueros "
@@ -596,7 +687,8 @@ KPIS = [
          fuentes="OMA (Time Release Study), OMC (Acuerdo de Facilitación, art. 7.8), IATA (CEIV Pharma), aduanas "
                  "nacionales, operadores de terminal.",
          temporalidad="adelantado",
-         vacios="Sin dato abierto por país: KPI de método, a completar con estudios nacionales."),
+         vacios="Tiempos de terminal aérea y frío: sin dato abierto por país. Lo normativo ya tiene dato: envíos "
+                "expresos en la Encuesta ONU y AFC art. 7.8."),
     dict(n=6, nombre="Fiabilidad climática, congestión de espacio aéreo y redundancia de rutas",
          definicion="Probabilidad de que la operación aérea se interrumpa por clima, cierre de espacio aéreo o "
                     "saturación, y existencia de aeropuertos y rutas alternativas. Representa riesgo y "
@@ -724,7 +816,8 @@ KPIS = [
          fuentes="Encuesta Global ONU (untfsurvey.org), OMC base del Acuerdo de Facilitación (tfadatabase.org), "
                  "OCDE TFI, Doing Business.",
          temporalidad="adelantado",
-         vacios="Encuesta ONU y base del AFC de la OMC: pedidos (untfsurvey.org, tfadatabase.org)."),
+         vacios="Cubierto: Encuesta ONU (180 países, 2015-2025) y AFC de la OMC (127 miembros en desarrollo). Falta el "
+                "uso real de la ventanilla única (lo declarado no es lo usado)."),
     dict(n=12, nombre="Estabilidad de regímenes no arancelarios, licencias y compliance",
          definicion="Cuántas licencias, permisos y medidas no arancelarias se exigen y cuán seguido cambian. "
                     "Representa riesgo regulatorio para el operador: no el arancel, sino el permiso.",
@@ -791,7 +884,7 @@ KPIS = [
          evolucion="Congestión 2021-2022 en los puertos de la costa oeste de EE. UU. y en China.",
          fuentes="Enterprise Surveys, CPPI, UNCTAD, IMF PortWatch, autoridades portuarias.",
          temporalidad="adelantado",
-         vacios="Esperas en rada y colas: sin fuente abierta habilitada (PortWatch pedido)."),
+         vacios="Esperas en rada y colas de camiones: sin fuente abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual."),
     # ------------------------------------------------------------------ 6. Almacenamiento y última milla
     dict(n=16, nombre="Capacidad, modernización y disponibilidad de depósitos y centros de distribución",
          definicion="Stock de superficie logística cubierta (depósitos, centros de distribución, depósitos "
@@ -919,7 +1012,8 @@ KPIS = [
          fuentes="OMA (Compendio de programas OEA), CBP (C-TPAT y ARM), UNODC (incautaciones), WGI (ya en el "
                  "proyecto), aduanas nacionales.",
          temporalidad="estructural",
-         vacios="Compendio OEA de la OMA (wcoomd.org) e incautaciones UNODC: no habilitados."),
+         vacios="Programa OEA: cubierto lo normativo (Encuesta ONU y AFC art. 7.7). Faltan empresas certificadas y ARM "
+                "(compendio de la OMA, wcoomd.org) e incautaciones (UNODC): no habilitados."),
     dict(n=21, nombre="Continuidad operativa ante paros, conflictos laborales y bloqueos",
          definicion="Frecuencia, duración y alcance de huelgas y cierres patronales en transporte y "
                     "almacenamiento (portuarios, camioneros, ferroviarios, controladores aéreos) y bloqueos de "
@@ -974,7 +1068,7 @@ KPIS = [
          fuentes="OCDE (emisiones marítimas y aéreas por residencia, con AIS), IMF PortWatch (chokepoints y "
                  "puertos), UNCTAD (Review of Maritime Transport, LSCI), CIA World Factbook.",
          temporalidad="estructural",
-         vacios="Comercio por chokepoint y por puerto (IMF PortWatch): pedido portwatch.imf.org."),
+         vacios="Comercio por chokepoint: sin fuente abierta habilitada. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual."),
     dict(n=23, nombre="Exposición a sanciones, restricciones de tránsito y disputas territoriales",
          definicion="Riesgo de que sanciones (propias o de terceros), conflictos armados, cierres de espacio "
                     "aéreo o disputas de límites bloqueen rutas, encarezcan seguros o impidan operar con ciertos "
@@ -1053,7 +1147,8 @@ KPIS = [
          fuentes="LPI, Encuesta Global ONU de Facilitación del Comercio Digital y Sostenible, IPCSA (asociación "
                  "de PCS), UNCTAD, UIT (ya en el proyecto: internet y banda ancha).",
          temporalidad="adelantado",
-         vacios="Encuesta ONU (untfsurvey.org): pedida; inventario de PCS por puerto: sin base abierta."),
+         vacios="Inventario de PCS por puerto e IoT: sin base abierta. La Encuesta ONU (sin papel y sin papel "
+                "transfronterizo) cubre la parte de iure."),
     dict(n=26, nombre="Integridad de datos logísticos, aduanas predictivas y ciberseguridad operativa",
          definicion="Calidad y confiabilidad de los datos que mueve la cadena (declaraciones, manifiestos), uso de "
                     "análisis de riesgo predictivo en aduana y capacidad para resistir ciberataques a puertos, "
@@ -1094,7 +1189,8 @@ KPIS = [
          fuentes="LPI, OMC (base del AFC), Doing Business, OCDE (TFI: información disponible, participación de "
                  "la comunidad comercial, resoluciones anticipadas).",
          temporalidad="rezagado",
-         vacios="Base del AFC de la OMC (tfadatabase.org): pedida."),
+         vacios="Cubierto en lo normativo: AFC art. 1.1 y transparencia de la Encuesta ONU. Falta medir si las tarifas "
+                "publicadas se cumplen."),
     # ------------------------------------------------------------------ 10. Sostenibilidad
     dict(n=28, nombre="Intensidad de emisiones del transporte y combustibles alternativos",
          definicion="Cuánto CO2 emite el transporte del país y por unidad de actividad, y cuánto avanza la "
@@ -1150,7 +1246,7 @@ KPIS = [
          fuentes="EM-DAT (CRED, ya en el proyecto), ND-GAIN (paso macroeconómico), ITF/OCDE, autoridades "
                  "portuarias e hidrovías, IMF PortWatch (disrupciones por puerto).",
          temporalidad="estructural",
-         vacios="Exposición por nodo y días de cierre: sin base abierta habilitada (PortWatch pedido)."),
+         vacios="Exposición por nodo y días de cierre: sin base abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual."),
     dict(n=30, nombre="Capacidad de logística inversa, reacondicionamiento y gestión de envases",
          definicion="Capacidad del país para recuperar productos al final de su uso, envases y residuos y "
                     "devolverlos a la cadena (reuso, reacondicionamiento, reciclaje). Representa los flujos "
@@ -1294,7 +1390,9 @@ def _lista(x):
     return ", ".join(str(k) for k in x)
 
 
-FUENTE_NOMBRE = {"BM": "Banco Mundial", "OCDE": "OCDE / ITF", "OIT": "OIT ILOSTAT", "FACTBOOK": "CIA World Factbook"}
+FUENTE_NOMBRE = {"BM": "Banco Mundial", "OCDE": "OCDE / ITF", "OIT": "OIT ILOSTAT", "FACTBOOK": "CIA World Factbook",
+                 "UNTF": "Encuesta Global ONU de Facilitación del Comercio", "TFA": "OMC, base del AFC",
+                 "PORTWATCH": "FMI PortWatch"}
 FUENTE_BM = {1: "Doing Business", 2: "WDI", 13: "Enterprise Surveys", 66: "Logistics Performance Index"}
 
 
