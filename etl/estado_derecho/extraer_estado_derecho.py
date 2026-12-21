@@ -38,6 +38,10 @@ Fuentes (todas abiertas, sin clave):
   Banco Mundial (api.worldbank.org): Doing Business archivado (fuente 1), Enterprise Surveys (13), WDI (2).
   Our World in Data (ourworldindata.org): World Prison Brief, ODS 16 (ONU), Transparencia Internacional,
   Freedom House, RSF, BTI, Mujeres Empresa y el Derecho.
+  World Justice Project (worldjusticeproject.org): Rule of Law Index, índice + 8 factores + 44 subfactores.
+  ONU OHCHR (indicators.ohchr.org): fechas de ratificación de los 18 instrumentos de derechos humanos.
+  CIADI (icsid.worldbank.org): casos registrados por Estado demandado.
+  Open Budget Survey (internationalbudget.org): presupuesto abierto, supervisión y participación.
 
 Cómo ejecutarlo (desde la carpeta etl/, después de maestros/):
     python estado_derecho/extraer_estado_derecho.py           # todo
@@ -84,6 +88,12 @@ URL_BM = "https://api.worldbank.org/v2"
 URL_OWID = "https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true"
 URL_VDEM = "https://raw.githubusercontent.com/vdeminstitute/vdemdata/master/data/vdem.RData"
 URL_CCP = "https://utexas.box.com/shared/static/cpgysqaogi1590ucv5x0wn59urqm00x3.zip"
+URL_WJP = ("https://worldjusticeproject.org/rule-of-law-index/downloads/"
+           "{anio}_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx")
+URL_OHCHR = "https://indicators.ohchr.org/webapi/dashboarddata/"  # lo que usa el panel público de ratificaciones
+URL_CIADI = "https://icsid.worldbank.org/api/all/cases"  # lo que usa la base pública de casos del CIADI
+URL_OBS_PAGINA = "https://internationalbudget.org/open-budget-survey/download"
+CLIENTE = {"User-Agent": "word-data-etl/1.0"}  # internationalbudget.org rechaza el agente de navegador simulado
 
 
 # ---------------------------------------------------------------------------
@@ -93,19 +103,22 @@ def paises():
     return set(pd.read_csv(MAESTRO, usecols=["iso3"], keep_default_na=False).iso3)
 
 
-def bajar(url, archivo, params=None, intentos=4, pausa=2):
-    """Baja url a crudos/archivo.gz (o reusa la copia si no hay que refrescar) y devuelve los bytes."""
+def bajar(url, archivo, params=None, intentos=4, pausa=2, cabeceras=None):
+    """Baja url a crudos/archivo.gz (o reusa la copia si no hay que refrescar) y devuelve los bytes.
+    Un .xlsx tiene que ser un zip de verdad: algunos sitios contestan 200 con su página web si el archivo no existe."""
     destino = CRUDOS / f"{archivo}.gz"
     if destino.exists() and not REFRESCAR:
         return gzip.decompress(destino.read_bytes())
     for intento in range(intentos):
         try:
-            r = requests.get(url, params=params, headers=NAVEGADOR, timeout=(20, 300))
+            r = requests.get(url, params=params, headers=cabeceras or NAVEGADOR, timeout=(20, 300))
             r.raise_for_status()
             if archivo.endswith(".json"):
                 cuerpo = json.loads(r.content)
                 # el BM contesta 200 con un mensaje de error cuando archiva un indicador: no se guarda
                 assert not (isinstance(cuerpo, list) and len(cuerpo) == 1 and "message" in cuerpo[0]), (archivo, cuerpo)
+            if archivo.endswith(".xlsx") and not r.content.startswith(b"PK"):
+                raise ValueError(f"{url} no devolvió un .xlsx")
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_bytes(gzip.compress(r.content, 6))
             return r.content
@@ -143,6 +156,7 @@ def archivo_grande(url, nombre):
 # Lectores por fuente: cada uno recibe la variable de la matriz y devuelve iso3, anio, valor
 # ---------------------------------------------------------------------------
 _VDEM = None
+_CACHE = {}  # tablas ya leídas en esta corrida
 
 
 def leer_vdem(v):
@@ -241,9 +255,25 @@ def leer_bm(v):
                                      "source": fuente}))
     assert len(datos) > 1 and datos[1], (codigo, datos[0])
     assert datos[0]["pages"] == 1, codigo
-    filas = [((d["countryiso3code"] or d["country"]["id"]), int(d["date"]), d["value"]) for d in datos[1]
-             if d["value"] is not None]
-    return pd.DataFrame(filas, columns=["iso3", "anio", "valor"])
+    filas = [((d["countryiso3code"] or d["country"]["id"]), int(d["date"]), d["value"], d["country"]["value"])
+             for d in datos[1] if d["value"] is not None]
+    d = pd.DataFrame(filas, columns=["iso3", "anio", "valor", "nombre"])
+    # Doing Business relevó dos ciudades en 11 países (Brasil, EE. UU., China, India, México...): el API devuelve
+    # también las filas de cada ciudad con el iso3 del país. Se queda la fila nacional.
+    repetidas = d.duplicated(["iso3", "anio"], keep=False)
+    if repetidas.any():
+        nacional = _nombres_bm()
+        d = d[~repetidas | (d.nombre == d.iso3.map(nacional))]
+        assert not d.duplicated(["iso3", "anio"]).any(), (codigo, d[d.duplicated(["iso3", "anio"])].head())
+    return d.drop(columns="nombre")
+
+
+def _nombres_bm():
+    """iso3 -> nombre del país en el API del Banco Mundial (para separar la fila nacional de las de ciudades)."""
+    if "bm_paises" not in _CACHE:
+        datos = json.loads(bajar(f"{URL_BM}/country", "bm_paises.json", params={"format": "json", "per_page": 400}))
+        _CACHE["bm_paises"] = {p["id"]: p["name"] for p in datos[1]}
+    return _CACHE["bm_paises"]
 
 
 def leer_owid(v):
@@ -261,7 +291,168 @@ def leer_owid(v):
     return pd.DataFrame({"iso3": d.code, "anio": d.year, "valor": valor})
 
 
-LECTORES = {"VDEM": leer_vdem, "CCP": leer_ccp, "BM": leer_bm, "OWID": leer_owid}
+# --- Fuentes habilitadas el 2026-12-20: WJP, OHCHR, CIADI y Open Budget Survey ---
+
+
+def _primero_que_baje(urls, archivo):
+    """Prueba URLs en orden (la edición más nueva primero) y guarda la primera que da un .xlsx válido.
+    Sin REFRESCAR reusa la copia de crudos/; si ninguna URL responde, usa la copia y avisa."""
+    destino = CRUDOS / f"{archivo}.gz"
+    if destino.exists() and not REFRESCAR:
+        return gzip.decompress(destino.read_bytes())
+    for url in urls:
+        try:
+            r = requests.get(url, headers=NAVEGADOR, timeout=(20, 300))
+        except requests.RequestException:
+            continue
+        if r.ok and r.content.startswith(b"PK"):
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(gzip.compress(r.content, 6))
+            return r.content
+    if destino.exists():
+        print(f"   AVISO_FUENTE {archivo}: ninguna URL respondió; se usa la copia anterior")
+        return gzip.decompress(destino.read_bytes())
+    raise RuntimeError(f"{archivo}: ninguna URL respondió ({urls[0]} ...)")
+
+
+def _wjp_tabla():
+    if "wjp" not in _CACHE:
+        urls = [URL_WJP.format(anio=a) for a in range(ANIO_FIN + 1, 2023, -1)]
+        d = pd.read_excel(io.BytesIO(_primero_que_baje(urls, "wjp_historico.xlsx")), sheet_name="Historical Data")
+        d = d.rename(columns={"Unnamed: 1": "edicion", "Unnamed: 3": "iso3"})
+        d = d[d.edicion.astype(str) != "Year"]  # la primera fila repite los nombres largos
+        # ediciones "2012-2013" y "2017-2018": se asigna el segundo año
+        d["anio"] = d.edicion.astype(str).str[-4:].astype(int)
+        _CACHE["wjp"] = d
+    return _CACHE["wjp"]
+
+
+def leer_wjp(v):
+    d = _wjp_tabla()
+    assert v["codigo"] in d.columns, v["codigo"]
+    return pd.DataFrame({"iso3": d.iso3, "anio": d.anio, "valor": pd.to_numeric(d[v["codigo"]], errors="coerce")})
+
+
+NUCLEO_OHCHR = {1, 3, 6, 7, 9, 10, 12, 13, 17}  # 9 tratados principales; el resto son protocolos
+
+
+def _ohchr_partes():
+    """Año en que cada país pasó a ser Estado parte de cada instrumento (país x tratado)."""
+    if "ohchr" not in _CACHE:
+        paises_ohchr = json.loads(bajar(URL_OHCHR + "GetCountries", "ohchr_paises.json"))
+        rat = json.loads(bajar(URL_OHCHR + "GetCountryRatifications", "ohchr_ratificaciones.json"))
+        iso = {p["Id"]: p["AreaId"] for p in paises_ohchr}
+        filas = []
+        for r in rat:
+            anio = int(r["StatePartyDate"][-4:])  # fecha dd/mm/aaaa; 1753 = sin fecha (no es parte)
+            if r["CountryStatus"] == 2 and anio > 1753:
+                filas.append((iso[r["CountryId"]], r["RatificationId"], anio))
+        _CACHE["ohchr"] = (sorted(set(iso.values())), pd.DataFrame(filas, columns=["iso3", "tratado", "desde"]))
+        assert len(filas) > 2000, len(filas)
+    return _CACHE["ohchr"]
+
+
+def leer_ohchr(v):
+    todos, partes = _ohchr_partes()
+    if v["codigo"] == "NUCLEO":
+        partes = partes[partes.tratado.isin(NUCLEO_OHCHR)]
+    elif v["codigo"] != "TODOS":
+        partes = partes[partes.tratado == int(v["codigo"])]
+    anios = range(ANIO_INICIO, ANIO_FIN + 1)
+    base = pd.MultiIndex.from_product([todos, anios], names=["iso3", "anio"]).to_frame(index=False)
+    cruce = base.merge(partes, on="iso3", how="left")
+    cruce["parte"] = (cruce.desde <= cruce.anio).astype(int)
+    valor = cruce.groupby(["iso3", "anio"]).parte.sum()
+    if v["codigo"] not in ("TODOS", "NUCLEO"):
+        valor = valor.clip(upper=1)
+    return valor.rename("valor").reset_index()
+
+
+# Demandados del CIADI: nombres que pycountry no resuelve bien
+CIADI_NOMBRES = {
+    "Democratic Republic of the Congo": "COD", "Republic of Congo": "COG", "People's Republic of the Congo": "COG",
+    "Republic of Korea": "KOR", "Republic of Kosovo": "XKX", "Republic of Turkey": "TUR",
+    "Lao People's Democratic Republic": "LAO", "Macedonia, former Yugoslav Republic of": "MKD",
+    "Co-operative Republic of Guyana": "GUY", "Commonwealth of Australia": "AUS",
+    "Republic of the Union of Myanmar": "MMR", "Federation of St. Kitts and Nevis": "KNA",
+    "People's Revolutionary Republic of Guinea": "GIN", "Republic of Trinidad & Tobago": "TTO",
+    "People's Republic of China": "CHN", "Republic of Côte d'Ivoire": "CIV", "Republic of Türkiye": "TUR",
+}
+_PREFIJO_ESTADO = (r"^(the )?(Independent State|Democratic Socialist Republic|Socialist Republic|Kingdom|State|"
+                   r"Federal Republic|Islamic Republic|Arab Republic|Bolivarian Republic|Plurinational State|"
+                   r"Oriental Republic|Democratic Republic|Hashemite Kingdom|Sultanate|Principality|United Republic|"
+                   r"People's Democratic Republic|People's Republic|Republic) of (the )?")
+
+
+def _iso_demandado(nombre):
+    """ISO3 del Estado demandado; None si el demandado es solo una empresa u otro ente."""
+    import re
+    from extraer_alianzas_internacionales import iso3_por_nombre
+    nombre = " ".join(nombre.replace("’", "'").split())
+    if nombre not in CIADI_NOMBRES:
+        nombre = re.split(r" and |, ", nombre)[0]  # "Estado X and empresa estatal Y" -> el Estado
+    if nombre in CIADI_NOMBRES:
+        return CIADI_NOMBRES[nombre]
+    return iso3_por_nombre(re.sub(_PREFIJO_ESTADO, "", nombre, flags=re.I))
+
+
+def _ciadi_casos():
+    if "ciadi" not in _CACHE:
+        casos = json.loads(bajar(URL_CIADI, "ciadi_casos.json"))["data"]["GetAllCasesResult"]
+        filas, sin_pais = [], {}
+        for c in casos:
+            fechas = [p.get("dateregistered") for p in c.get("caseproceedings") or [] if p.get("dateregistered")]
+            if not fechas:
+                continue
+            anio = int(fechas[0].split()[0].split("/")[-1])  # m/d/aaaa hh:mm:ss
+            iso = _iso_demandado(c["respondent"])
+            if iso is None:
+                sin_pais[c["respondent"]] = sin_pais.get(c["respondent"], 0) + 1
+                continue
+            filas.append((iso, anio))
+        print(f"   CIADI: {len(filas)} casos con Estado demandado; {sum(sin_pais.values())} sin país "
+              f"(empresas estatales u otros): {sorted(sin_pais)[:6]}...")
+        assert len(filas) > 900, len(filas)
+        _CACHE["ciadi"] = pd.DataFrame(filas, columns=["iso3", "anio"])
+    return _CACHE["ciadi"]
+
+
+def leer_ciadi(v):
+    casos = _ciadi_casos()
+    anios = range(1970, ANIO_FIN + 1)
+    # ceros solo para los países del panel (no para territorios como Aruba o la Antártida)
+    del_panel = pd.read_csv(MAESTRO, usecols=["iso3", "en_panel"], keep_default_na=False)
+    del_panel = sorted(set(del_panel.loc[del_panel.en_panel.astype(str) == "1", "iso3"]) | set(casos.iso3))
+    base = pd.MultiIndex.from_product([del_panel, anios], names=["iso3", "anio"])
+    n = casos.groupby(["iso3", "anio"]).size().reindex(base, fill_value=0)
+    if v["codigo"] == "DIEZ":
+        n = n.groupby(level="iso3").transform(lambda s: s.rolling(10, min_periods=1).sum())
+    return n.rename("valor").reset_index()
+
+
+def _obs_tabla():
+    if "obs" not in _CACHE:
+        import re
+        pagina = bajar(URL_OBS_PAGINA, "obs_pagina_descarga.html", cabeceras=CLIENTE).decode("utf-8", "ignore")
+        enlaces = re.findall(r'href="([^"]*OBS_Full_Timeseries[^"]*\.xlsx)"', pagina)
+        assert enlaces, "no se encontró el archivo de la serie completa en la página de descarga del OBS"
+        url = enlaces[0] if enlaces[0].startswith("http") else "https:" + enlaces[0]
+        d = pd.read_excel(io.BytesIO(bajar(url, "obs_serie_completa.xlsx", cabeceras=CLIENTE)),
+                          sheet_name="OBS_Data_AllYears",
+                          header=3)
+        _CACHE["obs"] = d.rename(columns={"ISO": "iso3", "Year": "anio"})
+    return _CACHE["obs"]
+
+
+def leer_obs(v):
+    d = _obs_tabla()
+    assert v["codigo"] in d.columns, (v["codigo"], list(d.columns)[:12])
+    return pd.DataFrame({"iso3": d.iso3, "anio": pd.to_numeric(d.anio, errors="coerce"),
+                         "valor": pd.to_numeric(d[v["codigo"]], errors="coerce")})
+
+
+LECTORES = {"VDEM": leer_vdem, "CCP": leer_ccp, "BM": leer_bm, "OWID": leer_owid, "WJP": leer_wjp,
+            "OHCHR": leer_ohchr, "CIADI": leer_ciadi, "OBS": leer_obs}
 ENTERAS = ("es_", "n_", "edad_constitucion_anios", "enmiendas_", "reemplazos_", "patentes_", "victimas_")
 
 

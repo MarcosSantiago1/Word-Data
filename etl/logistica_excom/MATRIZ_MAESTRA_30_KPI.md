@@ -2,7 +2,7 @@
 
 Proyecto *Country Logistics, Trade & Supply Chain Intelligence*. Archivo generado por `logistica_excom/extraer_logistica_excom.py` desde `matriz_kpi.py` (no editar a mano).
 
-- 30 KPI en 10 dimensiones; 95 variables nuevas descargadas, 21 que el proyecto ya tenía, 8 conceptos de otros pasos y 26 calculadas.
+- 30 KPI en 10 dimensiones; 126 variables nuevas descargadas, 21 que el proyecto ya tenía, 8 conceptos de otros pasos y 26 calculadas.
 - Detalle por variable (código, filtro, plano, tipo de dato, países con dato, años, distribución mundial p25/mediana/p75): `variables_kpi.csv` y la hoja *Variables* de `matriz_maestra_30_kpi.xlsx`.
 - Cómo se actualiza: `python logistica_excom/extraer_logistica_excom.py` (desde `etl/`) baja los datos a `datos/pais_logi_*_anual.csv` (clave iso3 + anio) y reescribe esta matriz; después `paso3_dimensiones_nuevas.py` los suma al panel y `modelo_unificado/construir_master.py` a la base (tablas `hecho_pais_logi_*`, vista `v_pais_logistica` con las calculadas). La rutina mensual lo hace sola.
 
@@ -111,35 +111,35 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 
 | KPI | Dimensión | Modo | Indicador | Variables (nuevas) | Planos con dato | Temporalidad |
 |---|---|---|---|---|---|---|
-| 1 | Infraestructura portuaria y transporte marítimo | marítimo | Conectividad marítima, calado operativo y capacidad de terminales | 11 (10) | estructural, operativo | estructural |
-| 2 | Infraestructura portuaria y transporte marítimo | marítimo | Eficiencia portuaria, tiempos de atraque y rotación de contenedores | 3 (2) | operativo | adelantado |
-| 3 | Infraestructura portuaria y transporte marítimo | marítimo | Resiliencia de rutas marítimas, cabotaje y exposición a shocks náuticos | 8 (6) | estructural, operativo | estructural |
+| 1 | Infraestructura portuaria y transporte marítimo | marítimo | Conectividad marítima, calado operativo y capacidad de terminales | 15 (14) | estructural, operativo | estructural |
+| 2 | Infraestructura portuaria y transporte marítimo | marítimo | Eficiencia portuaria, tiempos de atraque y rotación de contenedores | 5 (4) | normativo, operativo | adelantado |
+| 3 | Infraestructura portuaria y transporte marítimo | marítimo | Resiliencia de rutas marítimas, cabotaje y exposición a shocks náuticos | 12 (10) | estructural, operativo | estructural |
 | 4 | Infraestructura aeroportuaria y carga aérea | aéreo | Conectividad aérea de carga, capacidad de hubs y slots operativos | 10 (7) | estructural, operativo | adelantado |
-| 5 | Infraestructura aeroportuaria y carga aérea | aéreo | Tiempo de tránsito en terminal aérea, despacho exprés y cadena de frío | 2 (2) | operativo | adelantado |
+| 5 | Infraestructura aeroportuaria y carga aérea | aéreo | Tiempo de tránsito en terminal aérea, despacho exprés y cadena de frío | 4 (4) | normativo, operativo | adelantado |
 | 6 | Infraestructura aeroportuaria y carga aérea | aéreo | Fiabilidad climática, congestión de espacio aéreo y redundancia de rutas | 5 (4) | estructural, operativo | estructural |
 | 7 | Transporte terrestre, corredores y multimodalidad | terrestre | Densidad, calidad física y transitabilidad de la red vial y ferroviaria | 25 (16) | estructural, operativo | estructural |
 | 8 | Transporte terrestre, corredores y multimodalidad | multimodal | Intermodalidad, transferencia carga-nodo y parques logísticos | 12 (8) | operativo | estructural |
-| 9 | Transporte terrestre, corredores y multimodalidad | terrestre | Fronteras terrestres, pasos internacionales y tiempos de cruce | 4 (2) | normativo | adelantado |
-| 10 | Aduanas, EXCOM y facilitación del comercio | transversal | Despacho aduanero, selectividad y predictibilidad documental | 12 (8) | normativo, operativo | adelantado |
-| 11 | Aduanas, EXCOM y facilitación del comercio | transversal | Ventanilla única, digitalización EXCOM y trazabilidad de origen | 6 (6) | normativo | adelantado |
-| 12 | Aduanas, EXCOM y facilitación del comercio | transversal | Estabilidad de regímenes no arancelarios, licencias y compliance | 11 (7) | normativo, operativo | adelantado |
-| 13 | Tiempos, confiabilidad y costos operativos logísticos | transversal | Lead time puerta a puerta y variabilidad (OTIF / confiabilidad de itinerario) | 15 (11) | normativo, operativo | rezagado |
+| 9 | Transporte terrestre, corredores y multimodalidad | terrestre | Fronteras terrestres, pasos internacionales y tiempos de cruce | 6 (4) | normativo | adelantado |
+| 10 | Aduanas, EXCOM y facilitación del comercio | transversal | Despacho aduanero, selectividad y predictibilidad documental | 16 (12) | normativo, operativo | adelantado |
+| 11 | Aduanas, EXCOM y facilitación del comercio | transversal | Ventanilla única, digitalización EXCOM y trazabilidad de origen | 14 (14) | normativo | adelantado |
+| 12 | Aduanas, EXCOM y facilitación del comercio | transversal | Estabilidad de regímenes no arancelarios, licencias y compliance | 14 (10) | normativo, operativo | adelantado |
+| 13 | Tiempos, confiabilidad y costos operativos logísticos | transversal | Lead time puerta a puerta y variabilidad (OTIF / confiabilidad de itinerario) | 17 (13) | normativo, operativo | rezagado |
 | 14 | Tiempos, confiabilidad y costos operativos logísticos | transversal | Costo logístico modal por tonelada-kilómetro y recargos operativos | 9 (7) | normativo, operativo | adelantado |
 | 15 | Tiempos, confiabilidad y costos operativos logísticos | transversal | Demoras, estadías, congestión en patios y cuellos de botella crónicos | 4 (3) | operativo | adelantado |
 | 16 | Almacenamiento, distribución y última milla | transversal | Capacidad, modernización y disponibilidad de depósitos y centros de distribución | 3 (2) | operativo | estructural |
-| 17 | Almacenamiento, distribución y última milla | transversal | Cadena de frío integral y manejo de cargas peligrosas y especiales | 4 (3) | operativo | estructural |
+| 17 | Almacenamiento, distribución y última milla | transversal | Cadena de frío integral y manejo de cargas peligrosas y especiales | 5 (4) | normativo, operativo | estructural |
 | 18 | Almacenamiento, distribución y última milla | transversal | Capilaridad de distribución urbana, congestión y última milla | 7 (2) | estructural, operativo | estructural |
 | 19 | Seguridad de la carga y resiliencia operativa | transversal | Robo, merma, piratería y seguridad en corredores y terminales | 6 (3) | operativo | rezagado |
-| 20 | Seguridad de la carga y resiliencia operativa | transversal | Certificaciones de seguridad (OEA/AEO, C-TPAT) y control antinarcóticos y de contrabando | 3 (1) | operativo | estructural |
+| 20 | Seguridad de la carga y resiliencia operativa | transversal | Certificaciones de seguridad (OEA/AEO, C-TPAT) y control antinarcóticos y de contrabando | 5 (3) | normativo, operativo | estructural |
 | 21 | Seguridad de la carga y resiliencia operativa | transversal | Continuidad operativa ante paros, conflictos laborales y bloqueos | 6 (5) | operativo | adelantado |
-| 22 | Geopolítica de rutas y exposición externa | transversal | Dependencia de hubs extranjeros, transbordos y chokepoints | 12 (6) | estructural, operativo | estructural |
+| 22 | Geopolítica de rutas y exposición externa | transversal | Dependencia de hubs extranjeros, transbordos y chokepoints | 14 (8) | estructural, operativo | estructural |
 | 23 | Geopolítica de rutas y exposición externa | transversal | Exposición a sanciones, restricciones de tránsito y disputas territoriales | 4 (0) | - | adelantado |
-| 24 | Geopolítica de rutas y exposición externa | transversal | Diversificación de corredores alternativos y redundancia transfronteriza | 5 (1) | operativo | estructural |
-| 25 | Digitalización, datos y visibilidad de cadena | transversal | Adopción de PCS (Port Community Systems), EDI, IoT y gemelos digitales | 3 (1) | operativo | adelantado |
+| 24 | Geopolítica de rutas y exposición externa | transversal | Diversificación de corredores alternativos y redundancia transfronteriza | 9 (5) | estructural, normativo, operativo | estructural |
+| 25 | Digitalización, datos y visibilidad de cadena | transversal | Adopción de PCS (Port Community Systems), EDI, IoT y gemelos digitales | 5 (3) | normativo, operativo | adelantado |
 | 26 | Digitalización, datos y visibilidad de cadena | transversal | Integridad de datos logísticos, aduanas predictivas y ciberseguridad operativa | 3 (1) | operativo | adelantado |
-| 27 | Digitalización, datos y visibilidad de cadena | transversal | Transparencia en tarifas, trazabilidad end-to-end y auditoría documental | 3 (3) | normativo, operativo | rezagado |
+| 27 | Digitalización, datos y visibilidad de cadena | transversal | Transparencia en tarifas, trazabilidad end-to-end y auditoría documental | 8 (8) | normativo, operativo | rezagado |
 | 28 | Sostenibilidad, energía y logística inversa | transversal | Intensidad de emisiones del transporte y combustibles alternativos | 10 (5) | estructural, operativo | rezagado |
-| 29 | Sostenibilidad, energía y logística inversa | transversal | Resiliencia climática de nodos (inundaciones, sequías fluviales, tormentas) | 15 (7) | estructural, operativo | estructural |
+| 29 | Sostenibilidad, energía y logística inversa | transversal | Resiliencia climática de nodos (inundaciones, sequías fluviales, tormentas) | 16 (8) | estructural, operativo | estructural |
 | 30 | Sostenibilidad, energía y logística inversa | transversal | Capacidad de logística inversa, reacondicionamiento y gestión de envases | 7 (6) | operativo | rezagado |
 
 ## Fichas por KPI
@@ -153,7 +153,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Revela la coordinación entre autoridad portuaria, concesionarios, Prefectura/guardacostas y el Estado en el dragado. Calado y accesos náuticos son decisiones públicas de largo plazo que fijan qué buques pueden venir: determinan la soberanía operativa frente a hubs vecinos.
 - **E. Evolución.** 5 años: efecto de la crisis de fletes 2020-2022 y del desvío por el mar Rojo desde fines de 2023 sobre los servicios. 10 años: cascading del gigantismo naval (buques de 20.000+ TEU) y consolidación en alianzas. 20 años: contenerización de cargas antes a granel. Señal temprana: caída del número de navieras o del tamaño máximo de buque que recala.
 - **F. Fuentes.** UNCTADstat (LSCI, PLSCI, tráfico portuario), Banco Mundial (IS.SHP.GCNW.XQ, IS.SHP.GOOD.TU), ITF/OCDE (contenedores), OCDE emisiones marítimas por AIS, autoridades portuarias, World Port Index (NGA), CIA World Factbook.
-- **Variables en la base:** `contenedores_teu_x1000_hab`, `co2_buques_salida_internacional_t`, `conectividad_maritima_lsci`, `itf_contenedores_maritimos_miles_t`, `itf_contenedores_maritimos_teu`, `itf_inversion_maritima_eur`, `lpi_infraestructura_1a5`, `puertos_grandes_medianos`, `puertos_terminal_petrolera`, `puertos_total`, `trafico_contenedores_teu`
+- **Variables en la base:** `contenedores_teu_x1000_hab`, `co2_buques_salida_internacional_t`, `conectividad_maritima_lsci`, `itf_contenedores_maritimos_miles_t`, `itf_contenedores_maritimos_teu`, `itf_inversion_maritima_eur`, `lpi_infraestructura_1a5`, `portwatch_escalas`, `portwatch_escalas_portacontenedores`, `portwatch_export_t`, `portwatch_import_t`, `puertos_grandes_medianos`, `puertos_terminal_petrolera`, `puertos_total`, `trafico_contenedores_teu`
 - **Vacíos de datos:** LSCI y PLSCI posteriores a 2021, calado y capacidad por terminal: UNCTADstat y las autoridades portuarias no están habilitados en el entorno (unctadstat.unctad.org).
 
 ### 2. Eficiencia portuaria, tiempos de atraque y rotación de contenedores
@@ -165,8 +165,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Mide la coordinación puerto-aduana-transporte terrestre: un dwell alto suele originarse fuera del muelle (inspecciones, turnos de camión, horarios de organismos). Afecta la previsibilidad de contratos y la planificación de inventarios de toda la cadena regional.
 - **E. Evolución.** 5 años: congestión pospandemia 2021-2022 y su normalización. 10 años: automatización de terminales y sistemas de turnos. 20 años: competencia entre puertos por eficiencia. Señal temprana: aumento simultáneo de espera en rada y de dwell time.
 - **F. Fuentes.** Banco Mundial y S&P Global Market Intelligence (Container Port Performance Index, desde 2020), UNCTAD (Port call and performance statistics, AIS), LPI 2023 (indicadores de big data de dwell time), autoridades portuarias y terminales.
-- **Variables en la base:** `contenedores_teu_x1000_hab`, `itf_contenedores_maritimos_teu`, `trafico_contenedores_teu`
-- **Vacíos de datos:** CPPI, tiempos en puerto UNCTAD y dwell time del LPI 2023 no están en una API abierta habilitada (lpi.worldbank.org, unctadstat.unctad.org); quedan pedidos.
+- **Variables en la base:** `contenedores_teu_x1000_hab`, `itf_contenedores_maritimos_teu`, `portwatch_escalas`, `trafico_contenedores_teu`, `untf_prearribo_pleno`
+- **Vacíos de datos:** CPPI y tiempos en puerto UNCTAD: sin API abierta habilitada (unctadstat.unctad.org). El LPI 2025 (LPI 2.0, con dwell time y tiempos de puerto medidos con big data) se publica por data360api.worldbank.org, que no está habilitado; lpi.worldbank.org solo sirve la página.
 
 ### 3. Resiliencia de rutas marítimas, cabotaje y exposición a shocks náuticos
 *Infraestructura portuaria y transporte marítimo · marítimo*
@@ -177,8 +177,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Muestra si el Estado planifica una red portuaria o deja que un nodo concentre todo; las reglas de reserva de cabotaje (bandera nacional) y su costo forman parte de la tensión entre soberanía y eficiencia.
 - **E. Evolución.** 5 años: bajantes extremas (Paraná 2021-2022, Rin 2018 y 2022, Misisipi 2022). 10 años: cambios en concesiones de dragado. 20 años: transición a buques de mayor calado. Señal temprana: más días de restricción de calado por año.
 - **F. Fuentes.** ITF/OCDE (cabotaje), OCDE emisiones marítimas por AIS, CIA World Factbook (puertos, flota), autoridades portuarias e hidrovías, prefecturas y guardacostas.
-- **Variables en la base:** `co2_buques_salida_internacional_t`, `puertos_total`, `es_sin_litoral`, `co2_navegacion_nacional_t`, `flota_mercante_buques`, `flota_mercante_portacontenedores`, `itf_cabotaje_millones_tkm`, `costa_km`
-- **Vacíos de datos:** TEU por puerto y días de cierre no están en fuentes abiertas habilitadas (IMF PortWatch: portwatch.imf.org, pedido).
+- **Variables en la base:** `co2_buques_salida_internacional_t`, `puertos_total`, `es_sin_litoral`, `co2_navegacion_nacional_t`, `flota_mercante_buques`, `flota_mercante_portacontenedores`, `itf_cabotaje_millones_tkm`, `portwatch_hhi_puertos`, `portwatch_participacion_puerto_principal_pct`, `portwatch_puertos_activos`, `costa_km`, `portwatch_disrupciones`
+- **Vacíos de datos:** Días de cierre por puerto: sin base abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual.
 
 ### 4. Conectividad aérea de carga, capacidad de hubs y slots operativos
 *Infraestructura aeroportuaria y carga aérea · aéreo*
@@ -201,8 +201,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Muestra si aduana, sanidad (ANMAT, FDA, etc.) y terminal comparten ventanilla y horarios.
 - **E. Evolución.** Crecimiento del comercio electrónico y de la farma (vacunas 2021) exigió más frío y exprés.
 - **F. Fuentes.** OMA (Time Release Study), OMC (Acuerdo de Facilitación, art. 7.8), IATA (CEIV Pharma), aduanas nacionales, operadores de terminal.
-- **Variables en la base:** `lpi_aduanas_1a5`, `lpi_general_1a5`
-- **Vacíos de datos:** Sin dato abierto por país: KPI de método, a completar con estudios nacionales.
+- **Variables en la base:** `afc_envios_urgentes_pct`, `untf_envios_expresos_pleno`, `lpi_aduanas_1a5`, `lpi_general_1a5`
+- **Vacíos de datos:** Tiempos de terminal aérea y frío: sin dato abierto por país. Lo normativo ya tiene dato: envíos expresos en la Encuesta ONU y AFC art. 7.8.
 
 ### 6. Fiabilidad climática, congestión de espacio aéreo y redundancia de rutas
 *Infraestructura aeroportuaria y carga aérea · aéreo*
@@ -249,7 +249,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Revela acuerdos bilaterales de control integrado y la coordinación con fuerzas de seguridad.
 - **E. Evolución.** Cierres de 2020 por la pandemia; acuerdos de control integrado (Mercosur, UE).
 - **F. Fuentes.** Factbook (fronteras), Doing Business, CEPAL, autoridades de pasos fronterizos, cámaras de transporte de carga.
-- **Variables en la base:** `db_tiempo_export_frontera_h`, `db_tiempo_import_frontera_h`, `fronteras_terrestres_km`, `n_paises_limitrofes`
+- **Variables en la base:** `afc_transito_pct`, `db_tiempo_export_frontera_h`, `db_tiempo_import_frontera_h`, `untf_cooperacion_institucional_pct`, `fronteras_terrestres_km`, `n_paises_limitrofes`
 - **Vacíos de datos:** Tiempos de cruce por paso: sin fuente abierta habilitada.
 
 ### 10. Despacho aduanero, selectividad y predictibilidad documental
@@ -261,7 +261,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Revela captura o discrecionalidad: normas digitales con criterios arbitrarios en canal rojo son una contradicción típica. Afecta inventarios de seguridad y contratos con penalidades.
 - **E. Evolución.** DB 2006-2015 y 2016-2019 no son comparables entre sí (cambió el caso). B-READY (Banco Mundial, primer informe 2024) es el sucesor.
 - **F. Fuentes.** Banco Mundial (Doing Business, Enterprise Surveys, LPI, B-READY), OMA, OMC (Acuerdo de Facilitación), OCDE (Trade Facilitation Indicators), aduanas nacionales.
-- **Variables en la base:** `db_tiempo_export_frontera_h`, `db_tiempo_import_frontera_h`, `db_tiempo_export_total_h`, `db_tiempo_import_total_h`, `empresas_dias_despacho_import_menos_export`, `lpi_brecha_infraestructura_menos_aduanas`, `db_puntaje_comercio_transfronterizo`, `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `empresas_dias_despacho_export`, `empresas_dias_despacho_import`, `lpi_aduanas_1a5`
+- **Variables en la base:** `db_tiempo_export_frontera_h`, `db_tiempo_import_frontera_h`, `db_tiempo_export_total_h`, `db_tiempo_import_total_h`, `empresas_dias_despacho_import_menos_export`, `lpi_brecha_infraestructura_menos_aduanas`, `afc_gestion_riesgo_pct`, `db_puntaje_comercio_transfronterizo`, `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `empresas_dias_despacho_export`, `empresas_dias_despacho_import`, `lpi_aduanas_1a5`, `untf_formalidades_pct`, `untf_gestion_riesgo_plena`, `untf_prearribo_pleno`
 - **Vacíos de datos:** B-READY, % de canal rojo y OCDE TFI no están en una API habilitada.
 
 ### 11. Ventanilla única, digitalización EXCOM y trazabilidad de origen
@@ -273,8 +273,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Mide la coordinación entre aduana, sanidad, agricultura y el sector privado.
 - **E. Evolución.** Crecimiento de ePhyto (CIPF) y certificados de origen digitales desde 2015.
 - **F. Fuentes.** Encuesta Global ONU (untfsurvey.org), OMC base del Acuerdo de Facilitación (tfadatabase.org), OCDE TFI, Doing Business.
-- **Variables en la base:** `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `db_documentos_export_n`, `db_documentos_import_n`, `db_costo_export_documental_usd`, `db_costo_import_documental_usd`
-- **Vacíos de datos:** Encuesta ONU y base del AFC de la OMC: pedidos (untfsurvey.org, tfadatabase.org).
+- **Variables en la base:** `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `afc_implementacion_pct`, `afc_ventanilla_unica_pct`, `db_documentos_export_n`, `db_documentos_import_n`, `untf_certificado_origen_electronico_pleno`, `untf_puntaje_general_pct`, `untf_sin_papel_pct`, `untf_sin_papel_transfronterizo_pct`, `untf_ventanilla_unica_plena`, `db_costo_export_documental_usd`, `db_costo_import_documental_usd`, `untf_certificado_sanitario_electronico_pleno`
+- **Vacíos de datos:** Cubierto: Encuesta ONU (180 países, 2015-2025) y AFC de la OMC (127 miembros en desarrollo). Falta el uso real de la ventanilla única (lo declarado no es lo usado).
 
 ### 12. Estabilidad de regímenes no arancelarios, licencias y compliance
 *Aduanas, EXCOM y facilitación del comercio · transversal*
@@ -285,7 +285,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Muestra el uso del permiso como herramienta de política (control de importaciones).
 - **E. Evolución.** Episodios de licencias no automáticas y su desmonte; controles de exportación de 2020-2022.
 - **F. Fuentes.** Enterprise Surveys, UNCTAD TRAINS (medidas no arancelarias), OMC (notificaciones), Doing Business.
-- **Variables en la base:** `empresas_dias_despacho_import_menos_export`, `db_puntaje_comercio_transfronterizo`, `db_documentos_export_n`, `db_documentos_import_n`, `db_asimetria_import_export_h`, `empresas_aduana_mayor_obstaculo_pct`, `empresas_aduana_obstaculo_grave_pct`, `empresas_dias_licencia_import`, `empresas_regalo_licencia_import_pct`, `calidad_regulatoria`, `efectividad_gobierno`
+- **Variables en la base:** `empresas_dias_despacho_import_menos_export`, `db_puntaje_comercio_transfronterizo`, `afc_implementacion_pct`, `db_documentos_export_n`, `db_documentos_import_n`, `db_asimetria_import_export_h`, `afc_categoria_a_pct`, `empresas_aduana_mayor_obstaculo_pct`, `empresas_aduana_obstaculo_grave_pct`, `empresas_dias_licencia_import`, `empresas_regalo_licencia_import_pct`, `calidad_regulatoria`, `efectividad_gobierno`, `untf_transparencia_pct`
 - **Vacíos de datos:** TRAINS: sin acceso abierto habilitado.
 
 ### 13. Lead time puerta a puerta y variabilidad (OTIF / confiabilidad de itinerario)
@@ -297,7 +297,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Afecta la previsibilidad de contratos y el capital de trabajo inmovilizado.
 - **E. Evolución.** Caída de confiabilidad de itinerarios en 2021 y recuperación desde 2023.
 - **F. Fuentes.** LPI del Banco Mundial, Enterprise Surveys, Doing Business, navieras y Sea-Intelligence (pago).
-- **Variables en la base:** `db_tiempo_export_total_h`, `db_tiempo_import_total_h`, `empresas_dias_despacho_export`, `empresas_dias_despacho_import`, `lpi_ancho_intervalo`, `lpi_brecha_puntualidad_menos_general`, `db_tiempo_export_dias_2006_2015`, `db_tiempo_import_dias_2006_2015`, `lead_time_export_mediana_dias`, `lead_time_import_mediana_dias`, `lpi_general_1a5`, `lpi_general_lim_inf`, `lpi_general_lim_sup`, `lpi_general_puesto`, `lpi_puntualidad_1a5`
+- **Variables en la base:** `db_tiempo_export_total_h`, `db_tiempo_import_total_h`, `empresas_dias_despacho_export`, `empresas_dias_despacho_import`, `lpi_ancho_intervalo`, `lpi_brecha_puntualidad_menos_general`, `afc_tiempos_liberacion_pct`, `db_tiempo_export_dias_2006_2015`, `db_tiempo_import_dias_2006_2015`, `lead_time_export_mediana_dias`, `lead_time_import_mediana_dias`, `lpi_general_1a5`, `lpi_general_lim_inf`, `lpi_general_lim_sup`, `lpi_general_puesto`, `lpi_puntualidad_1a5`, `untf_publica_tiempos_liberacion`
 - **Vacíos de datos:** Confiabilidad de itinerario por país: pago.
 
 ### 14. Costo logístico modal por tonelada-kilómetro y recargos operativos
@@ -322,7 +322,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **E. Evolución.** Congestión 2021-2022 en los puertos de la costa oeste de EE. UU. y en China.
 - **F. Fuentes.** Enterprise Surveys, CPPI, UNCTAD, IMF PortWatch, autoridades portuarias.
 - **Variables en la base:** `empresas_transporte_mayor_obstaculo_pct`, `empresas_dias_despacho_import`, `efectividad_gobierno`, `lead_time_import_mediana_dias`
-- **Vacíos de datos:** Esperas en rada y colas: sin fuente abierta habilitada (PortWatch pedido).
+- **Vacíos de datos:** Esperas en rada y colas de camiones: sin fuente abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual.
 
 ### 16. Capacidad, modernización y disponibilidad de depósitos y centros de distribución
 *Almacenamiento, distribución y última milla · transversal*
@@ -345,7 +345,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Coordinación entre agencias sanitarias, energía, aduana y operadores; revela si las cadenas críticas (vacunas, alimentos) tienen respaldo.
 - **E. Evolución.** Vacunas COVID-19 en 2021: prueba de estrés mundial de la cadena de frío (ultrafrío). 10-20 años: crecimiento de la farma biológica y de los perecederos de alto valor.
 - **F. Fuentes.** Enterprise Surveys, Global Cold Chain Alliance, OMS (buenas prácticas), FAO (pérdidas de alimentos), OMI (Código IMDG), CEPE (ADR), IATA (CEIV Pharma).
-- **Variables en la base:** `empresas_cortes_electricos_pct`, `empresas_cortes_electricos_por_mes`, `empresas_duracion_corte_electrico_h`, `Doing Business 'obtener electricidad' y confiabilidad del suministro (SAIDI/SAIFI) - paso desarrollo_urbano`
+- **Variables en la base:** `empresas_cortes_electricos_pct`, `empresas_cortes_electricos_por_mes`, `empresas_duracion_corte_electrico_h`, `untf_certificado_sanitario_electronico_pleno`, `Doing Business 'obtener electricidad' y confiabilidad del suministro (SAIDI/SAIFI) - paso desarrollo_urbano`
 - **Vacíos de datos:** Capacidad de frío y accidentes con mercancías peligrosas por país: sin base abierta.
 
 ### 18. Capilaridad de distribución urbana, congestión y última milla
@@ -381,8 +381,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Revela cooperación aduanera internacional y confianza público-privada; la tensión central es seguridad (más control) frente a velocidad.
 - **E. Evolución.** C-TPAT desde 2001, Marco SAFE desde 2005, primer ARM (EE. UU.-Nueva Zelanda) en 2007; contaminación de contenedores con cocaína en puertos sudamericanos y europeos como tendencia de la última década.
 - **F. Fuentes.** OMA (Compendio de programas OEA), CBP (C-TPAT y ARM), UNODC (incautaciones), WGI (ya en el proyecto), aduanas nacionales.
-- **Variables en la base:** `empresas_certificacion_calidad_pct`, `indice_estado_derecho`, `indice_control_corrupcion`
-- **Vacíos de datos:** Compendio OEA de la OMA (wcoomd.org) e incautaciones UNODC: no habilitados.
+- **Variables en la base:** `empresas_certificacion_calidad_pct`, `indice_estado_derecho`, `afc_oea_pct`, `untf_oea_pleno`, `indice_control_corrupcion`
+- **Vacíos de datos:** Programa OEA: cubierto lo normativo (Encuesta ONU y AFC art. 7.7). Faltan empresas certificadas y ARM (compendio de la OMA, wcoomd.org) e incautaciones (UNODC): no habilitados.
 
 ### 21. Continuidad operativa ante paros, conflictos laborales y bloqueos
 *Seguridad de la carga y resiliencia operativa · transversal*
@@ -405,8 +405,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Toca la soberanía operativa: reserva de cargas, acuerdos de tránsito con vecinos (países sin litoral, Convención de Nueva York de 1965 sobre comercio de tránsito), estrategia de hub propio frente a ser feeder.
 - **E. Evolución.** 5 años: encallamiento del Ever Given (marzo 2021, Suez cerrado 6 días), sequía del canal de Panamá 2023-2024 (cupos de tránsito), ataques en el mar Rojo desde noviembre 2023 (desvío por el Cabo de Buena Esperanza). 10-20 años: ascenso de hubs de transbordo en el Mediterráneo, el Golfo y Asia. Señal temprana: más días de tránsito por desvíos y concentración del transbordo.
 - **F. Fuentes.** OCDE (emisiones marítimas y aéreas por residencia, con AIS), IMF PortWatch (chokepoints y puertos), UNCTAD (Review of Maritime Transport, LSCI), CIA World Factbook.
-- **Variables en la base:** `conectividad_maritima_lsci`, `puertos_total`, `es_sin_litoral`, `flota_mercante_buques`, `flota_mercante_portacontenedores`, `costa_km`, `pct_co2_buques_operados_extranjeros`, `pct_co2_carga_aerea_operada_extranjeras`, `co2_buques_salida_operadores_extranjeros_t`, `co2_vuelos_carga_salida_extranjeras_t`, `dependencia de importaciones de energía y alimentos - paso macroeconomia`, `diversificación y concentración de exportaciones (Theil, FMI) - paso macroeconomia`
-- **Vacíos de datos:** Comercio por chokepoint y por puerto (IMF PortWatch): pedido portwatch.imf.org.
+- **Variables en la base:** `conectividad_maritima_lsci`, `puertos_total`, `es_sin_litoral`, `flota_mercante_buques`, `flota_mercante_portacontenedores`, `portwatch_hhi_puertos`, `portwatch_participacion_puerto_principal_pct`, `costa_km`, `pct_co2_buques_operados_extranjeros`, `pct_co2_carga_aerea_operada_extranjeras`, `co2_buques_salida_operadores_extranjeros_t`, `co2_vuelos_carga_salida_extranjeras_t`, `dependencia de importaciones de energía y alimentos - paso macroeconomia`, `diversificación y concentración de exportaciones (Theil, FMI) - paso macroeconomia`
+- **Vacíos de datos:** Comercio por chokepoint: sin fuente abierta habilitada. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual.
 
 ### 23. Exposición a sanciones, restricciones de tránsito y disputas territoriales
 *Geopolítica de rutas y exposición externa · transversal*
@@ -429,7 +429,7 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Integración regional (acuerdos de tránsito, controles integrados, corredores bioceánicos) y planificación de contingencias; un país sin redundancia tiene menor poder de negociación con el operador dominante.
 - **E. Evolución.** 20 años: corredores bioceánicos sudamericanos, corredor medio transcaspiano, puentes terrestres. Coyuntura: cierres de frontera de 2020 y por conflictos. Señal temprana: concentración creciente en un corredor.
 - **F. Fuentes.** CIA World Factbook (fronteras, puertos, aeropuertos), alianzas del proyecto (acuerdos), UNCTAD (LSCI), ITF, IMF PortWatch.
-- **Variables en la base:** `conectividad_maritima_lsci`, `es_sin_litoral`, `fronteras_terrestres_km`, `n_paises_limitrofes`, `n_organizaciones_clave`
+- **Variables en la base:** `conectividad_maritima_lsci`, `es_sin_litoral`, `portwatch_hhi_puertos`, `portwatch_puertos_activos`, `afc_transito_pct`, `untf_cooperacion_institucional_pct`, `fronteras_terrestres_km`, `n_paises_limitrofes`, `n_organizaciones_clave`
 - **Vacíos de datos:** Participación de la carga por corredor: sin fuente abierta (PortWatch cubriría la parte marítima).
 
 ### 25. Adopción de PCS (Port Community Systems), EDI, IoT y gemelos digitales
@@ -441,8 +441,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Revela quién gobierna los datos (autoridad portuaria, aduana, privados) y si hay interoperabilidad; el PCS es un bien club que necesita coordinación público-privada.
 - **E. Evolución.** 10-20 años: de EDI a API y plataformas; fracaso de TradeLens (cerrada en 2023) muestra el límite de las plataformas privadas. Señal temprana: proyectos de ventanilla única portuaria (obligatoria en la UE desde 2025, Reglamento 2019/1239 de la EMSWe).
 - **F. Fuentes.** LPI, Encuesta Global ONU de Facilitación del Comercio Digital y Sostenible, IPCSA (asociación de PCS), UNCTAD, UIT (ya en el proyecto: internet y banda ancha).
-- **Variables en la base:** `lpi_rastreo_1a5`, `banda_ancha_fija_x100`, `usuarios_internet_pct`
-- **Vacíos de datos:** Encuesta ONU (untfsurvey.org): pedida; inventario de PCS por puerto: sin base abierta.
+- **Variables en la base:** `untf_sin_papel_pct`, `untf_sin_papel_transfronterizo_pct`, `lpi_rastreo_1a5`, `banda_ancha_fija_x100`, `usuarios_internet_pct`
+- **Vacíos de datos:** Inventario de PCS por puerto e IoT: sin base abierta. La Encuesta ONU (sin papel y sin papel transfronterizo) cubre la parte de iure.
 
 ### 26. Integridad de datos logísticos, aduanas predictivas y ciberseguridad operativa
 *Digitalización, datos y visibilidad de cadena · transversal*
@@ -465,8 +465,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Muestra el equilibrio de poder entre operadores y usuarios, y la calidad regulatoria.
 - **E. Evolución.** El AFC de la OMC entró en vigor el 22 de febrero de 2017; los países notifican plazos.
 - **F. Fuentes.** LPI, OMC (base del AFC), Doing Business, OCDE (TFI: información disponible, participación de la comunidad comercial, resoluciones anticipadas).
-- **Variables en la base:** `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `lpi_rastreo_1a5`
-- **Vacíos de datos:** Base del AFC de la OMC (tfadatabase.org): pedida.
+- **Variables en la base:** `db_tiempo_export_documental_h`, `db_tiempo_import_documental_h`, `afc_implementacion_pct`, `untf_puntaje_general_pct`, `untf_publica_tiempos_liberacion`, `lpi_rastreo_1a5`, `afc_publicacion_pct`, `untf_transparencia_pct`
+- **Vacíos de datos:** Cubierto en lo normativo: AFC art. 1.1 y transparencia de la Encuesta ONU. Falta medir si las tarifas publicadas se cumplen.
 
 ### 28. Intensidad de emisiones del transporte y combustibles alternativos
 *Sostenibilidad, energía y logística inversa · transversal*
@@ -489,8 +489,8 @@ exportaciones, los términos de intercambio y ND-GAIN los baja el paso macroecon
 - **D. Gobernanza y política EXCOM.** Planificación territorial, códigos de diseño, seguros y presupuestos de adaptación; revela si el Estado anticipa o reacciona. Afecta la estabilidad del abasto regional (combustibles, alimentos) y el orden territorial (aislamiento de regiones).
 - **E. Evolución.** 5 años: bajantes del Paraná (2021-2022), del Rin (2018 y 2022) y del Misisipi (2022); sequía del canal de Panamá (2023-2024); colapso del puente Key de Baltimore (2024, no climático pero muestra el efecto de un nodo único). 20 años: más frecuencia de extremos. Señal temprana: más días de restricción de calado o de cierre por año.
 - **F. Fuentes.** EM-DAT (CRED, ya en el proyecto), ND-GAIN (paso macroeconómico), ITF/OCDE, autoridades portuarias e hidrovías, IMF PortWatch (disrupciones por puerto).
-- **Variables en la base:** `puertos_terminal_petrolera`, `razon_mantenimiento_inversion_ferroviaria`, `razon_mantenimiento_inversion_vial`, `itf_inversion_transporte_interior_eur`, `itf_inversion_vial_eur`, `itf_mantenimiento_ferroviario_eur`, `itf_mantenimiento_vial_eur`, `itf_vias_navegables_km`, `pct_carga_interior_fluvial`, `itf_carga_fluvial_millones_tkm`, `densidad urbana, red vial urbana y exposición a inundaciones (GHSL) - paso desarrollo_urbano`, `dependencia de importaciones de energía y alimentos - paso macroeconomia`, `ND-GAIN (nd_gain_vulnerabilidad, nd_gain_preparacion en hecho_pais_macro_institucional_riesgo) - paso macroeconomia`, `muertes_desastres_climaticos`, `personas_afectadas_desastres_climaticos`
-- **Vacíos de datos:** Exposición por nodo y días de cierre: sin base abierta habilitada (PortWatch pedido).
+- **Variables en la base:** `puertos_terminal_petrolera`, `razon_mantenimiento_inversion_ferroviaria`, `razon_mantenimiento_inversion_vial`, `itf_inversion_transporte_interior_eur`, `itf_inversion_vial_eur`, `itf_mantenimiento_ferroviario_eur`, `itf_mantenimiento_vial_eur`, `itf_vias_navegables_km`, `pct_carga_interior_fluvial`, `itf_carga_fluvial_millones_tkm`, `densidad urbana, red vial urbana y exposición a inundaciones (GHSL) - paso desarrollo_urbano`, `dependencia de importaciones de energía y alimentos - paso macroeconomia`, `portwatch_disrupciones`, `ND-GAIN (nd_gain_vulnerabilidad, nd_gain_preparacion en hecho_pais_macro_institucional_riesgo) - paso macroeconomia`, `muertes_desastres_climaticos`, `personas_afectadas_desastres_climaticos`
+- **Vacíos de datos:** Exposición por nodo y días de cierre: sin base abierta. IMF PortWatch (escalas, toneladas, concentración entre puertos y disrupciones) ya tiene lector, pero el servidor ArcGIS que lo sirve rechaza las consultas por cupo compartido con todos sus usuarios; se reintenta en cada corrida mensual.
 
 ### 30. Capacidad de logística inversa, reacondicionamiento y gestión de envases
 *Sostenibilidad, energía y logística inversa · transversal*
