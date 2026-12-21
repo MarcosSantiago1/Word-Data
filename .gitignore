@@ -47,3 +47,7 @@ etl/salud_epidemiologica/crudos/
 # Descargas de los 30 KPI jurídicos (V-Dem y CCP se reusan de fuentes_nuevas). Se vuelven a bajar corriendo
 # etl/estado_derecho/extraer_estado_derecho.py
 etl/estado_derecho/crudos/
+
+# Descargas de los 30 KPI macroeconómicos (FMI, Banco Mundial, OCDE, OIT). Se vuelven a bajar corriendo
+# etl/macroeconomia/extraer_macroeconomia.py
+etl/macroeconomia/crudos/

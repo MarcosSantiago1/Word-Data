@@ -935,6 +935,154 @@ hecho_pais_jur_digital,n_tratados_ddhh_ratificados,INTEGER,,10.8
 hecho_pais_jur_digital,n_tratados_ddhh_nucleo_ratificados,INTEGER,,10.8
 hecho_pais_jur_digital,n_casos_ciadi_demandado,INTEGER,,1.8
 hecho_pais_jur_digital,n_casos_ciadi_demandado_10a,INTEGER,,1.8
+hecho_pais_macro_actividad,pais_id,INTEGER,,0.0
+hecho_pais_macro_actividad,anio,INTEGER,,0.0
+hecho_pais_macro_actividad,crecimiento_pib_real_fmi_pct,REAL,%,11.0
+hecho_pais_macro_actividad,pib_pc_ppa_constante_fmi,REAL,US$ PPA,12.1
+hecho_pais_macro_actividad,ptf_nivel_pwt_2021_1,REAL,,48.1
+hecho_pais_macro_actividad,fbcf_pct_pib,REAL,% del PIB,22.2
+hecho_pais_macro_actividad,fbcf_privada_pct_pib,REAL,% del PIB,67.5
+hecho_pais_macro_actividad,formacion_bruta_capital_fmi_pct_pib,REAL,% del PIB,22.1
+hecho_pais_macro_actividad,ahorro_nacional_bruto_pct_pib,REAL,% del PIB,22.6
+hecho_pais_macro_actividad,stock_capital_publico_pct_pib,REAL,% del PIB,37.6
+hecho_pais_macro_actividad,stock_capital_privado_pct_pib,REAL,% del PIB,37.6
+hecho_pais_macro_actividad,brecha_producto_fmi_pct,REAL,%,87.3
+hecho_pais_macro_actividad,manufactura_pct_pib,REAL,% del PIB,13.0
+hecho_pais_macro_actividad,exportaciones_alta_tecnologia_pct_manuf,REAL,%,48.8
+hecho_pais_macro_actividad,diversificacion_exportaciones_theil,REAL,,49.2
+hecho_pais_macro_actividad,theil_margen_extensivo,REAL,,49.2
+hecho_pais_macro_actividad,theil_margen_intensivo,REAL,,49.2
+hecho_pais_macro_actividad,crecimiento_pib_pc_ppa_pct,REAL,%,7.6
+hecho_pais_macro_actividad,crecimiento_pib_pc_ppa_prom5_pct,REAL,%,8.3
+hecho_pais_macro_actividad,es_contraccion_pc_dos_anios,INTEGER,años,7.8
+hecho_pais_macro_actividad,crecimiento_ptf_pct,REAL,%,48.1
+hecho_pais_macro_actividad,crecimiento_ptf_prom5_pct,REAL,%,48.5
+hecho_pais_macro_actividad,brecha_producto_hp_pct,REAL,%,3.4
+hecho_pais_macro_monetario_financiero,pais_id,INTEGER,,0.0
+hecho_pais_macro_monetario_financiero,anio,INTEGER,,0.0
+hecho_pais_macro_monetario_financiero,inflacion_ipc_pct,REAL,%,8.4
+hecho_pais_macro_monetario_financiero,inflacion_ipc_fmi_pct,REAL,%,3.5
+hecho_pais_macro_monetario_financiero,tasa_politica_monetaria_pct,REAL,%,66.9
+hecho_pais_macro_monetario_financiero,tasa_interes_real_bm_pct,REAL,%,38.5
+hecho_pais_macro_monetario_financiero,tasa_activa_pct,REAL,%,38.4
+hecho_pais_macro_monetario_financiero,credito_privado_pct_pib,REAL,% del PIB,19.3
+hecho_pais_macro_monetario_financiero,npl_bruto_pct,REAL,%,54.0
+hecho_pais_macro_monetario_financiero,capital_sobre_activos_bancos_pct,REAL,%,55.1
+hecho_pais_macro_monetario_financiero,inflacion_subyacente_pct,REAL,%,80.8
+hecho_pais_macro_monetario_financiero,inflacion_subyacente_trim_anualizada_pct,REAL,%,80.7
+hecho_pais_macro_monetario_financiero,tasa_interes_real_ex_ante_pct,REAL,%,67.0
+hecho_pais_macro_monetario_financiero,brecha_credito_pib_pp,REAL,,34.4
+hecho_pais_macro_monetario_financiero,npl_neto_previsiones_pct_tier1,REAL,%,66.3
+hecho_pais_macro_monetario_financiero,npl_bruto_fsi_pct_capital_regulatorio,REAL,%,64.5
+hecho_pais_macro_monetario_financiero,capital_regulatorio_pct_apr,REAL,%,64.3
+hecho_pais_macro_fiscal,pais_id,INTEGER,,0.0
+hecho_pais_macro_fiscal,anio,INTEGER,,0.0
+hecho_pais_macro_fiscal,deuda_bruta_gg_pct_pib,REAL,% del PIB,5.8
+hecho_pais_macro_fiscal,deuda_neta_gg_pct_pib,REAL,% del PIB,56.3
+hecho_pais_macro_fiscal,balance_fiscal_gg_pct_pib,REAL,% del PIB,3.8
+hecho_pais_macro_fiscal,balance_primario_gg_pct_pib,REAL,% del PIB,6.9
+hecho_pais_macro_fiscal,balance_estructural_gg_pct_pib_potencial,REAL,% del PIB,58.5
+hecho_pais_macro_fiscal,balance_primario_ciclico_ajustado_pct_pib_potencial,REAL,% del PIB,58.0
+hecho_pais_macro_fiscal,ingresos_gg_pct_pib,REAL,% del PIB,3.3
+hecho_pais_macro_fiscal,gasto_gg_pct_pib,REAL,% del PIB,3.8
+hecho_pais_macro_fiscal,vencimiento_promedio_nueva_deuda_externa_anios,REAL,años,41.9
+hecho_pais_macro_fiscal,remuneraciones_pct_gasto,REAL,%,43.9
+hecho_pais_macro_fiscal,subsidios_transferencias_pct_gasto,REAL,%,45.3
+hecho_pais_macro_fiscal,intereses_pct_gasto,REAL,%,44.7
+hecho_pais_macro_fiscal,intereses_gg_pct_pib,REAL,% del PIB,6.9
+hecho_pais_macro_fiscal,balance_primario_estructural_pct_pib_potencial,REAL,% del PIB,57.9
+hecho_pais_macro_fiscal,crecimiento_pib_nominal_pct,REAL,%,3.0
+hecho_pais_macro_fiscal,tasa_interes_efectiva_deuda_pct,REAL,%,10.9
+hecho_pais_macro_fiscal,diferencial_r_menos_g_pp,REAL,,10.9
+hecho_pais_macro_fiscal,superavit_primario_estabilizador_pct_pib,REAL,% del PIB,10.9
+hecho_pais_macro_fiscal,brecha_superavit_estabilizador_pp,REAL,,10.9
+hecho_pais_macro_fiscal,amortizacion_deuda_externa_publica_pct_pib,REAL,% del PIB,42.8
+hecho_pais_macro_fiscal,necesidades_financiamiento_aprox_pct_pib,REAL,% del PIB,44.7
+hecho_pais_macro_fiscal,gasto_rigido_aprox_pct_gasto,REAL,%,46.3
+hecho_pais_macro_fiscal,intereses_gg_pct_ingresos_gg,REAL,%,6.9
+hecho_pais_macro_externo,pais_id,INTEGER,,0.0
+hecho_pais_macro_externo,anio,INTEGER,,0.0
+hecho_pais_macro_externo,cuenta_corriente_pct_pib,REAL,% del PIB,16.0
+hecho_pais_macro_externo,ied_entrada_neta_pct_pib,REAL,% del PIB,8.0
+hecho_pais_macro_externo,terminos_intercambio_indice_2015,REAL,,21.5
+hecho_pais_macro_externo,precio_neto_commodities_indice,REAL,,14.6
+hecho_pais_macro_externo,deuda_corto_plazo_pct_reservas,REAL,%,50.8
+hecho_pais_macro_externo,tcre_indice_2010,REAL,,56.5
+hecho_pais_macro_externo,ied_neta_pct_pib,REAL,% del PIB,17.1
+hecho_pais_macro_externo,cartera_neta_pct_pib,REAL,% del PIB,23.4
+hecho_pais_macro_externo,balance_basico_pct_pib,REAL,% del PIB,17.1
+hecho_pais_macro_externo,hhi_exportaciones_socios,REAL,,4.0
+hecho_pais_macro_externo,principal_destino_exportaciones_pct,REAL,%,4.0
+hecho_pais_macro_externo,variacion_terminos_intercambio_pct,REAL,%,25.3
+hecho_pais_macro_externo,ratio_guidotti_greenspan,REAL,,52.0
+hecho_pais_macro_externo,desalineacion_tcre_10a_pct,REAL,%,56.8
+hecho_pais_macro_externo,piin_pct_pib,REAL,% del PIB,33.7
+hecho_pais_macro_externo,activos_externos_pct_pib,REAL,% del PIB,33.7
+hecho_pais_macro_externo,pasivos_externos_pct_pib,REAL,% del PIB,33.7
+hecho_pais_macro_externo,pasivos_ied_pct_pasivos_externos,REAL,%,33.8
+hecho_pais_macro_laboral_social,pais_id,INTEGER,,0.0
+hecho_pais_macro_laboral_social,anio,INTEGER,,0.0
+hecho_pais_macro_laboral_social,informalidad_pct,REAL,%,72.9
+hecho_pais_macro_laboral_social,subempleo_horario_pct,REAL,%,65.5
+hecho_pais_macro_laboral_social,tasa_subutilizacion_lu2_pct,REAL,%,65.8
+hecho_pais_macro_laboral_social,desempleo_pct,REAL,%,2.7
+hecho_pais_macro_laboral_social,gini_disponible_ocde,REAL,,86.8
+hecho_pais_macro_laboral_social,gini_mercado_ocde,REAL,,87.2
+hecho_pais_macro_laboral_social,palma_ocde,REAL,,86.8
+hecho_pais_macro_laboral_social,participacion_salarial_pib_pct,REAL,%,17.3
+hecho_pais_macro_laboral_social,precio_vivienda_ingreso_indice_2015,REAL,,81.2
+hecho_pais_macro_laboral_social,precio_real_vivienda_indice_2015,REAL,,78.3
+hecho_pais_macro_laboral_social,indice_capital_humano,REAL,,88.0
+hecho_pais_macro_laboral_social,anios_escolaridad_ajustados_aprendizaje,REAL,,88.0
+hecho_pais_macro_laboral_social,pisa_matematica,REAL,,91.6
+hecho_pais_macro_laboral_social,pisa_lectura,REAL,,91.6
+hecho_pais_macro_laboral_social,pisa_ciencias,REAL,,91.6
+hecho_pais_macro_laboral_social,reduccion_gini_redistribucion_pct,REAL,%,87.2
+hecho_pais_macro_laboral_social,variacion_salario_real_pct,REAL,%,61.7
+hecho_pais_macro_laboral_social,variacion_salario_real_2a_pct,REAL,%,63.8
+hecho_pais_macro_institucional_riesgo,pais_id,INTEGER,,0.0
+hecho_pais_macro_institucional_riesgo,anio,INTEGER,,0.0
+hecho_pais_macro_institucional_riesgo,bc_independencia_rendicion_indice_2007,REAL,,90.3
+hecho_pais_macro_institucional_riesgo,bc_marco_politica_monetaria_indice_2007,REAL,,90.3
+hecho_pais_macro_institucional_riesgo,facilidad_negocios_puntaje_db,REAL,,82.9
+hecho_pais_macro_institucional_riesgo,apertura_empresa_dias,REAL,,44.7
+hecho_pais_macro_institucional_riesgo,apertura_empresa_procedimientos,REAL,,44.7
+hecho_pais_macro_institucional_riesgo,permisos_construccion_dias,REAL,,50.8
+hecho_pais_macro_institucional_riesgo,pago_impuestos_horas_anio,REAL,,50.1
+hecho_pais_macro_institucional_riesgo,pagos_impuestos_por_anio,REAL,,50.1
+hecho_pais_macro_institucional_riesgo,carga_tributaria_total_pct_ganancias,REAL,%,50.1
+hecho_pais_macro_institucional_riesgo,indice_malestar_social_rsui,REAL,,38.6
+hecho_pais_macro_institucional_riesgo,eventos_malestar_social_rsui,REAL,,38.6
+hecho_pais_macro_institucional_riesgo,importaciones_netas_energia_pct_uso,REAL,%,39.2
+hecho_pais_macro_institucional_riesgo,importaciones_combustibles_pct_mercancias,REAL,%,21.8
+hecho_pais_macro_institucional_riesgo,importaciones_alimentos_pct_mercancias,REAL,%,21.6
+hecho_pais_macro_institucional_riesgo,nd_gain_fmi_indice,REAL,,66.3
+hecho_pais_macro_institucional_riesgo,nd_gain_vulnerabilidad,REAL,,66.3
+hecho_pais_macro_institucional_riesgo,nd_gain_preparacion,REAL,,65.4
+hecho_pais_macro_institucional_riesgo,estado_derecho_percentil,REAL,,7.8
+hecho_pais_macro_institucional_riesgo,cambio_estado_derecho_percentil_5a,REAL,,26.5
+hecho_pais_macro_institucional_riesgo,calidad_regulatoria_percentil,REAL,,9.6
+hecho_pais_macro_institucional_riesgo,estabilidad_politica_percentil,REAL,,8.2
+hecho_pais_macro_institucional_riesgo,hhi_importaciones_socios,REAL,,5.0
+hecho_pais_macro_institucional_riesgo,principal_proveedor_importaciones_pct,REAL,%,5.0
+hecho_pais_macro_institucional_riesgo,indice_exposicion_geoeconomica,REAL,,75.4
+hecho_pais_macro_proyecciones_fmi,pais_id,INTEGER,,0.0
+hecho_pais_macro_proyecciones_fmi,anio,INTEGER,,0.0
+hecho_pais_macro_proyecciones_fmi,ahorro_nacional_bruto_pct_pib_proyeccion,REAL,% del PIB,17.0
+hecho_pais_macro_proyecciones_fmi,aux_pib_nominal_moneda_local_proyeccion,REAL,,2.7
+hecho_pais_macro_proyecciones_fmi,balance_estructural_gg_pct_pib_potencial_proyeccion,REAL,% del PIB,59.8
+hecho_pais_macro_proyecciones_fmi,balance_fiscal_gg_pct_pib_proyeccion,REAL,% del PIB,4.3
+hecho_pais_macro_proyecciones_fmi,balance_primario_ciclico_ajustado_pct_pib_potencial_proyeccion,REAL,% del PIB,59.0
+hecho_pais_macro_proyecciones_fmi,balance_primario_gg_pct_pib_proyeccion,REAL,% del PIB,8.4
+hecho_pais_macro_proyecciones_fmi,brecha_producto_fmi_pct_proyeccion,REAL,%,93.7
+hecho_pais_macro_proyecciones_fmi,crecimiento_pib_real_fmi_pct_proyeccion,REAL,%,3.0
+hecho_pais_macro_proyecciones_fmi,deuda_bruta_gg_pct_pib_proyeccion,REAL,% del PIB,6.5
+hecho_pais_macro_proyecciones_fmi,deuda_neta_gg_pct_pib_proyeccion,REAL,% del PIB,56.8
+hecho_pais_macro_proyecciones_fmi,formacion_bruta_capital_fmi_pct_pib_proyeccion,REAL,% del PIB,15.4
+hecho_pais_macro_proyecciones_fmi,gasto_gg_pct_pib_proyeccion,REAL,% del PIB,4.3
+hecho_pais_macro_proyecciones_fmi,inflacion_ipc_fmi_pct_proyeccion,REAL,%,7.7
+hecho_pais_macro_proyecciones_fmi,ingresos_gg_pct_pib_proyeccion,REAL,% del PIB,4.3
+hecho_pais_macro_proyecciones_fmi,pib_pc_ppa_constante_fmi_proyeccion,REAL,US$ PPA,2.7
 hecho_pais_suicidio,pais_id,INTEGER,,0.0
 hecho_pais_suicidio,anio,INTEGER,,0.0
 hecho_pais_suicidio,sexo,TEXT,,0.0

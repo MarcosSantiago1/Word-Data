@@ -8,7 +8,8 @@ Cómo funciona (paso a paso):
   2. Corre los scripts en orden, con ETL_REFRESCAR=1 para que vuelvan a bajar las fuentes:
        panel de países (paso 1 + paso 2) -> maestros -> alianzas -> Argentina por provincia
        -> Latinoamérica por subdivisión -> dimensiones nuevas y suicidio estandarizado (OMS)
-       -> datos demográficos y de bienestar (documento "demographics")
+       -> datos demográficos y de bienestar (documento "demographics") -> 30 KPI (demográficos, epidemiológicos,
+       jurídicos, macroeconómicos)
        -> paso 3 (las suma al panel) -> PIB por grupo internacional -> indicadores sociales -> riesgo en ciudades
        -> scorecard mundial -> cuatro enfoques urbanos -> k-means de ciudades -> metro por ciudad -> modelo unificado (SQLite) -> bases regionales -> base absoluta
   3. Si un paso falla (fuente caída, dominio bloqueado, cambio de formato), ese paso vuelve
@@ -85,6 +86,14 @@ PASOS = [
     ("estado_derecho", "30 KPI jurídicos: constitución, independencia judicial, procesos, propiedad, insolvencia, "
      "control, corrupción, cárceles, garantías, expresión, privacidad, tratados (V-Dem, CCP, Banco Mundial, OWID)",
      [["estado_derecho/extraer_estado_derecho.py"]], ["estado_derecho"]),  # lee maestros/, alianzas/ y el panel
+    ("macroeconomia", "30 KPI macroeconómicos: crecimiento, PTF, inversión, brecha de producto, inflación, tasas, "
+     "crédito, bancos, deuda y resultado fiscal, r - g, sector externo, TCRE, PII, informalidad, vivienda, capital "
+     "humano, regulación, malestar social, exposición (FMI, Banco Mundial, OCDE, OIT, PWT)",
+     [["macroeconomia/extraer_macroeconomia.py"]], ["macroeconomia"]),  # lee maestros/, el panel y tablas del paso 3
+    ("logistica_excom", "30 KPI logísticos y EXCOM: LPI, comercio transfronterizo (Doing Business), aduana y robo "
+     "en tránsito (Enterprise Surveys), conectividad marítima, TEU, carga aérea, red y t-km por modo (ITF), "
+     "emisiones de buques y vuelos (OCDE), huelgas en transporte (OIT), RAEE (Banco Mundial, OCDE, OIT, Factbook)",
+     [["logistica_excom/extraer_logistica_excom.py"]], ["logistica_excom"]),  # lee maestros/, factbook/ y el panel
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

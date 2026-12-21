@@ -25,6 +25,7 @@ Cómo ejecutarlo (desde la carpeta etl/, después de los pasos 1 y 2):
     python demografia_poblacional/extraer_demografia_poblacional.py
     python salud_epidemiologica/extraer_salud_epidemiologica.py   # 30 KPI epidemiológicos
     python estado_derecho/extraer_estado_derecho.py               # 30 KPI jurídicos
+    python macroeconomia/extraer_macroeconomia.py                 # 30 KPI macroeconómicos
     python paso3_dimensiones_nuevas.py
 
 Se puede volver a ejecutar las veces que quieras: antes de unir, borra las
@@ -98,6 +99,16 @@ TABLAS_ESTADO_DERECHO = [
     "estado_derecho/datos/pais_jur_digital_internacional_anual.csv",
 ]
 TABLAS += TABLAS_ESTADO_DERECHO
+# 30 KPI macroeconómicos (macroeconomia/, diciembre 2026). Las proyecciones del FMI no van al panel.
+TABLAS_MACRO = [
+    "macroeconomia/datos/pais_macro_actividad_anual.csv",
+    "macroeconomia/datos/pais_macro_monetario_financiero_anual.csv",
+    "macroeconomia/datos/pais_macro_fiscal_anual.csv",
+    "macroeconomia/datos/pais_macro_externo_anual.csv",
+    "macroeconomia/datos/pais_macro_laboral_social_anual.csv",
+    "macroeconomia/datos/pais_macro_institucional_riesgo_anual.csv",
+]
+TABLAS += TABLAS_MACRO
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"casos_sarampion_notificados", "tecnicos_laboratorio",
                                    "trabajadores_salud_ambiental_ocupacional"}

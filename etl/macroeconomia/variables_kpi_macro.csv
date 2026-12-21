@@ -1,0 +1,150 @@
+columna,kpis,origen,fuente,codigo,filtro,unidad,sentido,descripcion,tabla,paises_con_dato,primer_anio,ultimo_anio,paises_dato_reciente
+crecimiento_pib_real_fmi_pct,1,descarga nueva,FMI,"IMF.RES,WEO/.NGDP_RPCH.A",,% anual,1,"Crecimiento del PIB real (FMI, World Economic Outlook)",pais_macro_actividad_anual,195,2000,2025,191
+pib_pc_ppa_constante_fmi,1,descarga nueva,FMI,"IMF.RES,WEO/.NGDPRPPPPC.A",,US$ internacionales constantes,1,PIB per cápita en PPA a precios constantes (FMI WEO),pais_macro_actividad_anual,193,2000,2025,191
+ptf_nivel_pwt_2021_1,2,descarga nueva,OWID,total-factor-productivity:rtfpna,,índice (2021 = 1),1,"Nivel de la PTF a precios nacionales constantes (Penn World Table 11, vía Our World in Data)",pais_macro_actividad_anual,120,2000,2023,119
+fbcf_pct_pib,3,descarga nueva,BM,NE.GDI.FTOT.ZS,,% del PIB,1,Formación bruta de capital fijo,pais_macro_actividad_anual,181,2000,2025,171
+fbcf_privada_pct_pib,3,descarga nueva,BM,NE.GDI.FPRV.ZS,,% del PIB,1,Formación bruta de capital fijo del sector privado,pais_macro_actividad_anual,96,2000,2025,74
+formacion_bruta_capital_fmi_pct_pib,3,descarga nueva,FMI,"IMF.RES,WEO/.NID_NGDP.A",,% del PIB,1,"Formación bruta de capital (incluye variación de existencias), FMI WEO",pais_macro_actividad_anual,172,2000,2025,168
+ahorro_nacional_bruto_pct_pib,3,descarga nueva,FMI,"IMF.RES,WEO/.NGSD_NGDP.A",,% del PIB,1,"Ahorro nacional bruto (FMI WEO): si es menor que la inversión, la diferencia la financia el exterior",pais_macro_actividad_anual,171,2000,2025,167
+stock_capital_publico_pct_pib,3,descarga nueva,FMI,"IMF.FAD,ICSD/.CAPSTCK_S13_Q_POGDP_PT.A",,% del PIB,0,"Stock de capital del gobierno general (FMI Investment and Capital Stock Dataset, hasta 2019)",pais_macro_actividad_anual,175,2000,2019,0
+stock_capital_privado_pct_pib,3,descarga nueva,FMI,"IMF.FAD,ICSD/.CAPSTCK_PS_Q_POGDP_PT.A",,% del PIB,0,"Stock de capital privado (FMI ICSD, hasta 2019)",pais_macro_actividad_anual,175,2000,2019,0
+brecha_producto_fmi_pct,4,descarga nueva,FMI,"IMF.RES,WEO/.NGAP_NPGDP.A",,% del PIB potencial,0,"Brecha de producto estimada por el FMI (WEO; solo ~30 economías, sobre todo avanzadas)",pais_macro_actividad_anual,27,2000,2025,27
+manufactura_pct_pib,5,descarga nueva,BM,NV.IND.MANF.ZS,,% del PIB,1,Valor agregado de la industria manufacturera,pais_macro_actividad_anual,203,2000,2025,193
+exportaciones_alta_tecnologia_pct_manuf,5,descarga nueva,BM,TX.VAL.TECH.MF.ZS,,% de las exportaciones de manufacturas,1,Exportaciones de alta tecnología,pais_macro_actividad_anual,187,2007,2025,171
+diversificacion_exportaciones_theil,"5, 17",descarga nueva,FMI,"IMF.RES,ED/.TOTAL_THEIL_IX.A",,índice de Theil,-1,"Concentración de la canasta exportadora por producto (Theil total; más alto = más concentrada). FMI, hasta 2014",pais_macro_actividad_anual,187,2000,2014,0
+theil_margen_extensivo,"5, 17",descarga nueva,FMI,"IMF.RES,ED/.BETWEEN_THEIL_IX.A",,índice de Theil,-1,Theil entre productos: cuántos productos se exportan (margen extensivo),pais_macro_actividad_anual,187,2000,2014,0
+theil_margen_intensivo,"5, 17",descarga nueva,FMI,"IMF.RES,ED/.WITHIN_THEIL_IX.A",,índice de Theil,-1,Theil dentro de los productos exportados: cuán parejos son sus montos (margen intensivo),pais_macro_actividad_anual,187,2000,2014,0
+inflacion_ipc_pct,6,descarga nueva,BM,FP.CPI.TOTL.ZG,,% anual,0,Inflación de precios al consumidor (Banco Mundial),pais_macro_monetario_financiero_anual,193,2000,2025,180
+inflacion_ipc_fmi_pct,6,descarga nueva,FMI,"IMF.RES,WEO/.PCPIPCH.A",,% anual (promedio del año),0,Inflación promedio del año (FMI WEO; incluye Argentina y otros países que el Banco Mundial no publica),pais_macro_monetario_financiero_anual,195,2000,2025,193
+tasa_politica_monetaria_pct,7,descarga nueva,FMI,"IMF.STA,MFS_IR/.MFS166_RT_PT_A_PT.A",,% anual,0,"Tasa de política monetaria (FMI, Monetary and Financial Statistics; promedio anual)",pais_macro_monetario_financiero_anual,82,2000,2025,71
+tasa_interes_real_bm_pct,7,descarga nueva,BM,FR.INR.RINR,,% anual,0,Tasa de interés real ex post (tasa activa deflactada por el deflactor del PIB),pais_macro_monetario_financiero_anual,147,2000,2025,113
+tasa_activa_pct,7,descarga nueva,BM,FR.INR.LEND,,% anual,0,Tasa de interés activa bancaria,pais_macro_monetario_financiero_anual,147,2000,2025,113
+credito_privado_pct_pib,9,descarga nueva,BM,FS.AST.PRVT.GD.ZS,,% del PIB,0,Crédito interno al sector privado,pais_macro_monetario_financiero_anual,186,2000,2025,169
+npl_bruto_pct,10,descarga nueva,BM,FB.AST.NPER.ZS,,% de los préstamos,-1,Préstamos bancarios en mora sobre préstamos brutos (FMI FSI vía Banco Mundial),pais_macro_monetario_financiero_anual,154,2000,2025,149
+capital_sobre_activos_bancos_pct,10,descarga nueva,BM,FB.BNK.CAPA.ZS,,% de los activos,1,Capital y reservas de los bancos sobre activos totales,pais_macro_monetario_financiero_anual,152,2000,2025,148
+deuda_bruta_gg_pct_pib,11,descarga nueva,FMI,"IMF.RES,WEO/.GGXWDG_NGDP.A",,% del PIB,-1,Deuda bruta del gobierno general (FMI WEO),pais_macro_fiscal_anual,191,2000,2025,188
+deuda_neta_gg_pct_pib,11,descarga nueva,FMI,"IMF.RES,WEO/.GGXWDN_NGDP.A",,% del PIB,-1,Deuda neta del gobierno general: bruta menos activos financieros líquidos (FMI WEO; ~90 países),pais_macro_fiscal_anual,90,2000,2025,89
+balance_fiscal_gg_pct_pib,"12, 14",descarga nueva,FMI,"IMF.RES,WEO/.GGXCNL_NGDP.A",,% del PIB,1,Resultado fiscal total (préstamo neto +/endeudamiento neto -) del gobierno general,pais_macro_fiscal_anual,195,2000,2025,191
+balance_primario_gg_pct_pib,12,descarga nueva,FMI,"IMF.RES,WEO/.GGXONLB_NGDP.A",,% del PIB,1,Resultado primario (sin intereses) del gobierno general,pais_macro_fiscal_anual,189,2000,2025,185
+balance_estructural_gg_pct_pib_potencial,12,descarga nueva,FMI,"IMF.RES,WEO/.GGSB_NPGDP.A",,% del PIB potencial,1,Resultado estructural (ajustado por el ciclo y por partidas extraordinarias) del gobierno general,pais_macro_fiscal_anual,84,2000,2025,84
+balance_primario_ciclico_ajustado_pct_pib_potencial,12,descarga nueva,FMI,"IMF.FAD,FM/.CAPB_S13_POPGDP_PT.A",,% del PIB potencial,1,Resultado primario ajustado por el ciclo (FMI Fiscal Monitor),pais_macro_fiscal_anual,86,2000,2025,86
+ingresos_gg_pct_pib,15,descarga nueva,FMI,"IMF.RES,WEO/.GGR_NGDP.A",,% del PIB,0,Ingresos del gobierno general,pais_macro_fiscal_anual,195,2000,2025,191
+gasto_gg_pct_pib,15,descarga nueva,FMI,"IMF.RES,WEO/.GGX_NGDP.A",,% del PIB,0,Gasto del gobierno general,pais_macro_fiscal_anual,195,2000,2025,191
+vencimiento_promedio_nueva_deuda_externa_anios,14,descarga nueva,BM_IDS,DT.MAT.DPPG,,años,1,Vencimiento promedio de los nuevos compromisos de deuda externa pública (IDS; solo países que informan al BM),pais_macro_fiscal_anual,120,2000,2024,120
+remuneraciones_pct_gasto,15,descarga nueva,BM,GC.XPN.COMP.ZS,,% del gasto,-1,Remuneración de empleados del gobierno central,pais_macro_fiscal_anual,154,2000,2024,136
+subsidios_transferencias_pct_gasto,15,descarga nueva,BM,GC.XPN.TRFT.ZS,,% del gasto,-1,Subsidios y otras transferencias (incluye prestaciones sociales y jubilaciones) del gobierno central,pais_macro_fiscal_anual,152,2000,2024,134
+intereses_pct_gasto,15,descarga nueva,BM,GC.XPN.INTP.ZS,,% del gasto,-1,Intereses del gobierno central,pais_macro_fiscal_anual,152,2000,2024,134
+cuenta_corriente_pct_pib,16,descarga nueva,BM,BN.CAB.XOKA.GD.ZS,,% del PIB,0,Saldo de la cuenta corriente,pais_macro_externo_anual,197,2000,2025,186
+ied_entrada_neta_pct_pib,16,descarga nueva,BM,BX.KLT.DINV.WD.GD.ZS,,% del PIB,1,"Inversión extranjera directa, entradas netas (pasivos)",pais_macro_externo_anual,203,2000,2025,197
+terminos_intercambio_indice_2015,17,descarga nueva,BM,TT.PRI.MRCH.XD.WD,,índice 2015 = 100,1,Términos de intercambio netos de mercancías,pais_macro_externo_anual,207,2000,2025,206
+precio_neto_commodities_indice,17,descarga nueva,FMI,"IMF.RES,CTOT/.CEMPI_CTOTXM_GDP.H_RW_IX.A",,índice (junio 2012 = 100),1,"Precio de las exportaciones netas de commodities ponderado por su peso en el PIB (FMI CTOT, serie histórica anual con ponderaciones móviles)",pais_macro_externo_anual,180,2000,2025,180
+deuda_corto_plazo_pct_reservas,18,descarga nueva,BM,DT.DOD.DSTC.IR.ZS,,% de las reservas,-1,Deuda externa de corto plazo sobre reservas (IDS; solo países que informan al BM),pais_macro_externo_anual,111,2000,2025,107
+tcre_indice_2010,19,descarga nueva,FMI,"IMF.STA,EER/.REER_IX_RY2010_ACW_RCPI.A",,índice 2010 = 100,0,Tipo de cambio real efectivo (FMI; suba = apreciación real),pais_macro_externo_anual,92,2000,2025,91
+informalidad_pct,21,descarga nueva,OIT,SDG_0831_SEX_ECO_RT_A,sex=SEX_T; classif1=ECO_AGGREGATE_TOTAL,% del empleo,-1,"Empleo informal sobre el empleo total (ODS 8.3.1, encuestas de hogares)",pais_macro_laboral_social_anual,147,2000,2025,121
+subempleo_horario_pct,21,descarga nueva,OIT,EMP_XTRU_SEX_RT_A,sex=SEX_T,% del empleo,-1,Subempleo por insuficiencia de horas (quieren y pueden trabajar más horas),pais_macro_laboral_social_anual,152,2000,2025,127
+tasa_subutilizacion_lu2_pct,21,descarga nueva,OIT,LUU_XLU2_SEX_RT_A,sex=SEX_T,% de la fuerza de trabajo ampliada,-1,LU2: desempleo más subempleo por horas,pais_macro_laboral_social_anual,151,2000,2025,128
+desempleo_pct,21,descarga nueva,BM,SL.UEM.TOTL.ZS,,% de la fuerza de trabajo,-1,Desempleo total (estimación modelada de la OIT),pais_macro_laboral_social_anual,187,2000,2025,187
+gini_disponible_ocde,23,descarga nueva,OCDE,"OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,1.0/..INC_DISP_GINI.......",AGE=_T; METHODOLOGY=METH2012; DEFINITION=D_CUR,0-1,-1,"Gini del ingreso disponible (después de impuestos y transferencias), OCDE IDD",pais_macro_laboral_social_anual,45,2000,2025,40
+gini_mercado_ocde,23,descarga nueva,OCDE,"OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,1.0/..INC_MRKT_GINI.......",AGE=_T; METHODOLOGY=METH2012; DEFINITION=D_CUR,0-1,-1,"Gini del ingreso de mercado (antes de impuestos y transferencias), OCDE IDD",pais_macro_laboral_social_anual,45,2000,2025,40
+palma_ocde,23,descarga nueva,OCDE,"OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,1.0/..PAL_INC_DISP.......",AGE=_T; METHODOLOGY=METH2012; DEFINITION=D_CUR,cociente,-1,"Ratio de Palma del ingreso disponible (10 % más rico / 40 % más pobre), OCDE IDD",pais_macro_laboral_social_anual,45,2000,2025,40
+participacion_salarial_pib_pct,24,descarga nueva,OIT,SDG_1041_NOC_RT_A,,% del PIB,0,Participación del ingreso laboral en el PIB (ODS 10.4.1),pais_macro_laboral_social_anual,188,2004,2025,188
+precio_vivienda_ingreso_indice_2015,24,descarga nueva,OCDE,"OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/.A.HPI_YDH.",,índice 2015 = 100,-1,Precio de la vivienda sobre ingreso disponible por habitante (OCDE),pais_macro_laboral_social_anual,40,2000,2025,37
+precio_real_vivienda_indice_2015,24,descarga nueva,OCDE,"OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/.A.RHP.",,índice 2015 = 100,0,"Precio real de la vivienda (deflactado por el consumo privado), OCDE",pais_macro_laboral_social_anual,47,2000,2025,47
+indice_capital_humano,25,descarga nueva,BM,HD.HCI.OVRL,,0-1,1,Índice de Capital Humano del Banco Mundial,pais_macro_laboral_social_anual,172,2010,2020,172
+anios_escolaridad_ajustados_aprendizaje,25,descarga nueva,BM,HD.HCI.LAYS,,años,1,Años de escolaridad ajustados por aprendizaje,pais_macro_laboral_social_anual,172,2010,2020,172
+pisa_matematica,25,descarga nueva,BM,LO.PISA.MAT,,puntos,1,"PISA, puntaje medio en matemática (hasta 2018)",pais_macro_laboral_social_anual,84,2000,2018,0
+pisa_lectura,25,descarga nueva,BM,LO.PISA.REA,,puntos,1,"PISA, puntaje medio en lectura (hasta 2018)",pais_macro_laboral_social_anual,84,2000,2018,0
+pisa_ciencias,25,descarga nueva,BM,LO.PISA.SCI,,puntos,1,"PISA, puntaje medio en ciencias (hasta 2018)",pais_macro_laboral_social_anual,84,2000,2018,0
+bc_independencia_rendicion_indice_2007,27,descarga nueva,FMI,"IMF.RES,MPFT/.IA.IX.A",,índice 2007 = 100,1,"Independencia y rendición de cuentas del banco central (FMI Monetary Policy Frameworks Toolkit, 2007-2018). La API publica la evolución de cada país con 2007 = 100: sirve para ver reformas o retrocesos del propio país, no para comparar niveles entre países",pais_macro_institucional_riesgo_anual,49,2007,2018,0
+bc_marco_politica_monetaria_indice_2007,27,descarga nueva,FMI,"IMF.RES,MPFT/.IAPOC.IX.A",,índice 2007 = 100,1,"Marco de política monetaria completo (independencia, estrategia y comunicación), FMI MPFT, 2007 = 100",pais_macro_institucional_riesgo_anual,49,2007,2018,0
+facilidad_negocios_puntaje_db,28,descarga nueva,BM_DB,IC.BUS.EASE.DFRN.XQ.DB1719,,0-100,1,Doing Business: puntaje global de facilidad para hacer negocios (metodología 2017-2020),pais_macro_institucional_riesgo_anual,190,2015,2019,0
+apertura_empresa_dias,28,descarga nueva,BM_DB,IC.REG.DURS.MA.DY,,días,-1,Doing Business: días para abrir una empresa,pais_macro_institucional_riesgo_anual,190,2003,2019,0
+apertura_empresa_procedimientos,28,descarga nueva,BM_DB,IC.REG.PROC.MA.NO,,trámites,-1,Doing Business: trámites para abrir una empresa,pais_macro_institucional_riesgo_anual,190,2003,2019,0
+permisos_construccion_dias,28,descarga nueva,BM_DB,IC.CNST.PRMT.TM.DY,,días,-1,Doing Business: días para obtener un permiso de construcción,pais_macro_institucional_riesgo_anual,187,2005,2019,0
+pago_impuestos_horas_anio,28,descarga nueva,BM_DB,PAY.TAX.TM,,horas por año,-1,Doing Business: horas por año para cumplir con los impuestos,pais_macro_institucional_riesgo_anual,189,2005,2019,0
+pagos_impuestos_por_anio,28,descarga nueva,BM_DB,PAY.TAX.PYMT.FREQ.NO,,pagos por año,-1,Doing Business: cantidad de pagos de impuestos por año,pais_macro_institucional_riesgo_anual,189,2005,2019,0
+carga_tributaria_total_pct_ganancias,28,descarga nueva,BM_DB,PAY.TAX.TOT.TAX.RT.ZS,,% de las ganancias,-1,Doing Business: carga tributaria y contribuciones totales de una empresa tipo,pais_macro_institucional_riesgo_anual,189,2005,2019,0
+indice_malestar_social_rsui,29,descarga nueva,FMI,"IMF.WHD,RSUI/.HEADLINE.M",,índice (promedio anual),-1,Reported Social Unrest Index del FMI (menciones de protestas en la prensa; promedio de los 12 meses),pais_macro_institucional_riesgo_anual,131,2000,2025,131
+eventos_malestar_social_rsui,29,descarga nueva,FMI,"IMF.WHD,RSUI/.EVENT.M",,meses con evento mayor,-1,Meses del año con un evento mayor de malestar social según el RSUI,pais_macro_institucional_riesgo_anual,131,2000,2025,131
+importaciones_netas_energia_pct_uso,30,descarga nueva,BM,EG.IMP.CONS.ZS,,% del uso de energía,-1,Importaciones netas de energía (negativo = exportador neto),pais_macro_institucional_riesgo_anual,145,2000,2024,140
+importaciones_combustibles_pct_mercancias,30,descarga nueva,BM,TM.VAL.FUEL.ZS.UN,,% de las importaciones,-1,Importaciones de combustibles,pais_macro_institucional_riesgo_anual,194,2000,2025,172
+importaciones_alimentos_pct_mercancias,30,descarga nueva,BM,TM.VAL.FOOD.ZS.UN,,% de las importaciones,-1,Importaciones de alimentos,pais_macro_institucional_riesgo_anual,194,2000,2025,172
+nd_gain_fmi_indice,30,descarga nueva,FMI,"IMF.STA,NDGAIN/.NDGAIN_IX.A",,0-100,1,Índice ND-GAIN adaptado por el FMI (más alto = menos vulnerable y más preparado),pais_macro_institucional_riesgo_anual,187,2015,2024,187
+nd_gain_vulnerabilidad,30,descarga nueva,FMI,"IMF.STA,NDGAIN/.VSV_NUM.A",,0-1,-1,ND-GAIN (FMI): puntaje de vulnerabilidad climática,pais_macro_institucional_riesgo_anual,187,2015,2024,187
+nd_gain_preparacion,30,descarga nueva,FMI,"IMF.STA,NDGAIN/.RS_NUM.A",,0-1,1,"ND-GAIN (FMI): puntaje de preparación (económica, de gobernanza y social)",pais_macro_institucional_riesgo_anual,192,2015,2024,192
+crecimiento_pib_pc_ppa_pct,1,calculada en el paso,cálculo propio,,,% anual,1,Variación anual del PIB per cápita PPA a precios constantes (Banco Mundial NY.GDP.PCAP.PP.KD),pais_macro_actividad_anual,199,2000,2025,199
+crecimiento_pib_pc_ppa_prom5_pct,1,calculada en el paso,cálculo propio,,,% anual,1,Promedio de las 5 últimas variaciones (t-4 a t),pais_macro_actividad_anual,199,2000,2025,199
+es_contraccion_pc_dos_anios,1,calculada en el paso,cálculo propio,,,1/0,-1,1 si el PIB per cápita PPA cayó en t y en t-1,pais_macro_actividad_anual,199,2000,2025,199
+crecimiento_ptf_pct,2,calculada en el paso,cálculo propio,,,% anual,1,Variación anual del nivel de PTF de la Penn World Table,pais_macro_actividad_anual,120,2000,2023,119
+crecimiento_ptf_prom5_pct,2,calculada en el paso,cálculo propio,,,% anual,1,Promedio de las 5 últimas variaciones de la PTF,pais_macro_actividad_anual,120,2000,2023,117
+brecha_producto_hp_pct,4,calculada en el paso,cálculo propio,,,% del PIB tendencial,0,"100 × (ln PIB − ln tendencia), tendencia por filtro Hodrick-Prescott (λ = 100, datos anuales 1960 en adelante). Aproximación estadística para los países sin estimación del FMI; los últimos años tienen sesgo de punta (la tendencia se corrige cuando llegan datos nuevos)",pais_macro_actividad_anual,209,2000,2025,207
+inflacion_subyacente_pct,6,calculada en el paso,cálculo propio,,,% anual,0,Variación del promedio anual del IPC sin alimentos ni energía (OCDE) respecto del año anterior,pais_macro_monetario_financiero_anual,39,2000,2025,39
+inflacion_subyacente_trim_anualizada_pct,6,calculada en el paso,cálculo propio,,,% anual,0,"Último trimestre del año contra el anterior, anualizado: ((prom. oct-dic / prom. jul-sep)^4 − 1) × 100. Es el 'momentum' de cierre de año; la serie mensual no está desestacionalizada",pais_macro_monetario_financiero_anual,40,2000,2025,40
+tasa_interes_real_ex_ante_pct,7,calculada en el paso,cálculo propio,,,% anual,0,"Fisher: ((1 + tasa de política) / (1 + inflación esperada) − 1) × 100. Inflación esperada = la inflación del año siguiente según el FMI WEO (dato observado para años pasados, proyección para el último)",pais_macro_monetario_financiero_anual,82,2000,2025,71
+brecha_credito_pib_pp,9,calculada en el paso,cálculo propio,,,puntos del PIB,0,"Crédito privado/PIB menos su tendencia por filtro HP de una sola cola (solo datos hasta t), λ = 1.562,5 (equivalente anual del λ = 400.000 trimestral del BIS); requiere 10 años previos",pais_macro_monetario_financiero_anual,182,2000,2025,162
+npl_neto_previsiones_pct_tier1,10,calculada en el paso,cálculo propio,,,% del capital Tier 1,-1,"(Préstamos en mora − previsiones específicas) / capital Tier 1 × 100, entidades de depósito (FMI FSI)",pais_macro_monetario_financiero_anual,114,2000,2025,112
+npl_bruto_fsi_pct_capital_regulatorio,10,calculada en el paso,cálculo propio,,,% del capital regulatorio,-1,"Préstamos en mora / capital regulatorio × 100 (FMI FSI), para países sin Tier 1 informado",pais_macro_monetario_financiero_anual,115,2000,2025,113
+capital_regulatorio_pct_apr,10,calculada en el paso,cálculo propio,,,% de los activos ponderados por riesgo,1,Capital regulatorio / activos ponderados por riesgo × 100 (FMI FSI),pais_macro_monetario_financiero_anual,115,2000,2025,113
+intereses_gg_pct_pib,12,calculada en el paso,cálculo propio,,,% del PIB,-1,Resultado primario − resultado total del gobierno general (FMI WEO) = intereses netos pagados,pais_macro_fiscal_anual,189,2000,2025,185
+balance_primario_estructural_pct_pib_potencial,12,calculada en el paso,cálculo propio,,,% del PIB potencial,1,"Resultado primario ajustado por el ciclo del Fiscal Monitor; si falta, resultado estructural + intereses netos",pais_macro_fiscal_anual,86,2000,2025,86
+crecimiento_pib_nominal_pct,13,calculada en el paso,cálculo propio,,,% anual,0,Variación del PIB nominal en moneda local (FMI WEO),pais_macro_fiscal_anual,195,2000,2025,191
+tasa_interes_efectiva_deuda_pct,13,calculada en el paso,cálculo propio,,,% anual,-1,"Intereses del año / deuda bruta del año anterior (ambos en moneda local, FMI WEO) × 100",pais_macro_fiscal_anual,185,2000,2025,180
+diferencial_r_menos_g_pp,13,calculada en el paso,cálculo propio,,,puntos porcentuales,-1,"((1 + r) / (1 + g) − 1) × 100, con r = tasa efectiva nominal y g = crecimiento nominal: es el mismo diferencial que en términos reales",pais_macro_fiscal_anual,185,2000,2025,180
+superavit_primario_estabilizador_pct_pib,13,calculada en el paso,cálculo propio,,,% del PIB,0,Superávit primario que deja la deuda/PIB constante: (r − g)/(1 + g) × deuda/PIB del año anterior,pais_macro_fiscal_anual,185,2000,2025,180
+brecha_superavit_estabilizador_pp,13,calculada en el paso,cálculo propio,,,puntos del PIB,1,Resultado primario observado − superávit estabilizador (negativo = la deuda/PIB sube),pais_macro_fiscal_anual,185,2000,2025,180
+amortizacion_deuda_externa_publica_pct_pib,14,calculada en el paso,cálculo propio,,,% del PIB,-1,Amortizaciones de deuda externa pública y garantizada (IDS) / PIB en dólares,pais_macro_fiscal_anual,120,2000,2024,118
+necesidades_financiamiento_aprox_pct_pib,14,calculada en el paso,cálculo propio,,,% del PIB,-1,Cota inferior de las necesidades brutas de financiamiento: déficit fiscal total (FMI) + amortizaciones de deuda externa pública (IDS). No incluye vencimientos de deuda interna: subestima el GFN del FMI,pais_macro_fiscal_anual,119,2000,2024,115
+gasto_rigido_aprox_pct_gasto,15,calculada en el paso,cálculo propio,,,% del gasto,-1,Remuneraciones + subsidios y transferencias + intereses del gobierno central (aproximación al gasto inflexible: no distingue lo indexado por ley de lo discrecional),pais_macro_fiscal_anual,150,2000,2024,132
+intereses_gg_pct_ingresos_gg,15,calculada en el paso,cálculo propio,,,% de los ingresos,-1,Intereses netos del gobierno general / ingresos del gobierno general × 100 (FMI WEO),pais_macro_fiscal_anual,189,2000,2025,185
+ied_neta_pct_pib,16,calculada en el paso,cálculo propio,,,% del PIB,1,"Inversión directa neta recibida (pasivos − activos) / PIB, desde la balanza de pagos (signo invertido del BM)",pais_macro_externo_anual,196,2000,2025,184
+cartera_neta_pct_pib,16,calculada en el paso,cálculo propio,,,% del PIB,0,Inversión de cartera neta recibida (pasivos − activos) / PIB,pais_macro_externo_anual,190,2000,2025,179
+balance_basico_pct_pib,16,calculada en el paso,cálculo propio,,,% del PIB,1,Cuenta corriente + inversión directa neta recibida,pais_macro_externo_anual,196,2000,2025,184
+hhi_exportaciones_socios,17,calculada en el paso,cálculo propio,,,0-1,-1,Herfindahl-Hirschman de las exportaciones de bienes por país de destino (FMI IMTS): Σ participación²,pais_macro_externo_anual,205,2000,2025,205
+principal_destino_exportaciones_pct,17,calculada en el paso,cálculo propio,,,% de las exportaciones,-1,Peso del primer destino,pais_macro_externo_anual,205,2000,2025,205
+variacion_terminos_intercambio_pct,17,calculada en el paso,cálculo propio,,,% anual,1,Variación anual de los términos de intercambio,pais_macro_externo_anual,207,2006,2025,206
+ratio_guidotti_greenspan,18,calculada en el paso,cálculo propio,,,veces,1,Reservas / deuda externa de corto plazo = 100 / (deuda de corto plazo en % de las reservas). Usa reservas brutas y deuda de corto plazo por plazo original: no descuenta swaps ni encajes,pais_macro_externo_anual,111,2000,2025,106
+desalineacion_tcre_10a_pct,19,calculada en el paso,cálculo propio,,,%,0,Desvío del tipo de cambio real efectivo respecto de su promedio de los 10 años anteriores (positivo = apreciado),pais_macro_externo_anual,92,2000,2025,91
+piin_pct_pib,20,calculada en el paso,cálculo propio,,,% del PIB,1,(Activos externos − pasivos externos) / PIB en dólares (FMI IIP),pais_macro_externo_anual,174,2000,2025,163
+activos_externos_pct_pib,20,calculada en el paso,cálculo propio,,,% del PIB,0,Activos externos / PIB,pais_macro_externo_anual,174,2000,2025,163
+pasivos_externos_pct_pib,20,calculada en el paso,cálculo propio,,,% del PIB,0,Pasivos externos / PIB,pais_macro_externo_anual,174,2000,2025,163
+pasivos_ied_pct_pasivos_externos,20,calculada en el paso,cálculo propio,,,% de los pasivos,1,Inversión directa / pasivos externos totales (más alto = pasivos menos volátiles),pais_macro_externo_anual,175,2000,2025,165
+reduccion_gini_redistribucion_pct,23,calculada en el paso,cálculo propio,,,%,1,(Gini de mercado − Gini disponible) / Gini de mercado × 100 (OCDE): efecto redistributivo del Estado,pais_macro_laboral_social_anual,45,2000,2025,40
+variacion_salario_real_pct,24,calculada en el paso,cálculo propio,,,% anual,1,"Variación del salario medio mensual en moneda local (panel, OIT) deflactado por el IPC",pais_macro_laboral_social_anual,122,2001,2025,99
+variacion_salario_real_2a_pct,24,calculada en el paso,cálculo propio,,,% en dos años,1,Variación acumulada del salario real en t-1 y t,pais_macro_laboral_social_anual,121,2002,2025,100
+estado_derecho_percentil,26,calculada en el paso,cálculo propio,,,percentil 0-100,1,Percentil del país en el estimador WGI de Estado de derecho de ese año (calculado sobre el panel),pais_macro_institucional_riesgo_anual,207,2000,2025,207
+cambio_estado_derecho_percentil_5a,26,calculada en el paso,cálculo propio,,,puntos,1,Cambio del percentil en 5 años,pais_macro_institucional_riesgo_anual,207,2005,2025,207
+calidad_regulatoria_percentil,28,calculada en el paso,cálculo propio,,,percentil 0-100,1,Percentil del país en el estimador WGI de calidad regulatoria de ese año,pais_macro_institucional_riesgo_anual,205,2000,2025,205
+estabilidad_politica_percentil,29,calculada en el paso,cálculo propio,,,percentil 0-100,1,Percentil del país en el estimador WGI de estabilidad política y ausencia de violencia de ese año,pais_macro_institucional_riesgo_anual,207,2000,2025,207
+hhi_importaciones_socios,30,calculada en el paso,cálculo propio,,,0-1,-1,Herfindahl-Hirschman de las importaciones por país de origen,pais_macro_institucional_riesgo_anual,205,2000,2025,205
+principal_proveedor_importaciones_pct,30,calculada en el paso,cálculo propio,,,% de las importaciones,-1,Peso del primer proveedor,pais_macro_institucional_riesgo_anual,205,2000,2025,205
+indice_exposicion_geoeconomica,30,calculada en el paso,cálculo propio,,,0-100,-1,"40 % dependencia energética (importaciones netas de energía, recortadas a 0-100) + 30 % concentración de proveedores (peso del primer proveedor) + 30 % vulnerabilidad climática ND-GAIN × 100. Solo si están los tres",pais_macro_institucional_riesgo_anual,140,2015,2024,138
+pib_pc_ppp,1,ya en el panel,ver su paso,,,,,PIB per cápita PPA constante (paso 1),paises_anual.csv,,,,
+crecimiento_pib_pc_pct,1,ya en el panel,ver su paso,,,,,Crecimiento del PIB per cápita en moneda local constante (datos_demograficos),paises_anual.csv,,,,
+crecimiento_pib_pct,4,ya en el panel,ver su paso,,,,,Crecimiento del PIB real (datos_demograficos),paises_anual.csv,,,,
+gasto_en_i_d_pct_pib,5,ya en el panel,ver su paso,,,,,Gasto en I+D (fuentes_nuevas),paises_anual.csv,,,,
+usuarios_internet_pct,5,ya en el panel,ver su paso,,,,,Usuarios de internet (fuentes_nuevas),paises_anual.csv,,,,
+banda_ancha_fija_x100,5,ya en el panel,ver su paso,,,,,Suscripciones de banda ancha fija (fuentes_nuevas),paises_anual.csv,,,,
+deuda_gobierno_central_pct_pib,11,ya en el panel,ver su paso,,,,,"Deuda del gobierno central, Banco Mundial (fuentes_nuevas)",paises_anual.csv,,,,
+intereses_pct_ingresos_fiscales,15,ya en el panel,ver su paso,,,,,Intereses sobre ingresos del gobierno central (fuentes_nuevas),paises_anual.csv,,,,
+spread_embi_pb,14,ya en el panel,ver su paso,,,,,"Riesgo país EMBI (fuentes_nuevas, BCRP)",paises_anual.csv,,,,
+deuda_externa_corto_plazo_pct,14,ya en el panel,ver su paso,,,,,"Deuda externa de corto plazo, % de la total (fuentes_nuevas)",paises_anual.csv,,,,
+reservas_internacionales_usd,18,ya en el panel,ver su paso,,,,,Reservas internacionales (fuentes_nuevas),paises_anual.csv,,,,
+reservas_internacionales_meses_importacion,18,ya en el panel,ver su paso,,,,,Reservas en meses de importaciones (fuentes_nuevas),paises_anual.csv,,,,
+dependencia_total_pct,22,ya en el panel,ver su paso,,,,,Razón de dependencia total (demografia_poblacional),paises_anual.csv,,,,
+dependencia_mayores_pct,22,ya en el panel,ver su paso,,,,,Razón de dependencia de mayores (demografia_poblacional),paises_anual.csv,,,,
+fecundidad_hijos_por_mujer,22,ya en el panel,ver su paso,,,,,Tasa global de fecundidad (datos_demograficos),paises_anual.csv,,,,
+es_ventana_demografica,22,ya en el panel,ver su paso,,,,,Bono demográfico abierto (demografia_poblacional),paises_anual.csv,,,,
+gini,23,ya en el panel,ver su paso,,,,,"Gini del Banco Mundial (encuestas; ingreso o consumo, paso 2)",paises_anual.csv,,,,
+ratio_palma,23,ya en el panel,ver su paso,,,,,Ratio de Palma del Banco Mundial (paso 2),paises_anual.csv,,,,
+salario_promedio_mensual_lcu,24,ya en el panel,ver su paso,,,,,"Salario medio mensual en moneda local (OIT, paso 2)",paises_anual.csv,,,,
+salario_promedio_mensual_ppa,24,ya en el panel,ver su paso,,,,,"Salario medio mensual en PPA (OIT, paso 2)",paises_anual.csv,,,,
+dieta_saludable_ppa_dia,24,ya en el panel,ver su paso,,,,,"Costo de la dieta saludable (sustituto de la canasta básica, paso 2)",paises_anual.csv,,,,
+indice_estado_derecho,26,ya en el panel,ver su paso,,,,,"WGI Estado de derecho, estimador (fuentes_nuevas)",paises_anual.csv,,,,
+indice_estado_derecho_0_100,26,ya en el panel,ver su paso,,,,,"WGI Estado de derecho, puntaje 0-100 de la edición 2025 (fuentes_nuevas)",paises_anual.csv,,,,
+indice_estado_derecho_vdem_0_1,26,ya en el panel,ver su paso,,,,,V-Dem Estado de derecho (fuentes_nuevas),paises_anual.csv,,,,
+restricciones_judiciales_ejecutivo_0_1,26,ya en el panel,ver su paso,,,,,V-Dem límites judiciales al Ejecutivo (fuentes_nuevas),paises_anual.csv,,,,
+calidad_regulatoria,28,ya en el panel,ver su paso,,,,,"WGI calidad regulatoria, estimador (fuentes_nuevas)",paises_anual.csv,,,,
+estabilidad_politica_ausencia_violencia,29,ya en el panel,ver su paso,,,,,"WGI estabilidad política, estimador (fuentes_nuevas)",paises_anual.csv,,,,
+veto_players_count,29,ya en el panel,ver su paso,,,,,"Actores con veto (BID DPI, fuentes_nuevas)",paises_anual.csv,,,,
+n_conflictos_intraestatales,29,ya en el panel,ver su paso,,,,,"Conflictos armados internos (UCDP, datos_demograficos)",paises_anual.csv,,,,
+emisiones_co2_per_capita_tco2e,30,ya en el panel,ver su paso,,,,,Emisiones de CO2 por habitante (fuentes_nuevas),paises_anual.csv,,,,
