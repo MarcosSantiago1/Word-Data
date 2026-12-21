@@ -208,6 +208,22 @@ def _unidades_desarrollo_urbano():
 
 UNIDADES_CORREGIDAS |= _unidades_desarrollo_urbano()
 
+
+def _unidades_agroecologia():
+    """agroecologia/ (30 KPI agroecológicos): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "agroecologia" / "matriz_agroecologia.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_agroecologia", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA + m.CALCULADAS_EXTRACCION}
+            | {c: unidad for c, (_, unidad, _, _) in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_agroecologia()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

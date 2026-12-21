@@ -98,6 +98,12 @@ PASOS = [
      "Business), Enterprise Surveys, PPI, agua/saneamiento urbanos, SAIDI, ODS 11 (OWID), habitabilidad en ciudades "
      "(Eurostat) y forma urbana por país desde el GHSL (Banco Mundial, OWID, Eurostat, JRC)",
      [["desarrollo_urbano/extraer_desarrollo_urbano.py"]], ["desarrollo_urbano"]),  # lee maestros/ y el GHSL ya bajado (R2024A, fijo) de riesgo_ciudades_mundo/crudos
+    ("agroecologia", "30 KPI agroecológicos y de soberanía alimentaria: suelo, erosión, cobertura, "
+     "agrobiodiversidad y recursos genéticos, fertilizantes y plaguicidas, balances de N y P, plaguicidas y nitrato "
+     "en aguas, agua de riego, humedales, oferta alimentaria, desperdicio, tenencia y relevo generacional, apoyo "
+     "público a la agricultura, orgánico, deforestación por commodity, energía y emisiones agrícolas, bosques "
+     "(FAO y ODS vía OWID, OCDE, Eurostat, Banco Mundial)",
+     [["agroecologia/extraer_agroecologia.py"]], ["agroecologia"]),  # lee maestros/ y el panel (solo para la matriz)
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

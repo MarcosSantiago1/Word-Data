@@ -1681,6 +1681,189 @@ CREATE TABLE hecho_pais_urb_forma (
     PRIMARY KEY (pais_id, anio)
 );
 
+CREATE TABLE hecho_pais_agro_suelo (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    tierra_degradada_pct REAL,
+    tierra_montana_degradada_pct REAL,
+    tierra_agricola_erosion_hidrica_moderada_a_severa_pct REAL,
+    superficie_erosion_hidrica_severa_pct REAL,
+    co2_tierras_cultivo_lulucf_t REAL,
+    co2_pastizales_lulucf_t REAL,
+    tierra_arable_relevada_ha REAL,
+    tierra_arable_suelo_desnudo_invierno_ha REAL,
+    tierra_arable_cultivo_cobertura_ha REAL,
+    tierra_arable_rastrojo_ha REAL,
+    tierras_cultivo_ha REAL,
+    tierra_agricola_ha REAL,
+    praderas_pasturas_permanentes_ha REAL,
+    cultivos_permanentes_pct_superficie REAL,
+    tierra_agricola_pct_superficie REAL,
+    agricultura_sostenible_2_4_1_puntaje_1_5 REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_biodiversidad (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    cosechada_soja_ha REAL,
+    cosechada_maiz_ha REAL,
+    cosechada_trigo_ha REAL,
+    cosechada_arroz_ha REAL,
+    cosechada_cana_azucar_ha REAL,
+    cosechada_colza_ha REAL,
+    cultivos_transgenicos_ha REAL,
+    indice_aves_agricolas REAL,
+    recursos_geneticos_vegetales_accesiones_n REAL,
+    razas_locales_riesgo_extincion_pct REAL,
+    razas_locales_material_conservado_n REAL,
+    es_parte_tirfaa INTEGER,
+    es_parte_protocolo_nagoya INTEGER,
+    medidas_acceso_beneficios_abs_n REAL,
+    bovinos_cabezas REAL,
+    estiercol_produccion_n_t REAL,
+    sau_relevada_ha REAL,
+    sau_explotaciones_mixtas_ha REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_insumos (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    fertilizantes_kg_ha_cultivo REAL,
+    fertilizante_n_kg_ha_cultivo REAL,
+    fertilizante_n_t REAL,
+    fertilizante_p2o5_t REAL,
+    fertilizante_k2o_t REAL,
+    plaguicidas_kg_ha_cultivo REAL,
+    fertilizantes_organicos_n_t REAL,
+    fijacion_biologica_n_t REAL,
+    entradas_n_t REAL,
+    estiercol_aporte_neto_n_t REAL,
+    balance_n_kg_ha REAL,
+    balance_p_kg_ha REAL,
+    eficiencia_uso_n_pct REAL,
+    exceso_n_kg_ha REAL,
+    exceso_p_kg_ha REAL,
+    amoniaco_agricola_t REAL,
+    sitios_agua_subterranea_con_plaguicidas_pct REAL,
+    sitios_agua_superficial_con_plaguicidas_pct REAL,
+    sitios_agua_subterranea_plaguicidas_sobre_limite_pct REAL,
+    sitios_agua_superficial_plaguicidas_sobre_limite_pct REAL,
+    agricultura_pct_emisiones_nitrato_agua REAL,
+    nitrato_agua_subterranea_mg_l REAL,
+    nitrato_rios_mg_l REAL,
+    antimicrobianos_ganaderia_mg_pcu REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_agua (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    extraccion_agua_agricola_m3 REAL,
+    agua_agricola_pct_extraccion REAL,
+    tierra_agricola_irrigada_pct REAL,
+    estres_hidrico_pct REAL,
+    agua_renovable_interna_m3_hab REAL,
+    agua_agricola_subterranea_m3 REAL,
+    agua_agricola_total_ocde_m3 REAL,
+    humedales_pct_superficie REAL,
+    gestion_integrada_recursos_hidricos_0_100 REAL,
+    kba_agua_dulce_protegidas_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_alimentacion (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    oferta_calorias_kcal_dia REAL,
+    produccion_cereales_t REAL,
+    cereales_importaciones_t REAL,
+    cereales_exportaciones_t REAL,
+    cereales_destino_forraje_pct REAL,
+    indice_produccion_alimentos REAL,
+    oferta_frutas_kg_hab REAL,
+    oferta_hortalizas_kg_hab REAL,
+    proteina_animal_g_dia REAL,
+    proteina_vegetal_g_dia REAL,
+    energia_cereales_raices_tuberculos_pct REAL,
+    desperdicio_hogares_kg_hab REAL,
+    desperdicio_minorista_kg_hab REAL,
+    desperdicio_servicios_comida_kg_hab REAL,
+    anomalias_precios_alimentos_ifpa REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_rural (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    apoyo_basado_uso_insumos_pct_pse REAL,
+    tamano_medio_explotacion_ha REAL,
+    explotaciones_menores_2ha_pct REAL,
+    tierra_explotaciones_menores_2ha_pct REAL,
+    explotaciones_agropecuarias_n REAL,
+    propietarias_tierra_agricola_mujeres_pct REAL,
+    marco_legal_derechos_tierra_mujeres_1_6 REAL,
+    adultos_derechos_tierra_seguros_pct REAL,
+    empleo_agricola_pct REAL,
+    ocupados_agricultura_n REAL,
+    empleo_agricola_mujeres_pct_ocupadas REAL,
+    productividad_pequenos_productores_ppa REAL,
+    ingreso_pequenos_productores_ppa REAL,
+    ingreso_grandes_productores_ppa REAL,
+    explotaciones_total_n REAL,
+    explotaciones_jefe_menor_40_n REAL,
+    explotaciones_jefe_65_mas_n REAL,
+    informalidad_empleo_agricola_pct REAL,
+    transferencia_conocimiento_agricola_usd REAL,
+    extension_rural_pct_gsse REAL,
+    generacion_conocimiento_agricola_usd REAL,
+    sistema_conocimiento_innovacion_agricola_usd REAL,
+    inspeccion_plagas_enfermedades_usd REAL,
+    servicios_generales_pct_apoyo_total REAL,
+    apoyo_criterios_no_productivos_pct_pse REAL,
+    apoyo_con_restricciones_insumos_pct_pse REAL,
+    apoyo_productores_pct_ingresos_brutos REAL,
+    indice_orientacion_agricola_gasto REAL,
+    flujos_oficiales_agricultura_usd REAL,
+    politicas_agroambientales_n REAL,
+    politicas_agroambientales_intensidad REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_agro_clima (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    superficie_organica_pct_agricola REAL,
+    superficie_organica_ha REAL,
+    bosque_certificado_pct REAL,
+    perdida_arborea_agricultura_permanente_ha REAL,
+    deforestacion_ganado_ha REAL,
+    deforestacion_soja_ha REAL,
+    deforestacion_palma_ha REAL,
+    deforestacion_cacao_cafe_ha REAL,
+    deforestacion_neta_comerciada_ha REAL,
+    energia_final_agro_silvicultura_pesca_pct REAL,
+    energia_directa_finca_tep REAL,
+    metano_agricola_t_co2e REAL,
+    oxido_nitroso_agricola_t_co2e REAL,
+    co2_cambio_uso_suelo_t REAL,
+    emisiones_sistema_alimentario_pct_total REAL,
+    bosque_pct_superficie REAL,
+    bosque_cambio_neto_anual_pct REAL,
+    deforestacion_anual_ha REAL,
+    bosque_regeneracion_natural_ha REAL,
+    bosque_plantado_ha REAL,
+    perdida_cobertura_arborea_ha REAL,
+    areas_protegidas_terrestres_pct REAL,
+    kba_terrestres_protegidas_pct REAL,
+    bosque_en_areas_protegidas_pct REAL,
+    indice_lista_roja REAL,
+    rendimiento_cereales_t_ha REAL,
+    volatilidad_rendimiento_cereales_10a_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
 CREATE TABLE hecho_pais_suicidio (
     pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
     anio INTEGER NOT NULL,
@@ -2654,3 +2837,84 @@ LEFT JOIN hecho_pais_urb_normativa n ON n.pais_id = b.pais_id AND n.anio = b.ani
 LEFT JOIN hecho_pais_urb_servicios s ON s.pais_id = b.pais_id AND s.anio = b.anio
 LEFT JOIN hecho_pais_urb_europa e ON e.pais_id = b.pais_id AND e.anio = b.anio
 LEFT JOIN hecho_pais_urb_forma f ON f.pais_id = b.pais_id AND f.anio = b.anio;
+
+CREATE VIEW v_pais_agroecologia AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_agro_suelo UNION SELECT pais_id, anio FROM hecho_pais_agro_biodiversidad
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_insumos UNION SELECT pais_id, anio FROM hecho_pais_agro_agua
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_alimentacion UNION SELECT pais_id, anio FROM hecho_pais_agro_rural
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_clima
+), c AS (
+    SELECT b.pais_id, b.anio,
+           100.0 * a.produccion_cereales_t
+               / NULLIF(a.produccion_cereales_t + a.cereales_importaciones_t - a.cereales_exportaciones_t, 0)
+               AS autoabastecimiento_cereales_pct,
+           100.0 * a.cereales_importaciones_t
+               / NULLIF(a.produccion_cereales_t + a.cereales_importaciones_t - a.cereales_exportaciones_t, 0)
+               AS dependencia_importacion_cereales_pct,
+           (SELECT e.subalimentacion_pct FROM hecho_pais_epi_determinantes e WHERE e.pais_id = b.pais_id
+              AND e.anio = b.anio) AS subalimentacion_pct
+    FROM base b
+    LEFT JOIN hecho_pais_agro_alimentacion a ON a.pais_id = b.pais_id AND a.anio = b.anio
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100.0 * s.tierra_arable_suelo_desnudo_invierno_ha / NULLIF(s.tierra_arable_relevada_ha, 0)
+           AS tierra_arable_suelo_desnudo_invierno_pct,
+       100.0 * (COALESCE(s.tierra_arable_cultivo_cobertura_ha, 0) + s.tierra_arable_rastrojo_ha)
+           / NULLIF(s.tierra_arable_relevada_ha, 0) AS tierra_arable_cobertura_invierno_pct,
+       100.0 * s.praderas_pasturas_permanentes_ha / NULLIF(s.tierra_agricola_ha, 0) AS praderas_pct_tierra_agricola,
+       CASE WHEN COALESCE(bi.cosechada_soja_ha, bi.cosechada_maiz_ha, bi.cosechada_trigo_ha, bi.cosechada_arroz_ha,
+                          bi.cosechada_cana_azucar_ha, bi.cosechada_colza_ha) IS NULL THEN NULL
+            ELSE 100.0 * (COALESCE(bi.cosechada_soja_ha, 0) + COALESCE(bi.cosechada_maiz_ha, 0)
+                          + COALESCE(bi.cosechada_trigo_ha, 0) + COALESCE(bi.cosechada_arroz_ha, 0)
+                          + COALESCE(bi.cosechada_cana_azucar_ha, 0) + COALESCE(bi.cosechada_colza_ha, 0))
+                 / NULLIF(s.tierras_cultivo_ha, 0) END AS commodities_pct_tierras_cultivo,
+       100.0 * bi.cultivos_transgenicos_ha / NULLIF(s.tierras_cultivo_ha, 0) AS transgenicos_pct_tierras_cultivo,
+       bi.bovinos_cabezas / NULLIF(s.tierra_agricola_ha, 0) AS bovinos_por_ha_agricola,
+       100.0 * bi.sau_explotaciones_mixtas_ha / NULLIF(bi.sau_relevada_ha, 0) AS sau_explotaciones_mixtas_pct,
+       100.0 * i.fijacion_biologica_n_t / NULLIF(i.entradas_n_t, 0) AS fijacion_biologica_pct_entradas_n,
+       100.0 * (COALESCE(i.fertilizantes_organicos_n_t, 0) + COALESCE(i.estiercol_aporte_neto_n_t, 0)
+                + i.fijacion_biologica_n_t) / NULLIF(i.entradas_n_t, 0) AS aportes_organicos_pct_entradas_n,
+       1000.0 * i.fertilizante_p2o5_t / NULLIF(s.tierras_cultivo_ha, 0) AS fertilizante_p2o5_kg_ha_cultivo,
+       i.fertilizante_n_t / NULLIF(bi.estiercol_produccion_n_t, 0) AS relacion_n_mineral_estiercol,
+       ag.extraccion_agua_agricola_m3 / NULLIF(s.tierra_agricola_ha * ag.tierra_agricola_irrigada_pct / 100.0, 0)
+           AS agua_agricola_m3_por_ha_irrigada,
+       100.0 * ag.agua_agricola_subterranea_m3 / NULLIF(ag.agua_agricola_total_ocde_m3, 0)
+           AS agua_agricola_subterranea_pct,
+       c.autoabastecimiento_cereales_pct, c.dependencia_importacion_cereales_pct,
+       (a.oferta_frutas_kg_hab + a.oferta_hortalizas_kg_hab) * 1000.0 / 365 AS frutas_hortalizas_g_dia,
+       100.0 * a.proteina_animal_g_dia / NULLIF(a.proteina_animal_g_dia + a.proteina_vegetal_g_dia, 0)
+           AS proteina_animal_pct,
+       a.desperdicio_hogares_kg_hab + a.desperdicio_minorista_kg_hab + a.desperdicio_servicios_comida_kg_hab
+           AS desperdicio_total_kg_hab,
+       r.ingreso_pequenos_productores_ppa / NULLIF(r.ingreso_grandes_productores_ppa, 0)
+           AS brecha_ingreso_pequenos_grandes_ratio,
+       100.0 * r.explotaciones_jefe_menor_40_n / NULLIF(r.explotaciones_total_n, 0) AS jefes_menores_40_pct,
+       100.0 * r.explotaciones_jefe_65_mas_n / NULLIF(r.explotaciones_total_n, 0) AS jefes_65_mas_pct,
+       1.0 * r.explotaciones_jefe_menor_40_n / NULLIF(r.explotaciones_jefe_65_mas_n, 0) AS indice_relevo_generacional,
+       r.sistema_conocimiento_innovacion_agricola_usd / NULLIF(r.ocupados_agricultura_n, 0)
+           AS conocimiento_agricola_usd_por_ocupado,
+       k.energia_directa_finca_tep * 41.868 / NULLIF(s.tierra_agricola_ha, 0) AS energia_directa_gj_por_ha,
+       (k.metano_agricola_t_co2e + k.oxido_nitroso_agricola_t_co2e) / NULLIF(s.tierra_agricola_ha, 0)
+           AS emisiones_ch4_n2o_agricolas_t_co2e_ha,
+       s.co2_tierras_cultivo_lulucf_t + s.co2_pastizales_lulucf_t AS captura_neta_suelos_agricolas_t_co2e,
+       100.0 * k.bosque_plantado_ha / NULLIF(k.bosque_plantado_ha + k.bosque_regeneracion_natural_ha, 0)
+           AS bosque_plantado_pct,
+       100.0 * k.perdida_arborea_agricultura_permanente_ha / NULLIF(k.perdida_cobertura_arborea_ha, 0)
+           AS deforestacion_commodities_pct_perdida,
+       CASE WHEN k.superficie_organica_pct_agricola IS NULL OR i.plaguicidas_kg_ha_cultivo IS NULL THEN NULL
+            WHEN k.superficie_organica_pct_agricola >= 10 AND i.plaguicidas_kg_ha_cultivo >= 5 THEN 1
+            ELSE 0 END AS es_organico_alto_y_plaguicidas_altos,
+       CASE WHEN c.autoabastecimiento_cereales_pct IS NULL OR c.subalimentacion_pct IS NULL THEN NULL
+            WHEN c.autoabastecimiento_cereales_pct > 120 AND c.subalimentacion_pct >= 5 THEN 1
+            ELSE 0 END AS es_exportador_cereales_con_subalimentacion
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_agro_suelo s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_agro_biodiversidad bi ON bi.pais_id = b.pais_id AND bi.anio = b.anio
+LEFT JOIN hecho_pais_agro_insumos i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_agro_agua ag ON ag.pais_id = b.pais_id AND ag.anio = b.anio
+LEFT JOIN hecho_pais_agro_alimentacion a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_agro_rural r ON r.pais_id = b.pais_id AND r.anio = b.anio
+LEFT JOIN hecho_pais_agro_clima k ON k.pais_id = b.pais_id AND k.anio = b.anio;

@@ -131,6 +131,17 @@ TABLAS_URBANO = [
     "desarrollo_urbano/datos/pais_urb_forma_urbana_ghsl_anual.csv",
 ]
 TABLAS += TABLAS_URBANO
+# 30 KPI agroecológicos y de soberanía alimentaria (agroecologia/extraer_agroecologia.py, diciembre 2026)
+TABLAS_AGRO = [
+    "agroecologia/datos/pais_agro_suelo_tierra_anual.csv",
+    "agroecologia/datos/pais_agro_agrobiodiversidad_anual.csv",
+    "agroecologia/datos/pais_agro_insumos_nutrientes_anual.csv",
+    "agroecologia/datos/pais_agro_agua_anual.csv",
+    "agroecologia/datos/pais_agro_alimentacion_anual.csv",
+    "agroecologia/datos/pais_agro_rural_conocimiento_anual.csv",
+    "agroecologia/datos/pais_agro_clima_territorio_anual.csv",
+]
+TABLAS += TABLAS_AGRO
 # Conteos de desarrollo_urbano/ (centros urbanos GHSL y su población)
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"n_centros_urbanos", "poblacion_centros_urbanos"}
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS

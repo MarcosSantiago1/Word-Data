@@ -98,6 +98,12 @@ PASOS = [
      "Business), Enterprise Surveys, PPI, agua/saneamiento urbanos, SAIDI, ODS 11 (OWID), habitabilidad en ciudades "
      "(Eurostat) y forma urbana por país desde el GHSL (Banco Mundial, OWID, Eurostat, JRC)",
      [["desarrollo_urbano/extraer_desarrollo_urbano.py"]], ["desarrollo_urbano"]),  # lee maestros/ y el GHSL ya bajado (R2024A, fijo) de riesgo_ciudades_mundo/crudos
+    ("agroecologia", "30 KPI agroecológicos y de soberanía alimentaria: suelo, erosión, cobertura, "
+     "agrobiodiversidad y recursos genéticos, fertilizantes y plaguicidas, balances de N y P, plaguicidas y nitrato "
+     "en aguas, agua de riego, humedales, oferta alimentaria, desperdicio, tenencia y relevo generacional, apoyo "
+     "público a la agricultura, orgánico, deforestación por commodity, energía y emisiones agrícolas, bosques "
+     "(FAO y ODS vía OWID, OCDE, Eurostat, Banco Mundial)",
+     [["agroecologia/extraer_agroecologia.py"]], ["agroecologia"]),  # lee maestros/ y el panel (solo para la matriz)
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/
@@ -122,6 +128,9 @@ PASOS = [
      [["base_absoluta/construir_base_absoluta.py"]], ["base_absoluta"]),
     ("comparador_paises", "Página para comparar países (JSON y HTML desde la base absoluta)",  # lee base_absoluta/
      [["comparador_paises/exportar_comparador.py"]], ["comparador_paises"]),
+    ("comparador_integral", "Comparador integral: seis vistas de 30 KPI, resiliencia de ciudades y progreso en el tiempo",
+     [["graficos_progreso/preparar_datos_progreso.py"], ["comparador_integral/exportar_comparador_integral.py"]],
+     ["graficos_progreso", "comparador_integral"]),  # lee comparador_paises/, base_absoluta/, las matrices de 30 KPI y las ciudades
 ]
 
 PISTAS_ERROR = [

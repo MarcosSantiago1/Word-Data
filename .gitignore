@@ -64,3 +64,6 @@ etl/desarrollo_urbano/crudos/
 # Versión sin servidor del comparador integral (~22 MB, la misma información que datos/*.json).
 # Se rehace con etl/comparador_integral/exportar_comparador_integral.py
 etl/comparador_integral/comparador_integral.html
+
+# Descargas crudas de los 30 KPI agroecológicos (se vuelven a bajar con extraer_agroecologia.py)
+etl/agroecologia/crudos/

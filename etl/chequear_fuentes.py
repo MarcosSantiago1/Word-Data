@@ -44,6 +44,7 @@ from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E40
 from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
 from desarrollo_urbano import extraer_desarrollo_urbano as du  # noqa: E402
+from agroecologia import extraer_agroecologia as agro  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -76,6 +77,17 @@ def fuentes():
          [f"{ed.URL_BM}/country/ARG/indicator/ENF.CONT.DURS.DY?format=json&source=1"], {}),
         ("OWID / World Prison Brief presos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
+        ("OWID / FAOSTAT plaguicidas por hectárea de cultivo", "agroecologia",
+         [agro.URL_OWID.format(slug="pesticide-use-per-hectare-of-cropland")], {}),
+        ("OCDE indicadores agroambientales (balance de N por ha)", "agroecologia",
+         [agro.URL_OCDE.format(flujo="OECD.TAD.ARP,DSD_AGRI_ENV@DF_AEI,", clave="FRA.A.B0_H.....")
+          + "?startPeriod=2020&format=csvfile"], {}),
+        ("OCDE apoyo a la agricultura (GSSE conocimiento)", "agroecologia",
+         [agro.URL_OCDE.format(flujo="OECD.TAD.ARP,DSD_AGR_POLIND@DF_MONEVA,", clave="BRA.A.GSSEH...")
+          + "?startPeriod=2022&format=csvfile"], {}),
+        ("Eurostat edad de los jefes de explotación (ef_m_farmang)", "agroecologia",
+         [agro.URL_EUROSTAT.format(dataset="ef_m_farmang") + "?geo=ES&age=Y_GE65&sex=T&unit=HLD&so_eur=TOTAL"
+          "&uaarea=TOTAL&statinfo=TOTAL"], {}),
         ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
         ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
