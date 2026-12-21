@@ -66,6 +66,7 @@ MACRO = ETL / "macroeconomia" / "datos"  # 30 KPI macroeconómicos
 LOGISTICA = ETL / "logistica_excom" / "datos"  # 30 KPI logísticos y EXCOM
 DESARROLLO_URBANO = ETL / "desarrollo_urbano" / "datos"  # 30 KPI urbanos y territoriales
 AGROECOLOGIA = ETL / "agroecologia" / "datos"  # 30 KPI agroecológicos y de soberanía alimentaria
+INDUSTRIA = ETL / "industria_manufactura" / "datos"  # 30 KPI industriales y manufactureros
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -658,6 +659,37 @@ TABLAS_PAIS_AGRO = {
                                              "Climate Watch, Global Carbon Budget, Crippa et al. (2021), "
                                              "PNUMA-WCMC, UICN vía Our World in Data; OCDE (energía en finca)"),
 }
+# 30 KPI industriales y manufactureros (industria_manufactura/extraer_industria.py): archivo -> (tabla, clave, fuente)
+TABLAS_PAIS_INDUSTRIA = {
+    "pais_ind_estructura_anual.csv": ("hecho_pais_ind_estructura", ["anio"],
+                                      "Banco Mundial WDI (ONUDI: VAM y ramas; UN Comtrade: exportaciones por tipo), "
+                                      "ODS 9.2.2 vía Our World in Data, OEC (ranking de complejidad)"),
+    "pais_ind_cadenas_valor_anual.csv": ("hecho_pais_ind_cadenas", ["anio"],
+                                         "OCDE TiVA edición 2026 (contenido nacional y participación en cadenas globales "
+                                         "de la manufactura) y Enterprise Surveys del Banco Mundial"),
+    "pais_ind_insumos_tecnologia_anual.csv": ("hecho_pais_ind_insumos", ["anio"],
+                                              "UN Comtrade (bienes de capital SA 84/85/90, semiconductores, tierras "
+                                              "raras, químicos básicos, metales especiales, bienes CBAM), OCDE "
+                                              "(restricciones a la exportación de materias primas, MSTI), Banco "
+                                              "Mundial (OMPI, propiedad intelectual, Enterprise Surveys)"),
+    "pais_ind_capacidad_planta_anual.csv": ("hecho_pais_ind_capacidad", ["anio"],
+                                            "Enterprise Surveys del Banco Mundial, Eurostat (encuesta de coyuntura "
+                                            "industrial, uso de IA y robots), IFR vía Our World in Data"),
+    "pais_ind_energia_ambiente_anual.csv": ("hecho_pais_ind_ambiente", ["anio"],
+                                            "Eurostat (balances energéticos, uso circular de materiales, residuos), "
+                                            "Our World in Data (AIE, FAO AQUASTAT, Global Carbon Budget, Banco "
+                                            "Mundial precio del carbono, ODS 6.3.1, 9.4.1, 12.2.2, 12.5.1)"),
+    "pais_ind_innovacion_anual.csv": ("hecho_pais_ind_innovacion", ["anio"],
+                                      "OCDE (MSTI, encuesta de innovación INNOSTAT, apoyo fiscal a la I+D RDTAX) y "
+                                      "Enterprise Surveys del Banco Mundial"),
+    "pais_ind_tejido_capital_humano_anual.csv": ("hecho_pais_ind_tejido", ["anio"],
+                                                 "OCDE (demografía empresarial SDBS), Eurostat (sbs_sc_ovw), OIT "
+                                                 "ILOSTAT (empleo, horas, informalidad, ocupaciones y lesiones en "
+                                                 "la manufactura), ODS 9.3 vía Our World in Data, Banco Mundial"),
+}
+ENTEROS_INDUSTRIA = {"restricciones_export_materias_primas_criticas_n", "disenos_industriales_residentes",
+                     "disenos_industriales_no_residentes", "familias_patentes_triadicas",
+                     "complejidad_economica_ranking_oec"}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -706,6 +738,7 @@ ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_SALUD_EPI  # conteos de salud_epidemiologic
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_ESTADO_DERECHO  # conteos de estado_derecho/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_LOGISTICA  # conteos de logistica_excom/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_URBANO  # conteos de desarrollo_urbano/
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_INDUSTRIA  # conteos y ranking de industria_manufactura/
 
 
 def enteros(d):
@@ -778,6 +811,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(DESARROLLO_URBANO / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_AGRO if (AGROECOLOGIA / a).exists()
                          for c in pd.read_csv(AGROECOLOGIA / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_INDUSTRIA if (INDUSTRIA / a).exists()
+                         for c in pd.read_csv(INDUSTRIA / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -864,7 +899,9 @@ def leer_paises(pais):
                                        | {DESARROLLO_URBANO / a: v for a, v in TABLAS_PAIS_URBANO.items()
                                           if (DESARROLLO_URBANO / a).exists()}
                                        | {AGROECOLOGIA / a: v for a, v in TABLAS_PAIS_AGRO.items()
-                                          if (AGROECOLOGIA / a).exists()}).items():
+                                          if (AGROECOLOGIA / a).exists()}
+                                       | {INDUSTRIA / a: v for a, v in TABLAS_PAIS_INDUSTRIA.items()
+                                          if (INDUSTRIA / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -882,7 +919,7 @@ def leer_paises(pais):
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                                        | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                                       | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO).items():
+                                       | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1645,6 +1682,45 @@ LEFT JOIN hecho_pais_agro_clima k ON k.pais_id = b.pais_id AND k.anio = b.anio;
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI industriales (industria_manufactura/matriz_industria.py, DERIVADAS).
+# Patentes de residentes y no residentes: hecho_pais_jur_digital (estado_derecho). Las tres marcas es_* son
+# contradicciones que la matriz pide revisar a mano (umbrales explicados en el marco metodológico de la matriz).
+VISTA_INDUSTRIA = """
+CREATE VIEW v_pais_industria AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_ind_estructura UNION SELECT pais_id, anio FROM hecho_pais_ind_cadenas
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_insumos UNION SELECT pais_id, anio FROM hecho_pais_ind_capacidad
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_ambiente UNION SELECT pais_id, anio FROM hecho_pais_ind_innovacion
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_tejido
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100.0 * j.patentes_residentes / NULLIF(j.patentes_residentes + j.patentes_no_residentes, 0)
+           AS autosuficiencia_patentes_pct,
+       CASE WHEN e.exportaciones_tec_media_alta_pct_manuf IS NULL OR c.contenido_nacional_export_manuf_pct IS NULL
+                 THEN NULL
+            WHEN e.exportaciones_tec_media_alta_pct_manuf >= 50 AND c.contenido_nacional_export_manuf_pct < 60 THEN 1
+            ELSE 0 END AS es_ensamblaje_sin_integracion,
+       CASE WHEN i.patentes_solicitudes_por_millon_hab IS NULL OR n.empresas_innovadoras_cooperan_universidades_pct IS NULL
+                 THEN NULL
+            WHEN i.patentes_solicitudes_por_millon_hab >= 100 AND n.empresas_innovadoras_cooperan_universidades_pct < 10
+                 THEN 1
+            ELSE 0 END AS es_patentes_sin_transferencia,
+       CASE WHEN i.exportaciones_bienes_cbam_pct IS NULL OR a.es_mercado_emisiones_ets IS NULL
+                 OR a.precio_carbono_ponderado_usd_t IS NULL THEN NULL
+            WHEN i.exportaciones_bienes_cbam_pct >= 5 AND a.es_mercado_emisiones_ets = 0
+                 AND a.precio_carbono_ponderado_usd_t = 0 THEN 1
+            ELSE 0 END AS es_cbam_sin_precio_carbono
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+LEFT JOIN hecho_pais_ind_estructura e ON e.pais_id = b.pais_id AND e.anio = b.anio
+LEFT JOIN hecho_pais_ind_cadenas c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_ind_insumos i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_ind_ambiente a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_ind_innovacion n ON n.pais_id = b.pais_id AND n.anio = b.anio
+LEFT JOIN hecho_pais_jur_digital j ON j.pais_id = b.pais_id AND j.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
@@ -1771,6 +1847,8 @@ def main():
         con.executescript(VISTA_DESARROLLO_URBANO)
     if all(t in hechos for t, _, _ in TABLAS_PAIS_AGRO.values()):
         con.executescript(VISTA_AGROECOLOGIA)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_INDUSTRIA.values()) and "hecho_pais_jur_digital" in hechos:
+        con.executescript(VISTA_INDUSTRIA)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1796,7 +1874,8 @@ def main():
         t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()} | {
         t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()} | {
         t: f"desarrollo_urbano/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_URBANO.items()} | {
-        t: f"agroecologia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_AGRO.items()}
+        t: f"agroecologia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_AGRO.items()} | {
+        t: f"industria_manufactura/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_INDUSTRIA.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1821,7 +1900,7 @@ def main():
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                              | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                             | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO).values()} | {
+                             | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):

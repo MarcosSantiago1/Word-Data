@@ -1864,6 +1864,182 @@ CREATE TABLE hecho_pais_agro_clima (
     PRIMARY KEY (pais_id, anio)
 );
 
+CREATE TABLE hecho_pais_ind_estructura (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    complejidad_economica_ranking_oec INTEGER,
+    exportaciones_manufacturas_pct_mercancias REAL,
+    exportaciones_tec_media_alta_pct_manuf REAL,
+    exportaciones_bienes_tic_pct REAL,
+    valor_agregado_manufactura_usd2015 REAL,
+    vam_per_capita_usd2015 REAL,
+    empleo_manufacturero_pct_ods922 REAL,
+    exportaciones_alimentos_pct_mercancias REAL,
+    exportaciones_materias_primas_agricolas_pct REAL,
+    exportaciones_combustibles_pct_mercancias REAL,
+    exportaciones_minerales_metales_pct_mercancias REAL,
+    va_tec_media_alta_pct_vam REAL,
+    va_maquinaria_transporte_pct_vam REAL,
+    va_quimica_pct_vam REAL,
+    va_alimentos_bebidas_tabaco_pct_vam REAL,
+    va_textil_confeccion_pct_vam REAL,
+    va_otras_manufacturas_pct_vam REAL,
+    arancel_aplicado_manufacturas_pct REAL,
+    exportaciones_primarias_pct_mercancias REAL,
+    concentracion_ramas_vam_hhi REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_cadenas (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    valor_agregado_sobre_produccion_manuf_pct REAL,
+    contenido_nacional_export_manuf_pct REAL,
+    servicios_nacionales_en_export_manuf_pct REAL,
+    participacion_cgv_hacia_atras_manuf_pct REAL,
+    participacion_cgv_hacia_adelante_manuf_pct REAL,
+    empresas_insumos_importados_pct REAL,
+    insumos_origen_extranjero_pct REAL,
+    empresas_exportadoras_directas_indirectas_pct REAL,
+    ventas_exportadas_directamente_pct REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_insumos (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    empresas_tecnologia_licenciada_extranjera_pct REAL,
+    restricciones_export_materias_primas_criticas_n INTEGER,
+    pagos_propiedad_intelectual_usd REAL,
+    cobros_propiedad_intelectual_usd REAL,
+    patentes_solicitudes_por_millon_hab REAL,
+    disenos_industriales_residentes INTEGER,
+    disenos_industriales_no_residentes INTEGER,
+    familias_patentes_triadicas INTEGER,
+    berd_financiado_exterior_pct REAL,
+    cobertura_propiedad_intelectual_cobros_pagos REAL,
+    importaciones_bienes_capital_usd REAL,
+    exportaciones_bienes_capital_usd REAL,
+    dependencia_neta_bienes_capital REAL,
+    importaciones_semiconductores_usd REAL,
+    exportaciones_semiconductores_usd REAL,
+    dependencia_neta_semiconductores REAL,
+    importaciones_tierras_raras_usd REAL,
+    exportaciones_tierras_raras_usd REAL,
+    dependencia_neta_tierras_raras REAL,
+    importaciones_quimicos_basicos_usd REAL,
+    exportaciones_quimicos_basicos_usd REAL,
+    dependencia_neta_quimicos_basicos REAL,
+    importaciones_metales_especiales_usd REAL,
+    exportaciones_metales_especiales_usd REAL,
+    dependencia_neta_metales_especiales REAL,
+    exportaciones_bienes_cbam_usd REAL,
+    exportaciones_bienes_cbam_pct REAL,
+    bienes_capital_pct_importaciones REAL,
+    cobertura_bienes_capital_x_m REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_capacidad (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    utilizacion_capacidad_instalada_pct REAL,
+    utilizacion_capacidad_manuf_eurostat_pct REAL,
+    densidad_robots_por_1000_ocupados REAL,
+    empresas_ia_procesos_produccion_pct REAL,
+    empresas_robots_autonomos_ia_pct REAL,
+    empresas_con_generador_pct REAL,
+    electricidad_de_generador_propio_pct REAL,
+    perdidas_por_cortes_electricos_pct_ventas REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_ambiente (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    intensidad_energetica_industria_mj_usd REAL,
+    energia_final_industria_tj REAL,
+    energia_final_industria_electricidad_tj REAL,
+    energia_final_industria_renovables_tj REAL,
+    energia_final_industria_carbon_tj REAL,
+    extraccion_agua_industria_pct REAL,
+    extraccion_agua_industria_m3 REAL,
+    co2_combustion_industrial_mt REAL,
+    co2_procesos_industriales_mt REAL,
+    gases_fluorados_procesos_industriales_mtco2e REAL,
+    co2_cemento_t REAL,
+    precio_carbono_ponderado_usd_t REAL,
+    es_mercado_emisiones_ets INTEGER,
+    tasa_uso_circular_materiales_pct REAL,
+    residuos_manufactura_t REAL,
+    raee_tasa_reciclaje_pct REAL,
+    consumo_material_domestico_kg_usd REAL,
+    aguas_residuales_industriales_tratadas_pct REAL,
+    electrificacion_industria_pct REAL,
+    renovables_directas_industria_pct REAL,
+    carbon_industria_pct REAL,
+    co2_industrial_total_mt REAL,
+    co2_industrial_por_vam_kg_usd REAL,
+    residuos_manufactura_kg_por_1000usd_vam REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_innovacion (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    empresas_innovadoras_cooperan_universidades_pct REAL,
+    pymes_innovadoras_cooperan_universidades_pct REAL,
+    grandes_innovadoras_cooperan_universidades_pct REAL,
+    herd_financiado_empresas_pct REAL,
+    goverd_financiado_empresas_pct REAL,
+    berd_pct_pib REAL,
+    berd_manufactura_pct_berd REAL,
+    investigadores_empresas_pct_total REAL,
+    investigadores_id_por_millon REAL,
+    tecnicos_id_por_millon REAL,
+    empresas_gastan_id_pct REAL,
+    empresas_innovacion_proceso_pct REAL,
+    empresas_apoyo_publico_innovacion_pct REAL,
+    pymes_apoyo_publico_innovacion_pct REAL,
+    grandes_apoyo_publico_innovacion_pct REAL,
+    berd_financiado_estado_pct REAL,
+    apoyo_fiscal_id_pct_pib REAL,
+    apoyo_directo_id_empresas_pct_pib REAL,
+    brecha_cooperacion_universidad_grandes_pymes_pp REAL,
+    brecha_apoyo_publico_grandes_pymes_pp REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
+CREATE TABLE hecho_pais_ind_tejido (
+    pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
+    anio INTEGER NOT NULL,
+    pequenas_industrias_pct_va_industrial REAL,
+    pequenas_industrias_con_credito_pct REAL,
+    tasa_natalidad_empresas_manuf_pct REAL,
+    tasa_mortalidad_empresas_manuf_pct REAL,
+    empresas_alto_crecimiento_manuf_pct REAL,
+    va_manuf_grandes_empresas_pct REAL,
+    productividad_manuf_grandes_miles_eur REAL,
+    productividad_manuf_pymes_10_49_miles_eur REAL,
+    informalidad_empleo_manufactura_pct REAL,
+    empleo_manufactura_miles REAL,
+    horas_semanales_manufactura REAL,
+    lesiones_fatales_manufactura_x100k REAL,
+    lesiones_no_fatales_manufactura_x100k REAL,
+    empresas_capacitacion_formal_pct REAL,
+    trabajadores_con_capacitacion_formal_pct REAL,
+    productividad_manuf_brecha_pymes_grandes_pct REAL,
+    va_manuf_pymes_pct REAL,
+    productividad_manuf_por_ocupado_usd2015 REAL,
+    productividad_manuf_por_hora_usd2015 REAL,
+    profesionales_pct_empleo_manuf REAL,
+    tecnicos_pct_empleo_manuf REAL,
+    oficiales_operarios_pct_empleo_manuf REAL,
+    operadores_maquinas_pct_empleo_manuf REAL,
+    ocupaciones_elementales_pct_empleo_manuf REAL,
+    PRIMARY KEY (pais_id, anio)
+);
+
 CREATE TABLE hecho_pais_suicidio (
     pais_id INTEGER NOT NULL REFERENCES dim_pais(pais_id),
     anio INTEGER NOT NULL,
@@ -2918,3 +3094,36 @@ LEFT JOIN hecho_pais_agro_agua ag ON ag.pais_id = b.pais_id AND ag.anio = b.anio
 LEFT JOIN hecho_pais_agro_alimentacion a ON a.pais_id = b.pais_id AND a.anio = b.anio
 LEFT JOIN hecho_pais_agro_rural r ON r.pais_id = b.pais_id AND r.anio = b.anio
 LEFT JOIN hecho_pais_agro_clima k ON k.pais_id = b.pais_id AND k.anio = b.anio;
+
+CREATE VIEW v_pais_industria AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_ind_estructura UNION SELECT pais_id, anio FROM hecho_pais_ind_cadenas
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_insumos UNION SELECT pais_id, anio FROM hecho_pais_ind_capacidad
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_ambiente UNION SELECT pais_id, anio FROM hecho_pais_ind_innovacion
+    UNION SELECT pais_id, anio FROM hecho_pais_ind_tejido
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100.0 * j.patentes_residentes / NULLIF(j.patentes_residentes + j.patentes_no_residentes, 0)
+           AS autosuficiencia_patentes_pct,
+       CASE WHEN e.exportaciones_tec_media_alta_pct_manuf IS NULL OR c.contenido_nacional_export_manuf_pct IS NULL
+                 THEN NULL
+            WHEN e.exportaciones_tec_media_alta_pct_manuf >= 50 AND c.contenido_nacional_export_manuf_pct < 60 THEN 1
+            ELSE 0 END AS es_ensamblaje_sin_integracion,
+       CASE WHEN i.patentes_solicitudes_por_millon_hab IS NULL OR n.empresas_innovadoras_cooperan_universidades_pct IS NULL
+                 THEN NULL
+            WHEN i.patentes_solicitudes_por_millon_hab >= 100 AND n.empresas_innovadoras_cooperan_universidades_pct < 10
+                 THEN 1
+            ELSE 0 END AS es_patentes_sin_transferencia,
+       CASE WHEN i.exportaciones_bienes_cbam_pct IS NULL OR a.es_mercado_emisiones_ets IS NULL
+                 OR a.precio_carbono_ponderado_usd_t IS NULL THEN NULL
+            WHEN i.exportaciones_bienes_cbam_pct >= 5 AND a.es_mercado_emisiones_ets = 0
+                 AND a.precio_carbono_ponderado_usd_t = 0 THEN 1
+            ELSE 0 END AS es_cbam_sin_precio_carbono
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+LEFT JOIN hecho_pais_ind_estructura e ON e.pais_id = b.pais_id AND e.anio = b.anio
+LEFT JOIN hecho_pais_ind_cadenas c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_ind_insumos i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_ind_ambiente a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_ind_innovacion n ON n.pais_id = b.pais_id AND n.anio = b.anio
+LEFT JOIN hecho_pais_jur_digital j ON j.pais_id = b.pais_id AND j.anio = b.anio;
