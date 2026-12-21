@@ -192,6 +192,22 @@ def _unidades_macro():
 
 UNIDADES_CORREGIDAS |= _unidades_macro()
 
+
+def _unidades_desarrollo_urbano():
+    """desarrollo_urbano/ (30 KPI urbanos): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "desarrollo_urbano" / "matriz_desarrollo_urbano.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_desarrollo_urbano", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA + m.VARIABLES_GHSL}
+            | {c: unidad for c, (_, unidad, _, _) in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_desarrollo_urbano()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 
