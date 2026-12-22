@@ -104,6 +104,12 @@ PASOS = [
      "público a la agricultura, orgánico, deforestación por commodity, energía y emisiones agrícolas, bosques "
      "(FAO y ODS vía OWID, OCDE, Eurostat, Banco Mundial)",
      [["agroecologia/extraer_agroecologia.py"]], ["agroecologia"]),  # lee maestros/ y el panel (solo para la matriz)
+    ("industria_manufactura", "30 KPI industriales y manufactureros: VAM y ramas, exportaciones por tecnología, "
+     "contenido nacional y cadenas globales (OCDE TiVA), bienes de capital, chips, tierras raras y bienes CBAM (UN "
+     "Comtrade), utilización de capacidad, robots, energía y CO2 industrial, circularidad, I+D empresarial, "
+     "cooperación universidad-empresa, demografía empresarial, empleo y ocupaciones de la manufactura (Banco "
+     "Mundial, OCDE, Eurostat, OIT, OWID)",
+     [["industria_manufactura/extraer_industria.py"]], ["industria_manufactura"]),  # lee maestros/ y el panel (solo para la matriz)
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/

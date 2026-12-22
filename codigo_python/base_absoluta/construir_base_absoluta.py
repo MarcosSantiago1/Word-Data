@@ -224,6 +224,23 @@ def _unidades_agroecologia():
 
 UNIDADES_CORREGIDAS |= _unidades_agroecologia()
 
+
+def _unidades_industria():
+    """industria_manufactura/ (30 KPI industriales): la unidad de cada variable sale de su matriz maestra."""
+    import importlib.util
+    ruta = ETL / "industria_manufactura" / "matriz_industria.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_industria", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA}
+            | {c: v[2] for c, v in m.CALCULADAS.items()}
+            | {c: v[1] for c, v in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_industria()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

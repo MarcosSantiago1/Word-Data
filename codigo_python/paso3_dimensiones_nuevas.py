@@ -142,6 +142,21 @@ TABLAS_AGRO = [
     "agroecologia/datos/pais_agro_clima_territorio_anual.csv",
 ]
 TABLAS += TABLAS_AGRO
+# 30 KPI industriales y manufactureros (industria_manufactura/extraer_industria.py, diciembre 2026)
+TABLAS_INDUSTRIA = [
+    "industria_manufactura/datos/pais_ind_estructura_anual.csv",
+    "industria_manufactura/datos/pais_ind_cadenas_valor_anual.csv",
+    "industria_manufactura/datos/pais_ind_insumos_tecnologia_anual.csv",
+    "industria_manufactura/datos/pais_ind_capacidad_planta_anual.csv",
+    "industria_manufactura/datos/pais_ind_energia_ambiente_anual.csv",
+    "industria_manufactura/datos/pais_ind_innovacion_anual.csv",
+    "industria_manufactura/datos/pais_ind_tejido_capital_humano_anual.csv",
+]
+TABLAS += TABLAS_INDUSTRIA
+# Conteos y ranking de industria_manufactura/
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"restricciones_export_materias_primas_criticas_n", "disenos_industriales_residentes",
+                                   "disenos_industriales_no_residentes", "familias_patentes_triadicas",
+                                   "complejidad_economica_ranking_oec"}
 # Conteos de desarrollo_urbano/ (centros urbanos GHSL y su población)
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"n_centros_urbanos", "poblacion_centros_urbanos"}
 # Conteos de salud_epidemiologica/ que no empiezan con un prefijo de ENTEROS

@@ -45,6 +45,7 @@ from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
 from desarrollo_urbano import extraer_desarrollo_urbano as du  # noqa: E402
 from agroecologia import extraer_agroecologia as agro  # noqa: E402
+from industria_manufactura import extraer_industria as ind  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -95,6 +96,23 @@ def fuentes():
         ("Eurostat edad de los jefes de explotación (ef_m_farmang)", "agroecologia",
          [agro.URL_EUROSTAT.format(dataset="ef_m_farmang") + "?geo=ES&age=Y_GE65&sex=T&unit=HLD&so_eur=TOTAL"
           "&uaarea=TOTAL&statinfo=TOTAL"], {}),
+        ("Banco Mundial valor agregado manufacturero (NV.IND.MANF.KD)", "industria_manufactura",
+         [f"{ind.URL_BM}/country/ARG/indicator/NV.IND.MANF.KD?format=json"], {}),
+        ("OCDE TiVA contenido nacional de las exportaciones manufactureras", "industria_manufactura",
+         [ind.URL_OCDE.format(base="sti-public", flujo="OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2",
+                              clave="EXGR_DVA.ARG.C.W.PT_EXGR.A") + "?startPeriod=2018&format=csvfile"], {}),
+        ("OCDE MSTI gasto empresarial en I+D (BERD)", "industria_manufactura",
+         [ind.URL_OCDE.format(base="public", flujo="OECD.STI.STP,DSD_MSTI@DF_MSTI,", clave="ESP.A.B.PT_B1GQ..")
+          + "?startPeriod=2020&format=csvfile"], {}),
+        ("UN Comtrade importaciones de semiconductores (SA 8541-8542)", "industria_manufactura",
+         [ind.URL_COMTRADE + "?period=2022&reporterCode=32&cmdCode=8541,8542&flowCode=M&partnerCode=0"], {}),
+        ("Eurostat utilización de la capacidad industrial (ei_bsin_q_r2)", "industria_manufactura",
+         [ind.URL_EUROSTAT.format(dataset="ei_bsin_q_r2") + "?geo=ES&indic=BS-ICU-PC&s_adj=NSA&sinceTimePeriod=2024-Q1"],
+         {}),
+        ("OIT empleo en la manufactura por ocupación", "industria_manufactura",
+         [ind.URL_OIT + "?id=EMP_TEMP_ECO_OCU_NB_A&ref_area=ARG&timefrom=2020&format=.csv"], {}),
+        ("OWID / IFR robots industriales instalados", "industria_manufactura",
+         [ind.URL_OWID.format(slug="annual-industrial-robots-installed")], {}),
         ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
         ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
