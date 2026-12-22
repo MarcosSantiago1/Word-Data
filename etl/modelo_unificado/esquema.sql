@@ -1700,6 +1700,8 @@ CREATE TABLE hecho_pais_agro_suelo (
     cultivos_permanentes_pct_superficie REAL,
     tierra_agricola_pct_superficie REAL,
     agricultura_sostenible_2_4_1_puntaje_1_5 REAL,
+    agricultura_conservacion_pct_cultivo REAL,
+    siembra_directa_pct_cultivo REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1724,6 +1726,10 @@ CREATE TABLE hecho_pais_agro_biodiversidad (
     estiercol_produccion_n_t REAL,
     sau_relevada_ha REAL,
     sau_explotaciones_mixtas_ha REAL,
+    diversidad_cultivos_shannon REAL,
+    numero_efectivo_cultivos REAL,
+    cultivo_principal_pct_cosechada REAL,
+    pasturas_naturales_pct_permanentes REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1754,6 +1760,16 @@ CREATE TABLE hecho_pais_agro_insumos (
     nitrato_agua_subterranea_mg_l REAL,
     nitrato_rios_mg_l REAL,
     antimicrobianos_ganaderia_mg_pcu REAL,
+    herbicidas_kg_ha_cultivo REAL,
+    insecticidas_kg_ha_cultivo REAL,
+    fungicidas_kg_ha_cultivo REAL,
+    biopesticidas_pct_plaguicidas REAL,
+    balance_n_fao_kg_ha REAL,
+    eficiencia_uso_n_fao_pct REAL,
+    balance_p_fao_kg_ha REAL,
+    eficiencia_uso_p_fao_pct REAL,
+    lixiviacion_n_kg_ha REAL,
+    n_organico_pct_entradas REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1770,6 +1786,7 @@ CREATE TABLE hecho_pais_agro_agua (
     humedales_pct_superficie REAL,
     gestion_integrada_recursos_hidricos_0_100 REAL,
     kba_agua_dulce_protegidas_pct REAL,
+    riego_efectivo_pct_agricola REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1791,6 +1808,17 @@ CREATE TABLE hecho_pais_agro_alimentacion (
     desperdicio_minorista_kg_hab REAL,
     desperdicio_servicios_comida_kg_hab REAL,
     anomalias_precios_alimentos_ifpa REAL,
+    autoabastecimiento_legumbres_pct REAL,
+    autoabastecimiento_hortalizas_pct REAL,
+    autoabastecimiento_frutas_pct REAL,
+    autoabastecimiento_raices_pct REAL,
+    autoabastecimiento_carne_pct REAL,
+    autoabastecimiento_leche_pct REAL,
+    autoabastecimiento_aceites_vegetales_pct REAL,
+    perdidas_cereales_pct_oferta REAL,
+    perdidas_frutas_hortalizas_pct_oferta REAL,
+    perdidas_raices_pct_oferta REAL,
+    energia_alimentaria_produccion_tj REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1828,6 +1856,21 @@ CREATE TABLE hecho_pais_agro_rural (
     flujos_oficiales_agricultura_usd REAL,
     politicas_agroambientales_n REAL,
     politicas_agroambientales_intensidad REAL,
+    conflictos_ejatlas_rurales_acum_n REAL,
+    conflictos_ejatlas_tierra_biomasa_acum_n REAL,
+    conflictos_ejatlas_agua_acum_n REAL,
+    conflictos_ejatlas_con_asesinatos_acum_n REAL,
+    conflictos_ejatlas_con_criminalizacion_acum_n REAL,
+    defensores_asesinados_desde_2012_n REAL,
+    tierra_transacciones_transnacionales_ha_acum REAL,
+    tierra_transacciones_pct_agricola REAL,
+    tierra_transacciones_con_conflicto_acum_n REAL,
+    investigacion_agricola_gasto_pct_pib_agricola REAL,
+    investigacion_agricola_gasto_musd_ppa2011 REAL,
+    investigadores_agricolas_eti REAL,
+    investigadores_agricolas_por_100k_productores REAL,
+    investigadoras_agricolas_pct REAL,
+    investigadores_agricolas_doctorado_pct REAL,
     PRIMARY KEY (pais_id, anio)
 );
 
@@ -1859,6 +1902,14 @@ CREATE TABLE hecho_pais_agro_clima (
     kba_terrestres_protegidas_pct REAL,
     bosque_en_areas_protegidas_pct REAL,
     indice_lista_roja REAL,
+    energia_agricola_tj REAL,
+    energia_agricola_gj_ha_cultivo REAL,
+    energia_agricola_derivados_petroleo_pct REAL,
+    eroi_energia_directa REAL,
+    intensidad_emisiones_cereales_kg_co2e_kg REAL,
+    intensidad_emisiones_carne_vacuna_kg_co2e_kg REAL,
+    intensidad_emisiones_leche_vacuna_kg_co2e_kg REAL,
+    bosque_regeneracion_natural_pct REAL,
     rendimiento_cereales_t_ha REAL,
     volatilidad_rendimiento_cereales_10a_pct REAL,
     PRIMARY KEY (pais_id, anio)

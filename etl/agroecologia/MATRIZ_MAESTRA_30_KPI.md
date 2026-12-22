@@ -2,8 +2,8 @@
 
 Proyecto *Country Agroecological, Regenerative & Food Sovereignty Intelligence*. Archivo generado por `agroecologia/extraer_agroecologia.py` desde `matriz_agroecologia.py` (no editar a mano).
 
-- 30 KPI en 10 dimensiones; 140 variables nuevas descargadas, 1 calculada en la extracción, 34 que el proyecto ya tenía, 4 de otros pasos y 30 calculadas en la vista.
-- Plano de las variables nuevas: 10 de iure, 117 de facto, 14 mixtas.
+- 30 KPI en 10 dimensiones; 191 variables nuevas descargadas, 1 calculada en la extracción, 34 que el proyecto ya tenía, 4 de otros pasos y 30 calculadas en la vista.
+- Plano de las variables nuevas: 10 de iure, 162 de facto, 20 mixtas.
 - Detalle por variable (código, filtro, plano, tipo, escala, países con dato, primer y último año): `variables_kpi.csv` y la hoja *Variables* de `matriz_maestra_30_kpi.xlsx`.
 - Cómo se actualiza: `python agroecologia/extraer_agroecologia.py` (desde `etl/`) baja los datos a `datos/pais_agro_*_anual.csv` (clave iso3 + anio) y reescribe esta matriz; después `paso3_dimensiones_nuevas.py` los suma al panel y `modelo_unificado/construir_master.py` a la base (tablas `hecho_pais_agro_*`, vista `v_pais_agroecologia`). La rutina mensual lo hace sola.
 
@@ -113,35 +113,35 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 | KPI | Dimensión | Indicador | Variables (nuevas) | iure/facto/mixto | Temporalidad |
 |---|---|---|---|---|---|
 | 1 | Salud del suelo y regeneración edáfica | Materia orgánica, carbono orgánico del suelo (COS) y actividad microbiológica | 5 (4) | 0/4/0 | rezagado |
-| 2 | Salud del suelo y regeneración edáfica | Tasa de erosión hídrica/eólica, compactación y reversión de la desertificación | 4 (4) | 0/4/0 | adelantado |
-| 3 | Salud del suelo y regeneración edáfica | Cobertura vegetal permanente, rotación de cultivos y diversificación de rastrojos | 11 (8) | 0/8/0 | adelantado |
-| 4 | Agrobiodiversidad y autonomía genética | Diversidad de cultivos, variedades locales y policultivos vs. monocultivo extensivo | 14 (11) | 0/11/0 | estructural |
+| 2 | Salud del suelo y regeneración edáfica | Tasa de erosión hídrica/eólica, compactación y reversión de la desertificación | 5 (5) | 0/5/0 | adelantado |
+| 3 | Salud del suelo y regeneración edáfica | Cobertura vegetal permanente, rotación de cultivos y diversificación de rastrojos | 13 (10) | 0/10/0 | adelantado |
+| 4 | Agrobiodiversidad y autonomía genética | Diversidad de cultivos, variedades locales y policultivos vs. monocultivo extensivo | 17 (14) | 0/14/0 | estructural |
 | 5 | Agrobiodiversidad y autonomía genética | Conservación, acceso y circulación de semillas criollas, nativas y bancos comunitarios | 6 (5) | 1/4/0 | estructural |
-| 6 | Agrobiodiversidad y autonomía genética | Integración de sistemas mixtos (agrícola-ganaderos, silvopastoriles y agroforestales) | 9 (5) | 0/5/0 | estructural |
-| 7 | Autonomía de insumos y transición libre de agrotóxicos | Carga y toxicidad de plaguicidas y fertilizantes de síntesis por hectárea cultivada | 11 (8) | 0/7/1 | adelantado |
-| 8 | Autonomía de insumos y transición libre de agrotóxicos | Producción local, adopción y eficacia de bioinsumos, compost y control biológico | 7 (3) | 0/3/0 | adelantado |
-| 9 | Autonomía de insumos y transición libre de agrotóxicos | Presencia de residuos de agrotóxicos en alimentos, suelos y aguas superficiales/subterráneas | 10 (9) | 0/8/1 | rezagado |
-| 10 | Gestión hídrica y ciclos ecológicos | Huella hídrica agrícola y eficiencia en sistemas de riego y captación de agua de lluvia | 5 (4) | 0/4/0 | adelantado |
-| 11 | Gestión hídrica y ciclos ecológicos | Salud de cuencas, recarga de acuíferos y preservación de humedales en zonas productivas | 10 (9) | 1/7/1 | estructural |
-| 12 | Gestión hídrica y ciclos ecológicos | Equilibrio de ciclos de nutrientes (nitrógeno, fósforo) y cierre de brechas metabólicas | 14 (12) | 0/12/0 | adelantado |
-| 13 | Soberanía alimentaria y nutrición territorial | Capacidad de autoabastecimiento físico de alimentos frescos y básicos de la canasta local | 14 (7) | 0/7/0 | rezagado |
+| 6 | Agrobiodiversidad y autonomía genética | Integración de sistemas mixtos (agrícola-ganaderos, silvopastoriles y agroforestales) | 10 (6) | 0/6/0 | estructural |
+| 7 | Autonomía de insumos y transición libre de agrotóxicos | Carga y toxicidad de plaguicidas y fertilizantes de síntesis por hectárea cultivada | 14 (11) | 0/10/1 | adelantado |
+| 8 | Autonomía de insumos y transición libre de agrotóxicos | Producción local, adopción y eficacia de bioinsumos, compost y control biológico | 9 (5) | 0/5/0 | adelantado |
+| 9 | Autonomía de insumos y transición libre de agrotóxicos | Presencia de residuos de agrotóxicos en alimentos, suelos y aguas superficiales/subterráneas | 11 (10) | 0/9/1 | rezagado |
+| 10 | Gestión hídrica y ciclos ecológicos | Huella hídrica agrícola y eficiencia en sistemas de riego y captación de agua de lluvia | 6 (5) | 0/5/0 | adelantado |
+| 11 | Gestión hídrica y ciclos ecológicos | Salud de cuencas, recarga de acuíferos y preservación de humedales en zonas productivas | 11 (10) | 1/8/1 | estructural |
+| 12 | Gestión hídrica y ciclos ecológicos | Equilibrio de ciclos de nutrientes (nitrógeno, fósforo) y cierre de brechas metabólicas | 20 (18) | 0/18/0 | adelantado |
+| 13 | Soberanía alimentaria y nutrición territorial | Capacidad de autoabastecimiento físico de alimentos frescos y básicos de la canasta local | 21 (14) | 0/14/0 | rezagado |
 | 14 | Soberanía alimentaria y nutrición territorial | Calidad nutricional, frescura y diversidad de la oferta alimentaria generada internamente | 13 (5) | 0/5/0 | rezagado |
-| 15 | Soberanía alimentaria y nutrición territorial | Tasa de pérdida y desperdicio de alimentos desde la cosecha hasta el consumo | 5 (3) | 0/3/0 | rezagado |
-| 16 | Tenencia de la tierra y tejido rural | Estructura de tenencia, concentración de la tierra y seguridad jurídica campesina/indígena | 10 (6) | 1/5/0 | estructural |
+| 15 | Soberanía alimentaria y nutrición territorial | Tasa de pérdida y desperdicio de alimentos desde la cosecha hasta el consumo | 8 (6) | 0/6/0 | rezagado |
+| 16 | Tenencia de la tierra y tejido rural | Estructura de tenencia, concentración de la tierra y seguridad jurídica campesina/indígena | 14 (10) | 1/9/0 | estructural |
 | 17 | Tenencia de la tierra y tejido rural | Densidad, supervivencia y relevo generacional en la agricultura familiar y comunitaria | 20 (11) | 0/11/0 | rezagado |
 | 18 | Tenencia de la tierra y tejido rural | Grado de asociativismo, cooperativismo y organización de productores agroecológicos | 3 (1) | 0/1/0 | adelantado |
 | 19 | Comercialización, certificación y circuitos cortos | Peso de circuitos cortos, ferias francas, mercados locales y venta directa al consumidor | 1 (0) | 0/0/0 | adelantado |
 | 20 | Comercialización, certificación y circuitos cortos | Cobertura de certificación orgánica, biodinámica y Sistemas Participativos de Garantía (SPG) | 3 (2) | 0/2/0 | rezagado |
 | 21 | Comercialización, certificación y circuitos cortos | Trazabilidad territorial desde la parcela y cumplimiento de estándares libres de deforestación | 8 (7) | 0/6/1 | adelantado |
-| 22 | Extensión, conocimiento y co-innovación | Cobertura y eficacia de los servicios de extensión rural con enfoque agroecológico | 4 (3) | 0/0/3 | adelantado |
-| 23 | Extensión, conocimiento y co-innovación | Inversión en investigación pública participativa, mejoramiento genético local y ecología aplicada | 5 (4) | 0/0/4 | adelantado |
+| 22 | Extensión, conocimiento y co-innovación | Cobertura y eficacia de los servicios de extensión rural con enfoque agroecológico | 5 (4) | 0/0/4 | adelantado |
+| 23 | Extensión, conocimiento y co-innovación | Inversión en investigación pública participativa, mejoramiento genético local y ecología aplicada | 11 (10) | 0/0/10 | adelantado |
 | 24 | Extensión, conocimiento y co-innovación | Integración de saberes ancestrales/locales con ciencia agronómica y tecnologías apropiadas | 4 (3) | 3/0/0 | estructural |
-| 25 | Resiliencia climática y balance energético | Balance energético neto (energía alimentaria producida vs. energía fósil invertida / EROI) | 3 (2) | 0/2/0 | estructural |
-| 26 | Resiliencia climática y balance energético | Emisiones de gases de efecto invernadero (GEI) del sector y capacidad neta de captura de carbono | 9 (6) | 0/6/0 | rezagado |
+| 25 | Resiliencia climática y balance energético | Balance energético neto (energía alimentaria producida vs. energía fósil invertida / EROI) | 8 (7) | 0/7/0 | estructural |
+| 26 | Resiliencia climática y balance energético | Emisiones de gases de efecto invernadero (GEI) del sector y capacidad neta de captura de carbono | 12 (9) | 0/9/0 | rezagado |
 | 27 | Resiliencia climática y balance energético | Resiliencia física de los predios ante sequías, inundaciones, heladas y plagas emergentes | 12 (5) | 0/4/1 | adelantado |
-| 28 | Gobernanza agroecológica y ordenamiento territorial | Ordenamiento territorial rural, protección de bosques nativos y zonas de amortiguamiento | 18 (15) | 3/11/1 | adelantado |
+| 28 | Gobernanza agroecológica y ordenamiento territorial | Ordenamiento territorial rural, protección de bosques nativos y zonas de amortiguamiento | 21 (18) | 3/14/1 | adelantado |
 | 29 | Gobernanza agroecológica y ordenamiento territorial | Compras públicas sostenibles (escuelas, hospitales) y marcos regulatorios de fomento agroecológico | 11 (9) | 2/1/6 | adelantado |
-| 30 | Gobernanza agroecológica y ordenamiento territorial | Conflictividad socioambiental rural y protección efectiva de defensores ambientales y bienes comunes | 8 (0) | 0/0/0 | adelantado |
+| 30 | Gobernanza agroecológica y ordenamiento territorial | Conflictividad socioambiental rural y protección efectiva de defensores ambientales y bienes comunes | 15 (7) | 0/7/0 | adelantado |
 
 ## Fichas por KPI
 
@@ -155,7 +155,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **E. Evolución.** 5 años: señales en carbono lábil y actividad microbiana. 10 años: cambio medible de stock. 20 años: diferencia estructural entre trayectorias de manejo. Tendencia estructural de pérdida en fronteras de desmonte; recuperación en regiones con siembra directa con cobertura y pasturas. Señal temprana: caída de la estabilidad de agregados y de la infiltración.
 - **F. Fuentes.** FAO GSOCmap y Red Mundial de Laboratorios de Suelos (GLOSOLAN), ISRIC SoilGrids, CNULD (ODS 15.3.1), inventarios de la CMNUCC (OCDE), Unión Europea LUCAS Soil, institutos nacionales (INTA, Embrapa), laboratorios universitarios; FAO TAPE (criterio de salud del suelo, SOCLA).
 - **Variables en la base:** `captura_neta_suelos_agricolas_t_co2e`, `agricultura_sostenible_2_4_1_puntaje_1_5`, `co2_pastizales_lulucf_t`, `co2_tierras_cultivo_lulucf_t`, `tierra_degradada_pct`
-- **Vacíos de datos:** Stock y % de COS por país y año: no hay serie comparable descargable (GSOCmap y SoilGrids son mapas sin serie; FAOSTAT 'Suelos' no está habilitado). Actividad microbiológica: solo en estudios.
+- **Vacíos de datos:** Stock y % de COS por país y año: no hay serie comparable descargable (GSOCmap y SoilGrids son mapas sin serie; FAOSTAT no publica el COS como serie por país). Actividad microbiológica: solo en estudios.
 
 ### 2. Tasa de erosión hídrica/eólica, compactación y reversión de la desertificación
 *Salud del suelo y regeneración edáfica* · Escala: lote, cuenca y región árida; nacional como % de superficie
@@ -166,7 +166,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Mide la capacidad del Estado para hacer cumplir prácticas de conservación (curvas de nivel, cortinas forestales). La erosión colmata embalses y rutas: el costo se socializa. La desertificación expulsa población rural y alimenta conflictos por tierra y agua.
 - **E. Evolución.** 5 años: reacción a sequías y a cambios de cobertura. 10 años: efecto de programas de conservación. 20 años: avance o retroceso de la frontera de tierras secas. Señal temprana: suelo desnudo en invierno y aumento de la carga animal en pastizales naturales.
 - **F. Fuentes.** CNULD (informes PRAIS, ODS 15.3.1), FAO (ODS 15.4.2), OCDE indicadores agroambientales, Eurostat y JRC (ESDAC), atlas mundial de desertificación (JRC), institutos nacionales de suelos.
-- **Variables en la base:** `tierra_degradada_pct`, `superficie_erosion_hidrica_severa_pct`, `tierra_agricola_erosion_hidrica_moderada_a_severa_pct`, `tierra_montana_degradada_pct`
+- **Variables en la base:** `tierra_degradada_pct`, `siembra_directa_pct_cultivo`, `superficie_erosion_hidrica_severa_pct`, `tierra_agricola_erosion_hidrica_moderada_a_severa_pct`, `tierra_montana_degradada_pct`
 - **Vacíos de datos:** Erosión eólica y compactación: sin serie internacional. Erosión hídrica medida: solo OCDE y UE.
 
 ### 3. Cobertura vegetal permanente, rotación de cultivos y diversificación de rastrojos
@@ -178,8 +178,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Muestra si la política agraria paga o exige prácticas regenerativas. La rotación diversificada sostiene más empleo por hectárea y menor riesgo económico para la agricultura familiar.
 - **E. Evolución.** 5 años: adopción de cultivos de servicio. 10 años: cambio de la secuencia dominante. 20 años: simplificación o diversificación del paisaje. Señal temprana: expansión de la doble cosecha sin servicios y de la quema.
 - **F. Fuentes.** Eurostat (prácticas de manejo), FAOSTAT (uso de la tierra, agricultura de conservación cuando esté habilitado), censos agropecuarios, teledetección (Sentinel-2, MODIS), FAO TAPE (diversidad).
-- **Variables en la base:** `praderas_pct_tierra_agricola`, `tierra_arable_cobertura_invierno_pct`, `tierra_arable_suelo_desnudo_invierno_pct`, `cultivos_permanentes_pct_superficie`, `praderas_pasturas_permanentes_ha`, `tierra_agricola_ha`, `tierra_arable_cultivo_cobertura_ha`, `tierra_arable_rastrojo_ha`, `tierra_arable_relevada_ha`, `tierra_arable_suelo_desnudo_invierno_ha`, `tierras_cultivo_ha`
-- **Vacíos de datos:** Cobertura invernal y rotación fuera de la UE: solo censos nacionales. Superficie en agricultura de conservación (FAOSTAT RL): requiere habilitar FAOSTAT.
+- **Variables en la base:** `siembra_directa_pct_cultivo`, `praderas_pct_tierra_agricola`, `tierra_arable_cobertura_invierno_pct`, `tierra_arable_suelo_desnudo_invierno_pct`, `agricultura_conservacion_pct_cultivo`, `cultivos_permanentes_pct_superficie`, `praderas_pasturas_permanentes_ha`, `tierra_agricola_ha`, `tierra_arable_cultivo_cobertura_ha`, `tierra_arable_rastrojo_ha`, `tierra_arable_relevada_ha`, `tierra_arable_suelo_desnudo_invierno_ha`, `tierras_cultivo_ha`
+- **Vacíos de datos:** Cobertura invernal y rotación fuera de la UE: solo censos nacionales. Agricultura de conservación (FAOSTAT uso de la tierra): la informan unos 30 países, casi todos europeos; las grandes superficies en siembra directa de América del Sur no figuran.
 
 ### 4. Diversidad de cultivos, variedades locales y policultivos vs. monocultivo extensivo
 *Agrobiodiversidad y autonomía genética* · Escala: paisaje y explotación; nacional como concentración de la superficie
@@ -190,8 +190,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela si la política sectorial empuja la especialización exportadora o la diversificación. El monocultivo concentra empleo estacional y renta; la diversidad sostiene más productores y mercados locales.
 - **E. Evolución.** 5 años: cambios de precios relativos y de rotación. 10 años: expansión de commodities. 20 años: simplificación estructural del paisaje. Señal temprana: caída de aves agrícolas y de polinizadores.
 - **F. Fuentes.** FAOSTAT (producción, superficie por cultivo), OCDE (aves agrícolas, transgénicos), UICN (Lista Roja), IPBES, CGIAR (Bioversity), censos agropecuarios.
-- **Variables en la base:** `cultivos_permanentes_pct_superficie`, `tierras_cultivo_ha`, `commodities_pct_tierras_cultivo`, `transgenicos_pct_tierras_cultivo`, `cosechada_arroz_ha`, `cosechada_cana_azucar_ha`, `cosechada_colza_ha`, `cosechada_maiz_ha`, `cosechada_soja_ha`, `cosechada_trigo_ha`, `cultivos_transgenicos_ha`, `indice_aves_agricolas`, `indice_lista_roja`, `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`
-- **Vacíos de datos:** Índice de Shannon con todos los cultivos: requiere FAOSTAT habilitado (OWID publica solo 18 cultivos). Variedades locales y policultivos: sin base comparable.
+- **Variables en la base:** `cultivos_permanentes_pct_superficie`, `tierras_cultivo_ha`, `commodities_pct_tierras_cultivo`, `transgenicos_pct_tierras_cultivo`, `cosechada_arroz_ha`, `cosechada_cana_azucar_ha`, `cosechada_colza_ha`, `cosechada_maiz_ha`, `cosechada_soja_ha`, `cosechada_trigo_ha`, `cultivo_principal_pct_cosechada`, `cultivos_transgenicos_ha`, `diversidad_cultivos_shannon`, `indice_aves_agricolas`, `indice_lista_roja`, `numero_efectivo_cultivos`, `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`
+- **Vacíos de datos:** Variedades locales y policultivos: sin base comparable (el índice de Shannon de FAOSTAT cuenta cultivos, no variedades, y trata cada lote como monocultivo).
 
 ### 5. Conservación, acceso y circulación de semillas criollas, nativas y bancos comunitarios
 *Agrobiodiversidad y autonomía genética* · Escala: comunidad y país (bancos de germoplasma)
@@ -214,7 +214,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Muestra si la política separa cadenas (granos y carne industrial) o promueve integración. Los sistemas mixtos sostienen más empleo y diversifican el ingreso familiar.
 - **E. Evolución.** 5 años: confinamiento o retorno al pastoreo. 10 años: especialización regional. 20 años: separación estructural agricultura-ganadería. Señal temprana: crecimiento de feedlots.
 - **F. Fuentes.** Eurostat (tipología de explotaciones), FAOSTAT (existencias), OCDE (balance de nutrientes), ICRAF (árboles en tierras agrícolas), censos agropecuarios.
-- **Variables en la base:** `praderas_pct_tierra_agricola`, `praderas_pasturas_permanentes_ha`, `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`, `bovinos_por_ha_agricola`, `sau_explotaciones_mixtas_pct`, `bovinos_cabezas`, `estiercol_produccion_n_t`, `sau_explotaciones_mixtas_ha`, `sau_relevada_ha`
+- **Variables en la base:** `praderas_pct_tierra_agricola`, `praderas_pasturas_permanentes_ha`, `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`, `bovinos_por_ha_agricola`, `sau_explotaciones_mixtas_pct`, `bovinos_cabezas`, `estiercol_produccion_n_t`, `pasturas_naturales_pct_permanentes`, `sau_explotaciones_mixtas_ha`, `sau_relevada_ha`
 - **Vacíos de datos:** Agroforestería y silvopastoril por país: sin serie habilitada. Explotaciones mixtas fuera de la UE: solo censos.
 
 ### 7. Carga y toxicidad de plaguicidas y fertilizantes de síntesis por hectárea cultivada
@@ -226,7 +226,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad del Estado para registrar, restringir y fiscalizar productos y para no subsidiarlos. Afecta la salud de trabajadores rurales y poblaciones fumigadas y la licencia social de la producción.
 - **E. Evolución.** 5 años: crisis de precios de fertilizantes (2021-2022) y cambios de registro. 10 años: resistencia de malezas y plagas que eleva dosis. 20 años: trayectoria de dependencia. Señal temprana: aumento de dosis por hectárea sin aumento de rendimiento.
 - **F. Fuentes.** FAOSTAT (uso de plaguicidas y fertilizantes), OCDE (ventas de plaguicidas, apoyo a insumos), Eurostat (ventas e indicadores de riesgo), FAO/OMS (Código de Conducta, plaguicidas altamente peligrosos), PNUMA (convenios), PAN International, registros nacionales (SENASA, ANVISA).
-- **Variables en la base:** `agricultura_sostenible_2_4_1_puntaje_1_5`, `fertilizante_p2o5_kg_ha_cultivo`, `apoyo_basado_uso_insumos_pct_pse`, `fertilizante_k2o_t`, `fertilizante_n_kg_ha_cultivo`, `fertilizante_n_t`, `fertilizante_p2o5_t`, `fertilizantes_kg_ha_cultivo`, `plaguicidas_kg_ha_cultivo`, `Producción de fertilizantes y agroquímicos como industria (valor agregado`, `comercio de insumos estratégicos)`, `es_organico_alto_y_plaguicidas_altos`
+- **Variables en la base:** `agricultura_sostenible_2_4_1_puntaje_1_5`, `fertilizante_p2o5_kg_ha_cultivo`, `apoyo_basado_uso_insumos_pct_pse`, `fertilizante_k2o_t`, `fertilizante_n_kg_ha_cultivo`, `fertilizante_n_t`, `fertilizante_p2o5_t`, `fertilizantes_kg_ha_cultivo`, `fungicidas_kg_ha_cultivo`, `herbicidas_kg_ha_cultivo`, `insecticidas_kg_ha_cultivo`, `plaguicidas_kg_ha_cultivo`, `Producción de fertilizantes y agroquímicos como industria (valor agregado`, `comercio de insumos estratégicos)`, `es_organico_alto_y_plaguicidas_altos`
 - **Vacíos de datos:** Toxicidad ponderada y % de plaguicidas altamente peligrosos por país: sin base habilitada.
 
 ### 8. Producción local, adopción y eficacia de bioinsumos, compost y control biológico
@@ -238,7 +238,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela si el Estado regula y fomenta una industria nacional de insumos (soberanía) o depende de importaciones. La producción local de bioinsumos genera empleo rural calificado.
 - **E. Evolución.** 5 años: crecimiento rápido del mercado de bioinsumos tras la crisis de fertilizantes. 10 años: escala de la producción en finca. 20 años: cambio de la matriz de fertilización. Señal temprana: nuevos registros y plantas.
 - **F. Fuentes.** OCDE (balance de nutrientes), Eurostat, registros nacionales (MAPA Brasil, SENASA Argentina), CGIAR, FAO TAPE (reciclaje, eficiencia).
-- **Variables en la base:** `Producción de fertilizantes y agroquímicos como industria (valor agregado`, `comercio de insumos estratégicos)`, `aportes_organicos_pct_entradas_n`, `fijacion_biologica_pct_entradas_n`, `relacion_n_mineral_estiercol`, `estiercol_aporte_neto_n_t`, `fertilizantes_organicos_n_t`, `fijacion_biologica_n_t`
+- **Variables en la base:** `Producción de fertilizantes y agroquímicos como industria (valor agregado`, `comercio de insumos estratégicos)`, `aportes_organicos_pct_entradas_n`, `fijacion_biologica_pct_entradas_n`, `relacion_n_mineral_estiercol`, `biopesticidas_pct_plaguicidas`, `estiercol_aporte_neto_n_t`, `fertilizantes_organicos_n_t`, `fijacion_biologica_n_t`, `n_organico_pct_entradas`
 - **Vacíos de datos:** Mercado y adopción de bioinsumos por país: sin base internacional.
 
 ### 9. Presencia de residuos de agrotóxicos en alimentos, suelos y aguas superficiales/subterráneas
@@ -250,7 +250,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad del Estado para medir y comunicar riesgos y proteger la salud pública. Los residuos en agua y alimentos minan la licencia social y el acceso a mercados exigentes.
 - **E. Evolución.** 5 años: ampliación de monitoreos y nuevas moléculas. 10 años: contaminación persistente de acuíferos (lenta de revertir). 20 años: legado de moléculas prohibidas. Señal temprana: detecciones en pozos de agua potable rural.
 - **F. Fuentes.** OCDE (calidad del agua agrícola), AEMA (Waterbase), EFSA (informe anual de residuos), Codex, programas nacionales de residuos, laboratorios universitarios, OMS (RSI).
-- **Variables en la base:** `agricultura_pct_emisiones_nitrato_agua`, `antimicrobianos_ganaderia_mg_pcu`, `inspeccion_plagas_enfermedades_usd`, `nitrato_agua_subterranea_mg_l`, `nitrato_rios_mg_l`, `sitios_agua_subterranea_con_plaguicidas_pct`, `sitios_agua_subterranea_plaguicidas_sobre_limite_pct`, `sitios_agua_superficial_con_plaguicidas_pct`, `sitios_agua_superficial_plaguicidas_sobre_limite_pct`, `spar_c13_inocuidad_alimentos`
+- **Variables en la base:** `agricultura_pct_emisiones_nitrato_agua`, `antimicrobianos_ganaderia_mg_pcu`, `inspeccion_plagas_enfermedades_usd`, `lixiviacion_n_kg_ha`, `nitrato_agua_subterranea_mg_l`, `nitrato_rios_mg_l`, `sitios_agua_subterranea_con_plaguicidas_pct`, `sitios_agua_subterranea_plaguicidas_sobre_limite_pct`, `sitios_agua_superficial_con_plaguicidas_pct`, `sitios_agua_superficial_plaguicidas_sobre_limite_pct`, `spar_c13_inocuidad_alimentos`
 - **Vacíos de datos:** Residuos en alimentos y suelos por país: sin base habilitada (EFSA solo UE, no habilitada).
 
 ### 10. Huella hídrica agrícola y eficiencia en sistemas de riego y captación de agua de lluvia
@@ -262,7 +262,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad de asignar agua entre usos y de medir extracciones. Los conflictos por agua entre agronegocio, comunidades y ciudades son un riesgo de estabilidad territorial.
 - **E. Evolución.** 5 años: sequías y restricciones. 10 años: expansión del riego. 20 años: agotamiento de acuíferos y redistribución por cambio climático. Señal temprana: descenso de napas.
 - **F. Fuentes.** FAO AQUASTAT, ODS 6.4.1 y 6.4.2, OCDE (agua agrícola), Water Footprint Network, autoridades de cuenca.
-- **Variables en la base:** `agua_agricola_m3_por_ha_irrigada`, `agua_agricola_pct_extraccion`, `estres_hidrico_pct`, `extraccion_agua_agricola_m3`, `tierra_agricola_irrigada_pct`
+- **Variables en la base:** `agua_agricola_m3_por_ha_irrigada`, `agua_agricola_pct_extraccion`, `estres_hidrico_pct`, `extraccion_agua_agricola_m3`, `riego_efectivo_pct_agricola`, `tierra_agricola_irrigada_pct`
 - **Vacíos de datos:** Eficiencia de uso del agua agrícola (ODS 6.4.1 por sector) y huella por producto por país: no habilitadas.
 
 ### 11. Salud de cuencas, recarga de acuíferos y preservación de humedales en zonas productivas
@@ -274,7 +274,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela si el ordenamiento protege los humedales frente a la expansión agrícola. La pérdida de humedales aumenta inundaciones y sequías, con impacto directo en la estabilidad rural.
 - **E. Evolución.** 5 años: drenajes y canalizaciones. 10 años: descenso de napas. 20 años: pérdida de capacidad de regulación. Señal temprana: canales clandestinos y quema de humedales.
 - **F. Fuentes.** PNUMA (ODS 6.6.1 y 6.5.1), Ramsar, AEMA, OCDE, NASA GRACE, autoridades de cuenca.
-- **Variables en la base:** `nitrato_agua_subterranea_mg_l`, `nitrato_rios_mg_l`, `estres_hidrico_pct`, `agua_agricola_subterranea_pct`, `agua_agricola_subterranea_m3`, `agua_agricola_total_ocde_m3`, `agua_renovable_interna_m3_hab`, `gestion_integrada_recursos_hidricos_0_100`, `humedales_pct_superficie`, `kba_agua_dulce_protegidas_pct`
+- **Variables en la base:** `nitrato_agua_subterranea_mg_l`, `nitrato_rios_mg_l`, `estres_hidrico_pct`, `agua_agricola_subterranea_pct`, `agua_agricola_subterranea_m3`, `agua_agricola_total_ocde_m3`, `agua_renovable_interna_m3_hab`, `conflictos_ejatlas_agua_acum_n`, `gestion_integrada_recursos_hidricos_0_100`, `humedales_pct_superficie`, `kba_agua_dulce_protegidas_pct`
 - **Vacíos de datos:** Recarga de acuíferos y tendencia de napas por país: sin serie habilitada.
 
 ### 12. Equilibrio de ciclos de nutrientes (nitrógeno, fósforo) y cierre de brechas metabólicas
@@ -286,8 +286,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad de regular la fertilización y el manejo del estiércol. Los excedentes afectan agua potable, pesca y salud; los déficits, la seguridad alimentaria futura.
 - **E. Evolución.** 5 años: respuesta a precios de fertilizantes. 10 años: efecto de regulaciones de nitratos. 20 años: legado de P acumulado en suelos y aguas. Señal temprana: eutrofización recurrente.
 - **F. Fuentes.** OCDE y Eurostat (balance bruto de nutrientes), FAOSTAT (presupuesto de nutrientes del suelo, al habilitarlo), Lassaletta et al. (2014), West et al. (2014), Panel de Expertos en Nitrógeno.
-- **Variables en la base:** `estiercol_produccion_n_t`, `fertilizante_n_kg_ha_cultivo`, `fijacion_biologica_pct_entradas_n`, `relacion_n_mineral_estiercol`, `estiercol_aporte_neto_n_t`, `fijacion_biologica_n_t`, `agricultura_pct_emisiones_nitrato_agua`, `amoniaco_agricola_t`, `balance_n_kg_ha`, `balance_p_kg_ha`, `eficiencia_uso_n_pct`, `entradas_n_t`, `exceso_n_kg_ha`, `exceso_p_kg_ha`
-- **Vacíos de datos:** Balance de nutrientes fuera de la OCDE y la UE: FAOSTAT 'Soil nutrient budget' sin habilitar.
+- **Variables en la base:** `estiercol_produccion_n_t`, `fertilizante_n_kg_ha_cultivo`, `fijacion_biologica_pct_entradas_n`, `relacion_n_mineral_estiercol`, `estiercol_aporte_neto_n_t`, `fijacion_biologica_n_t`, `n_organico_pct_entradas`, `agricultura_pct_emisiones_nitrato_agua`, `lixiviacion_n_kg_ha`, `amoniaco_agricola_t`, `balance_n_fao_kg_ha`, `balance_n_kg_ha`, `balance_p_fao_kg_ha`, `balance_p_kg_ha`, `eficiencia_uso_n_fao_pct`, `eficiencia_uso_n_pct`, `eficiencia_uso_p_fao_pct`, `entradas_n_t`, `exceso_n_kg_ha`, `exceso_p_kg_ha`
+- **Vacíos de datos:** Balances de N y P medidos en finca: no hay; los de FAOSTAT, OCDE y Eurostat son modelados con coeficientes (ojo al comparar países).
 
 ### 13. Capacidad de autoabastecimiento físico de alimentos frescos y básicos de la canasta local
 *Soberanía alimentaria y nutrición territorial* · Escala: nacional y regional (cuenca alimentaria)
@@ -298,8 +298,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad del Estado para asegurar el abastecimiento en crisis (2008, 2022). La dependencia de importaciones expone a shocks de precios y de logística.
 - **E. Evolución.** 5 años: shocks de precios y sequías. 10 años: cambio de la matriz productiva. 20 años: crecimiento poblacional frente a la capacidad productiva. Señal temprana: aumento de la dependencia de importación en básicos.
 - **F. Fuentes.** FAOSTAT (hojas de balance de alimentos), FAO SOFI, Banco Mundial, OCDE-FAO Perspectivas Agrícolas.
-- **Variables en la base:** `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`, `autoabastecimiento_cereales_pct`, `dependencia_importacion_cereales_pct`, `es_exportador_cereales_con_subalimentacion`, `cereales_destino_forraje_pct`, `cereales_exportaciones_t`, `cereales_importaciones_t`, `indice_produccion_alimentos`, `oferta_calorias_kcal_dia`, `produccion_cereales_t`, `rendimiento_cereales_t_ha`, `importaciones_alimentos_pct_mercancias`, `inseguridad_alimentaria_moderada_grave_pct`, `subalimentacion_pct`
-- **Vacíos de datos:** Autoabastecimiento de frescos (hortalizas, frutas, legumbres) por país: requiere FAOSTAT habilitado.
+- **Variables en la base:** `Stock bovino`, `superficie sembrada y producción por provincia (Argentina) y por subdivisión latinoamericana`, `autoabastecimiento_cereales_pct`, `dependencia_importacion_cereales_pct`, `es_exportador_cereales_con_subalimentacion`, `autoabastecimiento_aceites_vegetales_pct`, `autoabastecimiento_carne_pct`, `autoabastecimiento_frutas_pct`, `autoabastecimiento_hortalizas_pct`, `autoabastecimiento_leche_pct`, `autoabastecimiento_legumbres_pct`, `autoabastecimiento_raices_pct`, `cereales_destino_forraje_pct`, `cereales_exportaciones_t`, `cereales_importaciones_t`, `indice_produccion_alimentos`, `oferta_calorias_kcal_dia`, `produccion_cereales_t`, `rendimiento_cereales_t_ha`, `importaciones_alimentos_pct_mercancias`, `inseguridad_alimentaria_moderada_grave_pct`, `subalimentacion_pct`
+- **Vacíos de datos:** Hojas de balance de FAOSTAT solo desde 2010 (la serie vieja tiene otra metodología). Autoabastecimiento regional (cuenca alimentaria): solo en el análisis de un país.
 
 ### 14. Calidad nutricional, frescura y diversidad de la oferta alimentaria generada internamente
 *Soberanía alimentaria y nutrición territorial* · Escala: nacional y hogar
@@ -322,8 +322,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la calidad de la infraestructura poscosecha y de la política de consumo. Reducir pérdidas mejora el ingreso de los pequeños productores.
 - **E. Evolución.** 5 años: leyes de donación. 10 años: infraestructura de frío. 20 años: cambio de hábitos. Señal temprana: pérdidas de cosecha por eventos climáticos.
 - **F. Fuentes.** PNUMA (Índice de Desperdicio de Alimentos), FAO (Índice de Pérdida de Alimentos), FAOSTAT (pérdidas en hojas de balance), WRAP.
-- **Variables en la base:** `desperdicio_total_kg_hab`, `desperdicio_hogares_kg_hab`, `desperdicio_minorista_kg_hab`, `desperdicio_servicios_comida_kg_hab`, `Logística de cadenas de frío y desempeño logístico (LPI)`
-- **Vacíos de datos:** Pérdida poscosecha por país (12.3.1.a) y por producto: FAOSTAT no habilitado.
+- **Variables en la base:** `desperdicio_total_kg_hab`, `desperdicio_hogares_kg_hab`, `desperdicio_minorista_kg_hab`, `desperdicio_servicios_comida_kg_hab`, `perdidas_cereales_pct_oferta`, `perdidas_frutas_hortalizas_pct_oferta`, `perdidas_raices_pct_oferta`, `Logística de cadenas de frío y desempeño logístico (LPI)`
+- **Vacíos de datos:** Índice de pérdida de alimentos ODS 12.3.1.a por país: FAO solo publica agregados regionales; se usa la fila de pérdidas de las hojas de balance, que muchos países estiman con coeficientes fijos.
 
 ### 16. Estructura de tenencia, concentración de la tierra y seguridad jurídica campesina/indígena
 *Tenencia de la tierra y tejido rural* · Escala: catastro y censo agropecuario
@@ -334,8 +334,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad del Estado de garantizar derechos y regular el mercado de tierras. La concentración expulsa población rural y alimenta la conflictividad (KPI 30).
 - **E. Evolución.** 5 años: titulaciones o desalojos. 10 años: concentración por arrendamiento. 20 años: cambio de la estructura agraria. Señal temprana: compras masivas de tierra y conflictos.
 - **F. Fuentes.** FAO (Censo Agropecuario Mundial, base de género y tierra), Lowder et al. (2016, 2021), Land Matrix, LandMark, Prindex (ODS 1.4.2), Banco Mundial, catastros nacionales.
-- **Variables en la base:** `adultos_derechos_tierra_seguros_pct`, `explotaciones_menores_2ha_pct`, `marco_legal_derechos_tierra_mujeres_1_6`, `propietarias_tierra_agricola_mujeres_pct`, `tamano_medio_explotacion_ha`, `tierra_explotaciones_menores_2ha_pct`, `es_derechos_indigenas_constitucion`, `registro_propiedad_calidad_administracion_tierras_0_30`, `registro_propiedad_resolucion_disputas_0_8`, `derechos_tierra_documentados_pct`
-- **Vacíos de datos:** Gini de la tierra por país y Land Matrix: dominios no habilitados.
+- **Variables en la base:** `adultos_derechos_tierra_seguros_pct`, `conflictos_ejatlas_tierra_biomasa_acum_n`, `explotaciones_menores_2ha_pct`, `marco_legal_derechos_tierra_mujeres_1_6`, `propietarias_tierra_agricola_mujeres_pct`, `tamano_medio_explotacion_ha`, `tierra_explotaciones_menores_2ha_pct`, `tierra_transacciones_con_conflicto_acum_n`, `tierra_transacciones_pct_agricola`, `tierra_transacciones_transnacionales_ha_acum`, `es_derechos_indigenas_constitucion`, `registro_propiedad_calidad_administracion_tierras_0_30`, `registro_propiedad_resolucion_disputas_0_8`, `derechos_tierra_documentados_pct`
+- **Vacíos de datos:** Gini de la tierra por país: sin serie comparable (sale de censos agropecuarios con años distintos). Land Matrix cubre transacciones de 200 ha o más desde 2000, sobre todo en países de ingreso bajo y medio: no mide la concentración heredada.
 
 ### 17. Densidad, supervivencia y relevo generacional en la agricultura familiar y comunitaria
 *Tenencia de la tierra y tejido rural* · Escala: explotación y territorio rural
@@ -383,7 +383,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **E. Evolución.** 5 años: crecimiento de superficie y productores. 10 años: consolidación de mercados internos. 20 años: peso en el sistema. Señal temprana: nuevas leyes de SPG.
 - **F. Fuentes.** FiBL-IFOAM (The World of Organic Agriculture), FAOSTAT, Eurostat, IFOAM (mapa de SPG), autoridades nacionales de certificación.
 - **Variables en la base:** `es_organico_alto_y_plaguicidas_altos`, `superficie_organica_ha`, `superficie_organica_pct_agricola`
-- **Vacíos de datos:** SPG por país: base de IFOAM no habilitada.
+- **Vacíos de datos:** SPG por país: IFOAM y FiBL no publican descarga abierta (FiBL exige su base interactiva).
 
 ### 21. Trazabilidad territorial desde la parcela y cumplimiento de estándares libres de deforestación
 *Comercialización, certificación y circuitos cortos* · Escala: parcela georreferenciada y cadena
@@ -406,7 +406,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la presencia del Estado en el territorio. Sin extensión, la asistencia la dan los proveedores de insumos.
 - **E. Evolución.** 5 años: recortes o expansión de programas. 10 años: cobertura. 20 años: capacidad institucional. Señal temprana: cierre de agencias de extensión.
 - **F. Fuentes.** OCDE (Agricultural Policy Monitoring), censos agropecuarios, GFRAS, IFPRI ASTI, institutos nacionales (INTA, Emater).
-- **Variables en la base:** `conocimiento_agricola_usd_por_ocupado`, `extension_rural_pct_gsse`, `sistema_conocimiento_innovacion_agricola_usd`, `transferencia_conocimiento_agricola_usd`
+- **Variables en la base:** `conocimiento_agricola_usd_por_ocupado`, `extension_rural_pct_gsse`, `investigadores_agricolas_por_100k_productores`, `sistema_conocimiento_innovacion_agricola_usd`, `transferencia_conocimiento_agricola_usd`
 - **Vacíos de datos:** Extensionistas por productor y cobertura: sin base habilitada.
 
 ### 23. Inversión en investigación pública participativa, mejoramiento genético local y ecología aplicada
@@ -418,8 +418,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela si el Estado financia bienes públicos de conocimiento o deja la agenda a la industria.
 - **E. Evolución.** 5 años: presupuesto. 10 años: variedades y prácticas liberadas. 20 años: capacidad científica. Señal temprana: recortes en institutos de investigación.
 - **F. Fuentes.** OCDE (GSSE), FAO (ODS 2.a), IFPRI ASTI, CGIAR, institutos nacionales.
-- **Variables en la base:** `conocimiento_agricola_usd_por_ocupado`, `sistema_conocimiento_innovacion_agricola_usd`, `flujos_oficiales_agricultura_usd`, `generacion_conocimiento_agricola_usd`, `indice_orientacion_agricola_gasto`
-- **Vacíos de datos:** Gasto e investigadores ASTI: www.asti.cgiar.org no habilitado.
+- **Variables en la base:** `conocimiento_agricola_usd_por_ocupado`, `investigadores_agricolas_por_100k_productores`, `sistema_conocimiento_innovacion_agricola_usd`, `flujos_oficiales_agricultura_usd`, `generacion_conocimiento_agricola_usd`, `indice_orientacion_agricola_gasto`, `investigacion_agricola_gasto_musd_ppa2011`, `investigacion_agricola_gasto_pct_pib_agricola`, `investigadoras_agricolas_pct`, `investigadores_agricolas_doctorado_pct`, `investigadores_agricolas_eti`
+- **Vacíos de datos:** ASTI cubre unos 90 países de ingreso bajo y medio y llega a 2021; para los de ingreso alto se usa el gasto en conocimiento e innovación de la OCDE (GSSE). Peso de la investigación participativa y agroecológica dentro del gasto: sin base.
 
 ### 24. Integración de saberes ancestrales/locales con ciencia agronómica y tecnologías apropiadas
 *Extensión, conocimiento y co-innovación* · Escala: comunidad y territorio
@@ -442,8 +442,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la exposición del sistema a crisis de combustibles y fertilizantes (2022).
 - **E. Evolución.** 5 años: precios de energía. 10 años: electrificación y renovables en finca. 20 años: transición energética del agro. Señal temprana: aumento de la energía por hectárea.
 - **F. Fuentes.** OCDE (energía agrícola), ONU (estadísticas de energía), FAOSTAT (uso de energía en el agro, al habilitarlo), estudios de balance energético.
-- **Variables en la base:** `energia_directa_gj_por_ha`, `energia_directa_finca_tep`, `energia_final_agro_silvicultura_pesca_pct`
-- **Vacíos de datos:** EROI por país: requiere FAOSTAT (producción en kcal, energía en el agro) habilitado.
+- **Variables en la base:** `energia_directa_gj_por_ha`, `energia_agricola_derivados_petroleo_pct`, `energia_agricola_gj_ha_cultivo`, `energia_agricola_tj`, `energia_alimentaria_produccion_tj`, `energia_directa_finca_tep`, `energia_final_agro_silvicultura_pesca_pct`, `eroi_energia_directa`
+- **Vacíos de datos:** Energía indirecta (fertilizantes, plaguicidas, maquinaria) por país: sin serie; el EROI calculado solo usa la energía directa y sobreestima el rendimiento energético.
 
 ### 26. Emisiones de gases de efecto invernadero (GEI) del sector y capacidad neta de captura de carbono
 *Resiliencia climática y balance energético* · Escala: nacional (inventario) y explotación
@@ -454,8 +454,8 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela el compromiso climático del sector. La deforestación es el componente más sensible políticamente.
 - **E. Evolución.** 5 años: cambios de la deforestación. 10 años: cambio de la matriz ganadera. 20 años: trayectoria de cero neto. Señal temprana: aumento del desmonte.
 - **F. Fuentes.** CMNUCC (inventarios), Climate Watch, Global Carbon Budget, FAOSTAT (emisiones), EDGAR-FOOD, OCDE.
-- **Variables en la base:** `captura_neta_suelos_agricolas_t_co2e`, `co2_pastizales_lulucf_t`, `co2_tierras_cultivo_lulucf_t`, `emisiones_ch4_n2o_agricolas_t_co2e_ha`, `co2_cambio_uso_suelo_t`, `emisiones_sistema_alimentario_pct_total`, `metano_agricola_t_co2e`, `oxido_nitroso_agricola_t_co2e`, `emisiones_gei_total_mtco2e`
-- **Vacíos de datos:** Emisiones por unidad de producto (FAOSTAT intensidades): no habilitado.
+- **Variables en la base:** `captura_neta_suelos_agricolas_t_co2e`, `co2_pastizales_lulucf_t`, `co2_tierras_cultivo_lulucf_t`, `emisiones_ch4_n2o_agricolas_t_co2e_ha`, `co2_cambio_uso_suelo_t`, `emisiones_sistema_alimentario_pct_total`, `intensidad_emisiones_carne_vacuna_kg_co2e_kg`, `intensidad_emisiones_cereales_kg_co2e_kg`, `intensidad_emisiones_leche_vacuna_kg_co2e_kg`, `metano_agricola_t_co2e`, `oxido_nitroso_agricola_t_co2e`, `emisiones_gei_total_mtco2e`
+- **Vacíos de datos:** Captura de carbono en suelos agrícolas medida (no modelada): sin serie internacional.
 
 ### 27. Resiliencia física de los predios ante sequías, inundaciones, heladas y plagas emergentes
 *Resiliencia climática y balance energético* · Escala: predio, cuenca y nacional
@@ -478,7 +478,7 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela la capacidad de fiscalizar el territorio. La deforestación ilegal está asociada a conflictos y violencia (KPI 30).
 - **E. Evolución.** 5 años: tasa de desmonte. 10 años: consolidación del ordenamiento. 20 años: frontera estabilizada. Señal temprana: aumento de incendios en áreas protegidas.
 - **F. Fuentes.** FAO (FRA), Global Forest Watch, PNUMA-WCMC (WDPA), UICN, sistemas nacionales de monitoreo.
-- **Variables en la base:** `tierra_agricola_ha`, `indice_lista_roja`, `gestion_integrada_recursos_hidricos_0_100`, `deforestacion_commodities_pct_perdida`, `perdida_arborea_agricultura_permanente_ha`, `co2_cambio_uso_suelo_t`, `bosque_plantado_pct`, `areas_protegidas_terrestres_pct`, `bosque_cambio_neto_anual_pct`, `bosque_en_areas_protegidas_pct`, `bosque_pct_superficie`, `bosque_plantado_ha`, `bosque_regeneracion_natural_ha`, `deforestacion_anual_ha`, `kba_terrestres_protegidas_pct`, `perdida_cobertura_arborea_ha`, `tierra_agricola_pct_superficie`, `calidad_regulatoria`
+- **Variables en la base:** `tierra_agricola_ha`, `indice_lista_roja`, `pasturas_naturales_pct_permanentes`, `gestion_integrada_recursos_hidricos_0_100`, `tierra_transacciones_pct_agricola`, `deforestacion_commodities_pct_perdida`, `perdida_arborea_agricultura_permanente_ha`, `co2_cambio_uso_suelo_t`, `bosque_plantado_pct`, `areas_protegidas_terrestres_pct`, `bosque_cambio_neto_anual_pct`, `bosque_en_areas_protegidas_pct`, `bosque_pct_superficie`, `bosque_plantado_ha`, `bosque_regeneracion_natural_ha`, `bosque_regeneracion_natural_pct`, `deforestacion_anual_ha`, `kba_terrestres_protegidas_pct`, `perdida_cobertura_arborea_ha`, `tierra_agricola_pct_superficie`, `calidad_regulatoria`
 - **Vacíos de datos:** Planes de ordenamiento rural y su cumplimiento: sin base internacional.
 
 ### 29. Compras públicas sostenibles (escuelas, hospitales) y marcos regulatorios de fomento agroecológico
@@ -502,5 +502,5 @@ flujos de cereales, como balance físico (toneladas), no como comercio en valor.
 - **D. Gobernanza y política agroalimentaria.** Revela el Estado de derecho en el territorio rural y la capacidad de proteger bienes comunes.
 - **E. Evolución.** 5 años: nuevos proyectos extractivos. 10 años: escalada o resolución. 20 años: estabilidad territorial. Señal temprana: criminalización de protestas.
 - **F. Fuentes.** EJAtlas, Global Witness, UCDP, IDMC, V-Dem, CEPAL (Acuerdo de Escazú).
-- **Variables en la base:** `es_derechos_indigenas_constitucion`, `registro_propiedad_resolucion_disputas_0_8`, `indice_sociedad_civil_0_1`, `desplazados_internos_conflicto`, `n_conflictos_no_estatales`, `ausencia_asesinatos_politicos_vdem`, `indice_integridad_fisica_vdem_0_1`, `homicidios_intencionales_x100k`
-- **Vacíos de datos:** EJAtlas y Global Witness: dominios no habilitados.
+- **Variables en la base:** `conflictos_ejatlas_agua_acum_n`, `conflictos_ejatlas_tierra_biomasa_acum_n`, `tierra_transacciones_con_conflicto_acum_n`, `es_derechos_indigenas_constitucion`, `registro_propiedad_resolucion_disputas_0_8`, `indice_sociedad_civil_0_1`, `conflictos_ejatlas_con_asesinatos_acum_n`, `conflictos_ejatlas_con_criminalizacion_acum_n`, `conflictos_ejatlas_rurales_acum_n`, `defensores_asesinados_desde_2012_n`, `desplazados_internos_conflicto`, `n_conflictos_no_estatales`, `ausencia_asesinatos_politicos_vdem`, `indice_integridad_fisica_vdem_0_1`, `homicidios_intencionales_x100k`
+- **Vacíos de datos:** Global Witness publica el total por país desde 2012, no la serie anual por país. EJAtlas es una base de casos documentados: un país con más investigadores u organizaciones registra más conflictos.

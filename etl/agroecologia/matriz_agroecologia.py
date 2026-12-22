@@ -102,6 +102,12 @@ def _bm(kpi, columna, codigo, tabla, unidad, sentido, tipo, plano, descripcion):
     return _v(kpi, columna, "BM", codigo, tabla, unidad, sentido, tipo, plano, descripcion)
 
 
+def _fao(kpi, columna, dataset, calculo, args, tabla, unidad, sentido, tipo, plano, descripcion, escala="nacional"):
+    """FAOSTAT, descarga masiva (bulks-faostat.fao.org): cálculo de fao_agroecologia.py sobre el dataset."""
+    return _v(kpi, columna, "FAO", dataset, tabla, unidad, sentido, tipo, plano, descripcion, escala=escala,
+              calculo=calculo, args=args)
+
+
 # ---------------------------------------------------------------------------
 # Variables que se bajan
 # ---------------------------------------------------------------------------
@@ -257,7 +263,7 @@ VARIABLES_DESCARGA = [
          completar_con=_eu(12, "balance_p_kg_ha", "aei_pr_gnb", {"nutrient": "P", "indic_ag": "BAL_UAA"}, "insumos",
                            "kg P/ha", -1, "", tipo="modelado", escala="nacional")),
     _owid(12, "eficiencia_uso_n_pct", "nitrogen-use-efficiency", "nitrogen_efficiency", "insumos",
-          "% del N aplicado que sale en la cosecha", +1, "modelado", "facto",
+          "% del N aplicado que sale en la cosecha", 0, "modelado", "facto",
           "Lassaletta et al. (2014): eficiencia de uso del nitrógeno en tierras de cultivo (serie hasta 2014)"),
     _owid(12, "exceso_n_kg_ha", "excess-nitrogen-per-hectare", "excess_nitrogen_per_ha", "insumos", "kg N/ha", -1,
           "modelado", "facto", "West et al. (2014): N aplicado por encima de lo que absorben los cultivos (año ~2000)"),
@@ -522,6 +528,169 @@ VARIABLES_DESCARGA = [
           "facto", "ODS 15.5.1 (UICN, BirdLife): índice de la Lista Roja (1 = ninguna especie amenazada)"),
 ]
 
+# FAOSTAT directo (habilitado el 2026-12-22): diversidad, autoabastecimiento por grupo, pérdidas, nutrientes fuera
+# de la OCDE, plaguicidas por tipo, energía en el agro, intensidad de emisiones
+VARIABLES_DESCARGA += [
+    # suelo
+    _fao(3, "agricultura_conservacion_pct_cultivo", "RL", "tierra_cuota",
+         [["Cropland area under conservation tillage", "Cropland area under zero or no tillage"], "Cropland"],
+         "suelo", "% de la tierra de cultivo", +1, "registro", "facto",
+         "FAOSTAT uso de la tierra: tierra de cultivo con labranza de conservación o labranza cero (pocos países "
+         "informan, sobre todo de la UE)"),
+    _fao([2, 3], "siembra_directa_pct_cultivo", "RL", "tierra_cuota",
+         ["Cropland area under zero or no tillage", "Cropland"], "suelo", "% de la tierra de cultivo", +1,
+         "registro", "facto", "FAOSTAT uso de la tierra: tierra de cultivo con labranza cero o siembra directa"),
+    # agrobiodiversidad
+    _fao(4, "diversidad_cultivos_shannon", "QCL", "diversidad_cultivos", ["shannon"], "biodiversidad",
+         "índice de Shannon (nats)", +1, "registro", "facto",
+         "FAOSTAT producción: índice de Shannon de la superficie cosechada de todos los cultivos primarios "
+         "(H = -Σ p·ln p, p = participación de cada cultivo; sin agregados)"),
+    _fao(4, "numero_efectivo_cultivos", "QCL", "diversidad_cultivos", ["efectivo"], "biodiversidad",
+         "cultivos equivalentes", +1, "registro", "facto",
+         "exp(Shannon): cantidad de cultivos de igual superficie que darían la misma diversidad (número de Hill "
+         "de orden 1)"),
+    _fao(4, "cultivo_principal_pct_cosechada", "QCL", "diversidad_cultivos", ["principal"], "biodiversidad",
+         "% de la superficie cosechada", -1, "registro", "facto",
+         "FAOSTAT producción: participación del cultivo con más superficie cosechada (dominancia del monocultivo)"),
+    _fao([6, 28], "pasturas_naturales_pct_permanentes", "RL", "tierra_cuota",
+         ["Perm. meadows & pastures - Nat. growing", "Permanent meadows and pastures"], "biodiversidad",
+         "% de las praderas y pasturas permanentes", +1, "registro", "facto",
+         "FAOSTAT uso de la tierra: pastizales naturales sobre el total de praderas y pasturas permanentes"),
+    # insumos
+    _fao(7, "herbicidas_kg_ha_cultivo", "RP", "plaguicidas_kg_ha", [["Herbicides"]], "insumos", "kg/ha de cultivo",
+         -1, "registro", "facto", "FAOSTAT plaguicidas: herbicidas (ingrediente activo) por hectárea de tierra de "
+                                  "cultivo"),
+    _fao(7, "insecticidas_kg_ha_cultivo", "RP", "plaguicidas_kg_ha", [["Insecticides"]], "insumos",
+         "kg/ha de cultivo", -1, "registro", "facto",
+         "FAOSTAT plaguicidas: insecticidas (ingrediente activo) por hectárea de tierra de cultivo"),
+    _fao(7, "fungicidas_kg_ha_cultivo", "RP", "plaguicidas_kg_ha", [["Fungicides and Bactericides"]], "insumos",
+         "kg/ha de cultivo", -1, "registro", "facto",
+         "FAOSTAT plaguicidas: fungicidas y bactericidas (ingrediente activo) por hectárea de tierra de cultivo"),
+    _fao(8, "biopesticidas_pct_plaguicidas", "RP", "biopesticidas_pct", [], "insumos", "% del uso de plaguicidas",
+         +1, "registro", "facto",
+         "FAOSTAT plaguicidas: biopesticidas (insecticidas, fungicidas y herbicidas biológicos) sobre el total; solo "
+         "países que informan la categoría (sin dato no es cero)"),
+    _fao(12, "balance_n_fao_kg_ha", "ESB", "nutrientes", ["Nutrient balance", "Cropland nitrogen per unit area"],
+         "insumos", "kg N/ha de cultivo", -1, "modelado", "facto",
+         "FAOSTAT balance de nutrientes de las tierras de cultivo: entradas (fertilizante, estiércol, fijación, "
+         "deposición) - salidas (cosecha y residuos) por hectárea; cubre casi todos los países"),
+    _fao(12, "eficiencia_uso_n_fao_pct", "ESB", "nutrientes",
+         ["Nutrient balance", "Cropland nitrogen use efficiency"], "insumos", "% (salidas / entradas de N)", 0,
+         "modelado", "facto",
+         "FAOSTAT: eficiencia de uso del nitrógeno en tierras de cultivo. Se lee contra el rango 50-90 % del Panel "
+         "de Expertos en Nitrógeno de la UE (menos = pérdidas; más = minado del suelo)"),
+    _fao(12, "balance_p_fao_kg_ha", "ESB", "nutrientes", ["Nutrient balance", "Cropland phosphorus per unit area"],
+         "insumos", "kg P/ha de cultivo", 0, "modelado", "facto",
+         "FAOSTAT: balance de fósforo de las tierras de cultivo por hectárea (negativo = minado del suelo; positivo "
+         "persistente = acumulación y riesgo de eutrofización)"),
+    _fao(12, "eficiencia_uso_p_fao_pct", "ESB", "nutrientes",
+         ["Nutrient balance", "Cropland phosphorus use efficiency"], "insumos", "% (salidas / entradas de P)", 0,
+         "modelado", "facto", "FAOSTAT: eficiencia de uso del fósforo en tierras de cultivo (> 100 % = minado)"),
+    _fao([9, 12], "lixiviacion_n_kg_ha", "ESB", "nutrientes", ["Leaching", "Cropland nitrogen per unit area"],
+         "insumos", "kg N/ha de cultivo", -1, "modelado", "facto",
+         "FAOSTAT: nitrógeno lixiviado desde las tierras de cultivo por hectárea (estimado con factores IPCC)"),
+    _fao([8, 12], "n_organico_pct_entradas", "ESB", "n_organico_pct_entradas", [], "insumos",
+         "% de las entradas de N", +1, "modelado", "facto",
+         "FAOSTAT: estiércol aplicado + fijación biológica sobre las entradas totales de N a las tierras de cultivo"),
+    # agua
+    _fao(10, "riego_efectivo_pct_agricola", "RL", "tierra_elemento",
+         ["Agriculture area actually irrigated", "Share in Agricultural land"], "agua", "% de la tierra agrícola", 0,
+         "registro", "facto", "FAOSTAT uso de la tierra: superficie agrícola efectivamente regada"),
+    # soberanía alimentaria (hojas de balance desde 2010)
+    *[_fao(13, f"autoabastecimiento_{nombre}_pct", "FBS", "autoabastecimiento", [codigo], "alimentacion",
+           "% (producción / oferta interna)", 0, "registro", "facto",
+           f"FAOSTAT hojas de balance: tasa de autosuficiencia de {texto} = producción / (producción + "
+           f"importación - exportación) × 100")
+      for nombre, codigo, texto in [("legumbres", 2911, "legumbres"), ("hortalizas", 2918, "hortalizas"),
+                                    ("frutas", 2919, "frutas (sin vino)"), ("raices", 2907, "raíces y tubérculos"),
+                                    ("carne", 2943, "carne"), ("leche", 2948, "leche (sin manteca)"),
+                                    ("aceites_vegetales", 2914, "aceites vegetales")]],
+    _fao(15, "perdidas_cereales_pct_oferta", "FBS", "perdidas", [[2905]], "alimentacion", "% de la oferta interna",
+         -1, "modelado", "facto",
+         "FAOSTAT hojas de balance: pérdidas (de la cosecha a la venta minorista, sin consumo) de cereales sobre la "
+         "oferta interna; muchos países las estiman con coeficientes fijos"),
+    _fao(15, "perdidas_frutas_hortalizas_pct_oferta", "FBS", "perdidas", [[2918, 2919]], "alimentacion",
+         "% de la oferta interna", -1, "modelado", "facto",
+         "FAOSTAT hojas de balance: pérdidas de frutas y hortalizas sobre la oferta interna"),
+    _fao(15, "perdidas_raices_pct_oferta", "FBS", "perdidas", [[2907]], "alimentacion", "% de la oferta interna",
+         -1, "modelado", "facto", "FAOSTAT hojas de balance: pérdidas de raíces y tubérculos sobre la oferta interna"),
+    _fao(25, "energia_alimentaria_produccion_tj", "FBS", "energia_alimentaria_produccion", [], "alimentacion", "TJ",
+         0, "modelado", "facto",
+         "Energía alimentaria de la producción interna: producción de cada ítem de la hoja de balance × su contenido "
+         "energético implícito (kcal de la oferta / toneladas de alimento); ítems sin uso alimentario quedan afuera"),
+    # clima y energía
+    _fao(25, "energia_agricola_tj", "GN", "energia", [], "clima", "TJ", 0, "modelado", "facto",
+         "FAOSTAT: energía directa usada en la agricultura (combustibles, electricidad, calor; sin la energía "
+         "contenida en fertilizantes y maquinaria)"),
+    _fao(25, "energia_agricola_gj_ha_cultivo", "GN", "energia_gj_ha", [], "clima", "GJ/ha de cultivo", -1,
+         "modelado", "facto", "FAOSTAT: energía directa usada en la agricultura por hectárea de tierra de cultivo"),
+    _fao(25, "energia_agricola_derivados_petroleo_pct", "GN", "energia_cuota", ["Petroleum products"], "clima",
+         "% de la energía directa", -1, "modelado", "facto",
+         "FAOSTAT: derivados del petróleo sobre la energía directa usada en la agricultura"),
+    _fao(25, "eroi_energia_directa", "GN", "eroi_directo", [], "clima", "TJ alimento / TJ energía directa", +1,
+         "modelado", "facto",
+         "Energía alimentaria producida / energía directa usada en la agricultura (FAOSTAT). No es un EROI completo: "
+         "falta la energía indirecta (fertilizantes, plaguicidas, maquinaria), que suele ser la mayor parte"),
+    _fao(26, "intensidad_emisiones_cereales_kg_co2e_kg", "EI", "intensidad_emisiones", ["Cereals excluding rice"],
+         "clima", "kg CO₂e/kg", -1, "modelado", "facto",
+         "FAOSTAT: emisiones en finca por kg de cereales (sin arroz), GWP AR5"),
+    _fao(26, "intensidad_emisiones_carne_vacuna_kg_co2e_kg", "EI", "intensidad_emisiones",
+         ["Meat of cattle with the bone, fresh or chilled"], "clima", "kg CO₂e/kg", -1, "modelado", "facto",
+         "FAOSTAT: emisiones en finca por kg de carne vacuna, GWP AR5 (no incluye cambio de uso del suelo)"),
+    _fao(26, "intensidad_emisiones_leche_vacuna_kg_co2e_kg", "EI", "intensidad_emisiones", ["Raw milk of cattle"],
+         "clima", "kg CO₂e/kg", -1, "modelado", "facto", "FAOSTAT: emisiones en finca por kg de leche vacuna, GWP AR5"),
+    _fao(28, "bosque_regeneracion_natural_pct", "RL", "tierra_elemento",
+         ["Naturally regenerating forest", "Share in Forest land"], "clima", "% de la superficie de bosque", +1,
+         "registro", "facto",
+         "FAO FRA vía FAOSTAT: bosque de regeneración natural (no plantado) sobre el total de bosque"),
+]
+
+# Conflictos, tierra e investigación (fuentes_extra_agro.py; habilitadas el 2026-12-22)
+_EJ = ("EJAtlas (ICTA-UAB): conflictos socioambientales documentados iniciados hasta cada año (acumulado; los sin "
+       "fecha de inicio no entran). Base de casos, no censo: depende de cuánto se documenta en cada país. ")
+VARIABLES_DESCARGA += [
+    _v(30, "conflictos_ejatlas_rurales_acum_n", "EJATLAS", "total", "rural", "conflictos", -1, "registro", "facto",
+       _EJ + "Categorías biomasa y tierra, gestión del agua y conservación de la biodiversidad"),
+    _v([16, 30], "conflictos_ejatlas_tierra_biomasa_acum_n", "EJATLAS", "biomasa_tierra", "rural", "conflictos", -1,
+       "registro", "facto", _EJ + "Categoría biomasa y tierra (bosques, agricultura, pesca, ganadería)"),
+    _v([11, 30], "conflictos_ejatlas_agua_acum_n", "EJATLAS", "agua", "rural", "conflictos", -1, "registro",
+       "facto", _EJ + "Categoría gestión del agua"),
+    _v(30, "conflictos_ejatlas_con_asesinatos_acum_n", "EJATLAS", "con_muertes", "rural", "conflictos", -1,
+       "registro", "facto", _EJ + "Conflictos de esas categorías con asesinatos o muertes registrados"),
+    _v(30, "conflictos_ejatlas_con_criminalizacion_acum_n", "EJATLAS", "con_criminalizacion", "rural", "conflictos",
+       -1, "registro", "facto", _EJ + "Conflictos de esas categorías con criminalización de activistas o represión"),
+    _v(30, "defensores_asesinados_desde_2012_n", "GLOBALWITNESS", "8Hdke", "rural", "personas", -1, "registro",
+       "facto",
+       "Global Witness: defensores de la tierra y el ambiente asesinados o desaparecidos desde 2012 (total por país, "
+       "en el último año publicado; no hay serie anual por país). Subregistro reconocido por la propia fuente"),
+    _v(16, "tierra_transacciones_transnacionales_ha_acum", "LANDMATRIX", "ha_transnacional", "rural", "ha", -1,
+       "registro", "facto",
+       "Land Matrix: superficie bajo contrato en transacciones transnacionales concluidas (≥ 200 ha, desde 2000), "
+       "acumulada por año de conclusión"),
+    _v([16, 28], "tierra_transacciones_pct_agricola", "LANDMATRIX", "pct_agricola", "rural", "% de la tierra agrícola",
+       -1, "registro", "facto",
+       "Land Matrix: superficie acumulada en transacciones concluidas (nacionales y transnacionales) sobre la tierra "
+       "agrícola de FAOSTAT. Cubre sobre todo países de ingreso bajo y medio"),
+    _v([16, 30], "tierra_transacciones_con_conflicto_acum_n", "LANDMATRIX", "con_conflicto_n", "rural",
+       "transacciones", -1, "registro", "facto",
+       "Land Matrix: transacciones concluidas con conflicto por la tierra registrado (acumulado)"),
+    _v(23, "investigacion_agricola_gasto_pct_pib_agricola", "ASTI", "EXP.TOT.ARI.AGGDP", "rural",
+       "% del valor agregado agrícola", +1, "registro", "mixto",
+       "ASTI (IFPRI): gasto público en investigación agrícola sobre el valor agregado agrícola (intensidad); unos "
+       "90 países de ingreso bajo y medio"),
+    _v(23, "investigacion_agricola_gasto_musd_ppa2011", "ASTI", "EXP.TOT.PPP.FTE", "rural",
+       "millones de US$ PPA de 2011", 0, "registro", "mixto", "ASTI: gasto público total en investigación agrícola"),
+    _v(23, "investigadores_agricolas_eti", "ASTI", "RES.TOT.FTE", "rural", "equivalentes a tiempo completo", 0,
+       "registro", "mixto", "ASTI: investigadores agrícolas públicos (gobierno, universidades, sin fines de lucro)"),
+    _v([22, 23], "investigadores_agricolas_por_100k_productores", "ASTI", "RES.TOT.ARI.FARMERS", "rural",
+       "ETC por 100.000 productores", +1, "registro", "mixto",
+       "ASTI: investigadores agrícolas públicos por 100.000 productores agropecuarios"),
+    _v(23, "investigadoras_agricolas_pct", "ASTI", "RES.FEMALE.TOT.SHRE", "rural", "% de los investigadores", +1,
+       "registro", "mixto", "ASTI: mujeres entre los investigadores agrícolas públicos"),
+    _v(23, "investigadores_agricolas_doctorado_pct", "ASTI", "RES.PHD.TOT.SHRE", "rural", "% de los investigadores",
+       +1, "registro", "mixto", "ASTI: investigadores agrícolas públicos con doctorado"),
+]
+
 # Calculadas en la extracción con series ya bajadas (van a la tabla indicada)
 CALCULADAS_EXTRACCION = [
     _v(27, "volatilidad_rendimiento_cereales_10a_pct", "CALCULADA", "rendimiento_cereales_t_ha", "clima",
@@ -701,7 +870,8 @@ KPIS = [
                  "laboratorios universitarios; FAO TAPE (criterio de salud del suelo, SOCLA).",
          temporalidad="rezagado",
          vacios="Stock y % de COS por país y año: no hay serie comparable descargable (GSOCmap y SoilGrids son mapas "
-                "sin serie; FAOSTAT 'Suelos' no está habilitado). Actividad microbiológica: solo en estudios."),
+                "sin serie; FAOSTAT no publica el COS como serie por país). Actividad microbiológica: solo en "
+                "estudios."),
     dict(n=2, nombre="Tasa de erosión hídrica/eólica, compactación y reversión de la desertificación",
          escala="lote, cuenca y región árida; nacional como % de superficie",
          definicion="Pérdida física de suelo por agua y viento, degradación estructural por compactación (tránsito de "
@@ -766,8 +936,9 @@ KPIS = [
          fuentes="Eurostat (prácticas de manejo), FAOSTAT (uso de la tierra, agricultura de conservación cuando esté "
                  "habilitado), censos agropecuarios, teledetección (Sentinel-2, MODIS), FAO TAPE (diversidad).",
          temporalidad="adelantado",
-         vacios="Cobertura invernal y rotación fuera de la UE: solo censos nacionales. Superficie en agricultura de "
-                "conservación (FAOSTAT RL): requiere habilitar FAOSTAT."),
+         vacios="Cobertura invernal y rotación fuera de la UE: solo censos nacionales. Agricultura de conservación "
+                "(FAOSTAT uso de la tierra): la informan unos 30 países, casi todos europeos; las grandes "
+                "superficies en siembra directa de América del Sur no figuran."),
     dict(n=4, nombre="Diversidad de cultivos, variedades locales y policultivos vs. monocultivo extensivo",
          escala="paisaje y explotación; nacional como concentración de la superficie",
          definicion="Cuántos cultivos y variedades ocupan el territorio y con qué equidad, frente al peso de unos "
@@ -801,8 +972,8 @@ KPIS = [
          fuentes="FAOSTAT (producción, superficie por cultivo), OCDE (aves agrícolas, transgénicos), UICN (Lista Roja), "
                  "IPBES, CGIAR (Bioversity), censos agropecuarios.",
          temporalidad="estructural",
-         vacios="Índice de Shannon con todos los cultivos: requiere FAOSTAT habilitado (OWID publica solo 18 "
-                "cultivos). Variedades locales y policultivos: sin base comparable."),
+         vacios="Variedades locales y policultivos: sin base comparable (el índice de Shannon de FAOSTAT cuenta "
+                "cultivos, no variedades, y trata cada lote como monocultivo)."),
     dict(n=5, nombre="Conservación, acceso y circulación de semillas criollas, nativas y bancos comunitarios",
          escala="comunidad y país (bancos de germoplasma)",
          definicion="Capacidad de un país y de sus agricultores para conservar, usar, intercambiar y mejorar su "
@@ -1034,7 +1205,8 @@ KPIS = [
          fuentes="OCDE y Eurostat (balance bruto de nutrientes), FAOSTAT (presupuesto de nutrientes del suelo, al "
                  "habilitarlo), Lassaletta et al. (2014), West et al. (2014), Panel de Expertos en Nitrógeno.",
          temporalidad="adelantado",
-         vacios="Balance de nutrientes fuera de la OCDE y la UE: FAOSTAT 'Soil nutrient budget' sin habilitar."),
+         vacios="Balances de N y P medidos en finca: no hay; los de FAOSTAT, OCDE y Eurostat son modelados con "
+                "coeficientes (ojo al comparar países)."),
     dict(n=13, nombre="Capacidad de autoabastecimiento físico de alimentos frescos y básicos de la canasta local",
          escala="nacional y regional (cuenca alimentaria)",
          definicion="Proporción del consumo interno de alimentos básicos que el país produce, y capacidad de su "
@@ -1064,7 +1236,8 @@ KPIS = [
                    "dependencia de importación en básicos.",
          fuentes="FAOSTAT (hojas de balance de alimentos), FAO SOFI, Banco Mundial, OCDE-FAO Perspectivas Agrícolas.",
          temporalidad="rezagado",
-         vacios="Autoabastecimiento de frescos (hortalizas, frutas, legumbres) por país: requiere FAOSTAT habilitado."),
+         vacios="Hojas de balance de FAOSTAT solo desde 2010 (la serie vieja tiene otra metodología). Autoabastecimiento "
+                "regional (cuenca alimentaria): solo en el análisis de un país."),
     dict(n=14, nombre="Calidad nutricional, frescura y diversidad de la oferta alimentaria generada internamente",
          escala="nacional y hogar",
          definicion="Diversidad y calidad de los alimentos disponibles y consumidos (frutas, hortalizas, legumbres, "
@@ -1112,7 +1285,8 @@ KPIS = [
          fuentes="PNUMA (Índice de Desperdicio de Alimentos), FAO (Índice de Pérdida de Alimentos), FAOSTAT "
                  "(pérdidas en hojas de balance), WRAP.",
          temporalidad="rezagado",
-         vacios="Pérdida poscosecha por país (12.3.1.a) y por producto: FAOSTAT no habilitado."),
+         vacios="Índice de pérdida de alimentos ODS 12.3.1.a por país: FAO solo publica agregados regionales; se usa la "
+                "fila de pérdidas de las hojas de balance, que muchos países estiman con coeficientes fijos."),
     dict(n=16, nombre="Estructura de tenencia, concentración de la tierra y seguridad jurídica campesina/indígena",
          escala="catastro y censo agropecuario",
          definicion="Cómo se distribuye la tierra entre explotaciones, quién tiene derechos seguros y si los pueblos "
@@ -1140,7 +1314,9 @@ KPIS = [
          fuentes="FAO (Censo Agropecuario Mundial, base de género y tierra), Lowder et al. (2016, 2021), Land Matrix, "
                  "LandMark, Prindex (ODS 1.4.2), Banco Mundial, catastros nacionales.",
          temporalidad="estructural",
-         vacios="Gini de la tierra por país y Land Matrix: dominios no habilitados."),
+         vacios="Gini de la tierra por país: sin serie comparable (sale de censos agropecuarios con años distintos). "
+                "Land Matrix cubre transacciones de 200 ha o más desde 2000, sobre todo en países de ingreso bajo y "
+                "medio: no mide la concentración heredada."),
     dict(n=17, nombre="Densidad, supervivencia y relevo generacional en la agricultura familiar y comunitaria",
          escala="explotación y territorio rural",
          definicion="Cantidad de explotaciones familiares, su permanencia entre censos, la edad de quienes las "
@@ -1234,7 +1410,7 @@ KPIS = [
          fuentes="FiBL-IFOAM (The World of Organic Agriculture), FAOSTAT, Eurostat, IFOAM (mapa de SPG), autoridades "
                  "nacionales de certificación.",
          temporalidad="rezagado",
-         vacios="SPG por país: base de IFOAM no habilitada."),
+         vacios="SPG por país: IFOAM y FiBL no publican descarga abierta (FiBL exige su base interactiva)."),
     dict(n=21, nombre="Trazabilidad territorial desde la parcela y cumplimiento de estándares libres de deforestación",
          escala="parcela georreferenciada y cadena",
          definicion="Capacidad de demostrar desde qué parcela proviene un producto y que no causó deforestación ni "
@@ -1304,7 +1480,9 @@ KPIS = [
                    "Señal temprana: recortes en institutos de investigación.",
          fuentes="OCDE (GSSE), FAO (ODS 2.a), IFPRI ASTI, CGIAR, institutos nacionales.",
          temporalidad="adelantado",
-         vacios="Gasto e investigadores ASTI: www.asti.cgiar.org no habilitado."),
+         vacios="ASTI cubre unos 90 países de ingreso bajo y medio y llega a 2021; para los de ingreso alto se usa el "
+                "gasto en conocimiento e innovación de la OCDE (GSSE). Peso de la investigación participativa y "
+                "agroecológica dentro del gasto: sin base."),
     dict(n=24, nombre="Integración de saberes ancestrales/locales con ciencia agronómica y tecnologías apropiadas",
          escala="comunidad y territorio",
          definicion="Reconocimiento y uso de los conocimientos de pueblos indígenas y comunidades locales en la "
@@ -1350,7 +1528,8 @@ KPIS = [
          fuentes="OCDE (energía agrícola), ONU (estadísticas de energía), FAOSTAT (uso de energía en el agro, al "
                  "habilitarlo), estudios de balance energético.",
          temporalidad="estructural",
-         vacios="EROI por país: requiere FAOSTAT (producción en kcal, energía en el agro) habilitado."),
+         vacios="Energía indirecta (fertilizantes, plaguicidas, maquinaria) por país: sin serie; el EROI calculado solo "
+                "usa la energía directa y sobreestima el rendimiento energético."),
     dict(n=26, nombre="Emisiones de gases de efecto invernadero (GEI) del sector y capacidad neta de captura de carbono",
          escala="nacional (inventario) y explotación",
          definicion="Emisiones de metano y óxido nitroso de la agricultura, CO₂ por cambio de uso del suelo y "
@@ -1374,7 +1553,7 @@ KPIS = [
                    "trayectoria de cero neto. Señal temprana: aumento del desmonte.",
          fuentes="CMNUCC (inventarios), Climate Watch, Global Carbon Budget, FAOSTAT (emisiones), EDGAR-FOOD, OCDE.",
          temporalidad="rezagado",
-         vacios="Emisiones por unidad de producto (FAOSTAT intensidades): no habilitado."),
+         vacios="Captura de carbono en suelos agrícolas medida (no modelada): sin serie internacional."),
     dict(n=27, nombre="Resiliencia física de los predios ante sequías, inundaciones, heladas y plagas emergentes",
          escala="predio, cuenca y nacional",
          definicion="Capacidad de los sistemas productivos de resistir, recuperarse y adaptarse a eventos extremos y "
@@ -1463,7 +1642,8 @@ KPIS = [
                    "territorial. Señal temprana: criminalización de protestas.",
          fuentes="EJAtlas, Global Witness, UCDP, IDMC, V-Dem, CEPAL (Acuerdo de Escazú).",
          temporalidad="adelantado",
-         vacios="EJAtlas y Global Witness: dominios no habilitados."),
+         vacios="Global Witness publica el total por país desde 2012, no la serie anual por país. EJAtlas es una base de "
+                "casos documentados: un país con más investigadores u organizaciones registra más conflictos."),
 ]
 
 MARCO = """
@@ -1574,8 +1754,9 @@ def _lista(x):
     return ", ".join(str(k) for k in x)
 
 
-FUENTES = {"BM": "Banco Mundial (WDI)", "OWID": "FAO / ONU (ODS) / estudios vía Our World in Data",
-           "EUROSTAT": "Eurostat", "OCDE": "OCDE", "CALCULADA": "calculada en la extracción"}
+FUENTES = {"FAO": "FAOSTAT (descarga masiva)", "BM": "Banco Mundial (WDI)", "OWID": "FAO / ONU (ODS) / estudios vía Our World in Data",
+           "EUROSTAT": "Eurostat", "OCDE": "OCDE", "EJATLAS": "EJAtlas (ICTA-UAB)",
+           "LANDMATRIX": "Land Matrix", "GLOBALWITNESS": "Global Witness", "ASTI": "ASTI (IFPRI)", "CALCULADA": "calculada en la extracción"}
 
 
 def tabla_variables(cobertura, panel_cols):

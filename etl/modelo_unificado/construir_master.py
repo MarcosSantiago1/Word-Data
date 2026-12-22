@@ -633,30 +633,32 @@ ENTEROS_URBANO = {"n_centros_urbanos", "poblacion_centros_urbanos"}
 # fuente)
 TABLAS_PAIS_AGRO = {
     "pais_agro_suelo_tierra_anual.csv": ("hecho_pais_agro_suelo", ["anio"],
-                                         "CNULD y FAO (ODS 15.3.1, 15.4.2, 2.4.1) y FAOSTAT vía Our World in Data, "
+                                         "CNULD y FAO (ODS 15.3.1, 15.4.2, 2.4.1) y FAOSTAT (directo y vía Our World in Data), "
                                          "OCDE (erosión, CO2 de suelos agrícolas), Eurostat (erosión, cobertura "
                                          "invernal), Banco Mundial"),
     "pais_agro_agrobiodiversidad_anual.csv": ("hecho_pais_agro_biodiversidad", ["anio"],
-                                              "FAOSTAT y ODS 2.5 y 15.6.1 vía Our World in Data, OCDE (aves "
+                                              "FAOSTAT (diversidad de cultivos) y ODS 2.5 y 15.6.1 vía Our World in Data, OCDE (aves "
                                               "agrícolas, transgénicos, estiércol), Eurostat (explotaciones mixtas)"),
     "pais_agro_insumos_nutrientes_anual.csv": ("hecho_pais_agro_insumos", ["anio"],
-                                               "FAOSTAT vía Our World in Data, OCDE (balance de nutrientes, "
+                                               "FAOSTAT (balance de nutrientes, plaguicidas por tipo) y vía Our World in Data, OCDE (balance de nutrientes, "
                                                "plaguicidas en aguas, apoyo a insumos), Eurostat (balance de "
                                                "nutrientes), AEMA, Lassaletta et al. (2014), West et al. (2014), "
                                                "Mulchandani et al. (2023)"),
     "pais_agro_agua_anual.csv": ("hecho_pais_agro_agua", ["anio"],
                                  "FAO AQUASTAT y ODS 6.4.2, 6.5.1, 6.6.1 y 15.1.2 vía Our World in Data, OCDE"),
     "pais_agro_alimentacion_anual.csv": ("hecho_pais_agro_alimentacion", ["anio"],
-                                         "FAOSTAT (hojas de balance) y ODS 12.3.1 y 2.c.1 vía Our World in Data, "
+                                         "FAOSTAT (hojas de balance: autoabastecimiento, pérdidas, energía alimentaria) y ODS 12.3.1 y 2.c.1 vía Our World in Data, "
                                          "Banco Mundial"),
     "pais_agro_rural_conocimiento_anual.csv": ("hecho_pais_agro_rural", ["anio"],
                                                "Lowder et al. (2016), FAO (ODS 2.3, 5.a, 2.a), Banco Mundial y "
                                                "ONU-Hábitat (ODS 1.4.2), OIT, Eurostat (edad de los jefes), OCDE "
-                                               "(apoyo a la agricultura: PSE y GSSE), Wuepper et al. (2024)"),
+                                               "(apoyo a la agricultura: PSE y GSSE), Wuepper et al. (2024), ASTI (IFPRI), "
+                                               "Land Matrix, EJAtlas, Global Witness"),
     "pais_agro_clima_territorio_anual.csv": ("hecho_pais_agro_clima", ["anio"],
                                              "FAOSTAT y FAO FRA, Global Forest Watch, Singh y Persson (2026), "
                                              "Climate Watch, Global Carbon Budget, Crippa et al. (2021), "
-                                             "PNUMA-WCMC, UICN vía Our World in Data; OCDE (energía en finca)"),
+                                             "PNUMA-WCMC, UICN vía Our World in Data; OCDE (energía en finca); FAOSTAT "
+                                             "(energía en el agro, intensidad de emisiones)"),
 }
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {

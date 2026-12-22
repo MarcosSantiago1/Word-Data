@@ -85,6 +85,13 @@ def fuentes():
         ("OCDE apoyo a la agricultura (GSSE conocimiento)", "agroecologia",
          [agro.URL_OCDE.format(flujo="OECD.TAD.ARP,DSD_AGR_POLIND@DF_MONEVA,", clave="BRA.A.GSSEH...")
           + "?startPeriod=2022&format=csvfile"], {}),
+        ("FAOSTAT descarga masiva (lista de datasets)", "agroecologia",
+         ["https://bulks-faostat.fao.org/production/datasets_E.json"], {}),
+        ("EJAtlas conflictos socioambientales (API)", "agroecologia", [agro.extra.URL_EJ + "manifest/"], {}),
+        ("Land Matrix transacciones de tierra (API)", "agroecologia", ["https://landmatrix.org/api/deals/?page_size=1"],
+         {}),
+        ("ASTI investigación agrícola (API pública)", "agroecologia",
+         [agro.extra.URL_ASTI + "countries/list?token=public&version=2"], {}),
         ("Eurostat edad de los jefes de explotación (ef_m_farmang)", "agroecologia",
          [agro.URL_EUROSTAT.format(dataset="ef_m_farmang") + "?geo=ES&age=Y_GE65&sex=T&unit=HLD&so_eur=TOTAL"
           "&uaarea=TOTAL&statinfo=TOTAL"], {}),
