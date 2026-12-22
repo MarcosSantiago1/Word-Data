@@ -10,6 +10,8 @@ Para cada fuente hace un pedido corto (solo lee el comienzo de la respuesta) y l
                             no es culpa de la fuente
   - no_existe_mas           la dirección da 404 o 410, o una página web en vez de datos: el archivo
                             o la API se movió o se dio de baja
+  - bloqueada_por_el_sitio  el sitio rechaza el acceso desde fuera de Argentina o desde la nube
+                            (geobloqueo, Cloudflare); la serie sigue existiendo
   - no_responde             error 5xx, rechazo (403) o sin respuesta: puede ser temporal
 
 Una fuente se marca como POSIBLEMENTE DISCONTINUADA si da "no_existe_mas", o si da "no_responde"
@@ -46,9 +48,12 @@ from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
 from desarrollo_urbano import extraer_desarrollo_urbano as du  # noqa: E402
 from agroecologia import extraer_agroecologia as agro  # noqa: E402
 from industria_manufactura import extraer_industria as ind  # noqa: E402
+from educacion_sistema import extraer_educacion_sistema as edu  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
+# Páginas de bloqueo del propio sitio (geobloqueo o antibots): la serie sigue existiendo.
+MARCAS_BLOQUEO_DEL_SITIO = (b"cloudflare", b"desde tu ubicaci", b"attention required")
 CA_SALUD = ETL / "argentina_provincias" / "crudos" / "certificados_salud.pem"
 
 
@@ -72,12 +77,35 @@ def fuentes():
         ("OWID / ONU WPP edad mediana", "demografia_poblacional", [dp.URL_OWID.format(slug="median-age")], {}),
         ("OIT tasa de actividad por edad (modelada)", "demografia_poblacional",
          [f"{dp.URL_OIT}?id=EAP_2WAP_SEX_AGE_RT_A&ref_area=ARG&type=code&format=.csv"], {"headers": dp.NAVEGADOR}),
+        ("ONU WPP 2024 archivos completos (variantes de proyección)", "demografia_poblacional",
+         [dp.URL_WPP.format(archivo="OtherVariants")], {"headers": dp.NAVEGADOR}),
+        ("Eurostat edad de emancipación (yth_demo_030)", "demografia_poblacional",
+         [dp.URL_EUROSTAT.format(codigo="yth_demo_030") + "?format=SDMX-CSV&startPeriod=2023"], {}),
         ("OMS GHO RSI / SPAR (SDGIHR2021)", "salud_epidemiologica", [f"{se.URL_OMS}/SDGIHR2021?$top=1"], {}),
         ("V-Dem v16 (vdemdata en GitHub)", "estado_derecho", [ed.URL_VDEM], {}),
         ("Banco Mundial Doing Business: cumplimiento de contratos (ENF.CONT.DURS.DY)", "estado_derecho",
          [f"{ed.URL_BM}/country/ARG/indicator/ENF.CONT.DURS.DY?format=json&source=1"], {}),
         ("OWID / World Prison Brief presos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
+        ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
+         [mac.URL_FMI.format(flujo="IMF.RES,WEO", clave="ARG.NGAP_NPGDP+GGXWDG_NGDP.A") + "?detail=dataonly"],
+         {"headers": mac.CSV_SDMX}),
+        ("FMI Financial Soundness Indicators (FSIBSIS)", "macroeconomia",
+         [mac.URL_FMI.format(flujo="IMF.STA,FSIBSIS", clave="ARG.S12CFSI.NPF4_XDC.A") + "?detail=dataonly"],
+         {"headers": mac.CSV_SDMX}),
+        ("OCDE IPC subyacente (DF_PRICES_ALL)", "macroeconomia",
+         [mac.URL_OCDE.format(codigo="OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/USA.M.N.CPI.IX._TXCP01_NRG.N._Z")
+          + "?startPeriod=2025-01&format=csvfile"], {}),
+        ("Banco Mundial IDS amortizaciones (fuente 6)", "macroeconomia",
+         ["https://api.worldbank.org/v2/sources/6/country/ARG/series/DT.AMT.DPPG.CD/counterpart-area/WLD/time/YR2023"
+          "?format=json"], {}),
+        ("OWID / Penn World Table PTF", "macroeconomia", [mac.URL_OWID.format(slug="total-factor-productivity")], {}),
+        ("Banco Mundial Doing Business: permisos de construcción (IC.CNST.PRMT.TM.DY)", "desarrollo_urbano",
+         [f"{du.URL_BM}/country/ARG/indicator/IC.CNST.PRMT.TM.DY?format=json&source=1"], {}),
+        ("OWID / ONU ODS 11.2.1 acceso al transporte público", "desarrollo_urbano",
+         [du.URL_OWID.format(slug="share-of-city-residents-with-convenient-access-to-public-transport")], {}),
+        ("Eurostat hacinamiento en ciudades (ilc_lvho05d)", "desarrollo_urbano",
+         [du.URL_EUROSTAT.format(dataset="ilc_lvho05d") + "?geo=ES&deg_urb=DEG1&sinceTimePeriod=2023"], {}),
         ("OWID / FAOSTAT plaguicidas por hectárea de cultivo", "agroecologia",
          [agro.URL_OWID.format(slug="pesticide-use-per-hectare-of-cropland")], {}),
         ("OCDE indicadores agroambientales (balance de N por ha)", "agroecologia",
@@ -106,27 +134,15 @@ def fuentes():
          [ind.URL_OIT + "?id=EMP_TEMP_ECO_OCU_NB_A&ref_area=ARG&timefrom=2020&format=.csv"], {}),
         ("OWID / IFR robots industriales instalados", "industria_manufactura",
          [ind.URL_OWID.format(slug="annual-industrial-robots-installed")], {}),
+        ("UIS finalización de la secundaria alta (CR.3, ODS 4.1.2)", "educacion_sistema",
+         [edu.URL_UIS + "?indicator=CR.3&geoUnit=ARG&start=2020"], {}),
+        ("OCDE Education at a Glance: tamaño de clase", "educacion_sistema",
+         [edu.URL_OCDE.format(flujo="OECD.EDU.IMEP,DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_PERS_CLS,1.1")
+          + "?startPeriod=2022&format=csvfile"], {}),
+        ("Banco Mundial EdStats: pobreza de aprendizaje (SE.LPV.PRIM)", "educacion_sistema",
+         [f"{edu.URL_BM}/country/ARG/indicator/SE.LPV.PRIM?format=json&source=12"], {}),
         ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
-        ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
-         [mac.URL_FMI.format(flujo="IMF.RES,WEO", clave="ARG.NGAP_NPGDP+GGXWDG_NGDP.A") + "?detail=dataonly"],
-         {"headers": mac.CSV_SDMX}),
-        ("FMI Financial Soundness Indicators (FSIBSIS)", "macroeconomia",
-         [mac.URL_FMI.format(flujo="IMF.STA,FSIBSIS", clave="ARG.S12CFSI.NPF4_XDC.A") + "?detail=dataonly"],
-         {"headers": mac.CSV_SDMX}),
-        ("OCDE IPC subyacente (DF_PRICES_ALL)", "macroeconomia",
-         [mac.URL_OCDE.format(codigo="OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/USA.M.N.CPI.IX._TXCP01_NRG.N._Z")
-          + "?startPeriod=2025-01&format=csvfile"], {}),
-        ("Banco Mundial IDS amortizaciones (fuente 6)", "macroeconomia",
-         ["https://api.worldbank.org/v2/sources/6/country/ARG/series/DT.AMT.DPPG.CD/counterpart-area/WLD/time/YR2023"
-          "?format=json"], {}),
-        ("OWID / Penn World Table PTF", "macroeconomia", [mac.URL_OWID.format(slug="total-factor-productivity")], {}),
-        ("Banco Mundial Doing Business: permisos de construcción (IC.CNST.PRMT.TM.DY)", "desarrollo_urbano",
-         [f"{du.URL_BM}/country/ARG/indicator/IC.CNST.PRMT.TM.DY?format=json&source=1"], {}),
-        ("OWID / ONU ODS 11.2.1 acceso al transporte público", "desarrollo_urbano",
-         [du.URL_OWID.format(slug="share-of-city-residents-with-convenient-access-to-public-transport")], {}),
-        ("Eurostat hacinamiento en ciudades (ilc_lvho05d)", "desarrollo_urbano",
-         [du.URL_EUROSTAT.format(dataset="ilc_lvho05d") + "?geo=ES&deg_urb=DEG1&sinceTimePeriod=2023"], {}),
         ("World Justice Project Rule of Law Index", "estado_derecho",
          [ed.URL_WJP.format(anio=a) for a in (datetime.now().year + 1, datetime.now().year, datetime.now().year - 1)],
          {"headers": ed.NAVEGADOR}),
@@ -197,12 +213,16 @@ def probar(urls, opciones):
     for url in urls:
         try:
             with requests.request(metodo, url, stream=True, timeout=60, **opciones) as r:
-                inicio = next(r.iter_content(512), b"").lstrip().lower()
+                inicio = next(r.iter_content(8192), b"").lstrip().lower()
                 es_pagina = "text/html" in r.headers.get("content-type", "") or inicio.startswith((b"<!doctype", b"<html"))
                 if r.status_code < 400 and not es_pagina:
                     return "ok", str(r.status_code)
                 if r.status_code < 400:  # muchos sitios responden 200 con una página de "no encontrado"
                     peor = ("no_existe_mas", f"{r.status_code} pero devuelve una página web en vez de datos")
+                    continue
+                if r.status_code == 403 and any(m in inicio for m in MARCAS_BLOQUEO_DEL_SITIO):
+                    peor = ("bloqueada_por_el_sitio", "403: el sitio no deja entrar desde fuera de Argentina "
+                                                      "o desde servidores en la nube")
                     continue
                 estado = "no_existe_mas" if r.status_code in (404, 410) else "no_responde"
                 peor = (estado, str(r.status_code))
@@ -240,6 +260,8 @@ def chequear(guardar=True):
               f"- **Posiblemente discontinuadas: {len(disc)} de {total} ({100 * len(disc) / total:.0f} %).**"]
     for etiqueta, estado in (("Posiblemente discontinuadas", None),
                              ("Bloqueadas por la red del entorno (habilitar el dominio)", "bloqueada_por_la_red"),
+                             ("Bloqueadas por el propio sitio (no dejan entrar desde fuera de Argentina o desde la nube)",
+                              "bloqueada_por_el_sitio"),
                              ("Sin respuesta este mes (puede ser temporal)", "no_responde")):
         sub = disc if estado is None else hoy[(hoy.estado == estado) & (hoy.posible_discontinuada == 0)]
         if len(sub):

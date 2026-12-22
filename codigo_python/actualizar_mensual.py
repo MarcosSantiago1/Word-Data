@@ -110,6 +110,12 @@ PASOS = [
      "cooperación universidad-empresa, demografía empresarial, empleo y ocupaciones de la manufactura (Banco "
      "Mundial, OCDE, Eurostat, OIT, OWID)",
      [["industria_manufactura/extraer_industria.py"]], ["industria_manufactura"]),  # lee maestros/ y el panel (solo para la matriz)
+    ("educacion_sistema", "30 KPI del sistema educativo: nivel mínimo de competencia (ODS 4.1.1), TIMSS/PIRLS/"
+     "LLECE, pobreza de aprendizaje, competencias digitales, inicial, finalización, no escolarización, repitencia, "
+     "superior, brechas por quintil/ubicación/discapacidad/género, STEM, docentes calificados, alumnos por docente, "
+     "horas de clase y tamaño de aula, servicios e internet en escuelas, ETP y dual, acoso escolar, evaluaciones "
+     "nacionales (UIS, Banco Mundial, OCDE)",
+     [["educacion_sistema/extraer_educacion_sistema.py"]], ["educacion_sistema"]),  # lee maestros/ y el panel (solo para la matriz)
     ("panel_paso3", "Dimensiones nuevas sumadas al panel de países",  # después de panel_paises, dimensiones_nuevas, suicidio y datos_demograficos
      [["paso3_dimensiones_nuevas.py"]], ["datos_procesados"]),
     ("pib_grupos", "Suma del PIB por grupo internacional (G7, G20, UE, BRICS, Mercosur...)",  # lee alianzas/ y datos_procesados/
@@ -421,9 +427,9 @@ def main():
     if not prueba:
         try:
             from respaldar_datos import respaldar
-            zip_respaldo = respaldar()
-            lineas_respaldo = ["", f"Respaldo completo de los datos: respaldos/{zip_respaldo.name} "
-                                   f"({zip_respaldo.stat().st_size / 1e6:,.0f} MB)"]
+            partes = respaldar()
+            lineas_respaldo = ["", f"Respaldo completo de los datos: respaldos/{partes[0].name.rsplit('_parte', 1)[0]}"
+                                   f"_parte1..{len(partes)}.zip ({sum(z.stat().st_size for z in partes) / 1e6:,.0f} MB)"]
         except Exception as error:
             lineas_respaldo = ["", f"**No se pudo hacer el respaldo de los datos: {error!r}**"]
 

@@ -67,6 +67,7 @@ LOGISTICA = ETL / "logistica_excom" / "datos"  # 30 KPI logísticos y EXCOM
 DESARROLLO_URBANO = ETL / "desarrollo_urbano" / "datos"  # 30 KPI urbanos y territoriales
 AGROECOLOGIA = ETL / "agroecologia" / "datos"  # 30 KPI agroecológicos y de soberanía alimentaria
 INDUSTRIA = ETL / "industria_manufactura" / "datos"  # 30 KPI industriales y manufactureros
+EDUCACION_SISTEMA = ETL / "educacion_sistema" / "datos"  # 30 KPI del sistema educativo
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -690,6 +691,33 @@ TABLAS_PAIS_INDUSTRIA = {
 ENTEROS_INDUSTRIA = {"restricciones_export_materias_primas_criticas_n", "disenos_industriales_residentes",
                      "disenos_industriales_no_residentes", "familias_patentes_triadicas",
                      "complejidad_economica_ranking_oec"}
+# 30 KPI del sistema educativo (educacion_sistema/extraer_educacion_sistema.py): archivo -> (tabla, clave, fuente)
+TABLAS_PAIS_EDUCACION_SISTEMA = {
+    "pais_edu_aprendizajes_anual.csv": ("hecho_pais_edu_aprendizajes", ["anio"],
+                                        "UNESCO UIS (ODS 4.1.1 nivel mínimo de competencia, ODS 4.4.1 competencias "
+                                        "digitales) y Banco Mundial (EdStats: TIMSS, PIRLS, LLECE, PISA; pobreza de "
+                                        "aprendizaje; puntaje armonizado del Índice de Capital Humano)"),
+    "pais_edu_trayectorias_anual.csv": ("hecho_pais_edu_trayectorias", ["anio"],
+                                        "UNESCO UIS (matrícula inicial, finalización ODS 4.1.2, supervivencia, "
+                                        "sobreedad, no escolarización, repitencia, educación superior)"),
+    "pais_edu_equidad_anual.csv": ("hecho_pais_edu_equidad", ["anio"],
+                                   "UNESCO UIS (finalización y aprendizaje por quintil, ubicación, discapacidad y "
+                                   "sexo; graduados STEM; matrícula privada)"),
+    "pais_edu_docencia_anual.csv": ("hecho_pais_edu_docencia", ["anio"],
+                                    "UNESCO UIS (docentes calificados ODS 4.c.1, alumnos por docente) y OCDE "
+                                    "Education at a Glance (horas obligatorias de instrucción, tamaño de clase)"),
+    "pais_edu_infraestructura_anual.csv": ("hecho_pais_edu_infraestructura", ["anio"],
+                                           "UNESCO UIS (ODS 4.a.1: electricidad, agua, saneamiento, lavado de "
+                                           "manos, internet y computadoras pedagógicas en las escuelas)"),
+    "pais_edu_pertinencia_gobernanza_anual.csv": ("hecho_pais_edu_pertinencia", ["anio"],
+                                                  "UNESCO UIS (ETP, ODS 4.3.3, ataques contra la educación, "
+                                                  "evaluaciones nacionales aplicadas), OCDE (ETP dual) y Banco "
+                                                  "Mundial (EdStats: acoso escolar ODS 4.a.2)"),
+}
+ENTEROS_EDUCACION_SISTEMA = {"ataques_contra_educacion", "evaluacion_nacional_grado_2_3_lectura",
+                             "evaluacion_nacional_fin_primaria_lectura", "evaluacion_nacional_fin_primaria_matematica",
+                             "evaluacion_nacional_fin_secundaria_baja_lectura",
+                             "evaluacion_nacional_fin_secundaria_baja_matematica"}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -739,6 +767,7 @@ ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_ESTADO_DERECHO  # conteos de estado_derecho
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_LOGISTICA  # conteos de logistica_excom/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_URBANO  # conteos de desarrollo_urbano/
 ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_INDUSTRIA  # conteos y ranking de industria_manufactura/
+ENTEROS_DEMOG_POBLACIONAL |= ENTEROS_EDUCACION_SISTEMA  # conteos de educacion_sistema/
 
 
 def enteros(d):
@@ -813,6 +842,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(AGROECOLOGIA / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_INDUSTRIA if (INDUSTRIA / a).exists()
                          for c in pd.read_csv(INDUSTRIA / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_EDUCACION_SISTEMA if (EDUCACION_SISTEMA / a).exists()
+                         for c in pd.read_csv(EDUCACION_SISTEMA / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -901,7 +932,9 @@ def leer_paises(pais):
                                        | {AGROECOLOGIA / a: v for a, v in TABLAS_PAIS_AGRO.items()
                                           if (AGROECOLOGIA / a).exists()}
                                        | {INDUSTRIA / a: v for a, v in TABLAS_PAIS_INDUSTRIA.items()
-                                          if (INDUSTRIA / a).exists()}).items():
+                                          if (INDUSTRIA / a).exists()}
+                                       | {EDUCACION_SISTEMA / a: v for a, v in TABLAS_PAIS_EDUCACION_SISTEMA.items()
+                                          if (EDUCACION_SISTEMA / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -919,7 +952,8 @@ def leer_paises(pais):
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                                        | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                                       | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA).items():
+                                       | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA
+                                       | TABLAS_PAIS_EDUCACION_SISTEMA).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1596,6 +1630,46 @@ LEFT JOIN hecho_pais_urb_forma f ON f.pais_id = b.pais_id AND f.anio = b.anio;
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI del sistema educativo (educacion_sistema/matriz_educacion.py, DERIVADAS).
+# Años de escolaridad perdidos: años esperados y LAYS del Índice de Capital Humano (hecho_pais_educacion).
+VISTA_EDUCACION_SISTEMA = """
+CREATE VIEW v_pais_educacion_sistema AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_edu_aprendizajes UNION SELECT pais_id, anio FROM hecho_pais_edu_trayectorias
+    UNION SELECT pais_id, anio FROM hecho_pais_edu_equidad UNION SELECT pais_id, anio FROM hecho_pais_edu_docencia
+    UNION SELECT pais_id, anio FROM hecho_pais_edu_infraestructura
+    UNION SELECT pais_id, anio FROM hecho_pais_edu_pertinencia
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       e.escolaridad_esperada_anios - e.escolaridad_ajustada_aprendizaje_anios
+           AS anios_escolaridad_perdidos_por_aprendizaje,
+       t.finalizacion_primaria_pct - a.nivel_minimo_lectura_fin_primaria_pct
+           AS brecha_asistencia_vs_aprendizaje_primaria_pp,
+       q.finalizacion_secundaria_alta_quintil_rico_pct - q.finalizacion_secundaria_alta_quintil_pobre_pct
+           AS brecha_finalizacion_secundaria_alta_rico_pobre_pp,
+       q.nivel_minimo_matematica_secundaria_nse_alto_pct - q.nivel_minimo_matematica_secundaria_nse_bajo_pct
+           AS brecha_matematica_nse_alto_bajo_pp,
+       q.finalizacion_secundaria_alta_urbana_pct - q.finalizacion_secundaria_alta_rural_pct
+           AS brecha_finalizacion_secundaria_alta_urbano_rural_pp,
+       q.finalizacion_primaria_sin_discapacidad_pct - q.finalizacion_primaria_con_discapacidad_pct
+           AS brecha_finalizacion_primaria_discapacidad_pp,
+       MIN(i.escuelas_primarias_con_electricidad_pct, i.escuelas_primarias_con_agua_basica_pct,
+           i.escuelas_primarias_con_saneamiento_basico_pct, i.escuelas_primarias_con_lavado_manos_pct)
+           AS escuelas_primarias_servicios_basicos_minimo_pct,
+       g.evaluacion_nacional_grado_2_3_lectura + g.evaluacion_nacional_fin_primaria_lectura
+           + g.evaluacion_nacional_fin_primaria_matematica + g.evaluacion_nacional_fin_secundaria_baja_lectura
+           + g.evaluacion_nacional_fin_secundaria_baja_matematica AS evaluaciones_nacionales_aplicadas_0_5
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+LEFT JOIN hecho_pais_edu_aprendizajes a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_edu_trayectorias t ON t.pais_id = b.pais_id AND t.anio = b.anio
+LEFT JOIN hecho_pais_edu_equidad q ON q.pais_id = b.pais_id AND q.anio = b.anio
+LEFT JOIN hecho_pais_edu_infraestructura i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_edu_pertinencia g ON g.pais_id = b.pais_id AND g.anio = b.anio
+LEFT JOIN hecho_pais_educacion e ON e.pais_id = b.pais_id AND e.anio = b.anio;
+"""
+
+
 # Cálculos sobre las tablas de los 30 KPI agroecológicos (agroecologia/matriz_agroecologia.py, DERIVADAS).
 # Subalimentación para la contradicción "exportador con hambre": hecho_pais_epi_determinantes (salud_epidemiologica).
 VISTA_AGROECOLOGIA = """
@@ -1849,6 +1923,8 @@ def main():
         con.executescript(VISTA_AGROECOLOGIA)
     if all(t in hechos for t, _, _ in TABLAS_PAIS_INDUSTRIA.values()) and "hecho_pais_jur_digital" in hechos:
         con.executescript(VISTA_INDUSTRIA)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_EDUCACION_SISTEMA.values()) and "hecho_pais_educacion" in hechos:
+        con.executescript(VISTA_EDUCACION_SISTEMA)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1875,7 +1951,8 @@ def main():
         t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()} | {
         t: f"desarrollo_urbano/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_URBANO.items()} | {
         t: f"agroecologia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_AGRO.items()} | {
-        t: f"industria_manufactura/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_INDUSTRIA.items()}
+        t: f"industria_manufactura/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_INDUSTRIA.items()} | {
+        t: f"educacion_sistema/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_EDUCACION_SISTEMA.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1900,7 +1977,8 @@ def main():
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                              | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                             | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA).values()} | {
+                             | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO | TABLAS_PAIS_INDUSTRIA
+                             | TABLAS_PAIS_EDUCACION_SISTEMA).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):
