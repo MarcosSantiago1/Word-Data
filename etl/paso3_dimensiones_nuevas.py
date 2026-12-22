@@ -153,6 +153,22 @@ TABLAS_INDUSTRIA = [
     "industria_manufactura/datos/pais_ind_tejido_capital_humano_anual.csv",
 ]
 TABLAS += TABLAS_INDUSTRIA
+# 30 KPI del sistema educativo (educacion_sistema/extraer_educacion_sistema.py, diciembre 2026)
+TABLAS_EDUCACION_SISTEMA = [
+    "educacion_sistema/datos/pais_edu_aprendizajes_anual.csv",
+    "educacion_sistema/datos/pais_edu_trayectorias_anual.csv",
+    "educacion_sistema/datos/pais_edu_equidad_anual.csv",
+    "educacion_sistema/datos/pais_edu_docencia_anual.csv",
+    "educacion_sistema/datos/pais_edu_infraestructura_anual.csv",
+    "educacion_sistema/datos/pais_edu_pertinencia_gobernanza_anual.csv",
+]
+TABLAS += TABLAS_EDUCACION_SISTEMA
+# Conteos de educacion_sistema/ (ataques contra la educación, evaluaciones nacionales aplicadas 1/0)
+ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"ataques_contra_educacion", "evaluacion_nacional_grado_2_3_lectura",
+                                   "evaluacion_nacional_fin_primaria_lectura",
+                                   "evaluacion_nacional_fin_primaria_matematica",
+                                   "evaluacion_nacional_fin_secundaria_baja_lectura",
+                                   "evaluacion_nacional_fin_secundaria_baja_matematica"}
 # Conteos y ranking de industria_manufactura/
 ENTEROS_DEMOGRAFIA_POBLACIONAL |= {"restricciones_export_materias_primas_criticas_n", "disenos_industriales_residentes",
                                    "disenos_industriales_no_residentes", "familias_patentes_triadicas",

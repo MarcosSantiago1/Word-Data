@@ -241,6 +241,22 @@ def _unidades_industria():
 
 UNIDADES_CORREGIDAS |= _unidades_industria()
 
+
+def _unidades_educacion_sistema():
+    """educacion_sistema/ (30 KPI educativos): la unidad de cada variable sale de su matriz."""
+    import importlib.util
+    ruta = ETL / "educacion_sistema" / "matriz_educacion.py"
+    if not ruta.exists():
+        return {}
+    spec = importlib.util.spec_from_file_location("matriz_educacion", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return ({v["columna"]: v["unidad"] for v in m.VARIABLES_DESCARGA}
+            | {c: v[1] for c, v in m.DERIVADAS.items()})
+
+
+UNIDADES_CORREGIDAS |= _unidades_educacion_sistema()
+
 # Palestina tiene dos fichas en el Factbook: se distinguen en la apertura
 TERRITORIOS_FACTBOOK = {"gz": "Franja de Gaza", "we": "Cisjordania"}
 

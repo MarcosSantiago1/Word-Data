@@ -71,3 +71,6 @@ etl/agroecologia/crudos/
 # Descargas de los 30 KPI industriales (UN Comtrade, OCDE, Eurostat; ~22 MB). Se vuelven a bajar corriendo
 # etl/industria_manufactura/extraer_industria.py
 etl/industria_manufactura/crudos/
+
+# 30 KPI educativos: descargas crudas (UIS, Banco Mundial, OCDE), se rebajan solas
+etl/educacion_sistema/crudos/
