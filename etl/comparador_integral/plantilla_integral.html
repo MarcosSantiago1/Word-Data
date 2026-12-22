@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparador integral de países</title>
-<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y seis miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
+<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y siete miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial, sistema educativo), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line)}
 <header class="band" style="padding-bottom:0">
   <div class="in">
     <h1>Comparador integral de países</h1>
-    <p class="lead">Los mismos países, mirados desde todas las vistas del proyecto: los indicadores clave, seis matrices de 30 KPI, la resiliencia de sus grandes ciudades y el progreso en el tiempo.</p>
+    <p class="lead">Los mismos países, mirados desde todas las vistas del proyecto: los indicadores clave, las matrices de 30 KPI de cada tema, la resiliencia de sus grandes ciudades y el progreso en el tiempo.</p>
     <p class="small fecha" id="fecha"></p>
     <div class="pick">
       <div class="chips" id="chips" aria-live="polite"></div>
@@ -1331,6 +1331,7 @@ const INTROS = {
   derecho: "Constitución, independencia judicial, acceso a la justicia, propiedad y contratos, insolvencia, control del poder, corrupción, sistema penal, derechos y libertades, privacidad y tratados, de iure y de facto (V-Dem, Comparative Constitutions Project, Banco Mundial, World Justice Project).",
   macro: "Crecimiento, productividad e inversión, inflación y tasas, crédito y bancos, deuda y resultado fiscal, sector externo y tipo de cambio, mercado laboral, capital humano e instituciones (FMI, Banco Mundial, OCDE, OIT, Penn World Table).",
   logistica: "Puertos y transporte marítimo, aéreo y terrestre, desempeño logístico (LPI), aduanas y comercio transfronterizo, seguridad de la carga y sostenibilidad (Banco Mundial, UNCTAD, ITF/OCDE, OIT, CIA World Factbook).",
+  educacion: "Aprendizajes reales (PISA, TIMSS, LLECE, pobreza de aprendizaje), trayectorias y acceso, equidad e inclusión, docentes y tiempo escolar, infraestructura y tecnología, pertinencia, clima escolar y gobernanza (UIS-UNESCO, Banco Mundial, OCDE, OIT).",
   urbano: "Planificación y normas de edificación, permisos de obra, vivienda, servicios urbanos, transporte, ODS 11, forma urbana y expansión, riesgo y gobernanza local (Banco Mundial, ONU vía Our World in Data, Eurostat, GHSL).",
 };
 function arrancar(general, indice) {
@@ -1342,7 +1343,7 @@ function arrancar(general, indice) {
   for (const v of indice.vistas) VIS.push({id: v.id, nombre: v.nombre, sub: `30 KPI · ${v.variables} variables`, intro: `<b>${esc(v.nombre)}:</b> ${INTROS[v.id] || ""} Cada fila es un KPI de la matriz maestra; el botón i explica qué mide y cómo leerlo.`});
   VIS.push({id: "ciudades", nombre: "Resiliencia de ciudades", sub: "Scorecard UNDRR · 375 ciudades", intro: "<b>Resiliencia de ciudades:</b> las ciudades de más de 2 millones de habitantes de los países elegidos, con su puntaje en el scorecard de resiliencia ante desastres de la ONU, la amenaza natural que enfrentan y los enfoques urbanos."});
   VIS.push({id: "progreso", nombre: "Progreso en el tiempo", sub: "Países, provincias y subdivisiones", intro: "<b>Progreso en el tiempo:</b> cómo cambió cada lugar año a año, en valores, en índice (año base = 100) o en el ranking, y quién avanzó más en el período. Además de países, llega a las provincias argentinas y a las subdivisiones de 20 países de Latinoamérica."});
-  $("gen").textContent = `Datos generados el ${f} · ${G.paises.length} países · ${G.indicadores.length} indicadores clave, ${indice.vistas.reduce((s, v) => s + v.variables, 0)} variables en las seis vistas de 30 KPI y ${G.todas.length} variables más.`;
+  $("gen").textContent = `Datos generados el ${f} · ${G.paises.length} países · ${G.indicadores.length} indicadores clave, ${indice.vistas.reduce((s, v) => s + v.variables, 0)} variables en las ${["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][indice.vistas.length] || indice.vistas.length} vistas de 30 KPI y ${G.todas.length} variables más.`;
   $("fecha").textContent = `Base actualizada el ${f}, con datos hasta ${G.ultimo_anio}. Cada país muestra su último dato disponible, que puede ser de años anteriores.`;
   $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
 

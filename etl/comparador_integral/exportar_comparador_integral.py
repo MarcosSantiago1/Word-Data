@@ -3,8 +3,9 @@ Comparador integral: una sola página con todas las vistas del proyecto.
 
 Pestañas de la página:
     General                      los 62 indicadores clave del comparador de países (datos_comparador.json)
-    Seis vistas de 30 KPI        salud epidemiológica, demografía, estado de derecho, macroeconomía,
-                                 logística y comercio exterior, desarrollo urbano (sus matrices maestras)
+    Siete vistas de 30 KPI       salud epidemiológica, demografía, estado de derecho, macroeconomía,
+                                 logística y comercio exterior, desarrollo urbano, sistema educativo
+                                 (sus matrices maestras; la que no esté en etl/ se saltea)
     Resiliencia de ciudades      scorecard UNDRR de las 375 ciudades de +2 millones (10 Esenciales,
                                  salud pública, amenaza, prioridad, evidencia, enfoques y metro)
     Progreso en el tiempo        países, provincias argentinas y subdivisiones de Latinoamérica
@@ -72,9 +73,12 @@ VISTAS = [
      dict(n="kpi", nombre="nombre", que="A_definicion", bien="C_favorable", mal="C_desfavorable")),
     ("urbano", "Desarrollo urbano y territorial", "desarrollo_urbano", "matriz_maestra_30_kpi.csv", "variables_kpi.csv",
      dict(n="kpi", nombre="nombre", que="A_definicion", bien="C_favorable", mal="C_desfavorable")),
+    ("educacion", "Sistema educativo", "educacion_sistema", "matriz_maestra_30_kpi.csv", "variables_kpi.csv",
+     dict(n="kpi", nombre="nombre", que="que_mide", bien="alerta_roja", mal="base_alerta", dim="eje")),
 ]
 # Etiqueta de las columnas "bien" y "mal" de cada matriz
-ETIQ = {"macro": ("Umbral de alerta", "Interdependencia clave"), "demografia": ("Lectura favorable", "Referencia")}
+ETIQ = {"macro": ("Umbral de alerta", "Interdependencia clave"), "demografia": ("Lectura favorable", "Referencia"),
+        "educacion": ("Alerta roja", "De dónde sale la alerta")}
 
 # La matriz demográfica no trae el sentido de cada variable: (patrón, mejor)
 SENTIDO_DEMO = [
@@ -223,8 +227,9 @@ def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, 
     matriz = pd.read_csv(ETL / carpeta / archivo_matriz)
     vars_base = set(base.variable)
     meta = variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base)
+    cdim = cols.get("dim", "dimension")
     temas, kpis, indicadores = [], [], {}
-    for dim in matriz.dimension.drop_duplicates():
+    for dim in matriz[cdim].drop_duplicates():
         temas.append({"id": f"{vid}{len(temas) + 1}", "nombre": dim})
     tema_de = {t["nombre"]: t["id"] for t in temas}
     sin_dato = 0
@@ -258,7 +263,7 @@ def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, 
         principal = max(ids, key=lambda v: (indicadores[v]["mejor"] is not None, indicadores[v]["fmt"] != "sino",
                                             indicadores[v]["_rec"]), default=None)
         txt = lambda c: "" if c not in r or pd.isna(r[c]) else str(r[c]).strip()
-        kpis.append({"n": n, "tema": tema_de[r["dimension"]], "nombre": txt(cols["nombre"]),
+        kpis.append({"n": n, "tema": tema_de[r[cdim]], "nombre": txt(cols["nombre"]),
                      "que": txt(cols["que"]), "bien": txt(cols["bien"]), "mal": txt(cols["mal"]),
                      "vac": txt(cols.get("vac", "vacios_de_datos")), "vars": ids, "principal": principal})
     for i in indicadores.values():
@@ -363,6 +368,9 @@ def main():
     textos = {"general": escribir("general.json", general)}
     indice = []
     for vid, nombre, carpeta, matriz, variables, cols in VISTAS:
+        if not (ETL / carpeta / matriz).exists():   # vista de un paso que todavía no está en esta copia de etl/
+            print(f"  {nombre}: no está {carpeta}/{matriz}, se saltea")
+            continue
         v = armar_vista(vid, nombre, carpeta, matriz, variables, cols, base, anios, dicc)
         textos[vid] = escribir(f"vista_{vid}.json", v)
         indice.append({"id": vid, "nombre": nombre, "kpis": len(v["kpis"]), "variables": len(v["indicadores"])})
