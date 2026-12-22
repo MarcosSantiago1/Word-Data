@@ -9,7 +9,7 @@ Página: https://claude.ai/artifact/5qPgkk1tHSjiDrEboJGLqJ
 | Vista | Qué muestra | De dónde sale |
 |---|---|---|
 | General | Perfil y los ~60 indicadores clave del comparador de países, con su mapa y "todas las demás variables" | `comparador_paises/datos_comparador.json` |
-| Salud epidemiológica, Demografía y población, Estado de derecho, Macroeconomía, Logística y comercio exterior, Desarrollo urbano y territorial | Los 30 KPI de cada matriz maestra, agrupados por dimensión. "Una métrica por KPI" (30 filas) o "Todas las variables" (cada KPI abierto). Botón i: qué mide el KPI, lectura favorable y desfavorable, y por qué falta el dato si no hay | `<vista>/matriz_maestra_30_kpi*.csv`, `<vista>/variables_kpi*.csv` y la base absoluta |
+| Salud epidemiológica, Demografía y población, Estado de derecho, Macroeconomía, Logística y comercio exterior, Desarrollo urbano y territorial, Sistema educativo | Los 30 KPI de cada matriz maestra, agrupados por dimensión (en educación, por eje). "Una métrica por KPI" (30 filas) o "Todas las variables" (cada KPI abierto). Botón i: qué mide el KPI, lectura favorable y desfavorable, y por qué falta el dato si no hay | `<vista>/matriz_maestra_30_kpi*.csv`, `<vista>/variables_kpi*.csv` y la base absoluta |
 | Resiliencia de ciudades | Ciudades de +2 millones de los países elegidos (scorecard UNDRR: total de 590, salud de 115, amenaza, prioridad, a mano o modelo, evidencia citada); comparación de hasta 6 ciudades por Esencial; perfil (enfoques urbanos, tipología, grupo k-means, metro); dispersión amenaza vs. puntaje de las 375 | `riesgo_ciudades_mundo/datos`, `enfoques_urbanos/datos`, `clusters_ciudades/datos`, `metro_ciudades/datos`, `consultas/scorecard_undrr` |
 | Progreso en el tiempo | La página "Progreso en el tiempo" integrada: países (los elegidos arriba), provincias argentinas y subdivisiones de Latinoamérica; valores, índice base 100 o ranking; tabla de cambio y "quién avanzó más" | `graficos_progreso/datos_progreso.json` |
 
@@ -26,14 +26,15 @@ python comparador_integral/exportar_comparador_integral.py    # unos 35 segundos
 
 La rutina mensual lo hace sola (paso `comparador_integral`, el último). Escribe:
 
-- `datos/general.json`, `datos/indice.json`, `datos/vista_<id>.json` (seis, de 1,7 a 4,7 MB), `datos/ciudades.json`, `datos/progreso.json`.
+- `datos/general.json`, `datos/indice.json`, `datos/vista_<id>.json` (una por vista de 30 KPI, de 1,7 a 4,7 MB), `datos/ciudades.json`, `datos/progreso.json`.
 - `comparador_integral.html`: la plantilla con todo adentro (~22 MB), para abrir con doble clic sin internet.
 
-Para actualizar la página publicada: subir `plantilla_integral.html` como `index.html` y los once archivos de `datos/` con la misma ruta (`datos/...`) al mismo Artifact. La página baja `general.json` al abrir y cada vista solo cuando se la elige.
+Para actualizar la página publicada: subir `plantilla_integral.html` como `index.html` y todos los archivos de `datos/` con la misma ruta (`datos/...`) al mismo Artifact. La página baja `general.json` al abrir y cada vista solo cuando se la elige.
 
 ## Cómo se arma cada vista de 30 KPI
 
 - Variables de cada KPI: la columna `kpi` de `variables_kpi*.csv` (una variable puede estar en varios KPI y se muestra en todos). En demografía, que no tiene ese archivo, salen de `variables_base` de la matriz, con comodines (`mortalidad_*_hombres_x1000`).
+- Vista nueva de 30 KPI: una línea en `VISTAS` del script (carpeta, matriz, archivo de variables y qué columna de la matriz es cada cosa; `dim` si la dimensión no se llama `dimension`) y su texto en `INTROS` de la plantilla. Si la carpeta de una vista no está en `etl/`, el script la saltea.
 - Solo entran variables con dato en al menos 5 países en la base absoluta, desde 2000 hasta el año actual (las proyecciones quedan afuera).
 - Sentido ("mejor"): `sentido` del archivo de variables (1 = más es mejor, −1 = menos es mejor, 0 = sin juicio). En demografía, por patrones en `SENTIDO_DEMO` del script.
 - Métrica principal de cada KPI (modo "una métrica por KPI"): la que tiene juicio de mejor/peor, no es de sí o no, y tiene más países con dato en los últimos 5 años.
