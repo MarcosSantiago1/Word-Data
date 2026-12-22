@@ -29,8 +29,12 @@ Tablas nuevas (todas con clave iso3 + anio), en datos/:
                                            CH₄ y N₂O agrícolas, CO₂ por uso del suelo, bosques, áreas protegidas,
                                            volatilidad del rendimiento
 
-Fuentes (abiertas, sin clave): Our World in Data (ourworldindata.org: FAOSTAT, ODS de la ONU y estudios
-publicados), OCDE (sdmx.oecd.org), Eurostat (ec.europa.eu) y Banco Mundial (api.worldbank.org).
+Fuentes (abiertas, sin clave): FAOSTAT descarga masiva (bulks-faostat.fao.org; cálculos en fao_agroecologia.py:
+diversidad de cultivos, autoabastecimiento por grupo, pérdidas, balances de nutrientes, plaguicidas por tipo,
+energía en el agro, intensidad de emisiones), Our World in Data (ourworldindata.org: FAOSTAT, ODS de la ONU y
+estudios publicados), OCDE (sdmx.oecd.org), Eurostat (ec.europa.eu) y Banco Mundial (api.worldbank.org).
+Conflictos, tierra e investigación (fuentes_extra_agro.py): EJAtlas (ejatlas.org), Land Matrix (landmatrix.org),
+Global Witness (globalwitness.org, gráficos en datawrapper.dwcdn.net) y ASTI (dataportal.asti.cgiar.org).
 
 Cómo ejecutarlo (desde la carpeta etl/, después de maestros/):
     python agroecologia/extraer_agroecologia.py           # todo
@@ -64,6 +68,8 @@ PANEL = ETL / "datos_procesados" / "paises_anual.csv"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(AQUI))
 import matriz_agroecologia as mk  # noqa: E402
+import fao_agroecologia as fao  # noqa: E402
+import fuentes_extra_agro as extra  # noqa: E402
 
 REFRESCAR = os.environ.get("ETL_REFRESCAR") == "1"
 ANIO_INICIO = 2000
@@ -212,7 +218,8 @@ def leer_eurostat(v):
     return d
 
 
-LECTORES = {"OWID": leer_owid, "BM": leer_bm, "OCDE": leer_ocde, "EUROSTAT": leer_eurostat}
+LECTORES = {"OWID": leer_owid, "BM": leer_bm, "OCDE": leer_ocde, "EUROSTAT": leer_eurostat, "FAO": fao.leer_fao}
+LECTORES |= {fuente: (lambda v, _f=f: _f(v, ANIO_INICIO, ANIO_FIN)) for fuente, f in extra.LECTORES_EXTRA.items()}
 
 
 def leer(v):
@@ -312,7 +319,7 @@ def main():
     pasos = sys.argv[1:] or ["datos", "matriz"]
     largo = None
     if "datos" in pasos:
-        print("== Descarga (FAO y ODS vía OWID, OCDE, Eurostat, Banco Mundial)")
+        print("== Descarga (FAOSTAT, FAO y ODS vía OWID, OCDE, Eurostat, Banco Mundial)")
         largo = bajar_todo()
     if "matriz" in pasos:
         print("== Matriz maestra de los 30 KPI")

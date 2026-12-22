@@ -9,7 +9,9 @@ macroeconómicos ni financieros generales (PIB, inflación, deuda, déficit, tas
 | Archivo | Qué es |
 |---|---|
 | `matriz_agroecologia.py` | Fuente única de la matriz: 10 dimensiones, 30 fichas (A conceptualización, B variables y métricas de iure y de facto, C interpretación, referencias y modelos productivos, D gobernanza, E evolución a 5, 10 y 20 años, F fuentes), variables, cálculos, contradicciones y marco metodológico |
-| `extraer_agroecologia.py` | Baja los datos (OWID, OCDE, Eurostat, Banco Mundial), calcula la volatilidad del rendimiento y escribe la matriz |
+| `extraer_agroecologia.py` | Baja los datos (FAOSTAT, OWID, OCDE, Eurostat, Banco Mundial, EJAtlas, Land Matrix, Global Witness, ASTI), calcula la volatilidad del rendimiento y escribe la matriz |
+| `fao_agroecologia.py` | Cálculos sobre las descargas masivas de FAOSTAT (diversidad de cultivos, autoabastecimiento, pérdidas, nutrientes, plaguicidas por tipo, energía, emisiones por producto) |
+| `fuentes_extra_agro.py` | Lectores de EJAtlas, Land Matrix, Global Witness y ASTI |
 | `MATRIZ_MAESTRA_30_KPI.md`, `matriz_maestra_30_kpi.csv` / `.xlsx`, `variables_kpi.csv` | La matriz en texto, en tabla y en Excel (hojas Matriz_30_KPI, Variables, Rotulos) |
 | `datos/pais_agro_*_anual.csv` | 7 tablas país-año (clave `iso3` + `anio`) |
 | `crudos/` | Descargas comprimidas (fuera de GitHub) |
@@ -23,7 +25,7 @@ macroeconómicos ni financieros generales (PIB, inflación, deuda, déficit, tas
 | `pais_agro_insumos_nutrientes_anual.csv` | `hecho_pais_agro_insumos` | 7-9, 12 | FAOSTAT (fertilizantes, plaguicidas), OCDE y Eurostat (balance de N y P, fijación biológica, plaguicidas en aguas), AEMA (nitrato), estudios publicados |
 | `pais_agro_agua_anual.csv` | `hecho_pais_agro_agua` | 10-11 | FAO AQUASTAT, ODS 6.4.2, 6.5.1, 6.6.1, 15.1.2, OCDE |
 | `pais_agro_alimentacion_anual.csv` | `hecho_pais_agro_alimentacion` | 13-15, 27 | FAOSTAT (hojas de balance), ODS 12.3.1.b (desperdicio) y 2.c.1 |
-| `pais_agro_rural_conocimiento_anual.csv` | `hecho_pais_agro_rural` | 16-18, 22-23, 29 | Lowder et al. (2016), FAO (ODS 2.3, 5.a.2), ODS 1.4.2, OIT, Eurostat (edad de los jefes), OCDE (PSE y GSSE), Wuepper et al. (2024) |
+| `pais_agro_rural_conocimiento_anual.csv` | `hecho_pais_agro_rural` | 16-18, 22-23, 29-30 | Lowder et al. (2016), FAO (ODS 2.3, 5.a.2), ODS 1.4.2, OIT, Eurostat (edad de los jefes), OCDE (PSE y GSSE), Wuepper et al. (2024) |
 | `pais_agro_clima_territorio_anual.csv` | `hecho_pais_agro_clima` | 20-21, 25-28 | FAOSTAT y FAO FRA, Global Forest Watch, Singh y Persson (2026), Climate Watch, Global Carbon Budget, PNUMA-WCMC, UICN, OCDE |
 
 La vista `v_pais_agroecologia` del master calcula 30 variables: cobertura invernal, peso de los commodities, fijación
@@ -48,13 +50,19 @@ captura neta de suelos agrícolas y dos marcas de contradicción (`es_exportador
 - **Las tablas `hecho_pais_agro_*` no entran a `v_pais_anual`**: SQLite admite como máximo 64 tablas por JOIN.
   Están en el panel CSV, en la base absoluta y en `v_pais_agroecologia`.
 
-## Vacíos (dominios no habilitados en el entorno)
+## Segunda tanda (22-12-2026, con los dominios habilitados)
 
-FAOSTAT directo (`bulks-faostat.fao.org`, `faostatservices.fao.org`: índice de Shannon con todos los cultivos,
-agricultura de conservación, presupuesto de nutrientes fuera de la OCDE, autoabastecimiento por grupo, pérdidas,
-energía en el agro, intensidad de emisiones), ASTI (`www.asti.cgiar.org`), Land Matrix (`www.landmatrix.org`),
-Global Witness (`www.globalwitness.org`), EJAtlas (`ejatlas.org`), FiBL e IFOAM (SPG), ICA (cooperativas). Sin base
-internacional: bioinsumos, circuitos cortos, compras públicas, extensionistas, COS por país.
+- **FAOSTAT directo** (36 variables): índice de Shannon y número efectivo de cultivos sobre toda la superficie cosechada, dominancia del cultivo principal, pastizales naturales, agricultura de conservación (solo unos 30 países), herbicidas, insecticidas y fungicidas por ha, biopesticidas, balance y eficiencia de N y P para unos 193 países, lixiviación de N, N orgánico sobre las entradas, riego efectivo, autoabastecimiento de legumbres, hortalizas, frutas, raíces, carne, leche y aceites, pérdidas por grupo, energía directa en el agro, EROI de energía directa (sin energía indirecta), intensidad de emisiones de cereales, carne y leche vacuna, bosque de regeneración natural.
+- **EJAtlas**: conflictos rurales (tierra y biomasa, agua, conservación) acumulados por año de inicio, con asesinatos y con criminalización. Las fichas se guardan en `crudos/ejatlas_fichas.json.gz` y solo se bajan las nuevas (la primera vez tarda unos 20 minutos).
+- **Land Matrix**: superficie en transacciones de tierra concluidas (transnacionales en ha y todas como % de la tierra agrícola) y transacciones con conflicto.
+- **Global Witness**: defensores asesinados o desaparecidos desde 2012, total por país (en el año 2025; no hay serie país-año pública).
+- **ASTI**: gasto en investigación agrícola pública (% del valor agregado agrícola, US$ PPA), investigadores, por 100.000 productores, % mujeres y % con doctorado (91 países, hasta 2021). Se baja un Excel por país: el de todos juntos sale cortado.
+
+## Vacíos
+
+FiBL e IFOAM (SPG) no tienen descarga abierta; ICA (cooperativas) no habilitado. El índice ODS 12.3.1.a de pérdidas
+solo existe como agregado regional. Sin base internacional: bioinsumos, circuitos cortos, compras públicas,
+extensionistas, COS por país, energía indirecta del agro.
 
 ## Cómo correrlo
 
