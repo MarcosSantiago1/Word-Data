@@ -17,6 +17,8 @@ Las vistas por país tienen tres pestañas: Tabla y gráfico, A lo largo del tie
 
 2026-12-26: en "A lo largo del tiempo" y en el gráfico de "Evolución", el título de cada indicador (subrayado punteado) o el botón "i" de al lado muestran, al pasar el mouse o con el teclado, qué mide, su unidad, el KPI al que entra, la fuente y el nombre técnico de la variable. Ver también `SIGLAS_Y_VARIABLES_REPETIDAS.md`: lista las siglas que aparecen en los nombres de variables y explica las 29 que se repiten en más de una vista.
 
+2026-12-26: a pedido de la usuaria, cada tabla (`.scroll`) quedó con alto máximo (`min(640px,70vh)`) y scroll propio, con el encabezado de columnas (país, ciudad, etc.) fijo arriba (`position:sticky`) mientras se baja dentro de la tabla. Antes el encabezado se iba con el resto de la página.
+
 ## Cómo se regenera
 
 ```bash

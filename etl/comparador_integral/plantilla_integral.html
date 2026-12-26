@@ -33,7 +33,7 @@ p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;overflow-y:auto;max-height:min(640px,70vh)}
 [hidden]{display:none!important}
 
 /* Selector de países */
@@ -91,6 +91,8 @@ table{border-collapse:collapse;width:100%}
 th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 th{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--line)}
+thead th:first-child{z-index:3}
 th .n{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px}
 th .n i{width:10px;height:10px;border-radius:50%}
 tr.tema td{background:var(--card2);color:var(--sky);font-weight:600;text-align:left;font-size:14px;padding-block:8px}
