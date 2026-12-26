@@ -860,7 +860,7 @@ function verTip(el) {
 }
 
 /* ---------- Todas las variables (solo General) ---------- */
-const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/^es /, "");
+const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/\bugm3\b/g, "(µg/m³)").replace(/^es /, "");
 function todas() {
   if (vistaId !== "general" || !$("todas").open) return;
   const q = norm($("qv").value.trim());

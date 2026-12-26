@@ -39,6 +39,21 @@ Revisé las ~1.750 variables únicas que usan las siete matrices de 30 KPI y la 
 
 No encontré otras siglas sueltas en los nombres (sí aparecen muchas más en las columnas de fuente y descripción: OIT, UNESCO, UIS, ACNUR, UNDRR, GHSL, JMP, UCDP, Forbes, etc., pero esas no están codificadas dentro del nombre de la variable).
 
+### Sufijos de unidad (no son siglas de una fuente, van al final del nombre de la variable)
+
+La usuaria preguntó puntualmente por estos cuatro (2026-12-26):
+
+| Sufijo | Qué significa | Dónde aparece |
+|---|---|---|
+| `_pct` | Porcentaje (%) | 622 variables, el más común |
+| `_ugm3` | µg/m³ (microgramos por metro cúbico), concentración en el aire | 2 variables (PM2,5) |
+| `_pm25` | Mismo PM2,5 de la tabla de arriba | las mismas 2 |
+| `_upm` | No aparece en ninguna variable del comparador. En estadística suele ser "Unidad Primaria de Muestreo" (diseño de encuestas de hogares), pero acá no se usa | 0 |
+
+Otros sufijos de unidad que la página ya traduce al mostrar el nombre: `_usd` (US$), `_ppa` (Paridad de Poder Adquisitivo), `_x100k` (por 100.000), `_x1000` (por 1.000), `_x100` (por 100).
+
+**Qué arreglé:** dos variables (`pm25_exposicion_urbana_ugm3`, `pm25_exposicion_media_ugm3`) se repiten en salud y en urbano (ver la tabla de variables repetidas más abajo); en salud tenían una descripción bien escrita, pero en el archivo de variables de urbano les faltaba, así que ahí se mostraban con el nombre crudo de la variable ("...ugm3" sin traducir). Dos cambios en `exportar_comparador_integral.py`: 1) agregué `construir_desc_global()`, que junta la mejor descripción y unidad de cualquier vista antes de armar cada una, así una variable repetida nunca pierde su descripción solo porque en esa vista el archivo no la tiene. 2) agregué "ugm3" → "(µg/m³)" al diccionario de acentos (`ACENTOS`) como respaldo, por si alguna variable con ese sufijo no tiene descripción en ninguna vista.
+
 **Qué hice con esto:** con el cambio de hoy, el botón "i" y el título de cada gráfico de "A lo largo del tiempo" ya muestran, al pasar el mouse, el nombre completo del indicador, su unidad, el KPI al que entra, la fuente y el nombre técnico de la variable en la base — así la sigla queda explicada ahí mismo, sin tener que buscarla.
 
 ## Variables que aparecen en más de una vista

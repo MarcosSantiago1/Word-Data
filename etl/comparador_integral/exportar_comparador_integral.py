@@ -126,7 +126,7 @@ ACENTOS = {"indice": "índice", "razon": "razón", "poblacion": "población", "m
            "urbanizacion": "urbanización", "inflacion": "inflación", "pib": "PIB", "co2": "CO2", "tcre": "TCRE",
            "lpi": "LPI", "db": "Doing Business:", "km2": "km²", "teu": "TEU", "ods": "ODS", "fmi": "FMI", "hab": "hab.",
            "vdem": "(V-Dem)", "pct": "%", "x100k": "por 100.000", "x1000": "por 1.000", "x100": "por 100",
-           "usd": "US$", "ppa": "PPA", "edad": "edad", "media": "media", "mediana": "mediana"}
+           "usd": "US$", "ppa": "PPA", "edad": "edad", "media": "media", "mediana": "mediana", "ugm3": "(µg/m³)"}
 
 
 def humano(v):
@@ -197,6 +197,28 @@ def serie_indicador(g, anios, dec):
     return a0, serie, mediana
 
 
+def construir_desc_global():
+    """variable -> {desc, unidad}: la mejor descripción/unidad de cualquier vista. Una variable repetida
+    en varias matrices (ver SIGLAS_Y_VARIABLES_REPETIDAS.md) a veces trae descripción solo en una de ellas;
+    esto evita que la otra vista caiga en el nombre crudo de la variable (humano(var)) por las dudas."""
+    out = {}
+    for vid, nombre, carpeta, matriz, archivo_vars, cols in VISTAS:
+        if not archivo_vars or not (ETL / carpeta / archivo_vars).exists():
+            continue
+        v = pd.read_csv(ETL / carpeta / archivo_vars)
+        cvar = "variable" if "variable" in v.columns else "columna"
+        for _, r in v.iterrows():
+            var = str(r[cvar]).strip()
+            desc = "" if pd.isna(r.get("descripcion")) else str(r["descripcion"]).strip()
+            unidad = "" if pd.isna(r.get("unidad")) else str(r["unidad"]).strip()
+            d = out.setdefault(var, {"desc": "", "unidad": ""})
+            if desc and not d["desc"]:
+                d["desc"] = desc
+            if unidad and not d["unidad"]:
+                d["unidad"] = unidad
+    return out
+
+
 def variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base):
     """{variable: {kpis: [n...], unidad, mejor, desc, fuente}} en el orden de la matriz."""
     out = {}
@@ -233,7 +255,7 @@ def variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base):
     return out
 
 
-def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, anios, dicc):
+def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, anios, dicc, desc_global):
     matriz = pd.read_csv(ETL / carpeta / archivo_matriz)
     vars_base = set(base.variable)
     meta = variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base)
@@ -250,13 +272,14 @@ def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, 
             continue
         valores = g[anios].stack()
         d = dicc.get(var, {})
-        unidad = m["unidad"] or d.get("unidad") or ""
+        dg = desc_global.get(var, {})
+        unidad = m["unidad"] or dg.get("unidad") or d.get("unidad") or ""
         fmt, dec = formato(var, unidad, valores)
         a0, serie, mediana = serie_indicador(g, anios, dec)
         fuente = m["fuente"] if m["fuente"] not in ("", "ver su paso", "BM", "cálculo propio") else (d.get("fuente") or m["fuente"])
         if fmt == "sino":
             mediana = [None] * len(mediana)   # la mediana de un sí/no no dice nada: la página muestra el % de "sí"
-        desc = m["desc"]
+        desc = m["desc"] or dg.get("desc") or ""
         nom = desc if desc and not es_formula(desc) and len(desc) <= 110 else humano(var)
         ult = g.drop_duplicates("pais_iso3").set_index("pais_iso3")[anios]
         ultimo = max(int(c) for c in anios if ult[c].notna().any())
@@ -400,6 +423,7 @@ def main():
     dicc = {v: {"unidad": "" if pd.isna(r.unidad) else r.unidad, "fuente": "" if pd.isna(r.fuente) else r.fuente}
             for v, r in dic.iterrows()}
 
+    desc_global = construir_desc_global()
     print("Vistas de 30 KPI:")
     textos = {"general": escribir("general.json", general)}
     indice = []
@@ -407,7 +431,7 @@ def main():
         if not (ETL / carpeta / matriz).exists():   # vista de un paso que todavía no está en esta copia de etl/
             print(f"  {nombre}: no está {carpeta}/{matriz}, se saltea")
             continue
-        v = armar_vista(vid, nombre, carpeta, matriz, variables, cols, base, anios, dicc)
+        v = armar_vista(vid, nombre, carpeta, matriz, variables, cols, base, anios, dicc, desc_global)
         textos[vid] = escribir(f"vista_{vid}.json", v)
         indice.append({"id": vid, "nombre": nombre, "kpis": len(v["kpis"]), "variables": len(v["indicadores"])})
     textos["ciudades"] = escribir("ciudades.json", armar_ciudades())
