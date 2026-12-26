@@ -42,6 +42,7 @@ import json
 import os
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -852,6 +853,42 @@ def procesar_tablas_comunes(brasil, colombia):
     print(f"  Petróleo y gas: {len(hidro):,} filas, {hidro.iso3.nunique()} países, {hidro.anio.min()}-{hidro.anio.max()}")
 
 
+# ---------------------------------------------------------------------------
+# 7. Esperanza de vida al nacer, completando la OCDE (pedido de la usuaria, 2026-12-26)
+# ---------------------------------------------------------------------------
+# La OCDE solo trae Chile, Colombia, México, Perú (hasta 2013) y Argentina (hasta 2009).
+#   - Brasil: IBGE, Projeção da População (revisión 2018), cuadro SIDRA 7362, por estado,
+#     2000 en adelante (para los años ya pasados es la estimación de la proyección).
+#   - Argentina: INDEC, tabla de mortalidad 2019 y proyección base Censo 2022 (2025), del
+#     paso argentina_provincias (esperanza_vida_provincia.csv).
+# Cuando la OCDE y otra fuente tienen el mismo año, queda la OCDE.
+def procesar_esperanza_vida():
+    ocde = pd.read_csv(CARPETA / "indicadores_ocde_subdivision_anual.csv")
+    ocde = ocde.dropna(subset=["esperanza_vida_anios"])[["subdivision_iso", "anio", "esperanza_vida_anios"]]
+    ocde["fuente"] = "OCDE (estadísticas regionales)"
+    # SIDRA trae dos columnas "Ano" (la revisión de la proyección y el año): se lee el JSON directo
+    destino = descargar(URL_SIDRA.format(tabla=7362, variables="2503", periodos="all", clasif="/c2/6794/c1933/all"),
+                        "ibge_esperanza_vida_uf.json", timeout=600)
+    filas = json.loads(destino.read_text())[1:]
+    br = pd.DataFrame({"subdivision_iso": [codigo_por_nombre("BRA", f["D1N"]) for f in filas],
+                       "anio": [int(f["D5N"]) for f in filas],
+                       "esperanza_vida_anios": pd.to_numeric([f["V"] for f in filas], errors="coerce")})
+    br = br.dropna()
+    br = br[br.anio < date.today().year]
+    br["fuente"] = "IBGE, Projeção da População rev. 2018 (SIDRA 7362)"
+    ar = pd.read_csv(CARPETA.parent / "argentina_provincias" / "esperanza_vida_provincia.csv")
+    ar = ar[ar.anio <= date.today().year].rename(columns={"provincia_iso": "subdivision_iso",
+                                                           "esperanza_vida_al_nacer": "esperanza_vida_anios"})
+    ar["fuente"] = "INDEC, " + ar.tipo
+    ar = ar[["subdivision_iso", "anio", "esperanza_vida_anios", "fuente"]]
+    ev = pd.concat([ocde, br, ar], ignore_index=True)
+    ev["anio"] = ev.anio.astype(int)
+    ev = ev.drop_duplicates(["subdivision_iso", "anio"], keep="first")
+    ev["esperanza_vida_anios"] = ev.esperanza_vida_anios.astype(float).round(2)
+    ev = guardar(ev, "esperanza_vida_subdivision_anual.csv", ["iso3", "subdivision_iso", "anio"])
+    print(f"  Esperanza de vida: {len(ev):,} filas, {ev.iso3.nunique()} países, {ev.subdivision_iso.nunique()} subdivisiones")
+
+
 if __name__ == "__main__":
     CRUDOS.mkdir(exist_ok=True)
     print("1. Estadísticas regionales de la OCDE")
@@ -866,3 +903,5 @@ if __name__ == "__main__":
     colombia = procesar_colombia()
     print("6. Tablas comunes de agricultura, ganadería y petróleo/gas (con Argentina)")
     procesar_tablas_comunes(brasil, colombia)
+    print("7. Esperanza de vida al nacer (OCDE + IBGE + INDEC)")
+    procesar_esperanza_vida()

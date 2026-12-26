@@ -33,7 +33,8 @@ Qué genera (en esta carpeta):
   censo_vivienda_servicios_educacion.csv  una fila por provincia + censo (2010 y 2022)
   turismo_hoteles_provincia_anual.csv     una fila por provincia + año: viajeros y noches en hoteles
   temperatura_provincia_anual.csv         una fila por provincia + año: temperatura media (°C)
-  poblacion_provincia_anual.csv           una fila por provincia + año: habitantes (proyección INDEC)
+  poblacion_provincia_anual.csv           una fila por provincia + año: habitantes (INDEC base Censo 2022; 2010-2021 empalmado)
+  esperanza_vida_provincia.csv            esperanza de vida al nacer: tabla 2019 y proyección 2025-2040 (INDEC)
   gobernadores_elecciones.csv             una fila por elección a gobernador (1983-2025)
   gobierno_provincial_anual.csv           una fila por provincia + año: familia política del gobierno
   legisladores_nacionales_provincia_anual.csv  una fila por provincia + año + cámara: bancas por familia
@@ -516,23 +517,134 @@ def procesar_temperatura():
 # Son estimaciones al 1 de julio de cada año. El Censo 2022 contó algo menos de lo proyectado
 # (46,0 millones contra 46,2): para 2022 conviene comparar con la columna "habitantes" del censo.
 URL_PROYECCIONES = "https://www.indec.gob.ar/ftp/cuadros/poblacion/c1_proyecciones_prov_2010_2040.xls"
+# Desde octubre de 2025 el INDEC publica proyecciones nuevas con base en el Censo 2022
+# (Análisis Demográfico N.º 40, años 2022-2040). Las de base 2010 quedan solo para 2010-2021,
+# empalmadas: se corrigen con un factor que va de 1 en 2010 (año del censo anterior) al
+# cociente "nueva / vieja" de 2022, en línea recta. Así la serie pasa por los dos censos sin salto.
+URL_PROYECCIONES_2022 = "https://www.indec.gob.ar/ftp/cuadros/poblacion/proyecciones_jurisdicciones_2022_2040_c1.xlsx"
+URL_EVN_PROYECTADA = "https://www.indec.gob.ar/ftp/cuadros/poblacion/proyecciones_jurisdicciones_2022_2040_c3_c4.xlsx"
+URL_TABLAS_MORTALIDAD_2019 = "https://www.indec.gob.ar/ftp/cuadros/publicaciones/tablas_mortalidad_2019.pdf"
 
 
-def procesar_poblacion():
-    xls = descargar(URL_PROYECCIONES, "indec_proyecciones_prov_2010_2040.xls")
+def excel_indec(ruta):
+    """Algunos xlsx del INDEC traen nombres definidos rotos (#N/A) que openpyxl no acepta: se sacan."""
+    import io
+    import re as _re
+    import zipfile
+
+    salida = io.BytesIO()
+    with zipfile.ZipFile(ruta) as zin, zipfile.ZipFile(salida, "w") as zout:
+        for item in zin.infolist():
+            datos = zin.read(item.filename)
+            if item.filename == "xl/workbook.xml":
+                datos = _re.sub(rb"<definedNames>.*?</definedNames>", b"", datos, flags=_re.S)
+            zout.writestr(item, datos)
+    salida.seek(0)
+    return salida
+
+
+def hojas_por_provincia(ruta, viejo):
     filas = []
-    for hoja, tabla in pd.read_excel(xls, sheet_name=None, header=None).items():
+    for hoja, tabla in pd.read_excel(ruta, sheet_name=None, header=None).items():
         if not hoja[:2].isdigit() or hoja.startswith("01"):
             continue  # "01" es el total del país
         nombre = hoja[3:].title().replace("Sante Fe", "Santa Fe")
+        if not viejo:
+            nombre = {"Caba": "Ciudad de Buenos Aires"}.get(nombre, nombre)
         provincia = nombre_limpio(nombre)
         for _, f in tabla.iterrows():
             if isinstance(f[0], (int, float)) and not pd.isna(f[0]) and 1900 < f[0] < 2100:
                 filas.append({"provincia_iso": PROVINCIAS[provincia], "provincia": provincia, "anio": int(f[0]),
                               "habitantes": int(f[1]), "varones": int(f[2]), "mujeres": int(f[3])})
-    pob = pd.DataFrame(filas)
+    return pd.DataFrame(filas)
+
+
+def procesar_poblacion():
+    vieja = hojas_por_provincia(descargar(URL_PROYECCIONES, "indec_proyecciones_prov_2010_2040.xls"), True)
+    nueva = hojas_por_provincia(excel_indec(descargar(URL_PROYECCIONES_2022, "indec_proyecciones_prov_2022_2040.xlsx")),
+                                False)
+    assert nueva.provincia.nunique() == 24, "Faltan provincias en las proyecciones base 2022"
+    factor = (nueva[nueva.anio == 2022].set_index("provincia")[["habitantes", "varones", "mujeres"]]
+              / vieja[vieja.anio == 2022].set_index("provincia")[["habitantes", "varones", "mujeres"]])
+    antes = vieja[vieja.anio < 2022].copy()
+    peso = (antes.anio - 2010) / 12
+    for c in ["habitantes", "varones", "mujeres"]:
+        antes[c] = (antes[c] * (1 + (antes.provincia.map(factor[c]) - 1) * peso)).round(0).astype(int)
+    antes["serie"] = "INDEC base Censo 2010, empalmada al Censo 2022"
+    nueva["serie"] = "INDEC base Censo 2022"
+    pob = pd.concat([antes, nueva], ignore_index=True)
     pob.sort_values(["provincia", "anio"]).to_csv(CARPETA / "poblacion_provincia_anual.csv", index=False)
-    print(f"  Población: {pob.provincia.nunique()} provincias, {pob.anio.min()}-{pob.anio.max()}")
+    print(f"  Población: {pob.provincia.nunique()} provincias, {pob.anio.min()}-{pob.anio.max()} "
+          f"(2022 = {pob[pob.anio == 2022].habitantes.sum():,} habitantes)")
+    procesar_esperanza_vida()
+
+
+# Esperanza de vida al nacer por provincia (INDEC): tablas de mortalidad observadas de 2019 y
+# proyección base Censo 2022 para 2025, 2030, 2035 y 2040. La proyección viene por sexo: para
+# "ambos sexos" se pondera con 105 varones cada 100 mujeres al nacer (la relación habitual).
+ORDEN_TABLAS_2019 = ["Total", "Ciudad de Buenos Aires", "Buenos Aires", "Catamarca", "Córdoba", "Corrientes", "Chaco",
+                     "Chubut", "Entre Ríos", "Formosa", "Jujuy", "La Pampa", "La Rioja", "Mendoza", "Misiones",
+                     "Neuquén", "Río Negro", "Salta", "San Juan", "San Luis", "Santa Cruz", "Santa Fe",
+                     "Santiago del Estero", "Tucumán", "Tierra del Fuego"]
+
+
+def esperanza_vida_2019():
+    """e0 de las tablas abreviadas de 2019 (PDF del INDEC). Se lee una vez y se guarda en crudos/."""
+    import re as _re
+    import subprocess
+
+    guardado = CRUDOS / "indec_tablas_mortalidad_2019_e0.csv"
+    if guardado.exists():
+        return pd.read_csv(guardado)
+    pdf = descargar(URL_TABLAS_MORTALIDAD_2019, "indec_tablas_mortalidad_2019.pdf", fija=True)
+    texto = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    lineas, vistos = texto.split("\n"), {}
+    for k, l in enumerate(lineas):
+        m = _re.match(r"\s*Tabla de mortalidad de (ambos sexos|varones|mujeres), por edad\.", l)
+        if not m:
+            continue
+        for l2 in lineas[k + 1:k + 15]:
+            r = _re.match(r"\s*0\s+1\s+.*\s(\d+,\d)\s*$", l2)
+            if r:
+                vistos.setdefault(m.group(1), []).append(float(r.group(1).replace(",", ".")))
+                break
+    # El PDF repite el título "Chaco" en la tabla del Chubut: se asigna por orden de aparición
+    filas = []
+    for sexo, col in [("ambos sexos", "esperanza_vida_al_nacer"), ("varones", "varones"), ("mujeres", "mujeres")]:
+        assert len(vistos.get(sexo, [])) == 25, f"Tablas 2019 de {sexo}: se esperaban 25"
+        for provincia, valor in zip(ORDEN_TABLAS_2019, vistos[sexo]):
+            filas.append({"provincia": provincia, "sexo": col, "valor": valor})
+    t = pd.DataFrame(filas).pivot(index="provincia", columns="sexo", values="valor").reset_index()
+    t["anio"] = 2019
+    t.to_csv(guardado, index=False)
+    return t
+
+
+def procesar_esperanza_vida():
+    obs = esperanza_vida_2019()
+    obs = obs[obs.provincia != "Total"].assign(tipo="observada (tabla de mortalidad 2019)")
+    c3 = pd.read_excel(excel_indec(descargar(URL_EVN_PROYECTADA, "indec_evn_tgf_proyectadas_2025_2040.xlsx")),
+                       sheet_name="Cuadro 3", header=None)
+    anios = [int(x) for x in c3.iloc[4, 1:5]]
+    filas = []
+    for _, f in c3.iloc[5:].iterrows():
+        if not isinstance(f[0], str) or pd.isna(f[1]):
+            continue
+        nombre = {"Ciudad Autónoma de Buenos Aires": "Ciudad de Buenos Aires"}.get(f[0].strip(), f[0].strip())
+        provincia = nombre_limpio(nombre.split(",")[0])
+        if provincia not in PROVINCIAS:
+            continue
+        for k, anio in enumerate(anios):
+            v, m = float(f[1 + k]), float(f[6 + k])
+            filas.append({"provincia": provincia, "anio": anio, "varones": v, "mujeres": m,
+                          "esperanza_vida_al_nacer": (1.05 * v + m) / 2.05, "tipo": "proyectada (INDEC base Censo 2022)"})
+    ev = pd.concat([obs, pd.DataFrame(filas)], ignore_index=True)
+    for c in ["esperanza_vida_al_nacer", "varones", "mujeres"]:
+        ev[c] = ev[c].astype(float).round(1)
+    ev.insert(0, "provincia_iso", ev.provincia.map(PROVINCIAS))
+    ev = ev[["provincia_iso", "provincia", "anio", "esperanza_vida_al_nacer", "varones", "mujeres", "tipo"]]
+    ev.sort_values(["provincia", "anio"]).to_csv(CARPETA / "esperanza_vida_provincia.csv", index=False)
+    print(f"  Esperanza de vida: {ev.provincia.nunique()} provincias, años {sorted(ev.anio.unique())}")
 
 
 # ---------------------------------------------------------------------------
@@ -1160,6 +1272,9 @@ def procesar_impuestos():
     imp = imp.merge(pob, on=["provincia", "anio"], how="left")
     imp["recaudacion_por_habitante_pesos_2024"] = (imp.recaudacion_propia_mill_pesos * 1e6 / imp.habitantes
                                                    * deflactor[2024] / imp.anio.map(deflactor)).round(0)
+    # Dato duro, sin PBG estimado: la recaudación propia llevada a pesos de 2024
+    imp["recaudacion_propia_mill_pesos_2024"] = (imp.recaudacion_propia_mill_pesos
+                                                 * deflactor[2024] / imp.anio.map(deflactor)).round(1)
     imp = imp.drop(columns=["habitantes", "pbg_nominal_estimado_mill_pesos"])
 
     # Alícuotas generales de Ingresos Brutos en dos actividades clave
@@ -1437,6 +1552,10 @@ def procesar_eph():
         tabla = pd.DataFrame(filas)
         tabla.to_csv(resumen, index=False)
         pd.DataFrame(pais).to_csv(control, index=False)
+    tabla["serie"] = "canastas INDEC (2016 en adelante)"
+    hist = procesar_eph_historica()
+    hist["serie"] = "empalmada: canastas de 2016 deflactadas (2003-2015)"
+    tabla = pd.concat([hist, tabla[~tabla.anio.isin(hist.anio)]], ignore_index=True)
     for c, dec in [("pct_personas_pobres", 1), ("pct_personas_indigentes", 1), ("gini_ingreso_per_capita_familiar", 3)]:
         tabla[c] = tabla[c].round(dec)
     tabla.insert(0, "provincia_iso", tabla.provincia.map(PROVINCIAS))
@@ -1447,6 +1566,144 @@ def procesar_eph():
         "gini_ingreso_per_capita_familiar": "gini_ingreso_per_capita_familiar_estimado_grandes_ciudades"})
     tabla.sort_values(["provincia", "anio"]).to_csv(CARPETA / "pobreza_gini_provincia_anual.csv", index=False)
     print(f"  Pobreza y Gini: {tabla.provincia.nunique()} provincias, {tabla.anio.min()}-{tabla.anio.max()}")
+
+
+# ---------------------------------------------------------------------------
+# 18 b. Pobreza e indigencia 2003-2015 con la EPH continua "histórica"
+# ---------------------------------------------------------------------------
+# Pedido de la usuaria (2026-12-26): extender la pobreza por provincia antes de 2016. El INDEC
+# publica los microdatos de la EPH continua desde el 3.er trimestre de 2003 (falta el 3.º de
+# 2007 y no hay del 3.º de 2015 al 1.º de 2016), pero no tiene canastas con el método actual
+# antes de abril de 2016, y su índice de precios de 2007-2015 no es confiable (el propio INDEC
+# lo declaró así en 2016). Por eso:
+#   - Líneas: la CBA y la CBT de cada región de abril de 2016 (las de la sección 17) llevadas
+#     hacia atrás con una inflación empalmada (INDEC hasta 2006, índices provinciales 2007-2015;
+#     serie anual diciembre a diciembre de Argendata / Fundar, repartida en partes iguales por
+#     mes). Es el mismo criterio que usan CEDLAS y otros para empalmar con el método nuevo.
+#   - Hogares sin respuesta de ingresos (DECIFR 12 o 13) se excluyen: el INDEC recién reparte
+#     esas no respuestas en el ponderador (PONDIH) desde 2016.
+#   - Control: el total urbano del país se compara con la serie empalmada de CEDLAS (ISA).
+# Es una serie de estimación propia: sirve para ver la tendencia, con un margen mayor que 2016+.
+URL_EPH_HIST = "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/t{t}{yy}_dta.{ext}"
+URL_INFLACION_EMPALMADA = ("https://raw.githubusercontent.com/argendatafundar/data/main/PRECIO/"
+                           "3_tasa_de_inflacion_anual_argentina_1935.csv")
+URL_POBREZA_CEDLAS = "https://raw.githubusercontent.com/argendatafundar/data/main/POBREZ/ISA_pobreza_monetaria_it3.csv"
+TRIMESTRES_HIST = [(a, t) for a in range(2003, 2016) for t in range(1, 5)
+                   if (a, t) >= (2003, 3) and (a, t) <= (2015, 2) and (a, t) != (2007, 3)]
+
+
+def lineas_historicas(canastas):
+    """CBA/CBT mensual por región antes de abril de 2016, deflactando la de abril de 2016."""
+    infl = pd.read_csv(descargar(URL_INFLACION_EMPALMADA, "argendata_inflacion_anual.csv"))
+    infl = infl.set_index(infl.anio.astype(int)).inflacion_todos.astype(float) / 100
+    # Índice a fin de cada mes: diciembre a diciembre, repartido en 12 partes iguales (geométricas)
+    indice, nivel = {}, 1.0
+    for anio in range(2003, 2017):
+        mensual = (1 + infl[anio]) ** (1 / 12)
+        for mes in range(1, 13):
+            nivel *= mensual
+            indice[(anio, mes)] = nivel
+    abril = canastas[canastas.mes == canastas.mes.min()].set_index("region")[["cba", "cbt"]]
+    filas = []
+    for (anio, mes), nivel in indice.items():
+        if (anio, mes) >= (2016, 4):
+            continue
+        f = nivel / indice[(2016, 4)]
+        for region, r in abril.iterrows():
+            filas.append({"region": region, "mes": pd.Timestamp(anio, mes, 1), "cba": r.cba * f, "cbt": r.cbt * f})
+    return pd.DataFrame(filas)
+
+
+def personas_eph_hist(anio, trimestre, lineas):
+    import io
+    import subprocess
+    import tempfile
+    import zipfile
+
+    archivo = None
+    for ext in ("zip", "rar"):
+        nombre = f"eph_t{trimestre}{anio % 100:02d}_dta.{ext}"
+        if (CRUDOS / "eph_historica" / nombre).exists():
+            archivo = CRUDOS / "eph_historica" / nombre
+            break
+        r = requests.get(URL_EPH_HIST.format(t=trimestre, yy=f"{anio % 100:02d}", ext=ext), timeout=300)
+        if r.status_code == 200 and r.content[:2] in (b"PK", b"Ra"):
+            (CRUDOS / "eph_historica").mkdir(exist_ok=True)
+            archivo = CRUDOS / "eph_historica" / nombre
+            archivo.write_bytes(r.content)
+            break
+    if archivo is None:
+        return None
+    if archivo.suffix == ".zip":
+        with zipfile.ZipFile(archivo) as z:
+            n = [x for x in z.namelist() if "individual" in x.lower() and x.lower().endswith(".dta")][0]
+            p = pd.read_stata(io.BytesIO(z.read(n)), convert_categoricals=False)
+    else:   # 2014-2015 vienen en .rar: hace falta el programa unar (apt install unar)
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["unar", "-q", "-o", tmp, str(archivo)], check=True)
+            n = [x for x in Path(tmp).rglob("*.dta") if "individual" in x.name.lower()][0]
+            p = pd.read_stata(n, convert_categoricals=False)
+    p.columns = [c.upper() for c in p.columns]
+    for c in ["REGION", "AGLOMERADO", "CH04", "CH06", "ITF", "IPCF", "PONDERA", "DECIFR"]:
+        p[c] = pd.to_numeric(p[c].astype(str).str.replace(",", ".", regex=False), errors="coerce")
+    p = p[~p.DECIFR.isin([12, 13]) & (p.PONDERA > 0)].copy()
+    p["ae"] = adulto_equivalente(p.CH06.fillna(0).astype(int).to_numpy(), p.CH04.to_numpy())
+    p["ae_hogar"] = p.groupby(["CODUSU", "NRO_HOGAR"]).ae.transform("sum")
+    meses = lineas[(lineas.mes.dt.year == anio) & ((lineas.mes.dt.month - 1) // 3 + 1 == trimestre)]
+    l = meses.groupby("region")[["cba", "cbt"]].mean()
+    p["region"] = p.REGION.map(REGION_EPH)
+    p["pobre"] = p.ITF < p.region.map(l.cbt) * p.ae_hogar
+    p["indigente"] = p.ITF < p.region.map(l.cba) * p.ae_hogar
+    p["provincia"] = p.AGLOMERADO.map(AGLOMERADO_PROVINCIA)
+    p["anio"], p["trimestre"] = anio, trimestre
+    return p.rename(columns={"PONDERA": "PONDIH"})[["anio", "trimestre", "provincia", "IPCF", "PONDIH", "pobre", "indigente"]]
+
+
+def procesar_eph_historica():
+    """Devuelve la tabla anual 2003-2015 (mismas columnas que procesar_eph) y escribe el control."""
+    resumen = CRUDOS / "eph_historica_resumen_provincia_anual.csv"
+    control = CRUDOS / "eph_historica_control_total_pais.csv"
+    if resumen.exists():   # datos históricos que no cambian: ni con ETL_REFRESCAR se recalculan
+        print(f"  ya existe {resumen.name}, no se recalcula (borralo para rehacerlo)")
+        return pd.read_csv(resumen)
+    lineas = lineas_historicas(canastas_mensuales_por_region())
+    filas, pais = [], []
+    for anio in sorted({a for a, _ in TRIMESTRES_HIST}):
+        trimestres = []
+        for a, t in TRIMESTRES_HIST:
+            if a != anio:
+                continue
+            personas = personas_eph_hist(a, t, lineas)
+            if personas is not None:
+                print(f"  EPH histórica {t}.º trimestre {a}: {len(personas)} personas")
+                trimestres.append(personas)
+        if not trimestres:
+            continue
+        datos = pd.concat(trimestres)
+        for semestre, g in datos.groupby((datos.trimestre > 2) + 1):
+            pais.append({"anio": anio, "semestre": semestre,
+                         "pct_personas_pobres": round(100 * (g.pobre * g.PONDIH).sum() / g.PONDIH.sum(), 1),
+                         "pct_personas_indigentes": round(100 * (g.indigente * g.PONDIH).sum() / g.PONDIH.sum(), 1)})
+        for provincia, g in datos.groupby("provincia"):
+            filas.append({"provincia": provincia, "anio": anio, "trimestres_con_dato": g.trimestre.nunique(),
+                          "pct_personas_pobres": 100 * (g.pobre * g.PONDIH).sum() / g.PONDIH.sum(),
+                          "pct_personas_indigentes": 100 * (g.indigente * g.PONDIH).sum() / g.PONDIH.sum(),
+                          "gini_ingreso_per_capita_familiar": gini_ponderado(g.IPCF, g.PONDIH),
+                          "casos_encuestados": len(g)})
+    tabla = pd.DataFrame(filas)
+    tabla.to_csv(resumen, index=False)
+    ctrl = pd.DataFrame(pais)
+    try:   # comparación con CEDLAS (serie empalmada, % de personas, aglomerados urbanos)
+        ced = pd.read_csv(descargar(URL_POBREZA_CEDLAS, "cedlas_pobreza_empalmada.csv"))
+        ced = ced[ced.period_type.str.startswith("sem")].pivot_table(
+            index=["year", "date"], columns="poverty_line", values="poverty_rate").reset_index()
+        ced.columns = ["anio", "semestre", "cedlas_indigencia", "cedlas_pobreza"]
+        ctrl = ctrl.merge(ced, on=["anio", "semestre"], how="left")
+    except Exception as error:   # el control no frena el paso
+        print(f"  AVISO_FUENTE control CEDLAS: {error}")
+    ctrl.to_csv(control, index=False)
+    print(ctrl.to_string(index=False))
+    return tabla
 
 
 # ---------------------------------------------------------------------------
