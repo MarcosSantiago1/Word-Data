@@ -80,6 +80,29 @@ Un mismo dato de la base absoluta puede ser parte del KPI de varias matrices dis
 
 En algunos casos (por ejemplo `mortalidad_transito_x100k` o `pisa_matematica`) la matriz que la suma después no repite la unidad en su propio archivo `variables_kpi.csv`: la página igual la muestra bien porque, si falta, toma la unidad del diccionario general de la base absoluta. No es una inconsistencia de datos, sólo una columna que una matriz completó y otra no.
 
+## Variables que conviene combinar
+
+Pedido de la usuaria (2026-12-26): "hace una lista de variables que conviene combinar", siguiendo el KPI/rol que ya tiene marcado cada variable en las matrices (columna `kpi`/`kpis` de cada `variables_kpi*.csv`), no una búsqueda aparte entre vistas.
+
+Agrupé las variables de cada vista por su propio número de KPI y, dentro de cada grupo, busqué pares cuyo nombre comparte casi todas las palabras. Esto separa dos casos muy distintos que caen en el mismo KPI:
+
+- **La mayoría**: son sub-indicadores complementarios, no la misma cosa con otra fuente. Por ejemplo, dentro de un mismo KPI de vacunación hay una variable por cada vacuna; dentro de un KPI de huelgas de transporte hay cantidad, días y porcentaje del total; dentro de "control de calidad de la obra" hay antes/durante/después. Combinarlas perdería información, no la gana. No van en esta lista.
+- **Una minoría real**: dos o más variables que miden exactamente el mismo concepto, tomado de fuentes distintas (o de la misma fuente en otra escala), así que conviene combinarlas con un orden de prioridad para ganar cobertura de países y años donde a una fuente le falta el dato y a la otra no — en vez de promediarlas, porque no son dos cosas a promediar sino una sola medida con dos proveedores.
+
+Candidatas a combinar (orden de prioridad sugerido, de la fuente más completa/confiable a la de respaldo):
+
+| Concepto | Variables | Vista(s) / KPI | Fuentes |
+|---|---|---|---|
+| Estado de derecho (índice general) | `indice_estado_derecho_vdem_0_1` → `indice_estado_derecho_wjp_0_1` → `estado_derecho_bti_1_10` → `indice_estado_derecho_0_100` → `indice_estado_derecho` | derecho (y macro) | V-Dem, WJP, BTI y otra fuente agregada — cuatro mediciones del mismo concepto |
+| Inflación (IPC) | `inflacion_ipc_pct` → `inflacion_ipc_fmi_pct` | macro | Banco Mundial vs. FMI |
+| PIB per cápita (nivel/crecimiento, PPA) | `pib_pc_ppa_constante_fmi` → `pib_pc_ppp` → `crecimiento_pib_pc_pct` / `crecimiento_pib_real_fmi_pct` | macro | Distinta fuente y vintage (BM/FMI) para el mismo concepto |
+| Camas de hospital | `camas_hospital_oms_x10000` → `camas_hospital_x1000` | salud | OMS vs. otra fuente, misma medida en otra escala |
+| Red ferroviaria (extensión) | `red_ferroviaria_km` → `red_ferroviaria_km_factbook` | logística | ITF/fuente de transporte vs. CIA World Factbook |
+| Tráfico portuario de contenedores | `itf_contenedores_maritimos_teu` → `trafico_contenedores_teu` → `contenedores_teu_x1000_hab` (esta última ya normalizada por habitante, no la combinaría con las dos crudas) | logística | ITF vs. otra fuente de tráfico marítimo |
+| Residuos municipales generados (kg/hab) | `residuos_municipales_generados_kg_hab` (Eurostat, países UE) → `residuos_municipales_kg_hab` (OCDE, países fuera de la UE) | urbano | Mismo concepto, cobertura de países que no se superpone (UE vs. resto OCDE): es casi un caso de "completar", no de elegir la mejor |
+
+No agregué código para combinarlas: es una lista para decidir. Si la usuaria quiere que se implemente, lo natural es sumar en `base_absoluta` (o en el exportador del comparador) una variable "coalescida" por fila (`COALESCE` en el orden de la tabla), dejando las originales como están para quien quiera ver la fuente exacta.
+
 ## Cómo rehacer este chequeo
 
 ```python
