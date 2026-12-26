@@ -42,9 +42,13 @@ def leer(ruta, **kw):
 # cambio: "pct" = cambio relativo en %, "pts" = diferencia en la unidad
 #         (se usa para porcentajes, años, °C, índices acotados).
 # ---------------------------------------------------------------------------
-def ind(id_, nombre, unidad, fuente, mejor, cambio, dec=1, nota=""):
-    return dict(id=id_, nombre=nombre, unidad=unidad, fuente=fuente,
-                mejor=mejor, cambio=cambio, dec=dec, nota=nota)
+def ind(id_, nombre, unidad, fuente, mejor, cambio, dec=1, nota="", escala=None):
+    """escala="intervalo": el cero no es "nada" (°C), así que no tiene sentido dividir por el año
+    inicial; en el modo índice la página muestra la diferencia con ese año en la misma unidad."""
+    d = dict(id=id_, nombre=nombre, unidad=unidad, fuente=fuente, mejor=mejor, cambio=cambio, dec=dec, nota=nota)
+    if escala:
+        d["escala"] = escala
+    return d
 
 
 IND_PAISES = [
@@ -71,19 +75,55 @@ IND_PAISES = [
 
 IND_PROVINCIAS = [
     ind("pbg_per_capita_pesos_2004", "PBG per cápita", "pesos de 2004", "Argendata / CEPAL", "alto", "pct", 0),
-    ind("salario_real", "Salario privado registrado", "pesos de 2024 por mes", "OEDE, Ministerio de Trabajo", "alto", "pct", 0,
-        "Asalariados privados registrados (SIPA). No incluye empleo público ni informal."),
+    ind("salario_real", "Salario privado registrado (ajustado por inflación)", "pesos de 2024 por mes",
+        "OEDE, Secretaría de Trabajo (remuneración promedio por provincia, SIPA)", "alto", "pct", 0,
+        "Ajustado por inflación: cada año está expresado en pesos de 2024 (deflactor del PIB). Por eso 1995 "
+        "muestra cifras de millones: CABA cobraba 1.120 pesos de 1995, que equivalen a 1,5 millones de pesos de 2024. "
+        "Asalariados privados registrados; no incluye empleo público ni informal."),
+    ind("salario_nominal", "Salario privado registrado (pesos de cada año)", "pesos corrientes por mes",
+        "OEDE, Secretaría de Trabajo (remuneración promedio por provincia, SIPA)", None, "pct", 0,
+        "Sin ajustar por inflación: sirve para ver el número tal como se cobró, no para comparar años."),
     ind("pobreza", "Pobreza", "% de personas", "Cálculo propio con microdatos EPH (INDEC)", "bajo", "pts", 1,
-        "Solo aglomerados urbanos de la EPH, no la provincia entera."),
+        "Solo aglomerados urbanos de la EPH, no la provincia entera. 2003-2015: serie empalmada propia "
+        "(canastas de 2016 llevadas hacia atrás con inflación de índices provinciales; el INDEC no publica "
+        "canastas comparables antes de 2016); 2003 y 2015 tienen solo dos trimestres."),
     ind("indigencia", "Indigencia", "% de personas", "Cálculo propio con microdatos EPH (INDEC)", "bajo", "pts", 1,
-        "Solo aglomerados urbanos de la EPH, no la provincia entera."),
+        "Solo aglomerados urbanos de la EPH, no la provincia entera. 2003-2015: serie empalmada propia."),
     ind("gini_eph", "Desigualdad (Gini, grandes ciudades)", "0 a 1", "Cálculo propio con microdatos EPH (INDEC)", "bajo", "pts", 3),
-    ind("medicos_cada_10000_hab", "Médicos", "por 10.000 habitantes", "Ministerio de Salud", "alto", "pct", 1),
-    ind("vacuna_srp", "Vacuna triple viral (1.ª dosis)", "% de cobertura", "Ministerio de Salud", "alto", "pts", 1,
-        "Puede superar 100 % por diferencias entre padrón y población estimada."),
+    ind("medicos_cada_10000_hab", "Médicos", "por 10.000 habitantes",
+        "Ministerio de Salud, REFEPS: Serie de profesionales de medicina (datos.salud.gob.ar)", "alto", "pct", 1,
+        "Médicos con matrícula, contados por provincia de residencia, divididos por la población del INDEC. "
+        "CABA sale muy alta (unos 220) porque concentra médicos que atienden a todo el conurbano."),
+    ind("vacuna_srp", "Vacuna triple viral (1.ª dosis)", "% de cobertura",
+        "Ministerio de Salud, DiCEI (coberturas de vacunación por jurisdicción)", "alto", "pts", 1,
+        "Vacunas aplicadas en la provincia divididas por los chicos de 1 año que estima la proyección de población. "
+        "Pasa de 100 % cuando se vacunan chicos de otras provincias o la proyección se queda corta (ej. Córdoba 2010: 122 %). "
+        "Leelo como 'cobertura completa' por encima de 95 %."),
     ind("empresas_cada_1000_hab", "Empresas con empleados", "cada 1.000 habitantes", "OEDE, Ministerio de Trabajo", "alto", "pct", 1),
-    ind("presion_tributaria_pct_pbg_estimado", "Presión tributaria provincial", "% del PBG (estimado)", "DNAP, Ministerio de Economía", None, "pts", 1),
-    ind("pct_vab_sector_publico", "Peso del sector público", "% del valor agregado", "CEPAL", None, "pts", 1),
+    ind("presion_tributaria_pct_pbg_estimado", "Presión tributaria provincial", "% del PBG (estimado)",
+        "DNAP, Ministerio de Economía (recaudación) y estimación propia del PBG", None, "pts", 1,
+        "Lo que recauda la propia provincia (Ingresos Brutos, Sellos, Inmobiliario, Automotor y otros; sin la "
+        "coparticipación ni impuestos nacionales) dividido por su PBG. El PBG en pesos corrientes no se publica para "
+        "todas las provincias: se estima repartiendo el PIB nacional según el peso de cada provincia en el VAB de CEPAL."),
+    ind("recaudacion_propia_pc_2024", "Recaudación tributaria propia por habitante", "pesos de 2024 por año",
+        "DNAP, Ministerio de Economía; población INDEC", None, "pct", 0,
+        "Dato duro, sin PBG estimado: impuestos provinciales cobrados por la provincia, ajustados por inflación."),
+    ind("recaudacion_propia_2024", "Recaudación tributaria propia total", "millones de pesos de 2024",
+        "DNAP, Ministerio de Economía", None, "pct", 0,
+        "Dato duro, sin PBG estimado: suma de Ingresos Brutos, Sellos, Inmobiliario, Automotor y otros."),
+    ind("pct_ingresos_brutos", "Peso de Ingresos Brutos en la recaudación propia", "% de lo recaudado",
+        "DNAP, Ministerio de Economía", None, "pts", 1),
+    ind("pct_vab_sector_publico", "Peso del sector público", "% del valor agregado", "CEPAL (VAB por provincia, 52 ramas)",
+        None, "pts", 1,
+        "Suma de tres ramas públicas del valor agregado: administración pública y defensa, enseñanza pública y salud "
+        "pública, sobre el total producido en la provincia. Mide cuánto de la economía provincial es Estado "
+        "(sueldos y aportes, sobre todo), no el gasto ni el empleo."),
+    ind("vab_sector_publico_pc", "Sector público: valor agregado por habitante", "pesos de 2004 por habitante",
+        "CEPAL (VAB por provincia); población INDEC", None, "pct", 0,
+        "Dato duro: valor agregado de las tres ramas públicas, a precios constantes de 2004, por habitante."),
+    ind("pct_vab_adm_publica", "Administración pública y defensa", "% del valor agregado", "CEPAL", None, "pts", 1),
+    ind("pct_vab_ensenanza_publica", "Enseñanza pública", "% del valor agregado", "CEPAL", None, "pts", 1),
+    ind("pct_vab_salud_publica", "Salud pública", "% del valor agregado", "CEPAL", None, "pts", 1),
     ind("pct_vab_turismo", "Peso del turismo (hoteles y restaurantes)", "% del valor agregado", "CEPAL", None, "pts", 1),
     ind("agua_de_red", "Hogares con agua de red", "% de hogares", "Censos 2010 y 2022 (INDEC)", "alto", "pts", 1,
         "Solo dos puntos: censos 2010 y 2022."),
@@ -99,20 +139,31 @@ IND_PROVINCIAS = [
     ind("bovinos", "Stock bovino", "cabezas al 31 de diciembre", "MAGyP / SENASA", None, "pct", 0),
     ind("pernoctes", "Pernoctes en hoteles", "noches por año", "EOH (INDEC)", None, "pct", 0,
         "Suma de las localidades relevadas: es un piso, no el total provincial."),
-    ind("temperatura", "Temperatura media anual", "°C", "Banco Mundial (CCKP, ERA5)", None, "pts", 2),
-    ind("habitantes", "Población", "habitantes", "INDEC (proyecciones base Censo 2010)", None, "pct", 0),
+    ind("temperatura", "Temperatura media anual", "°C", "Banco Mundial (CCKP, reanálisis ERA5)", None, "pts", 2,
+        "Promedio de la temperatura del aire a 2 metros de todos los días del año, sobre toda la superficie de la "
+        "provincia (grilla de 0,25°).", "intervalo"),
+    ind("esperanza_vida", "Esperanza de vida al nacer", "años", "INDEC (tablas de mortalidad 2019 y proyección base Censo 2022)",
+        "alto", "pts", 1, "2019 es la tabla de mortalidad observada; 2025 es la proyección del INDEC."),
+    ind("habitantes", "Población", "habitantes", "INDEC: proyecciones base Censo 2022; 2010-2021 empalmado", None, "pct", 0,
+        "Desde 2022, proyección del INDEC con base en el Censo 2022 (publicada en octubre de 2025). 2010-2021: la "
+        "proyección base 2010, corregida en línea recta para empalmar con el Censo 2022 sin salto."),
 ]
 
 IND_LATAM = [
     ind("pib_pc_usd_ppa_constante", "PIB per cápita", "US$ PPA constantes", "OCDE (regiones)", "alto", "pct", 0,
         "Brasil, Chile, Colombia, México y Perú."),
-    ind("esperanza_vida_anios", "Esperanza de vida al nacer", "años", "OCDE (regiones)", "alto", "pts", 1),
+    ind("esperanza_vida_anios", "Esperanza de vida al nacer", "años", "OCDE (regiones), IBGE (Brasil) e INDEC (Argentina)",
+        "alto", "pts", 1, "Brasil: proyección del IBGE revisión 2018. Argentina: OCDE hasta 2009, INDEC 2019 y 2025."),
     ind("mortalidad_infantil_x1000", "Mortalidad infantil", "por 1.000 nacidos vivos", "OCDE (regiones)", "bajo", "pct", 1),
     ind("tasa_desempleo_pct", "Desempleo", "% de la población activa", "OCDE (regiones)", "bajo", "pts", 1),
-    ind("homicidios_x100mil", "Homicidios", "por 100.000 habitantes", "OCDE (regiones)", "bajo", "pct", 1),
+    ind("homicidios_x100mil", "Homicidios", "por 100.000 habitantes", "OCDE (regiones)", "bajo", "pct", 1,
+        "Solo Chile, Colombia, México y Perú (2012-2014): la OCDE no publica Argentina ni Brasil."),
     ind("medicos_x1000", "Médicos", "por 1.000 habitantes", "OCDE (regiones)", "alto", "pct", 2),
     ind("pct_25_64_con_terciaria", "Adultos con educación terciaria", "% de 25 a 64 años", "OCDE (regiones)", "alto", "pts", 1),
-    ind("temperatura", "Temperatura media anual", "°C", "Banco Mundial (CCKP) y OCDE", None, "pts", 2),
+    ind("temperatura", "Temperatura media anual", "°C", "Banco Mundial (CCKP, reanálisis ERA5) y OCDE", None, "pts", 2,
+        "Promedio de la temperatura del aire a 2 metros de todos los días del año, sobre toda la superficie de la "
+        "subdivisión. Va de unos 3 °C (zonas andinas) a 29 °C (Caribe y Amazonía). En el modo índice se muestra "
+        "cuántos grados subió o bajó desde el año inicial, no un índice.", "intervalo"),
     ind("bovinos", "Stock bovino", "cabezas", "MAGyP (ARG), IBGE (BRA), ICA (COL)", None, "pct", 0),
     ind("soja_tn", "Producción de soja", "toneladas", "MAGyP (ARG), IBGE (BRA), EVA (COL)", None, "pct", 0),
     ind("maiz_tn", "Producción de maíz", "toneladas", "MAGyP (ARG), IBGE (BRA), EVA (COL)", None, "pct", 0),
@@ -217,7 +268,8 @@ def nivel_provincias():
     pobl = pobl[pobl.anio <= ULTIMO_ANIO_COMPLETO + 1]  # proyecciones: no ir al futuro
     sal = leer(P + "salarios_provincia_anual.csv")
     pob = leer(P + "pobreza_gini_provincia_anual.csv")
-    pob = pob[pob.trimestres_con_dato >= 3]  # un solo trimestre es muy ruidoso
+    # un solo trimestre es muy ruidoso; 2003 y 2015 (serie empalmada) solo tienen dos publicados
+    pob = pob[(pob.trimestres_con_dato >= 3) | ((pob.trimestres_con_dato == 2) & pob.anio.isin([2003, 2015]))]
     salud = leer(P + "salud_provincia_anual.csv")
     emp = leer(P + "empresas_con_empleados_provincia_anual.csv")
     imp = leer(P + "carga_impositiva_provincia_anual.csv")
@@ -231,6 +283,8 @@ def nivel_provincias():
     tur = leer(P + "turismo_hoteles_provincia_anual.csv")
     tur = tur[(tur.meses_con_dato >= 12) & (tur.anio <= ULTIMO_ANIO_COMPLETO)]
     temp = leer(P + "temperatura_provincia_anual.csv")
+    evn = leer(P + "esperanza_vida_provincia.csv")
+    evn = evn[evn.anio <= ANIO_ACTUAL]
 
     def cultivo(nombre, col):
         d = agro[agro.cultivo == nombre][["provincia_iso", "anio", "produccion_tn"]].rename(columns={"produccion_tn": col})
@@ -251,6 +305,9 @@ def nivel_provincias():
     T["salario_real"] = con_total(
         sal.rename(columns={"salario_promedio_mensual_pesos_2024": "salario_real"}), "salario_real",
         "ponderado", peso="puestos_asalariados_privados_registrados")
+    T["salario_nominal"] = con_total(
+        sal.rename(columns={"salario_promedio_mensual_pesos": "salario_nominal"}), "salario_nominal",
+        "ponderado", peso="puestos_asalariados_privados_registrados")
     T["pobreza"] = pob.rename(columns={"pct_personas_pobres_estimado": "pobreza"})
     T["indigencia"] = pob.rename(columns={"pct_personas_indigentes_estimado": "indigencia"})
     T["gini_eph"] = pob.rename(columns={"gini_ingreso_per_capita_familiar_estimado_grandes_ciudades": "gini_eph"})
@@ -260,6 +317,19 @@ def nivel_provincias():
     T["empresas_cada_1000_hab"] = con_total(emp2, "empresas_cada_1000_hab", "cociente",
                                             numerador="empresas_con_empleados", denominador="habitantes", factor=1e3)
     T["presion_tributaria_pct_pbg_estimado"] = imp
+    T["recaudacion_propia_pc_2024"] = con_total(
+        imp.merge(pobl[["provincia_iso", "anio", "habitantes"]], on=["provincia_iso", "anio"], how="left")
+        .assign(_rec=lambda d: d.recaudacion_propia_mill_pesos_2024 * 1e6,
+                recaudacion_propia_pc_2024=lambda d: d.recaudacion_por_habitante_pesos_2024),
+        "recaudacion_propia_pc_2024", "cociente", numerador="_rec", denominador="habitantes")
+    T["recaudacion_propia_2024"] = con_total(imp.rename(columns={"recaudacion_propia_mill_pesos_2024": "recaudacion_propia_2024"}),
+                                             "recaudacion_propia_2024")
+    T["pct_ingresos_brutos"] = imp.rename(columns={"pct_ingresos_brutos_en_total": "pct_ingresos_brutos"})
+    vsp = indic.assign(_vsp=indic.vab_total_mill_pesos_2004 * 1e6 * indic.pct_vab_sector_publico / 100)
+    T["vab_sector_publico_pc"] = con_total(vsp.assign(vab_sector_publico_pc=vsp._vsp / vsp.poblacion),
+                                           "vab_sector_publico_pc", "cociente", numerador="_vsp", denominador="poblacion")
+    for c in ["pct_vab_adm_publica", "pct_vab_ensenanza_publica", "pct_vab_salud_publica"]:
+        T[c] = indic
     T["pct_vab_sector_publico"] = indic
     T["pct_vab_turismo"] = indic
     T["agua_de_red"] = con_total(cen.rename(columns={"pct_hogares_agua_de_red": "agua_de_red"}), "agua_de_red",
@@ -276,6 +346,7 @@ def nivel_provincias():
     T["bovinos"] = con_total(bov.rename(columns={"total_cabezas": "bovinos"}), "bovinos")
     T["pernoctes"] = con_total(tur.rename(columns={"pernoctes_total": "pernoctes"}), "pernoctes")
     T["temperatura"] = temp.rename(columns={"temperatura_media_c": "temperatura"})
+    T["esperanza_vida"] = evn.rename(columns={"esperanza_vida_al_nacer": "esperanza_vida"})
     T["habitantes"] = con_total(pobl, "habitantes")
     tablas = {k: (v, "provincia_iso", "anio", k) for k, v in T.items()}
 
@@ -309,7 +380,8 @@ def nivel_latam():
     maestro_pais = leer("maestros/paises_maestro.csv").set_index("iso3")
 
     T = {}
-    for c in ["pib_pc_usd_ppa_constante", "esperanza_vida_anios", "mortalidad_infantil_x1000", "tasa_desempleo_pct",
+    T["esperanza_vida_anios"] = leer(L + "esperanza_vida_subdivision_anual.csv")
+    for c in ["pib_pc_usd_ppa_constante", "mortalidad_infantil_x1000", "tasa_desempleo_pct",
               "homicidios_x100mil", "medicos_x1000", "pct_25_64_con_terciaria", "poblacion"]:
         T[c] = ocde
     T["temperatura"] = temp.rename(columns={"temperatura_media_c": "temperatura"})

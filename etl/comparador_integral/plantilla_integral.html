@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparador integral de países</title>
-<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y seis miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
+<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y siete miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial, sistema educativo), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -33,7 +33,7 @@ p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;overflow-y:auto;max-height:min(640px,70vh)}
 [hidden]{display:none!important}
 
 /* Selector de países */
@@ -91,6 +91,8 @@ table{border-collapse:collapse;width:100%}
 th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 th{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--line)}
+thead th:first-child{z-index:3}
 th .n{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px}
 th .n i{width:10px;height:10px;border-radius:50%}
 tr.tema td{background:var(--card2);color:var(--sky);font-weight:600;text-align:left;font-size:14px;padding-block:8px}
@@ -155,6 +157,8 @@ details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;paddi
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
 .mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
 .mini h3{margin:0;font-size:17px;line-height:1.25}
+.tip-host{cursor:help;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--axis)}
+.tip-host:hover,.tip-host:focus-visible{text-decoration-color:var(--sky)}
 .mini .u{font-size:13px;color:var(--muted);margin:2px 0 8px}
 .lect{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
 .lect span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
@@ -169,6 +173,7 @@ details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;paddi
 #map{display:block;width:100%;height:auto;aspect-ratio:2.2/1;min-height:260px;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.mueve{cursor:grabbing}
 #map .tierra{fill:#0f3254;stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
+svg .etq{font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 #map .p{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
 #map .p:hover{stroke:var(--sky);stroke-width:1.5}
 #map .otro{fill:#1a3653;stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
@@ -228,7 +233,7 @@ footer{border-top:1px solid var(--line)}
 <header class="band" style="padding-bottom:0">
   <div class="in">
     <h1>Comparador integral de países</h1>
-    <p class="lead">Los mismos países, mirados desde todas las vistas del proyecto: los indicadores clave, seis matrices de 30 KPI, la resiliencia de sus grandes ciudades y el progreso en el tiempo.</p>
+    <p class="lead">Los mismos países, mirados desde todas las vistas del proyecto: los indicadores clave, las matrices de 30 KPI de cada tema, la resiliencia de sus grandes ciudades y el progreso en el tiempo.</p>
     <p class="small fecha" id="fecha"></p>
     <div class="pick">
       <div class="chips" id="chips" aria-live="polite"></div>
@@ -277,6 +282,7 @@ footer{border-top:1px solid var(--line)}
     <div class="graf">
       <div class="ctl">
         <select id="ind" aria-label="Indicador"></select>
+        <button type="button" class="info" id="indInfo" data-k="" aria-label="Qué significa el indicador elegido">i</button>
         <label><input type="checkbox" id="vmed" checked> Mediana mundial</label>
         <span class="small" id="unidad"></span>
       </div>
@@ -372,6 +378,15 @@ footer{border-top:1px solid var(--line)}
         <div class="scroll"><table class="ctabla" id="cperfil"></table></div>
       </div>
     </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Desagregar un enfoque</h2>
+    <p class="small" style="margin-bottom:14px;max-width:90ch">Cada enfoque resume varios indicadores en un solo percentil. Elegí uno para ver sus indicadores uno por uno, en las ciudades comparadas.</p>
+    <div class="temas" id="cenfsel" role="group" aria-label="Elegir enfoque" style="margin-bottom:14px"></div>
+    <div id="cenfcab"></div>
+    <div class="scroll"><table class="ctabla" id="cenftabla"></table></div>
   </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -475,7 +490,7 @@ let geo = null, vb = null, mapaHecho = false, hoverY = null, minisGeo = [];
 
 /* ---------- Color de cada país: el de su bandera, legible sobre el fondo azul ---------- */
 let colr = {};
-const PALETA = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23"];
+const PALETA = ["#4da3ff", "#ff7a2e", "#19d3a2", "#ffc21a", "#ff5fa2", "#7ee03a"];
 const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const gam = c => 255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055);
 function aLab(hex) {
@@ -491,7 +506,8 @@ function aHex([L, A, B]) {
 function ajustar(hex, Lfija) {
   const [L, A, B] = aLab(hex), C = Math.hypot(A, B);
   if (C < .06) return null;
-  const L2 = Lfija || Math.min(.8, Math.max(.62, L)), k = Math.max(1, .11 / C);
+  // Colores más marcados sobre el fondo azul: más saturados (croma mínimo 0,16) y luminosos
+  const L2 = Lfija || Math.min(.82, Math.max(.68, L)), k = Math.max(1, .16 / C);
   return aHex([L2, A * k, B * k]);
 }
 const dist = (a, b) => { const x = aLab(a), y = aLab(b); return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
@@ -734,10 +750,22 @@ function nice(lo, hi, n) {
   for (let x = a; x <= b + step / 2; x += step) t.push(+x.toFixed(10));
   return t;
 }
+/* Nombre de cada línea al inicio, en su color, sin pisarse entre sí */
+function etiquetasInicio(items, top, bottom) {
+  const it = items.filter(x => x.x != null).sort((a, b) => a.y - b.y), paso = 15;
+  it.forEach((x, k) => { x.ly = x.y; if (k && x.ly < it[k - 1].ly + paso) x.ly = it[k - 1].ly + paso; });
+  const exceso = it.length ? it[it.length - 1].ly - (bottom - 4) : 0;
+  if (exceso > 0) it.forEach(x => { x.ly -= exceso; });
+  it.forEach((x, k) => { if (x.ly < top + 10) x.ly = top + 10 + k * paso; });
+  return it.map(x => `<text x="${(x.x - 8).toFixed(1)}" y="${(x.ly + 4).toFixed(1)}" text-anchor="end" class="etq" style="fill:${x.color}">${esc(x.nombre)}</text>`).join("");
+}
+// Ancho del margen para los nombres (aprox. 7,2 px por letra a 12,5 px, negrita)
+const anchoEtq = nombres => Math.min(170, 14 + Math.max(0, ...nombres.map(n => n.length)) * 7.2);
 function grafico() {
   const ind = I[E.indSel], svg = $("svg"), W = svg.clientWidth, H = svg.clientHeight;
   if (!ind || !W) return;
   $("unidad").textContent = `${uni(ind)} · Fuente: ${ind.fuente} · Dato más reciente en el mundo: ${ymaxInd(ind)}`;
+  $("indInfo").dataset.k = `IND|${ind.id}`;
   const conMed = $("vmed").checked && ind.fmt !== "sino";
   const series = sel.map(iso => ({iso, s: ind.serie[iso] || []}));
   const y0 = ind.a0, vals = [];
@@ -752,24 +780,26 @@ function grafico() {
   const ticks = ind.fmt === "sino" ? [0, 1] : nice(lo, hi, H < 330 ? 4 : 5);
   lo = ticks[0]; hi = ticks[ticks.length - 1];
   const tl = ticks.map(t => fmt(t, ind));
-  const ml = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+  const ml0 = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+  const ml = ml0 + (W > 560 ? anchoEtq(series.filter(x => x.s.some(v => v != null)).map(x => P[x.iso].nombre)) : 0);
   const X = y => ml + (y1 === y0 ? .5 : (y - y0) / (y1 - y0)) * (W - ml - mr);
   const Y = v => mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
   let g = "";
-  ticks.forEach((t, k) => { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+  ticks.forEach((t, k) => { g += `<line x1="${ml0}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml0 - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
   if (lo < 0 && hi > 0) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
   const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 64))));
   for (let y = y0; y <= y1; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
   const linea = (s, color, extra) => {
     const pts = s.map((v, i) => v == null ? null : [X(y0 + i).toFixed(1), Y(v).toFixed(1)]).filter(Boolean);
     if (!pts.length) return "";
-    let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
+    let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="${extra ? 2 : 3}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
     if (pts.length < s.filter((v, i) => i <= y1 - y0).length * .6 || pts.length <= 8)
       o += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"/>`).join("");
     return o;
   };
   if (conMed) g += linea(ind.mediana, "var(--ink2)", `stroke-dasharray="5 4"`);
   series.forEach(x => { g += linea(x.s, col(x.iso), ""); });
+  if (W > 560) g += etiquetasInicio(series.map(x => { const k = x.s.findIndex(v => v != null); return k < 0 ? {x: null} : {x: X(y0 + k), y: Y(x.s[k]), color: col(x.iso), nombre: P[x.iso].nombre}; }), mt, H - mb);
   g += `<line id="cross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
   svg.innerHTML = g;
   geo = {ind, X, y0, y1, ml, mr, W, conMed};
@@ -817,6 +847,11 @@ function tipDato(k) {
     const ind = I[b], y = +c, n = delAnio(ind, y).length;
     return `<div class="a">Mediana mundial · ${esc(ind.nombre)}</div><p>Mediana de <strong>${n} países</strong> con dato en <strong>${y}</strong> (${hace(y)}).</p><p>Fuente: ${esc(ind.fuente)}</p>`;
   }
+  if (a === "ENF") {
+    const cat = CD.cat_enf[b], ind = cat.ind.find(i => i.id === c); if (!ind) return "";
+    const nomEnf = (CD.enfoques.find(e => e.id === b) || {}).nombre || b;
+    return `<div class="a">${esc(ind.nombre)}</div><p>Unidad: ${esc(ind.unidad)} · ${ind.sentido < 0 ? "más alto = menos crítico" : "más alto = más crítico"}</p><p>Indicador de "${esc(cat.indice)}" (${esc(nomEnf)}).</p>${ind.fuente ? `<p>Fuente: ${esc(ind.fuente)}</p>` : ""}<p>Mediana de las 375 ciudades: ${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "sin dato"}.</p>`;
+  }
   const iso = b, pais = P[iso] ? P[iso].nombre : iso;
   if (a === "T") {
     const t = G.todas[+c], x = t.d[iso];
@@ -827,7 +862,7 @@ function tipDato(k) {
   if (!u) return "";
   const p = puesto(ind, iso), ym = ymaxInd(ind);
   const rk = p && ind.id !== "felicidad_ranking" ? `<p>Puesto <strong>${p.rank}.º de ${p.n}</strong> países, comparando el último dato de cada uno (desde ${ultimos(ind).desde}).</p>` : "";
-  return `<div class="a">${fl(iso)} ${esc(pais)} · ${esc(ind.nombre)}</div><p>Último dato: <strong>${u.y}</strong> (${hace(u.y)}).</p>${ym > u.y ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}${rk}<p>Fuente: ${esc(ind.fuente)}</p>`;
+  return `<div class="a">${fl(iso)} ${esc(pais)} · ${esc(ind.nombre)}</div><p>Último dato: <strong>${u.y}</strong> (${hace(u.y)}).</p>${ym > u.y ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}${rk}<p>Fuente: ${esc(ind.fuente_pais && ind.fuente_pais[iso] ? ind.fuente_pais[iso] + " (variable combinada)" : ind.fuente)}</p>`;
 }
 function verTip(el) {
   let h = ""; try { h = tipDato(el.dataset.k); } catch (e) {}
@@ -840,7 +875,7 @@ function verTip(el) {
 }
 
 /* ---------- Todas las variables (solo General) ---------- */
-const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/^es /, "");
+const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/\bugm3\b/g, "(µg/m³)").replace(/^es /, "");
 function todas() {
   if (vistaId !== "general" || !$("todas").open) return;
   const q = norm($("qv").value.trim());
@@ -864,15 +899,15 @@ function ttemasBotones() {
 function minis() {
   if (sub !== "tiempo" || !V || !esPaises(vistaId)) return;
   let items;
-  if (!V.kpis) items = V.indicadores.filter(i => i.tema === E.ttema).map(ind => ({ind, h: ind.nombre, s: `${uni(ind)} · ${ind.fuente}`}));
+  if (!V.kpis) items = V.indicadores.filter(i => i.tema === E.ttema).map(ind => ({ind, h: ind.nombre, s: `${uni(ind)} · ${ind.fuente}`, k: `IND|${ind.id}`}));
   else {
     items = []; const vistos = new Set();
     for (const k of V.kpis.filter(k => k.tema === E.ttema)) {
       const ids = E.modo === "resumen" ? [k.principal].filter(Boolean) : k.vars;
-      for (const id of ids) if (!vistos.has(id)) { vistos.add(id); const ind = I[id]; items.push({ind, h: E.modo === "resumen" ? `KPI ${k.n} · ${k.nombre}` : ind.nombre, s: E.modo === "resumen" ? `${ind.nombre} · ${uni(ind)}` : `KPI ${k.n} · ${uni(ind)} · ${ind.fuente}`}); }
+      for (const id of ids) if (!vistos.has(id)) { vistos.add(id); const ind = I[id]; items.push({ind, h: E.modo === "resumen" ? `KPI ${k.n} · ${k.nombre}` : ind.nombre, s: E.modo === "resumen" ? `${ind.nombre} · ${uni(ind)}` : `KPI ${k.n} · ${uni(ind)} · ${ind.fuente}`, k: E.modo === "resumen" ? `KPI|${k.n}` : `IND|${ind.id}`}); }
     }
   }
-  $("minis").innerHTML = items.length ? items.map((x, k) => `<div class="mini"><h3>${esc(x.h)}</h3><p class="u">${esc(x.s)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(x.ind.nombre)} a lo largo del tiempo"></svg></div>`).join("") : `<p class="small">Esta dimensión no tiene variables con datos en la base todavía.</p>`;
+  $("minis").innerHTML = items.length ? items.map((x, k) => `<div class="mini"><h3 class="tip-host" tabindex="0" data-k="${esc(x.k)}" aria-label="${esc(x.h)}: qué significa este indicador">${esc(x.h)}</h3><p class="u">${esc(x.s)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(x.ind.nombre)} a lo largo del tiempo"></svg></div>`).join("") : `<p class="small">Esta dimensión no tiene variables con datos en la base todavía.</p>`;
   minisGeo = items.map(x => ({ind: x.ind}));
   dibujarMinis();
 }
@@ -1005,7 +1040,7 @@ function tocar(iso) {
 }
 
 /* ============ Resiliencia de ciudades ============ */
-let CD = null, CI = {}, csel = [], cmanual = false, cver = {}, ccolr = {}, dgeo = null;
+let CD = null, CI = {}, csel = [], cmanual = false, cver = {}, ccolr = {}, dgeo = null, cenf = null;
 const pct590 = c => c.tot == null ? null : 100 * c.tot / 590;
 const medianaDe = v => { v = v.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
 function ciudadesPorPais() {
@@ -1031,7 +1066,7 @@ function armarCiudades() {
   csel = csel.filter(id => CI[id]);
   redibujarCiudades();
 }
-function redibujarCiudades() { ccolores(); ctabla(); cchips(); esenciales(); cperfil(); dispersion(); }
+function redibujarCiudades() { ccolores(); ctabla(); cchips(); esenciales(); cperfil(); cenfBotones(); cenfTabla(); dispersion(); }
 function toggleCiudad(id) {
   $("cmsg").textContent = "";
   if (csel.includes(id)) csel = csel.filter(x => x !== id);
@@ -1101,6 +1136,29 @@ function cperfil() {
   h += `<tr class="tema"><td colspan="${cs.length + 1}">Otros datos</td></tr>`;
   h += f("Metro o subte (km)", c => c.metro == null ? null : c.metro ? nfmt(c.metro, 1) : "no tiene") + f("Evidencia citada (de 141 preguntas)", c => c.ac ? `${c.ac.ev} (${c.ac.alta} alta)` : "no revisada") + f("Cómo se evaluó", c => c.mano ? "A mano" : "Modelo");
   $("cperfil").innerHTML = h + "</tbody>";
+}
+function cenfCats() { return CD.enfoques.filter(e => CD.cat_enf && CD.cat_enf[e.id]); }
+function cenfBotones() {
+  const cats = cenfCats();
+  if (!cats.some(e => e.id === cenf)) cenf = null;
+  $("cenfsel").innerHTML = cats.map(e => `<button type="button" class="btn${cenf === e.id ? " on" : ""}" data-e="${esc(e.id)}" aria-pressed="${cenf === e.id}">${esc(e.nombre)}</button>`).join("");
+}
+function cenfTabla() {
+  const cs = csel.map(id => CI[id]);
+  if (!cenf) { $("cenfcab").innerHTML = ""; $("cenftabla").innerHTML = cenfCats().length ? `<tbody><tr><td class="vacio">Elegí un enfoque arriba para ver sus indicadores uno por uno.</td></tr></tbody>` : ""; return; }
+  const cat = CD.cat_enf[cenf];
+  $("cenfcab").innerHTML = `<p class="small" style="margin:0 0 10px"><strong>${esc(cat.indice)}:</strong> ${esc(cat.pregunta)}. Cada indicador está en su propia unidad; el que compara entre ciudades es el percentil ya mostrado arriba, en "Perfil de cada ciudad".</p>`;
+  if (!cs.length) { $("cenftabla").innerHTML = `<tbody><tr><td class="vacio">Sumá ciudades a la comparación.</td></tr></tbody>`; return; }
+  let h = `<thead><tr><th></th>${cs.map(c => `<th><span class="n"><i style="background:${ccol(c.id)}"></i>${fl(c.iso)}${esc(c.n)}</span></th>`).join("")}<th>Mediana de las 375</th></tr></thead><tbody>`;
+  for (const ind of cat.ind) {
+    const vals = cs.map(c => c.sub && c.sub[cenf] ? c.sub[cenf][ind.id] : null);
+    const have = vals.filter(v => v != null);
+    const best = have.length > 1 ? (ind.sentido < 0 ? Math.max(...have) : Math.min(...have)) : null;
+    h += `<tr><td><span class="nom tip-host" tabindex="0" data-k="ENF|${esc(cenf)}|${esc(ind.id)}">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>`;
+    h += vals.map(v => v == null ? `<td class="vacio">sin dato</td>` : `<td>${nfmt(v, ind.dec)}${best != null && v === best ? '<span class="best">menos crítico</span>' : ""}</td>`).join("");
+    h += `<td>${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "—"}</td></tr>`;
+  }
+  $("cenftabla").innerHTML = h + "</tbody>";
 }
 function dispersion() {
   const svg = $("dsvg"), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
@@ -1215,16 +1273,17 @@ function pentsUI() {
 function dibujarProgreso() {
   if (!PD || vistaId !== "progreso") return;
   const i = pind(), e = pest(), [a, b] = prango(), ents = pents(), modo = e.modo;
-  $("ptit").textContent = i.nombre + (modo === "indice" ? ` · índice ${a} = 100` : modo === "ranking" ? " · puesto en el ranking" : "");
+  const dif = modo === "indice" && i.escala === "intervalo";   // °C: diferencia con el año inicial, no índice
+  $("ptit").textContent = i.nombre + (dif ? ` · diferencia con ${a} (${i.unidad})` : modo === "indice" ? ` · índice ${a} = 100` : modo === "ranking" ? " · puesto en el ranking" : "");
   $("psub").textContent = `${modo === "ranking" ? `1.º = ${i.mejor === "bajo" ? "el más bajo" : "el más alto"} entre todos los lugares con dato` : i.unidad} · ${a}-${b} · Fuente: ${i.fuente}${i.nota ? " · " + i.nota : ""}`;
   const rk = modo === "ranking" ? prankings(i.id) : null;
   const series = ents.map(id => {
     let base = null;
-    if (modo === "indice") for (let y = a; y <= Math.min(b, a + TOL); y++) { const v = pvalor(i.id, id, y); if (v) { base = v; break; } }
+    if (modo === "indice") for (let y = a; y <= Math.min(b, a + TOL); y++) { const v = pvalor(i.id, id, y); if (v != null && (v || dif)) { base = v; break; } }
     const pts = [];
     for (let y = a; y <= b; y++) {
       let v = pvalor(i.id, id, y);
-      if (v != null && modo === "indice") v = base ? 100 * v / base : null;
+      if (v != null && modo === "indice") v = base == null ? null : dif ? v - base : 100 * v / base;
       if (v != null && modo === "ranking") v = rk[y] && rk[y].pos[id] || null;
       pts.push(v);
     }
@@ -1240,21 +1299,26 @@ function dibujarProgreso() {
     const ticks0 = nice(modo === "ranking" ? 1 : lo, hi, H < 330 ? 4 : 5);
     lo = modo === "ranking" ? 1 : ticks0[0]; hi = ticks0[ticks0.length - 1];
     const ticks = modo === "ranking" ? [1, ...ticks0.filter(t => t > 1)] : ticks0;
-    const fy = v => modo === "ranking" ? `${Math.round(v)}.º` : modo === "indice" ? nfmt(v, 0) : pfv(v, i);
+    const fy = v => modo === "ranking" ? `${Math.round(v)}.º` : dif ? `${v > 0 ? "+" : v < 0 ? "−" : ""}${nfmt(Math.abs(v), 1)} ${i.unidad}` : modo === "indice" ? nfmt(v, 0) : pfv(v, i);
     const tl = ticks.map(fy);
-    const ml = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+    const ml0 = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+    const nomCorto = id => pn === "latam" ? pnivel().entidades[id].n : pnom(id);
+    const ml = ml0 + (W > 560 ? anchoEtq(series.filter(s => s.pts.some(v => v != null)).map(s => nomCorto(s.id))) : 0);
     const X = y => ml + (b === a ? .5 : (y - a) / (b - a)) * (W - ml - mr);
     const Y = v => modo === "ranking" ? mt + (v - lo) / (hi - lo || 1) * (H - mt - mb) : mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
     let g = "";
-    ticks.forEach((t, k) => { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
-    if (modo === "indice" && 100 >= lo && 100 <= hi) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--axis)" stroke-dasharray="4 4"/>`;
+    ticks.forEach((t, k) => { g += `<line x1="${ml0}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml0 - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+    if (dif && 0 >= lo && 0 <= hi) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)" stroke-dasharray="4 4"/>`;
+    if (modo === "indice" && !dif && 100 >= lo && 100 <= hi) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--axis)" stroke-dasharray="4 4"/>`;
     const paso = Math.max(1, Math.ceil((b - a) / Math.max(2, Math.floor((W - ml) / 64))));
     for (let y = a; y <= b; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
     series.forEach(s => {
       const pts = s.pts.map((v, k) => v == null ? null : [X(a + k).toFixed(1), Y(v).toFixed(1)]).filter(Boolean);
-      if (pts.length > 1) g += `<path d="M${pts.join("L")}" fill="none" stroke="${pcol(s.id)}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (pts.length > 1) g += `<path d="M${pts.join("L")}" fill="none" stroke="${pcol(s.id)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
       if (pts.length <= 12) g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${pcol(s.id)}" stroke="var(--card)" stroke-width="2"/>`).join("");
     });
+    if (W > 560) g += etiquetasInicio(series.map(s => { const k = s.pts.findIndex(v => v != null); return k < 0 ? {x: null} : {x: X(a + k), y: Y(s.pts[k]), color: pcol(s.id), nombre: nomCorto(s.id)}; }), mt, H - mb);
+    if (modo === "valor" && /cobertura/.test(i.unidad) && 100 >= lo && 100 <= hi) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--axis)" stroke-dasharray="4 4"/><text x="${W - mr}" y="${Y(100) - 5}" text-anchor="end">100 %</text>`;
     g += `<line id="pcross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
     svg.innerHTML = g; pgeo = {X, a, b, ml, mr, W, series, fy};
     $("pley").innerHTML = ents.map(id => `<span><i style="background:${pcol(id)}"></i>${pflag(id)}${esc(pnom(id))}${pnivel().datos[i.id][id] ? "" : " (sin dato)"}</span>`).join("");
@@ -1331,6 +1395,7 @@ const INTROS = {
   derecho: "Constitución, independencia judicial, acceso a la justicia, propiedad y contratos, insolvencia, control del poder, corrupción, sistema penal, derechos y libertades, privacidad y tratados, de iure y de facto (V-Dem, Comparative Constitutions Project, Banco Mundial, World Justice Project).",
   macro: "Crecimiento, productividad e inversión, inflación y tasas, crédito y bancos, deuda y resultado fiscal, sector externo y tipo de cambio, mercado laboral, capital humano e instituciones (FMI, Banco Mundial, OCDE, OIT, Penn World Table).",
   logistica: "Puertos y transporte marítimo, aéreo y terrestre, desempeño logístico (LPI), aduanas y comercio transfronterizo, seguridad de la carga y sostenibilidad (Banco Mundial, UNCTAD, ITF/OCDE, OIT, CIA World Factbook).",
+  educacion: "Aprendizajes reales (PISA, TIMSS, LLECE, pobreza de aprendizaje), trayectorias y acceso, equidad e inclusión, docentes y tiempo escolar, infraestructura y tecnología, pertinencia, clima escolar y gobernanza (UIS-UNESCO, Banco Mundial, OCDE, OIT).",
   urbano: "Planificación y normas de edificación, permisos de obra, vivienda, servicios urbanos, transporte, ODS 11, forma urbana y expansión, riesgo y gobernanza local (Banco Mundial, ONU vía Our World in Data, Eurostat, GHSL).",
 };
 function arrancar(general, indice) {
@@ -1342,7 +1407,7 @@ function arrancar(general, indice) {
   for (const v of indice.vistas) VIS.push({id: v.id, nombre: v.nombre, sub: `30 KPI · ${v.variables} variables`, intro: `<b>${esc(v.nombre)}:</b> ${INTROS[v.id] || ""} Cada fila es un KPI de la matriz maestra; el botón i explica qué mide y cómo leerlo.`});
   VIS.push({id: "ciudades", nombre: "Resiliencia de ciudades", sub: "Scorecard UNDRR · 375 ciudades", intro: "<b>Resiliencia de ciudades:</b> las ciudades de más de 2 millones de habitantes de los países elegidos, con su puntaje en el scorecard de resiliencia ante desastres de la ONU, la amenaza natural que enfrentan y los enfoques urbanos."});
   VIS.push({id: "progreso", nombre: "Progreso en el tiempo", sub: "Países, provincias y subdivisiones", intro: "<b>Progreso en el tiempo:</b> cómo cambió cada lugar año a año, en valores, en índice (año base = 100) o en el ranking, y quién avanzó más en el período. Además de países, llega a las provincias argentinas y a las subdivisiones de 20 países de Latinoamérica."});
-  $("gen").textContent = `Datos generados el ${f} · ${G.paises.length} países · ${G.indicadores.length} indicadores clave, ${indice.vistas.reduce((s, v) => s + v.variables, 0)} variables en las seis vistas de 30 KPI y ${G.todas.length} variables más.`;
+  $("gen").textContent = `Datos generados el ${f} · ${G.paises.length} países · ${G.indicadores.length} indicadores clave, ${indice.vistas.reduce((s, v) => s + v.variables, 0)} variables en las ${["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][indice.vistas.length] || indice.vistas.length} vistas de 30 KPI y ${G.todas.length} variables más.`;
   $("fecha").textContent = `Base actualizada el ${f}, con datos hasta ${G.ultimo_anio}. Cada país muestra su último dato disponible, que puede ser de años anteriores.`;
   $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
 
@@ -1426,6 +1491,7 @@ function arrancar(general, indice) {
     const b = e.target.closest("[data-cq]"); if (b) return toggleCiudad(b.dataset.cq);
     if (e.target.id === "cdef") { cmanual = false; $("cmsg").textContent = ""; ciudadesPorPais(); redibujarCiudades(); }
   });
+  $("cenfsel").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { cenf = cenf === b.dataset.e ? null : b.dataset.e; cenfBotones(); cenfTabla(); } });
   buscador($("cq"), $("clista"), q => (CD ? CD.ciudades : []).filter(c => !csel.includes(c.id) && (norm(c.n).includes(q) || norm(c.pais).includes(q))).map(c => ({id: c.id, h: `${fl(c.iso)}${esc(c.n)}<span>${esc(c.pais)}</span>`})), id => toggleCiudad(id));
   $("dsvg").addEventListener("pointermove", dispTip);
   $("dsvg").addEventListener("pointerleave", () => { $("tip").hidden = true; });
@@ -1447,8 +1513,8 @@ function arrancar(general, indice) {
   // Carteles
   document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
   document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
-  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k]"); if (el) verTip(el); });
-  document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k]")) $("tip").hidden = true; });
+  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]"); if (el) verTip(el); });
+  document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]")) $("tip").hidden = true; });
   addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible" && $("pcross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
   addEventListener("hashchange", () => {
     const h = leerHash(location.hash.slice(1));
