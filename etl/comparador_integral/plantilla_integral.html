@@ -155,6 +155,8 @@ details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;paddi
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
 .mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
 .mini h3{margin:0;font-size:17px;line-height:1.25}
+.tip-host{cursor:help;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--axis)}
+.tip-host:hover,.tip-host:focus-visible{text-decoration-color:var(--sky)}
 .mini .u{font-size:13px;color:var(--muted);margin:2px 0 8px}
 .lect{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
 .lect span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
@@ -277,6 +279,7 @@ footer{border-top:1px solid var(--line)}
     <div class="graf">
       <div class="ctl">
         <select id="ind" aria-label="Indicador"></select>
+        <button type="button" class="info" id="indInfo" data-k="" aria-label="Qué significa el indicador elegido">i</button>
         <label><input type="checkbox" id="vmed" checked> Mediana mundial</label>
         <span class="small" id="unidad"></span>
       </div>
@@ -738,6 +741,7 @@ function grafico() {
   const ind = I[E.indSel], svg = $("svg"), W = svg.clientWidth, H = svg.clientHeight;
   if (!ind || !W) return;
   $("unidad").textContent = `${uni(ind)} · Fuente: ${ind.fuente} · Dato más reciente en el mundo: ${ymaxInd(ind)}`;
+  $("indInfo").dataset.k = `IND|${ind.id}`;
   const conMed = $("vmed").checked && ind.fmt !== "sino";
   const series = sel.map(iso => ({iso, s: ind.serie[iso] || []}));
   const y0 = ind.a0, vals = [];
@@ -864,15 +868,15 @@ function ttemasBotones() {
 function minis() {
   if (sub !== "tiempo" || !V || !esPaises(vistaId)) return;
   let items;
-  if (!V.kpis) items = V.indicadores.filter(i => i.tema === E.ttema).map(ind => ({ind, h: ind.nombre, s: `${uni(ind)} · ${ind.fuente}`}));
+  if (!V.kpis) items = V.indicadores.filter(i => i.tema === E.ttema).map(ind => ({ind, h: ind.nombre, s: `${uni(ind)} · ${ind.fuente}`, k: `IND|${ind.id}`}));
   else {
     items = []; const vistos = new Set();
     for (const k of V.kpis.filter(k => k.tema === E.ttema)) {
       const ids = E.modo === "resumen" ? [k.principal].filter(Boolean) : k.vars;
-      for (const id of ids) if (!vistos.has(id)) { vistos.add(id); const ind = I[id]; items.push({ind, h: E.modo === "resumen" ? `KPI ${k.n} · ${k.nombre}` : ind.nombre, s: E.modo === "resumen" ? `${ind.nombre} · ${uni(ind)}` : `KPI ${k.n} · ${uni(ind)} · ${ind.fuente}`}); }
+      for (const id of ids) if (!vistos.has(id)) { vistos.add(id); const ind = I[id]; items.push({ind, h: E.modo === "resumen" ? `KPI ${k.n} · ${k.nombre}` : ind.nombre, s: E.modo === "resumen" ? `${ind.nombre} · ${uni(ind)}` : `KPI ${k.n} · ${uni(ind)} · ${ind.fuente}`, k: E.modo === "resumen" ? `KPI|${k.n}` : `IND|${ind.id}`}); }
     }
   }
-  $("minis").innerHTML = items.length ? items.map((x, k) => `<div class="mini"><h3>${esc(x.h)}</h3><p class="u">${esc(x.s)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(x.ind.nombre)} a lo largo del tiempo"></svg></div>`).join("") : `<p class="small">Esta dimensión no tiene variables con datos en la base todavía.</p>`;
+  $("minis").innerHTML = items.length ? items.map((x, k) => `<div class="mini"><h3 class="tip-host" tabindex="0" data-k="${esc(x.k)}" aria-label="${esc(x.h)}: qué significa este indicador">${esc(x.h)}</h3><p class="u">${esc(x.s)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(x.ind.nombre)} a lo largo del tiempo"></svg></div>`).join("") : `<p class="small">Esta dimensión no tiene variables con datos en la base todavía.</p>`;
   minisGeo = items.map(x => ({ind: x.ind}));
   dibujarMinis();
 }
@@ -1448,8 +1452,8 @@ function arrancar(general, indice) {
   // Carteles
   document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
   document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
-  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k]"); if (el) verTip(el); });
-  document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k]")) $("tip").hidden = true; });
+  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]"); if (el) verTip(el); });
+  document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]")) $("tip").hidden = true; });
   addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible" && $("pcross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
   addEventListener("hashchange", () => {
     const h = leerHash(location.hash.slice(1));

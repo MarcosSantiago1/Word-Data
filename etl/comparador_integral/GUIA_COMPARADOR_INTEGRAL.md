@@ -15,6 +15,8 @@ Página: https://claude.ai/artifact/5qPgkk1tHSjiDrEboJGLqJ
 
 Las vistas por país tienen tres pestañas: Tabla y gráfico, A lo largo del tiempo (un gráfico chico por indicador) y Mapa (Equal Earth). La selección y la vista quedan en el enlace: `#ARG-CHL~salud`.
 
+2026-12-26: en "A lo largo del tiempo" y en el gráfico de "Evolución", el título de cada indicador (subrayado punteado) o el botón "i" de al lado muestran, al pasar el mouse o con el teclado, qué mide, su unidad, el KPI al que entra, la fuente y el nombre técnico de la variable. Ver también `SIGLAS_Y_VARIABLES_REPETIDAS.md`: lista las siglas que aparecen en los nombres de variables y explica las 29 que se repiten en más de una vista.
+
 ## Cómo se regenera
 
 ```bash
