@@ -1773,6 +1773,123 @@ def procesar_festivales():
     print(f"  Festivales: {len(lista)} en {tabla.provincia.nunique()} provincias")
 
 
+# ---------------------------------------------------------------------------
+# 20. Delitos, muertes viales, suicidios y uso de armas de fuego (Ministerio de Seguridad)
+#
+# El SNIC (Sistema Nacional de Información Criminal) responde 403 a las IP de
+# fuera de Argentina, así que los archivos se bajan a mano de
+# https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos
+# y se guardan en crudos/snic/ con su nombre original:
+#   snic-pais.csv, snic-provincias.csv, snic-departamentos-anual.csv  (SNIC, hechos y víctimas por delito, 2000-)
+#   SAT-MV-BU.csv      (Sistema de Alerta Temprana: muertes viales, una fila por víctima o imputado, 2017-)
+#   SAT-SS-BU.csv      (SAT: suicidios, una fila por suicida, 2017-)
+#   SAT-Propiedad-BU.csv (SAT: delitos contra la propiedad por departamento y mes, 2017-)
+#   Base_PUFEAF_2025.csv (uso de armas de fuego de las fuerzas federales, 2020-)
+# snic-departamentos-mes-sexo.csv (640 MB) no hace falta: el anual por departamento ya lo resume.
+# Las tasas son las del propio SNIC (por 100.000 habitantes, con la población del INDEC).
+# ---------------------------------------------------------------------------
+SNIC = CRUDOS / "snic"
+# Delitos que se guardan también por departamento (la base completa pesa 70 MB)
+DELITOS_DEPARTAMENTO = ["1", "2", "3", "5", "10", "13", "15", "17", "19", "28", "31"]
+
+
+def provincia_de_codigo(codigos):
+    return pd.to_numeric(codigos, errors="coerce").map(CODIGO_INDEC)
+
+
+def leer_snic(nombre, **kw):
+    """Los CSV del SNIC vienen con separadores y codificaciones distintas según el archivo."""
+    ruta = SNIC / nombre
+    muestra = ruta.read_bytes()[:4000]
+    sep = ";" if muestra.count(b";") > muestra.count(b",") else ","
+    try:
+        muestra.decode("utf-8")
+        cod = "utf-8-sig"
+    except UnicodeDecodeError:
+        cod = "latin1"
+    return pd.read_csv(ruta, sep=sep, encoding=cod, decimal="," if sep == ";" else ".", **kw)
+
+
+def procesar_snic():
+    faltan = [n for n in ["snic-pais.csv", "snic-provincias.csv"] if not (SNIC / n).exists()]
+    if faltan:
+        print(f"  faltan {faltan} en crudos/snic/: bajarlos a mano (ver comentario del paso 20)")
+        return
+    columnas = ["anio", "codigo_delito_snic_id", "codigo_delito_snic_nombre", "cantidad_hechos", "cantidad_victimas",
+                "cantidad_victimas_masc", "cantidad_victimas_fem", "cantidad_victimas_sd", "tasa_hechos", "tasa_victimas"]
+    tipos = {"provincia_id": str, "departamento_id": str, "codigo_delito_snic_id": str}
+    prov = leer_snic("snic-provincias.csv", dtype=tipos)
+    prov.insert(0, "provincia", provincia_de_codigo(prov.provincia_id))
+    pais = leer_snic("snic-pais.csv", dtype=tipos).assign(provincia="Total país")
+    tabla = pd.concat([prov[["provincia"] + columnas], pais[["provincia"] + columnas]])
+    tabla.insert(0, "provincia_iso", tabla.provincia.map(PROVINCIAS).fillna("AR"))
+    tabla = tabla.rename(columns={"codigo_delito_snic_id": "codigo_delito", "codigo_delito_snic_nombre": "delito"})
+    tabla.sort_values(["provincia_iso", "codigo_delito", "anio"]).to_csv(CARPETA / "snic_delitos_provincia_anual.csv",
+                                                                         index=False)
+    h = tabla[(tabla.codigo_delito == "1") & (tabla.provincia_iso == "AR")].set_index("anio").cantidad_victimas
+    print(f"  SNIC: {tabla.delito.nunique()} delitos, {tabla.anio.min()}-{tabla.anio.max()}; "
+          f"víctimas de homicidio doloso en el país {int(h.iloc[-1])} en {h.index[-1]}")
+
+    if (SNIC / "snic-departamentos-anual.csv").exists():
+        dep = leer_snic("snic-departamentos-anual.csv", dtype=tipos)
+        dep = dep[dep.codigo_delito_snic_id.isin(DELITOS_DEPARTAMENTO)]
+        dep.insert(0, "provincia", provincia_de_codigo(dep.provincia_id))
+        dep.insert(0, "provincia_iso", dep.provincia.map(PROVINCIAS))
+        dep[["provincia_iso", "provincia", "departamento_id", "departamento_nombre", "anio"] + columnas[1:]
+            ].rename(columns={"codigo_delito_snic_id": "codigo_delito", "codigo_delito_snic_nombre": "delito"}
+            ).to_csv(CARPETA / "snic_delitos_departamento_anual.csv", index=False)
+        print(f"  SNIC por departamento: {dep.departamento_id.nunique()} departamentos, {len(DELITOS_DEPARTAMENTO)} delitos")
+
+    def por_provincia(d, grupos, nombre_salida, valor=None):
+        d = d.assign(provincia=provincia_de_codigo(d.provincia_id))
+        d.insert(0, "provincia_iso", d.provincia.map(PROVINCIAS))
+        g = ["provincia_iso", "provincia", "anio"] + grupos
+        t = d.groupby(g, dropna=False)[valor].sum() if valor else d.groupby(g, dropna=False).size().rename("cantidad")
+        t.reset_index().to_csv(CARPETA / nombre_salida, index=False)
+        return t
+
+    if (SAT := SNIC / "SAT-SS-BU.csv").exists():
+        ss = leer_snic(SAT.name, dtype=str)
+        ss["anio"] = ss.anio.astype(int)
+        t = por_provincia(ss.rename(columns={"suicida_sexo": "sexo", "suicida_tr_edad": "grupo_edad"}),
+                          ["sexo", "grupo_edad", "modalidad"], "suicidios_sat_provincia_anual.csv")
+        print(f"  SAT suicidios: {int(t.sum())} casos {ss.anio.min()}-{ss.anio.max()}")
+    if (SAT := SNIC / "SAT-MV-BU.csv").exists():
+        mv = leer_snic(SAT.name, dtype=str)
+        mv = mv[mv.tipo_persona.str.startswith("V")]   # víctimas (el archivo trae también a los imputados)
+        mv["anio"] = mv.anio.astype(int)
+        t = por_provincia(mv.rename(columns={"victima_sexo": "sexo", "victima_tr_edad": "grupo_edad"}),
+                          ["sexo", "grupo_edad", "victima_clase", "victima_vehiculo", "tipo_lugar"],
+                          "muertes_viales_sat_provincia_anual.csv")
+        print(f"  SAT muertes viales: {int(t.sum())} víctimas {mv.anio.min()}-{mv.anio.max()}")
+    if (SAT := SNIC / "SAT-Propiedad-BU.csv").exists():
+        pr = leer_snic(SAT.name, dtype={"provincia_id": str})
+        valores = [c for c in pr.columns if c.startswith(("cantidad_", "cant_"))]
+        pr = pr.rename(columns={"nombre_delito_sat_prop": "delito"})
+        t = por_provincia(pr, ["codigo_delito_sat_prop", "delito"], "delitos_propiedad_sat_provincia_anual.csv", valores)
+        print(f"  SAT propiedad: {pr.delito.nunique()} delitos {pr.anio.min()}-{pr.anio.max()}")
+    if (SAT := SNIC / "Base_PUFEAF_2025.csv").exists():
+        f = leer_snic(SAT.name)
+        f.columns = [c.strip() for c in f.columns]
+        f["provincia"] = f.provincia.map(nombre_limpio)
+        f.insert(0, "provincia_iso", f.provincia.map(PROVINCIAS))
+        f = f.rename(columns={"Año": "anio", "Fuerza": "fuerza", "Categoría tipo de hecho": "tipo_hecho"})
+        cuentas = ["Personal interviniente", "Personal herido", "Personal fallecido", "Personal fallecido por suicidio",
+                   "Civiles intervinientes", "Civil interviniente herido", "Civil interviniente fallecido",
+                   "Civil tercero herido", "Civil tercero fallecido"]
+        for c in cuentas:
+            f[c] = pd.to_numeric(f[c], errors="coerce")
+        g = f.groupby(["provincia_iso", "provincia", "anio", "fuerza", "tipo_hecho"], dropna=False)
+        t = pd.concat([g["Id hecho fuerza"].nunique().rename("hechos"), g[cuentas].sum()], axis=1).reset_index()
+        t.columns = [nombre_limpio_columna(c) for c in t.columns]
+        t.to_csv(CARPETA / "uso_armas_fuerzas_federales_provincia_anual.csv", index=False)
+        print(f"  Uso de armas de fuego de fuerzas federales: {int(t.hechos.sum())} hechos {f.anio.min()}-{f.anio.max()}")
+
+
+def nombre_limpio_columna(c):
+    return str(c).strip().lower().translate(SIN_TILDES).replace(" ", "_")
+
+
 if __name__ == "__main__":
     CRUDOS.mkdir(exist_ok=True)
     print("1. VAB por provincia y rama (CEPAL)")
@@ -1813,3 +1930,5 @@ if __name__ == "__main__":
     procesar_eph()
     print("19. Fiestas populares y festivales (Ministerio de Cultura, archivo bajado a mano)")
     procesar_festivales()
+    print("20. Delitos, muertes viales y suicidios (SNIC y SAT, Ministerio de Seguridad, archivos bajados a mano)")
+    procesar_snic()

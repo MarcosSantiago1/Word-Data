@@ -150,6 +150,20 @@ IND_PROVINCIAS = [
         "provincia (grilla de 0,25°).", "intervalo"),
     ind("esperanza_vida", "Esperanza de vida al nacer", "años", "INDEC (tablas de mortalidad 2019 y proyección base Censo 2022)",
         "alto", "pts", 1, "2019 es la tabla de mortalidad observada; 2025 es la proyección del INDEC."),
+    ind("homicidios_dolosos", "Homicidios dolosos", "víctimas por 100.000 habitantes",
+        "Ministerio de Seguridad, SNIC (Sistema Nacional de Información Criminal)", "bajo", "pct", 1,
+        "Víctimas de homicidio doloso (intencional) registradas por las policías y fuerzas federales, por provincia "
+        "donde ocurrió el hecho. No incluye muertes en accidentes viales ni homicidios culposos."),
+    ind("muertes_viales", "Muertes en siniestros viales", "víctimas por 100.000 habitantes",
+        "Ministerio de Seguridad, SNIC", "bajo", "pct", 1,
+        "Víctimas registradas por la policía en el lugar o poco después del hecho; la Agencia Nacional de Seguridad "
+        "Vial, que sigue a los heridos 30 días, cuenta más."),
+    ind("suicidios", "Suicidios", "por 100.000 habitantes", "Ministerio de Seguridad, SNIC", "bajo", "pct", 1,
+        "Suicidios consumados con intervención policial. Suele contar menos que las estadísticas vitales de salud. "
+        "En 2025 Buenos Aires pasa de 1.267 a 1.977 casos (+56 %): puede ser un cambio de registro."),
+    ind("robos", "Robos", "hechos por 100.000 habitantes", "Ministerio de Seguridad, SNIC", "bajo", "pct", 0,
+        "Robos denunciados o registrados (con violencia o fuerza), incluidos los agravados por lesiones o muerte; "
+        "sin tentativas ni hurtos. Muchos robos no se denuncian, así que mide también la disposición a denunciar."),
     ind("habitantes", "Población", "habitantes", "INDEC: proyecciones base Censo 2022; 2010-2021 empalmado", None, "pct", 0,
         "Desde 2022, proyección del INDEC con base en el Censo 2022 (publicada en octubre de 2025). 2010-2021: la "
         "proyección base 2010, corregida en línea recta para empalmar con el Censo 2022 sin salto."),
@@ -162,8 +176,9 @@ IND_LATAM = [
         "alto", "pts", 1, "Brasil: proyección del IBGE revisión 2018. Argentina: OCDE hasta 2009, INDEC 2019 y 2025."),
     ind("mortalidad_infantil_x1000", "Mortalidad infantil", "por 1.000 nacidos vivos", "OCDE (regiones)", "bajo", "pct", 1),
     ind("tasa_desempleo_pct", "Desempleo", "% de la población activa", "OCDE (regiones)", "bajo", "pts", 1),
-    ind("homicidios_x100mil", "Homicidios", "por 100.000 habitantes", "OCDE (regiones)", "bajo", "pct", 1,
-        "Solo Chile, Colombia, México y Perú (2012-2014): la OCDE no publica Argentina ni Brasil."),
+    ind("homicidios_x100mil", "Homicidios", "por 100.000 habitantes", "OCDE (regiones) y SNIC (Argentina)", "bajo", "pct", 1,
+        "México 1995-2024, Colombia 2003-2024, Chile 2005-2023 y Perú 2012-2014 (OCDE); Argentina 2000-2025 "
+        "(víctimas de homicidio doloso, Ministerio de Seguridad). Falta Brasil: la OCDE no lo publica."),
     ind("medicos_x1000", "Médicos", "por 1.000 habitantes", "OCDE (regiones)", "alto", "pct", 2),
     ind("pct_25_64_con_terciaria", "Adultos con educación terciaria", "% de 25 a 64 años", "OCDE (regiones)", "alto", "pts", 1),
     ind("temperatura", "Temperatura media anual", "°C", "Banco Mundial (CCKP, reanálisis ERA5) y OCDE", None, "pts", 2,
@@ -290,6 +305,13 @@ def nivel_provincias():
     tur = tur[(tur.meses_con_dato >= 12) & (tur.anio <= ULTIMO_ANIO_COMPLETO)]
     temp = leer(P + "temperatura_provincia_anual.csv")
     evn = leer(P + "esperanza_vida_provincia.csv")
+    snic = pd.read_csv(ETL / (P + "snic_delitos_provincia_anual.csv"), dtype={"codigo_delito": str})
+    snic["provincia_iso"] = snic.provincia_iso.replace({"AR": TOTAL_ARG})
+
+    def delito(codigos, tasa, col):
+        """Tasa del SNIC por 100.000 (misma población para todos los delitos, así que se puede sumar)."""
+        d = snic[snic.codigo_delito.isin(codigos)].groupby(["provincia_iso", "anio"])[tasa].sum(min_count=1)
+        return d.rename(col).reset_index()
     evn = evn[evn.anio <= ANIO_ACTUAL]
 
     def cultivo(nombre, col):
@@ -353,6 +375,10 @@ def nivel_provincias():
     T["pernoctes"] = con_total(tur.rename(columns={"pernoctes_total": "pernoctes"}), "pernoctes")
     T["temperatura"] = temp.rename(columns={"temperatura_media_c": "temperatura"})
     T["esperanza_vida"] = evn.rename(columns={"esperanza_vida_al_nacer": "esperanza_vida"})
+    T["homicidios_dolosos"] = delito(["1"], "tasa_victimas", "homicidios_dolosos")
+    T["muertes_viales"] = delito(["3"], "tasa_victimas", "muertes_viales")
+    T["suicidios"] = delito(["31"], "tasa_victimas", "suicidios")
+    T["robos"] = delito(["15", "17"], "tasa_hechos", "robos")
     T["habitantes"] = con_total(pobl, "habitantes")
     tablas = {k: (v, "provincia_iso", "anio", k) for k, v in T.items()}
 
@@ -387,8 +413,9 @@ def nivel_latam():
 
     T = {}
     T["esperanza_vida_anios"] = leer(L + "esperanza_vida_subdivision_anual.csv")
+    T["homicidios_x100mil"] = leer(L + "homicidios_subdivision_anual.csv")
     for c in ["pib_pc_usd_ppa_constante", "mortalidad_infantil_x1000", "tasa_desempleo_pct",
-              "homicidios_x100mil", "medicos_x1000", "pct_25_64_con_terciaria", "poblacion"]:
+              "medicos_x1000", "pct_25_64_con_terciaria", "poblacion"]:
         T[c] = ocde
     T["temperatura"] = temp.rename(columns={"temperatura_media_c": "temperatura"})
     T["bovinos"] = gan[gan.especie == "Bovinos"].rename(columns={"cabezas": "bovinos"})

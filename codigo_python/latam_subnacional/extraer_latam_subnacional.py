@@ -889,6 +889,33 @@ def procesar_esperanza_vida():
     print(f"  Esperanza de vida: {len(ev):,} filas, {ev.iso3.nunique()} países, {ev.subdivision_iso.nunique()} subdivisiones")
 
 
+# ---------------------------------------------------------------------------
+# 8. Homicidios por 100.000 habitantes
+#   - OCDE (estadísticas regionales): Chile, Colombia, México y Perú.
+#   - Argentina: víctimas de homicidio doloso del SNIC (Ministerio de Seguridad), del paso
+#     argentina_provincias (snic_delitos_provincia_anual.csv, archivos bajados a mano).
+# Cuando la OCDE y otra fuente tienen el mismo año, queda la OCDE.
+# ---------------------------------------------------------------------------
+def procesar_homicidios():
+    ocde = pd.read_csv(CARPETA / "indicadores_ocde_subdivision_anual.csv")
+    ocde = ocde.dropna(subset=["homicidios_x100mil"])[["subdivision_iso", "anio", "homicidios_x100mil"]]
+    ocde["fuente"] = "OCDE (estadísticas regionales)"
+    partes = [ocde]
+    snic = CARPETA.parent / "argentina_provincias" / "snic_delitos_provincia_anual.csv"
+    if snic.exists():
+        ar = pd.read_csv(snic, dtype={"codigo_delito": str})
+        ar = ar[(ar.codigo_delito == "1") & (ar.provincia_iso != "AR")]
+        ar = ar.rename(columns={"provincia_iso": "subdivision_iso", "tasa_victimas": "homicidios_x100mil"})
+        ar["fuente"] = "Ministerio de Seguridad de Argentina, SNIC (víctimas de homicidio doloso)"
+        partes.append(ar[["subdivision_iso", "anio", "homicidios_x100mil", "fuente"]])
+    h = pd.concat(partes, ignore_index=True)
+    h["anio"] = h.anio.astype(int)
+    h = h.drop_duplicates(["subdivision_iso", "anio"], keep="first")
+    h["homicidios_x100mil"] = h.homicidios_x100mil.astype(float).round(2)
+    h = guardar(h, "homicidios_subdivision_anual.csv", ["iso3", "subdivision_iso", "anio"])
+    print(f"  Homicidios: {len(h):,} filas, {h.iso3.nunique()} países, {h.subdivision_iso.nunique()} subdivisiones")
+
+
 if __name__ == "__main__":
     CRUDOS.mkdir(exist_ok=True)
     print("1. Estadísticas regionales de la OCDE")
@@ -905,3 +932,5 @@ if __name__ == "__main__":
     procesar_tablas_comunes(brasil, colombia)
     print("7. Esperanza de vida al nacer (OCDE + IBGE + INDEC)")
     procesar_esperanza_vida()
+    print("8. Homicidios (OCDE + SNIC Argentina)")
+    procesar_homicidios()
