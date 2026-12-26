@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparador integral de países</title>
+<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y siete miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial, sistema educativo), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+/* Fondo azul profundo en ambos temas (lámina de atlas). Cada país lleva un color de su bandera (colorPara);
+   PALETA es la paleta validada para daltonismo sobre #0a2540, de respaldo y para provincias y ciudades. */
+:root{
+  color-scheme:dark;
+  --bg:#0a2540; --card:#0e2d4d; --card2:#123558; --line:rgba(255,255,255,.10); --axis:rgba(255,255,255,.28);
+  --ink:#f3f7fb; --ink2:#a9c0d8; --muted:#8aa5c1;
+  --sky:#8fd3ff; --pink:#ff5c8a; --good:#5fd39a; --bad:#ff8a8a;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(36px,5.6vw,60px);line-height:1.02;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.1;margin:0 0 6px}
+h3{font-weight:600}
+p{margin:0}
+.lead{color:var(--ink2);max-width:70ch;font-size:17px}
+.small{font-size:13px;color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto;overflow-y:auto;max-height:min(640px,70vh)}
+[hidden]{display:none!important}
+
+/* Selector de países */
+.pick{display:grid;gap:14px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:600}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--ink2);font-size:20px;line-height:1}
+.chip button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.buscar{position:relative;width:min(100%,340px)}
+.buscar input{width:100%;min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid var(--axis);background:transparent}
+.buscar input::placeholder{color:var(--muted)}
+.lista{position:absolute;z-index:6;top:calc(100% + 4px);left:0;right:0;max-height:300px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--card2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.lista button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent}
+.lista button span{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.lista button:hover,.lista button.act{background:rgba(143,211,255,.14)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets button,.btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:15px}
+.presets button:hover,.btn:hover{color:var(--ink);border-color:var(--axis)}
+.btn.on{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+
+/* Vistas */
+.vnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr));gap:8px;margin-top:28px}
+.vnav button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
+.vnav button b{font-weight:600;font-size:15px;line-height:1.2}
+.vnav button span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.vnav button:hover{border-color:var(--axis)}
+.vnav button[aria-selected=true]{background:var(--sky);border-color:var(--sky);color:#0a2540}
+.vnav button[aria-selected=true] span{color:#1d4a70}
+.vintro{margin-top:18px;color:var(--ink2);max-width:90ch;font-size:15px}
+.vintro b{color:var(--ink)}
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{min-height:48px;padding:8px 18px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink2);font-size:17px;font-weight:600;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sky)}
+.tabs button:hover{color:var(--ink)}
+.cargando{color:var(--ink2)}
+
+/* Cifras de cabecera */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
+.cifra{background:var(--card);padding:18px 20px}
+.cifra .n{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px}
+.cifra .n i{width:12px;height:12px;border-radius:50%;flex:none}
+.cifra dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font-size:15px}
+.cifra dt{color:var(--ink2)}
+.cifra dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cifra dd span{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+
+/* Tabla lado a lado */
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.temas{display:flex;flex-wrap:wrap;gap:6px}
+.modo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.modo:empty{display:none}
+table{border-collapse:collapse;width:100%}
+.tabla{background:var(--card);border-radius:18px;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--line)}
+thead th:first-child{z-index:3}
+th .n{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px}
+th .n i{width:10px;height:10px;border-radius:50%}
+tr.tema td{background:var(--card2);color:var(--sky);font-weight:600;text-align:left;font-size:14px;padding-block:8px}
+tr.tema td:first-child{background:var(--card2)}
+tr.kpi td{background:#0c2846;text-align:left;padding-block:8px;font-size:14px;color:var(--ink)}
+tr.kpi td:first-child{background:#0c2846}
+.kn{display:inline-block;min-width:3.6em;margin-right:6px;padding:0 7px;border-radius:999px;background:rgba(143,211,255,.16);color:var(--sky);font-size:12px;font-weight:700;text-align:center;vertical-align:1px}
+.info{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--axis);background:transparent;color:var(--ink2);font-size:13px;font-weight:700;font-style:italic;font-family:Georgia,serif;vertical-align:1px}
+.info:hover{color:var(--ink);border-color:var(--sky)}
+tbody tr.fila{cursor:pointer}
+tbody tr.fila:hover td{background:#113458}
+tbody tr.fila.sel td{background:#14406a}
+td .nom{font-weight:500;min-width:13em;display:block}
+td .u{font-size:13px;color:var(--muted);display:block}
+td .v{font-weight:600;white-space:nowrap}
+td .m{display:block;font-size:13px;color:var(--muted);white-space:nowrap}
+td .best{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--pink);color:#0a2540;font-size:12px;font-weight:700;vertical-align:1px}
+td.med{color:var(--ink2)}
+td.pos{min-width:180px;width:22%}
+.track{position:relative;height:26px;margin-top:2px}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(143,211,255,.5))}
+.track.neutro::before{background:rgba(255,255,255,.16)}
+.track b{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card)}
+.vacio{color:var(--muted)}
+
+/* Gráficos */
+.graf{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:18px clamp(12px,2vw,22px) 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.ctl select{min-height:44px;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--axis);background:var(--card2);max-width:100%}
+.ctl label{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);min-height:44px}
+.ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--sky)}
+.chart{display:block;width:100%;height:clamp(280px,42vw,440px);touch-action:pan-y}
+svg text{fill:var(--ink2);font-size:12px;font-family:var(--font)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--ink2)}
+.ley span{display:inline-flex;align-items:center;gap:8px}
+.ley i{width:18px;height:3px;border-radius:2px}
+.ley i.d{background:repeating-linear-gradient(90deg,var(--ink2) 0 5px,transparent 5px 9px)}
+.ley i.o{width:10px;height:10px;border-radius:50%}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#06182b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.4);min-width:170px;max-width:min(420px,92vw)}
+#tip .a{color:var(--ink2);font-size:13px;margin-bottom:4px}
+#tip div.r{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#tip div.r em{font-style:normal;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+#tip div.r em i{width:12px;height:3px;border-radius:2px}
+#tip div.r b{font-variant-numeric:tabular-nums}
+#tip p{margin:3px 0;color:var(--ink2)}
+#tip p strong{color:var(--ink);font-weight:600}
+[data-k]{cursor:help}
+.fecha{margin-top:10px}
+img.fl{width:24px;height:18px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18);vertical-align:-3px}
+th img.fl,.ley img.fl,#tip img.fl,.lista img.fl,td img.fl{width:20px;height:15px}
+
+/* Todas las variables */
+details.caja{background:var(--card);border:1px solid var(--line);border-radius:18px}
+details.caja summary{cursor:pointer;padding:18px 20px;font-weight:600;font-size:18px;min-height:44px}
+details .cuerpo{padding:0 0 12px}
+details .filtro{padding:0 20px 12px}
+details .filtro input{width:min(100%,360px);min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid var(--axis);background:transparent}
+.todas td,.todas th{border-bottom-color:rgba(255,255,255,.06)}
+.todas td:first-child{min-width:16em}
+
+/* A lo largo del tiempo */
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
+.mini h3{margin:0;font-size:17px;line-height:1.25}
+.tip-host{cursor:help;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--axis)}
+.tip-host:hover,.tip-host:focus-visible{text-decoration-color:var(--sky)}
+.mini .u{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.lect{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.lect span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.lect b{color:var(--ink)}
+.lect .y{color:var(--sky);font-weight:700}
+.lect i{width:10px;height:10px;border-radius:50%}
+.msvg{display:block;width:100%;height:200px;margin-top:6px;touch-action:pan-y}
+.msvg text{font-size:11px}
+
+/* Mapa */
+.mapa{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#map{display:block;width:100%;height:auto;aspect-ratio:2.2/1;min-height:260px;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.mueve{cursor:grabbing}
+#map .tierra{fill:#0f3254;stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
+#map .p{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+#map .p:hover{stroke:var(--sky);stroke-width:1.5}
+#map .otro{fill:#1a3653;stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
+#map .p.sel{stroke:#fff;stroke-width:2}
+#map text{font-weight:700;fill:#fff;paint-order:stroke;stroke:#06182b;stroke-linejoin:round;pointer-events:none}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px;line-height:1}
+.zoom button#ztodo{font-size:13px;font-weight:600}
+.mley{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;font-size:14px;color:var(--ink2)}
+.mley span{display:inline-flex;align-items:center;gap:6px}
+.mley i{width:22px;height:14px;border-radius:3px}
+.aviso{min-height:22px;color:var(--pink);font-weight:600;font-size:14px;margin-top:8px}
+
+/* Ciudades */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.ctabla td,.ctabla th{padding:8px 10px}
+.ctabla td:first-child{min-width:15em}
+.tg{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:8px;border-radius:8px;border:1px solid var(--axis);background:transparent;font-weight:700;color:var(--ink2);vertical-align:middle}
+.tg.on{border-color:transparent;color:#0a2540}
+.cbar{position:relative;display:inline-block;width:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.08);vertical-align:middle;margin-right:8px}
+.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--sky)}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--axis);color:var(--ink2);white-space:nowrap}
+.tag.mano{border-color:var(--good);color:var(--good)}
+.verm{border:0;background:none;color:var(--sky);font-weight:600;padding:6px 0;min-height:36px}
+#esvg{display:block;width:100%}
+#dsvg{display:block;width:100%;height:clamp(320px,44vw,480px);touch-action:pan-y}
+
+/* Progreso */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.seg button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--sky);color:#0a2540;font-weight:600}
+.fields{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span,.field>label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.field select{min-height:44px;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--axis);background:var(--card2);max-width:100%}
+#pcambio td{white-space:nowrap}
+.up{color:var(--good)} .down{color:var(--bad)} .flat{color:var(--ink2)}
+.bars{display:grid;grid-template-columns:minmax(90px,240px) minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:14px}
+.bars .nm{display:flex;align-items:center;gap:6px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.bars .nm span{overflow:hidden;text-overflow:ellipsis}
+.bars .nm.sel{color:var(--ink);font-weight:600}
+.bars .nm i{width:9px;height:9px;border-radius:50%;flex:none}
+.bars .tr{position:relative;height:14px}
+.bars .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--axis)}
+.bars .bar{position:absolute;top:1px;height:12px;border-radius:2px}
+.bars .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .gap{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px}
+
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;color:var(--ink2);font-size:15px}
+.notas h3{color:var(--ink);font-size:16px;margin:0 0 4px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){td.pos,th.pos{display:none}td .nom{min-width:9em}.vnav{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <div class="in">
+    <h1>Comparador integral de países</h1>
+    <p class="lead">Los mismos países, mirados desde todas las vistas del proyecto: los indicadores clave, las matrices de 30 KPI de cada tema, la resiliencia de sus grandes ciudades y el progreso en el tiempo.</p>
+    <p class="small fecha" id="fecha"></p>
+    <div class="pick">
+      <div class="chips" id="chips" aria-live="polite"></div>
+      <div class="buscar">
+        <label class="small" for="q">Sumar un país</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Escribí un nombre, por ejemplo Chile" aria-controls="lista" aria-expanded="false">
+        <ul id="lista" class="lista" role="listbox" hidden></ul>
+      </div>
+      <div class="presets" id="presets"><span class="small">Atajos:</span></div>
+    </div>
+    <nav class="vnav" id="vnav" role="tablist" aria-label="Vistas"></nav>
+    <p class="vintro" id="vintro"></p>
+    <div class="tabs" role="tablist" id="subtabs">
+      <button type="button" role="tab" data-s="tabla" aria-selected="true">Tabla y gráfico</button>
+      <button type="button" role="tab" data-s="tiempo" aria-selected="false">A lo largo del tiempo</button>
+      <button type="button" role="tab" data-s="mapa" aria-selected="false">Mapa</button>
+    </div>
+  </div>
+</header>
+<div class="band" id="cargando" hidden><div class="in cargando" id="cargandoTxt">Cargando datos…</div></div>
+
+<!-- ============ Vistas por país: tabla, tiempo, mapa ============ -->
+<div id="panelPaises" hidden>
+<div id="vistaTabla">
+<section class="band" style="padding-bottom:0">
+  <div class="in"><div class="cifras" id="cifras"></div></div>
+</section>
+<section class="band" id="lado">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2 id="tLado">Lado a lado</h2>
+        <p class="small">Entre paréntesis, el último año con dato de cada país; pasá el cursor por un valor para ver de cuándo es y su fuente. Tocá una fila para ver su evolución.</p>
+      </div>
+    </div>
+    <div class="modo" id="modo"></div>
+    <div class="temas" id="temas" role="group" aria-label="Filtrar por tema" style="margin-bottom:14px"></div>
+    <div class="tabla scroll"><table id="tabla"></table></div>
+    <p class="small" style="margin-top:10px">Puesto: lugar entre todos los países, comparando el último dato de cada uno dentro de los 5 años más recientes del indicador (1.º = el mejor; donde no hay un "mejor", 1.º = el más alto). <span style="color:var(--pink);font-weight:700">mejor</span> marca al mejor de los elegidos. La franja ubica a cada país entre todos: a la derecha, mejor posición; en gris, indicadores sin juicio. En las preguntas de sí o no, la columna de la mediana dice qué parte de los países responde que sí.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0" id="evolucion">
+  <div class="in">
+    <h2>Evolución</h2>
+    <p class="small" style="margin-bottom:14px">Cada línea es un país; la punteada es la mediana de todos los países con dato (al menos 20).</p>
+    <div class="graf">
+      <div class="ctl">
+        <select id="ind" aria-label="Indicador"></select>
+        <button type="button" class="info" id="indInfo" data-k="" aria-label="Qué significa el indicador elegido">i</button>
+        <label><input type="checkbox" id="vmed" checked> Mediana mundial</label>
+        <span class="small" id="unidad"></span>
+      </div>
+      <svg id="svg" class="chart" role="img" aria-label="Gráfico de evolución del indicador elegido"></svg>
+      <div class="ley" id="ley"></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0" id="secTodas">
+  <div class="in">
+    <details class="caja" id="todas">
+      <summary>Todas las demás variables de la base (último dato)</summary>
+      <div class="cuerpo">
+        <div class="filtro"><input id="qv" type="search" placeholder="Buscar variable, por ejemplo deuda" aria-label="Buscar variable"></div>
+        <div class="scroll"><table class="todas" id="tablaTodas"></table></div>
+      </div>
+    </details>
+  </div>
+</section>
+</div>
+
+<section class="band" id="vistaTiempo" hidden>
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>A lo largo del tiempo</h2>
+        <p class="small">Todos los indicadores de un tema, año por año, para los países elegidos. Pasá el cursor por un gráfico y todos marcan el mismo año.</p>
+      </div>
+      <div class="ctl" style="margin:0">
+        <label for="tdesde" class="small">Desde</label>
+        <select id="tdesde"><option value="2000">2000</option><option value="2010">2010</option><option value="2015">2015</option><option value="2020">2020</option></select>
+        <label><input type="checkbox" id="tmed" checked> Mediana mundial</label>
+      </div>
+    </div>
+    <div class="modo" id="tmodo"></div>
+    <div class="temas" id="ttemas" role="group" aria-label="Elegir tema" style="margin-bottom:16px"></div>
+    <div class="minis" id="minis"></div>
+  </div>
+</section>
+
+<section class="band" id="vistaMapa" hidden>
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>Elegí en el mapa</h2>
+        <p class="small">Tocá un país para sumarlo o quitarlo (hasta 6). Los países chicos son puntos. Arrastrá para moverte; con + y − te acercás.</p>
+      </div>
+      <div class="ctl" style="margin:0"><label for="mind" class="small">Colorear por</label><select id="mind"></select></div>
+    </div>
+    <div class="mapa">
+      <svg id="map" role="img" aria-label="Mapa del mundo en proyección Equal Earth para elegir países"></svg>
+      <div class="zoom"><button type="button" id="zmas" aria-label="Acercar">+</button><button type="button" id="zmenos" aria-label="Alejar">−</button><button type="button" id="ztodo" aria-label="Ver todo el mapa">Todo</button></div>
+    </div>
+    <div class="mley" id="mley"></div>
+    <p id="mmsg" class="aviso" aria-live="polite"></p>
+    <p class="small">Proyección Equal Earth, que respeta el tamaño real de cada país. Límites: Natural Earth, escala 1:110 millones. Los elegidos llevan su color y borde blanco.</p>
+  </div>
+</section>
+</div>
+
+<!-- ============ Resiliencia de ciudades ============ -->
+<div id="panelCiudades" hidden>
+<section class="band">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2>Ciudades de los países elegidos</h2>
+        <p class="small" style="max-width:80ch">Gobiernos locales de más de 2 millones de habitantes evaluados con el scorecard de resiliencia ante desastres de la ONU (UNDRR): 10 Esenciales, 590 puntos en total, más 115 de salud pública. Tocá el + de una ciudad para sumarla a la comparación (hasta 6).</p>
+      </div>
+      <div class="buscar">
+        <label class="small" for="cq">Sumar cualquier ciudad</label>
+        <input id="cq" type="search" autocomplete="off" placeholder="Por ejemplo Lagos o Medellín" aria-controls="clista" aria-expanded="false">
+        <ul id="clista" class="lista" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="tabla scroll"><table class="ctabla" id="ctabla"></table></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Las ciudades comparadas</h2>
+    <div class="chips" id="cchips" style="margin:10px 0 6px"></div>
+    <p class="aviso" id="cmsg" aria-live="polite" style="margin:0 0 10px"></p>
+    <div class="grid2">
+      <div class="graf">
+        <h3 style="margin:0 0 2px;font-size:18px">Los 10 Esenciales</h3>
+        <p class="small" style="margin-bottom:10px">Puntaje de cada Esencial en % de su máximo. La raya clara es la mediana de las 375 ciudades.</p>
+        <svg id="esvg" role="img" aria-label="Puntaje por Esencial de las ciudades comparadas"></svg>
+      </div>
+      <div class="graf">
+        <h3 style="margin:0 0 2px;font-size:18px">Perfil de cada ciudad</h3>
+        <p class="small" style="margin-bottom:10px">Los cuatro enfoques académicos y la vivienda, en percentil de 0 a 100 entre las 375 ciudades (más alto = más crítico), más amenaza y evidencia.</p>
+        <div class="scroll"><table class="ctabla" id="cperfil"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Desagregar un enfoque</h2>
+    <p class="small" style="margin-bottom:14px;max-width:90ch">Cada enfoque resume varios indicadores en un solo percentil. Elegí uno para ver sus indicadores uno por uno, en las ciudades comparadas.</p>
+    <div class="temas" id="cenfsel" role="group" aria-label="Elegir enfoque" style="margin-bottom:14px"></div>
+    <div id="cenfcab"></div>
+    <div class="scroll"><table class="ctabla" id="cenftabla"></table></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Amenaza y capacidad</h2>
+    <p class="small" style="margin-bottom:14px;max-width:90ch">Cada punto es una ciudad: a la derecha, más amenaza natural (0 a 1); arriba, más puntaje en el scorecard. Las de los países elegidos llevan su color; las comparadas, borde blanco y nombre. En las 375 casi no hay relación entre las dos cosas: más amenaza no implica menos capacidad. Tocá un punto para sumar o quitar esa ciudad.</p>
+    <div class="graf"><svg id="dsvg" role="img" aria-label="Dispersión de amenaza y puntaje de las 375 ciudades"></svg><div class="ley" id="dley"></div></div>
+    <p class="small" style="margin-top:10px;max-width:100ch">Cómo se evaluó: las 16 ciudades latinoamericanas marcadas "a mano" tienen sus 141 respuestas escritas una por una con búsqueda web; las otras 359 salen de un modelo (la media de esas 16 por pregunta, ajustada por datos de capacidad del país y la ciudad), con confianza baja. "Evidencia citada": cuántas de las 141 preguntas tienen una fuente verificable en la base de alta confianza (90 ciudades revisadas). Prioridad = índice de amenaza × (1 − puntaje / 590): alta cuando hay mucha amenaza y poca capacidad.</p>
+  </div>
+</section>
+</div>
+
+<!-- ============ Progreso en el tiempo ============ -->
+<div id="panelProgreso" hidden>
+<section class="band">
+  <div class="in">
+    <div class="fields">
+      <div class="field"><span id="lpn">Nivel</span><div class="seg" id="pnivel" role="group" aria-labelledby="lpn"></div></div>
+      <div class="field"><label for="pind">Indicador</label><select id="pind"></select></div>
+      <div class="field"><span id="lpm">Vista</span><div class="seg" id="pmodo" role="group" aria-labelledby="lpm"></div></div>
+      <div class="field"><span>Período</span><div class="ctl" style="margin:0"><select id="pdesde" aria-label="Desde"></select><span class="small">a</span><select id="phasta" aria-label="Hasta"></select></div></div>
+    </div>
+    <div id="pents" class="pick" style="margin:0 0 16px"></div>
+    <div class="graf">
+      <h3 id="ptit" style="margin:0 0 2px;font-size:18px"></h3>
+      <p class="small" id="psub" style="margin-bottom:8px"></p>
+      <svg id="psvg" class="chart" role="img" aria-label="Gráfico de progreso en el tiempo"></svg>
+      <div class="ley" id="pley"></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in grid2">
+    <div class="graf">
+      <h3 style="margin:0 0 2px;font-size:18px">Cómo cambió cada uno</h3>
+      <p class="small" id="pcsub" style="margin-bottom:10px"></p>
+      <div class="scroll"><table id="pcambio"></table></div>
+    </div>
+    <div class="graf">
+      <h3 id="pbtit" style="margin:0 0 2px;font-size:18px">Quién avanzó más</h3>
+      <p class="small" id="pbsub" style="margin-bottom:10px"></p>
+      <div class="bars" id="pbarras"></div>
+      <button type="button" class="verm" id="pvertodos"></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="band">
+  <div class="in notas">
+    <div>
+      <h3>De dónde salen los datos</h3>
+      <p>De la base absoluta del proyecto, que junta fuentes públicas: Banco Mundial, OMS, ONU, FMI, OCDE, OIT, V-Dem, Comparative Constitutions Project, World Happiness Report, UCDP, Eurostat, GHSL, CIA World Factbook y el scorecard UNDRR de ciudades. La fuente de cada indicador aparece al pasar el cursor por su nombre y arriba del gráfico.</p>
+    </div>
+    <div>
+      <h3>Cómo leerlo</h3>
+      <p>Cada país muestra su último año con dato, que puede no coincidir entre países ni entre indicadores. En las vistas de 30 KPI, "una métrica por KPI" muestra la variable con más países con dato reciente (prefiriendo las que tienen un mejor y un peor); "todas las variables" abre cada KPI completo. El botón i explica qué mide cada KPI y cómo leerlo.</p>
+    </div>
+    <div>
+      <h3>Privacidad</h3>
+      <p>Solo hay datos públicos y agregados por país, provincia o ciudad, ninguno de personas. La página no envía nada: la selección queda en este navegador y en el enlace (por ejemplo #ARG-CHL~salud), para poder compartirla.</p>
+    </div>
+    <p class="small" id="gen"></p>
+  </div>
+</footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const INLINE = /*DATOS_INTEGRAL*/null;
+const MAX = 6;
+const PRESETS = [
+  ["Cono Sur", ["ARG","CHL","URY","PRY"]],
+  ["Mercosur", ["ARG","BRA","PRY","URY","BOL"]],
+  ["Andinos", ["BOL","COL","ECU","PER","VEN"]],
+  ["Países nórdicos", ["DNK","FIN","ISL","NOR","SWE"]],
+  ["Norteamérica", ["CAN","USA","MEX"]],
+  ["Los más poblados", ["IND","CHN","USA","IDN","PAK","NGA"]],
+];
+const CIFRAS = ["poblacion","pib_pc_ppp","esperanza_vida","felicidad"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const nfmt = (x, k) => x.toLocaleString("es-AR", {minimumFractionDigits: k, maximumFractionDigits: k});
+const reducir = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+/* ---------- Datos: general e índice al arrancar; cada vista se baja al abrirla ---------- */
+const DATOS = {}, PEDIDOS = {};
+const ARCH = id => ["general", "ciudades", "progreso", "indice"].includes(id) ? `datos/${id}.json` : `datos/vista_${id}.json`;
+function cargar(id) {
+  if (DATOS[id]) return Promise.resolve(DATOS[id]);
+  if (INLINE) return Promise.resolve(DATOS[id] = INLINE[id]);
+  return PEDIDOS[id] ||= fetch(ARCH(id)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => DATOS[id] = j);
+}
+
+/* ---------- Estado ---------- */
+let G, IG = {}, P = {}, sel = [], VIS = [], vistaId = "general", sub = "tabla";
+let V = null, I = {}, E = {};     // vista de países actual, sus indicadores por id y su estado
+const EST = {};
+let geo = null, vb = null, mapaHecho = false, hoverY = null, minisGeo = [];
+
+/* ---------- Color de cada país: el de su bandera, legible sobre el fondo azul ---------- */
+let colr = {};
+const PALETA = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23"];
+const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const gam = c => 255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055);
+function aLab(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(hex.slice(i, i + 2), 16)));
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+}
+function aHex([L, A, B]) {
+  const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, s = (L - .0894841775 * A - 1.291485548 * B) ** 3;
+  const rgb = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+  return "#" + rgb.map(c => Math.round(Math.max(0, Math.min(255, gam(Math.max(0, Math.min(1, c)))))).toString(16).padStart(2, "0")).join("");
+}
+function ajustar(hex, Lfija) {
+  const [L, A, B] = aLab(hex), C = Math.hypot(A, B);
+  if (C < .06) return null;
+  const L2 = Lfija || Math.min(.8, Math.max(.62, L)), k = Math.max(1, .11 / C);
+  return aHex([L2, A * k, B * k]);
+}
+const dist = (a, b) => { const x = aLab(a), y = aLab(b); return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+function colorPara(cs, usados) {
+  const libre = c => usados.every(u => dist(c, u) >= 14);
+  for (const h of cs) { const c = ajustar(h); if (c && libre(c)) return c; }
+  for (const L of [.84, .58, .72]) for (const h of cs) { const c = ajustar(h, L); if (c && libre(c)) return c; }
+  return PALETA.find(libre) || PALETA[usados.length % PALETA.length];
+}
+const col = iso => colr[iso] || "var(--ink2)";
+const fl = iso => P[iso] && P[iso].b ? `<img class="fl" alt="" src="data:image/png;base64,${P[iso].b}">` : "";
+
+/* ---------- Formato ---------- */
+function fmt(v, ind) {
+  if (v == null) return "—";
+  if (ind && ind.fmt === "sino") return v >= .5 ? "Sí" : "No";
+  const a = Math.abs(v);
+  const pre = ind && ind.fmt === "usd" ? "US$ " : "";
+  if (ind && (ind.fmt === "grande" || ind.fmt === "usd") && a >= 1e6) {
+    const [x, s] = a >= 1e12 ? [v / 1e12, "billones"] : a >= 1e9 ? [v / 1e9, "mil millones"] : [v / 1e6, "millones"];
+    return pre + nfmt(x, Math.abs(x) >= 100 ? 0 : 1) + " " + s;
+  }
+  const k = ind ? ind.dec : (Number.isInteger(v) || a >= 100 ? 0 : a >= 1 ? 1 : 2);
+  const t = nfmt(v, k);
+  return pre + (/^-0(,0*)?$/.test(t) ? t.slice(1) : t);
+}
+const uni = ind => ind.fmt === "sino" ? "sí / no" : ind.unidad;
+
+/* ---------- Datos por indicador ---------- */
+function ultimo(ind, iso) {
+  const s = ind.serie[iso]; if (!s) return null;
+  for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return {y: ind.a0 + i, v: s[i]};
+  return null;
+}
+const enAnio = (ind, iso, y) => { const s = ind.serie[iso]; return s ? s[y - ind.a0] ?? null : null; };
+function delAnio(ind, y) {
+  const c = ind._c ||= {}; if (c[y]) return c[y];
+  const vals = []; for (const iso in ind.serie) { const v = enAnio(ind, iso, y); if (v != null) vals.push(v); }
+  return c[y] = vals;
+}
+const VENTANA = 5;
+function ymaxInd(ind) {
+  if (ind.ymax == null) { let m = ind.a0; for (const iso in ind.serie) m = Math.max(m, ind.a0 + ind.serie[iso].length - 1); ind.ymax = m; }
+  return ind.ymax;
+}
+function ultimos(ind) {
+  if (ind.ult) return ind.ult;
+  const desde = ymaxInd(ind) - VENTANA + 1, vals = [];
+  for (const iso in ind.serie) { const u = ultimo(ind, iso); if (u && u.y >= desde) vals.push(u.v); }
+  return ind.ult = {desde, vals};
+}
+function puesto(ind, iso) {
+  if (ind.fmt === "sino") return null;
+  const u = ultimo(ind, iso); if (!u) return null;
+  const L = ultimos(ind);
+  const vals = u.y >= L.desde ? L.vals : [...L.vals, u.v], n = vals.length;
+  let mayores = 0, menores = 0;
+  for (const x of vals) { if (x > u.v) mayores++; else if (x < u.v) menores++; }
+  const rank = ind.mejor === "bajo" ? menores + 1 : mayores + 1;
+  let pct = n > 1 ? (menores + (n - 1 - menores - mayores) / 2) / (n - 1) : .5;
+  if (ind.mejor === "bajo") pct = 1 - pct;
+  return {rank, n, pct};
+}
+function mediana(ind, y) {
+  for (let yy = y; yy >= ind.a0; yy--) { const m = ind.mediana[yy - ind.a0]; if (m != null) return {y: yy, v: m}; }
+  return null;
+}
+const sinoPct = ind => { const L = ultimos(ind); return L.vals.length ? {p: 100 * L.vals.filter(v => v >= .5).length / L.vals.length, n: L.vals.length} : null; };
+
+/* ---------- Selección de países ---------- */
+function asignar() {
+  for (const iso in colr) if (!sel.includes(iso)) delete colr[iso];
+  for (const iso of sel) if (!colr[iso]) colr[iso] = colorPara(P[iso].c || [], Object.values(colr));
+}
+function poner(lista, conservar) {
+  sel = lista.filter(i => P[i]).filter((x, i, a) => a.indexOf(x) === i).slice(0, MAX);
+  if (!conservar) colr = {};
+  asignar(); guardar(); todo();
+}
+function guardar() {
+  const h = sel.join("-") + (vistaId !== "general" ? "~" + vistaId : "");
+  try { localStorage.setItem("comparador_integral", h); localStorage.setItem("comparador_integral_sub", sub); } catch (e) {}
+  try { if (location.hash.slice(1) !== h) history.replaceState(null, "", "#" + h); } catch (e) {}
+}
+function leerHash(h) {
+  const [p, v] = (h || "").split("~");
+  return {paises: (p || "").toUpperCase().split("-").filter(x => P[x]), vista: VIS.some(x => x.id === v) ? v : null};
+}
+
+/* ---------- Cabecera ---------- */
+function chips() {
+  $("chips").innerHTML = sel.map(iso => `<span class="chip"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}<button type="button" data-q="${esc(iso)}" aria-label="Quitar ${esc(P[iso].nombre)}">×</button></span>`).join("")
+    + (sel.length >= MAX ? `<span class="small">Máximo ${MAX} países</span>` : "") + (sel.length ? "" : `<span class="small">Elegí al menos un país</span>`);
+  $("q").disabled = sel.length >= MAX;
+}
+function cifras() {
+  const inds = CIFRAS.map(id => IG[id]).filter(Boolean);
+  $("cifras").innerHTML = sel.map(iso => {
+    const pf = P[iso].perfil;
+    const filas = inds.map(ind => { const u = ultimo(ind, iso); return `<dt>${esc(ind.nombre.replace(" (World Happiness Report)", " (0-10)"))}</dt><dd data-k="G|${esc(iso)}|${esc(ind.id)}">${u ? `${esc(fmt(u.v, ind))}<span>${u.y}</span>` : "—"}</dd>`; }).join("");
+    const subt = [pf.capital, pf.subregion].filter(Boolean).map(esc).join(" · ");
+    return `<div class="cifra"><div class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</div><div class="small">${subt}</div><dl>${filas}</dl></div>`;
+  }).join("");
+}
+function vnav() {
+  $("vnav").innerHTML = VIS.map(v => `<button type="button" role="tab" data-v="${esc(v.id)}" aria-selected="${v.id === vistaId}"><b>${esc(v.nombre)}</b><span>${esc(v.sub)}</span></button>`).join("");
+}
+
+/* ---------- Vistas ---------- */
+const esPaises = id => id !== "ciudades" && id !== "progreso";
+function estado(id, v) {
+  if (EST[id]) return EST[id];
+  if (id === "general") return EST[id] = {tema: "todos", modo: "todas", indSel: "pib_pc_ppp", ttema: "deuda", mapInd: "pib_pc_ppp"};
+  const k0 = v.kpis.find(k => k.principal), i0 = k0 ? k0.principal : v.indicadores[0].id;
+  return EST[id] = {tema: "todos", modo: "resumen", indSel: i0, ttema: v.temas[0].id, mapInd: i0};
+}
+async function irVista(id, desdeUsuario) {
+  if (!VIS.some(v => v.id === id)) id = "general";
+  vistaId = id; vnav(); guardar(); $("tip").hidden = true;
+  const info = VIS.find(v => v.id === id);
+  $("vintro").innerHTML = info.intro;
+  $("subtabs").hidden = !esPaises(id);
+  ["panelPaises", "panelCiudades", "panelProgreso"].forEach(p => $(p).hidden = true);
+  $("cargando").hidden = false; $("cargandoTxt").textContent = `Cargando ${info.nombre.toLowerCase()}…`;
+  let datos;
+  try { datos = await cargar(id); }
+  catch (e) { $("cargandoTxt").textContent = `No se pudieron cargar los datos de ${info.nombre} (${ARCH(id)}). Abrí comparador_integral.html, que los trae adentro.`; return; }
+  if (vistaId !== id) return;
+  $("cargando").hidden = true;
+  if (id === "ciudades") { $("panelCiudades").hidden = false; CD = datos; armarCiudades(); }
+  else if (id === "progreso") { $("panelProgreso").hidden = false; PD = datos; armarProgreso(); }
+  else {
+    $("panelPaises").hidden = false;
+    V = id === "general" ? {id, temas: G.temas, indicadores: G.indicadores, kpis: null} : datos;
+    I = {}; V.indicadores.forEach(i => I[i.id] = i);
+    if (V.kpis && !V._K) { V._K = {}; V.kpis.forEach(k => V._K[k.n] = k); }
+    E = estado(id, V);
+    if (!I[E.indSel]) E.indSel = V.indicadores[0].id;
+    if (!I[E.mapInd]) E.mapInd = E.indSel;
+    $("secTodas").hidden = id !== "general";
+    $("tLado").textContent = id === "general" ? "Lado a lado" : `${info.nombre}: los 30 KPI lado a lado`;
+    modoBotones(); temas(); selectInd(); ttemasBotones();
+    irSub(sub);
+  }
+  if (desdeUsuario) $("vnav").scrollIntoView({behavior: reducir(), block: "start"});
+}
+function irSub(s) {
+  if (!["tabla", "tiempo", "mapa"].includes(s)) s = "tabla";
+  sub = s; guardar();
+  for (const b of $("subtabs").querySelectorAll("[data-s]")) b.setAttribute("aria-selected", b.dataset.s === s);
+  $("vistaTabla").hidden = s !== "tabla"; $("vistaTiempo").hidden = s !== "tiempo"; $("vistaMapa").hidden = s !== "mapa";
+  $("tip").hidden = true;
+  if (s === "mapa") { armarMapa(); colorear(); } else if (s === "tiempo") minis(); else { cifras(); tabla(); grafico(); todas(); }
+}
+function todo() {
+  chips();
+  if (esPaises(vistaId) && V) { if (sub === "tabla") { cifras(); tabla(); grafico(); todas(); } else if (sub === "mapa") colorear(); else minis(); }
+  else if (vistaId === "ciudades" && CD) { ciudadesPorPais(); armarCiudades(); }
+  else if (vistaId === "progreso" && PD) { pentsUI(); dibujarProgreso(); }
+}
+
+/* ---------- Tabla lado a lado ---------- */
+function modoBotones() {
+  const h = V.kpis ? [["resumen", "Una métrica por KPI"], ["todas", "Todas las variables"]].map(([id, n]) => `<button type="button" class="btn${E.modo === id ? " on" : ""}" data-m="${id}" aria-pressed="${E.modo === id}">${n}</button>`).join("") : "";
+  $("modo").innerHTML = h; $("tmodo").innerHTML = h;
+}
+function temas() {
+  const ops = [["todos", V.kpis ? "Todas las dimensiones" : "Todo"], ...(V.kpis ? [] : [["perfil", "Perfil"]]), ...V.temas.map(t => [t.id, t.nombre])];
+  $("temas").innerHTML = ops.map(([id, n]) => `<button type="button" class="btn${E.tema === id ? " on" : ""}" data-t="${esc(id)}" aria-pressed="${E.tema === id}">${esc(n)}</button>`).join("");
+}
+function perfilFilas() {
+  const v = (k, x) => {
+    if (x == null) return "—";
+    if (k === "superficie_total_km2") return Number(x).toLocaleString("es-AR");
+    if (k === "es_voto_obligatorio") return Number(x) === 1 ? "Sí" : "No";
+    if (k === "anio_independencia" || k === "n_paises_limitrofes") return String(Math.round(x));
+    return String(x);
+  };
+  return `<tr class="tema"><td colspan="${sel.length + 3}">Perfil</td></tr>` + G.perfil.map(p =>
+    `<tr><td><span class="nom">${esc(p.nombre)}</span></td>${sel.map(iso => `<td style="text-align:left;max-width:22em">${esc(v(p.var, P[iso].perfil[p.var]))}</td>`).join("")}<td class="med"></td><td class="pos"></td></tr>`).join("");
+}
+function fila(ind, etiqueta) {
+  const us = sel.map(iso => ultimo(ind, iso)), ps = sel.map(iso => puesto(ind, iso));
+  const vs = us.filter(Boolean).map(u => u.v);
+  const best = ind.mejor && ind.fmt !== "sino" && vs.length > 1 ? (ind.mejor === "alto" ? Math.max(...vs) : Math.min(...vs)) : null;
+  const celdas = sel.map((iso, k) => {
+    const u = us[k], p = ps[k];
+    if (!u) return `<td class="vacio">sin dato</td>`;
+    const rk = p && ind.id !== "felicidad_ranking" ? ` · ${p.rank}.º de ${p.n}` : "";
+    return `<td data-k="V|${esc(iso)}|${esc(ind.id)}"><span class="v">${esc(fmt(u.v, ind))}</span>${best != null && u.v === best ? '<span class="best">mejor</span>' : ""}<span class="m">(${u.y})${rk}</span></td>`;
+  }).join("");
+  let med;
+  if (ind.fmt === "sino") { const s = sinoPct(ind); med = s ? `<span class="v">Sí: ${nfmt(s.p, 0)} %</span><span class="m">de ${s.n} países</span>` : "—"; }
+  else {
+    const ymax = Math.max(0, ...us.filter(Boolean).map(u => u.y)), md = ymax ? mediana(ind, ymax) : null;
+    med = md ? `<span class="v" data-k="MED|${esc(ind.id)}|${md.y}">${esc(fmt(md.v, ind))}</span><span class="m">(${md.y})</span>` : "—";
+  }
+  const dots = sel.map((iso, k) => ps[k] ? `<b style="left:${(ps[k].pct * 100).toFixed(1)}%;background:${col(iso)}" title="${esc(P[iso].nombre)}"></b>` : "").join("");
+  const nombre = etiqueta || `<span class="nom" data-k="IND|${esc(ind.id)}">${esc(ind.nombre)}</span><span class="u">${esc(uni(ind))}</span>`;
+  return `<tr class="fila${ind.id === E.indSel ? " sel" : ""}" data-i="${esc(ind.id)}" tabindex="0"><td>${nombre}</td>${celdas}<td class="med">${med}</td><td class="pos">${ind.fmt === "sino" ? "" : `<div class="track${ind.mejor ? "" : " neutro"}">${dots}</div>`}</td></tr>`;
+}
+function tabla() {
+  if (!sel.length) { $("tabla").innerHTML = `<tbody><tr><td class="vacio">Elegí al menos un país arriba.</td></tr></tbody>`; return; }
+  const head = `<thead><tr><th>${V.kpis ? (E.modo === "resumen" ? "KPI y su métrica principal" : "KPI y sus variables") : "Indicador"}</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</span></th>`).join("")}<th>Mediana mundial</th><th class="pos">Posición entre países</th></tr></thead>`;
+  const ncol = sel.length + 3;
+  let body = !V.kpis && (E.tema === "todos" || E.tema === "perfil") ? perfilFilas() : "";
+  if (E.tema !== "perfil") for (const t of V.temas) {
+    if (E.tema !== "todos" && E.tema !== t.id) continue;
+    body += `<tr class="tema"><td colspan="${ncol}">${esc(t.nombre)}</td></tr>`;
+    if (!V.kpis) { for (const ind of V.indicadores.filter(i => i.tema === t.id)) body += fila(ind); continue; }
+    for (const k of V.kpis.filter(k => k.tema === t.id)) {
+      const kinfo = `<button type="button" class="info" data-k="KPI|${k.n}" aria-label="Qué mide el KPI ${k.n}">i</button>`;
+      if (E.modo === "resumen") {
+        const ind = I[k.principal];
+        if (!ind) { body += `<tr><td><span class="nom"><span class="kn">KPI ${k.n}</span>${esc(k.nombre)}${kinfo}</span><span class="u">Sin datos en la base todavía</span></td><td colspan="${ncol - 1}" class="vacio" style="text-align:left">—</td></tr>`; continue; }
+        body += fila(ind, `<span class="nom"><span class="kn">KPI ${k.n}</span>${esc(k.nombre)}${kinfo}</span><span class="u"><span data-k="IND|${esc(ind.id)}">${esc(ind.nombre)}</span> · ${esc(uni(ind))}${k.vars.length > 1 ? ` · ${k.vars.length} variables en total` : ""}</span>`);
+      } else {
+        body += `<tr class="kpi"><td colspan="${ncol}"><span class="kn">KPI ${k.n}</span><b>${esc(k.nombre)}</b>${kinfo} <span class="small">${k.vars.length ? k.vars.length + (k.vars.length === 1 ? " variable" : " variables") : "sin variables con datos en la base todavía"}</span></td></tr>`;
+        for (const id of k.vars) body += fila(I[id]);
+      }
+    }
+  }
+  $("tabla").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+
+/* ---------- Gráfico de evolución ---------- */
+function opcionesInd() {
+  if (!V.kpis) return V.temas.map(t => `<optgroup label="${esc(t.nombre)}">${V.indicadores.filter(i => i.tema === t.id).map(i => `<option value="${esc(i.id)}">${esc(i.nombre)}</option>`).join("")}</optgroup>`).join("");
+  return V.kpis.filter(k => k.vars.length).map(k => `<optgroup label="KPI ${k.n} · ${esc(k.nombre)}">${k.vars.map(id => `<option value="${esc(id)}">${esc(I[id].nombre)}</option>`).join("")}</optgroup>`).join("");
+}
+function selectInd() {
+  const h = opcionesInd();
+  $("ind").innerHTML = h; $("ind").value = E.indSel;
+  $("mind").innerHTML = h; $("mind").value = E.mapInd;
+}
+function nice(lo, hi, n) {
+  const span = hi - lo || Math.abs(hi) || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+  for (let x = a; x <= b + step / 2; x += step) t.push(+x.toFixed(10));
+  return t;
+}
+function grafico() {
+  const ind = I[E.indSel], svg = $("svg"), W = svg.clientWidth, H = svg.clientHeight;
+  if (!ind || !W) return;
+  $("unidad").textContent = `${uni(ind)} · Fuente: ${ind.fuente} · Dato más reciente en el mundo: ${ymaxInd(ind)}`;
+  $("indInfo").dataset.k = `IND|${ind.id}`;
+  const conMed = $("vmed").checked && ind.fmt !== "sino";
+  const series = sel.map(iso => ({iso, s: ind.serie[iso] || []}));
+  const y0 = ind.a0, vals = [];
+  let y1 = y0;
+  const mirar = s => s.forEach((v, i) => { if (v != null) { vals.push(v); y1 = Math.max(y1, y0 + i); } });
+  series.forEach(x => mirar(x.s));
+  if (conMed) mirar(ind.mediana);
+  if (!vals.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Ninguno de los países elegidos tiene datos de este indicador</text>`; $("ley").innerHTML = ""; geo = null; return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (ind.fmt === "sino") { lo = 0; hi = 1; }
+  if (lo > 0 && lo < hi * .35) lo = 0;
+  const ticks = ind.fmt === "sino" ? [0, 1] : nice(lo, hi, H < 330 ? 4 : 5);
+  lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const tl = ticks.map(t => fmt(t, ind));
+  const ml = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+  const X = y => ml + (y1 === y0 ? .5 : (y - y0) / (y1 - y0)) * (W - ml - mr);
+  const Y = v => mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
+  let g = "";
+  ticks.forEach((t, k) => { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+  if (lo < 0 && hi > 0) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+  const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 64))));
+  for (let y = y0; y <= y1; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  const linea = (s, color, extra) => {
+    const pts = s.map((v, i) => v == null ? null : [X(y0 + i).toFixed(1), Y(v).toFixed(1)]).filter(Boolean);
+    if (!pts.length) return "";
+    let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
+    if (pts.length < s.filter((v, i) => i <= y1 - y0).length * .6 || pts.length <= 8)
+      o += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"/>`).join("");
+    return o;
+  };
+  if (conMed) g += linea(ind.mediana, "var(--ink2)", `stroke-dasharray="5 4"`);
+  series.forEach(x => { g += linea(x.s, col(x.iso), ""); });
+  g += `<line id="cross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+  svg.innerHTML = g;
+  geo = {ind, X, y0, y1, ml, mr, W, conMed};
+  $("ley").innerHTML = sel.map(iso => `<span><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}${ind.serie[iso] ? "" : " (sin dato)"}</span>`).join("")
+    + (conMed ? `<span><i class="d"></i>Mediana mundial</span>` : "");
+}
+function posTip(ev) {
+  const tip = $("tip"), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = ev.clientX + 16; if (left + tw > innerWidth - 8) left = ev.clientX - tw - 16;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.min(innerHeight - th - 8, Math.max(8, ev.clientY - th / 2)) + "px";
+}
+function mover(ev) {
+  if (!geo) return;
+  const r = $("svg").getBoundingClientRect(), x = ev.clientX - r.left;
+  const {ind, X, y0, y1, ml, W, mr} = geo;
+  if (x < ml - 10 || x > W - mr + 10) return ocultar();
+  const y = Math.max(y0, Math.min(y1, Math.round(y0 + (x - ml) / (W - ml - mr || 1) * (y1 - y0))));
+  const c = $("cross"); c.setAttribute("x1", X(y)); c.setAttribute("x2", X(y)); c.setAttribute("visibility", "visible");
+  const filas = sel.map(iso => ({n: P[iso].nombre, f: fl(iso), c: col(iso), v: enAnio(ind, iso, y)}));
+  if (geo.conMed) filas.push({n: "Mediana mundial", c: "var(--ink2)", v: ind.mediana[y - y0] ?? null});
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${y} · ${esc(ind.nombre)}</div>` + filas.map(f => `<div class="r"><em><i style="background:${f.c}"></i>${f.f || ""}${esc(f.n)}</em><b>${esc(fmt(f.v, ind))}</b></div>`).join("");
+  tip.hidden = false; posTip(ev);
+}
+function ocultar() { $("tip").hidden = true; const c = $("cross"); if (c) c.setAttribute("visibility", "hidden"); }
+
+/* ---------- Carteles ---------- */
+function hace(y) {
+  const d = new Date().getFullYear() - y;
+  return d <= 0 ? "de este año" : d === 1 ? "del año pasado" : `de hace ${d} años`;
+}
+function tipDato(k) {
+  const [a, b, c] = k.split("|");
+  if (a === "KPI") {
+    const kp = V._K[+b], et = V.etiquetas || {};
+    return `<div class="a">KPI ${kp.n} · ${esc(V.temas.find(t => t.id === kp.tema).nombre)}</div><p><strong>${esc(kp.nombre)}</strong></p>${kp.que ? `<p>${esc(kp.que)}</p>` : ""}${kp.bien ? `<p><strong>${esc(et.bien || "Lectura favorable")}:</strong> ${esc(kp.bien)}</p>` : ""}${kp.mal ? `<p><strong>${esc(et.mal || "Lectura desfavorable")}:</strong> ${esc(kp.mal)}</p>` : ""}${!kp.vars.length && kp.vac ? `<p><strong>Por qué no hay datos:</strong> ${esc(kp.vac)}</p>` : ""}`;
+  }
+  if (a === "IND") {
+    const ind = I[b]; if (!ind) return "";
+    const ks = ind.kpis && V.kpis ? `<p>Entra en ${ind.kpis.length > 1 ? "los KPI " : "el KPI "}${ind.kpis.join(", ")}.</p>` : "";
+    return `<div class="a">${esc(ind.nombre)}</div><p>Unidad: ${esc(uni(ind))}${ind.plano ? ` · plano ${esc(ind.plano)}` : ""}</p>${ind.nota ? `<p>${esc(ind.nota)}</p>` : ""}${ks}<p>Fuente: ${esc(ind.fuente)}</p>${ind.var ? `<p>Variable en la base: ${esc(ind.var)}</p>` : ""}`;
+  }
+  if (a === "MED") {
+    const ind = I[b], y = +c, n = delAnio(ind, y).length;
+    return `<div class="a">Mediana mundial · ${esc(ind.nombre)}</div><p>Mediana de <strong>${n} países</strong> con dato en <strong>${y}</strong> (${hace(y)}).</p><p>Fuente: ${esc(ind.fuente)}</p>`;
+  }
+  if (a === "ENF") {
+    const cat = CD.cat_enf[b], ind = cat.ind.find(i => i.id === c); if (!ind) return "";
+    const nomEnf = (CD.enfoques.find(e => e.id === b) || {}).nombre || b;
+    return `<div class="a">${esc(ind.nombre)}</div><p>Unidad: ${esc(ind.unidad)} · ${ind.sentido < 0 ? "más alto = menos crítico" : "más alto = más crítico"}</p><p>Indicador de "${esc(cat.indice)}" (${esc(nomEnf)}).</p>${ind.fuente ? `<p>Fuente: ${esc(ind.fuente)}</p>` : ""}<p>Mediana de las 375 ciudades: ${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "sin dato"}.</p>`;
+  }
+  const iso = b, pais = P[iso] ? P[iso].nombre : iso;
+  if (a === "T") {
+    const t = G.todas[+c], x = t.d[iso];
+    let ym = 0; for (const i in t.d) ym = Math.max(ym, t.d[i][0]);
+    return `<div class="a">${fl(iso)} ${esc(pais)} · ${esc(humano(t.var))}</div><p>Último dato: <strong>${esc(x[0])}</strong> (${hace(x[0])}).</p>${ym > x[0] ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}<p>Fuente: ${esc(t.fuente)}</p>`;
+  }
+  const ind = a === "G" ? IG[c] : I[c], u = ind && ultimo(ind, iso);
+  if (!u) return "";
+  const p = puesto(ind, iso), ym = ymaxInd(ind);
+  const rk = p && ind.id !== "felicidad_ranking" ? `<p>Puesto <strong>${p.rank}.º de ${p.n}</strong> países, comparando el último dato de cada uno (desde ${ultimos(ind).desde}).</p>` : "";
+  return `<div class="a">${fl(iso)} ${esc(pais)} · ${esc(ind.nombre)}</div><p>Último dato: <strong>${u.y}</strong> (${hace(u.y)}).</p>${ym > u.y ? `<p>Otros países ya tienen dato de ${ym}.</p>` : ""}${rk}<p>Fuente: ${esc(ind.fuente)}</p>`;
+}
+function verTip(el) {
+  let h = ""; try { h = tipDato(el.dataset.k); } catch (e) {}
+  if (!h) return;
+  const tip = $("tip"); tip.innerHTML = h; tip.hidden = false;
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  const left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+  let top = r.top - th - 8; if (top < 8) top = r.bottom + 8;
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+
+/* ---------- Todas las variables (solo General) ---------- */
+const humano = v => v.replace(/_/g, " ").replace(/\bpct\b/g, "%").replace(/\bx100k\b/g, "por 100.000").replace(/\bx1000\b/g, "por 1.000").replace(/\bx100\b/g, "por 100").replace(/\busd\b/g, "US$").replace(/\bppa\b/g, "PPA").replace(/\bugm3\b/g, "(µg/m³)").replace(/^es /, "");
+function todas() {
+  if (vistaId !== "general" || !$("todas").open) return;
+  const q = norm($("qv").value.trim());
+  const head = `<thead><tr><th>Variable</th>${sel.map(iso => `<th><span class="n"><i style="background:${col(iso)}"></i>${fl(iso)}${esc(P[iso].nombre)}</span></th>`).join("")}</tr></thead>`;
+  let body = "", tt = null;
+  for (const [ti, t] of G.todas.entries()) {
+    const nom = humano(t.var);
+    if (q && !norm(nom + " " + t.tema + " " + t.var).includes(q)) continue;
+    if (!sel.some(iso => t.d[iso])) continue;
+    if (t.tema !== tt) { tt = t.tema; body += `<tr class="tema"><td colspan="${sel.length + 1}">${esc(t.tema)}</td></tr>`; }
+    body += `<tr><td title="Fuente: ${esc(t.fuente)}"><span class="nom">${esc(nom)}</span><span class="u">${esc(t.unidad)}</span></td>${sel.map(iso => { const x = t.d[iso]; return x ? `<td data-k="T|${esc(iso)}|${ti}"><span class="v">${esc(fmt(x[1]))}</span><span class="m">(${esc(x[0])})</span></td>` : `<td class="vacio">—</td>`; }).join("")}</tr>`;
+  }
+  $("tablaTodas").innerHTML = head + "<tbody>" + (body || `<tr><td colspan="${sel.length + 1}" class="vacio">Ninguna variable coincide</td></tr>`) + "</tbody>";
+}
+
+/* ---------- A lo largo del tiempo ---------- */
+function ttemasBotones() {
+  if (!V.temas.some(t => t.id === E.ttema)) E.ttema = V.temas[0].id;
+  $("ttemas").innerHTML = V.temas.map(t => `<button type="button" class="btn${E.ttema === t.id ? " on" : ""}" data-t="${esc(t.id)}" aria-pressed="${E.ttema === t.id}">${esc(t.nombre)}</button>`).join("");
+}
+function minis() {
+  if (sub !== "tiempo" || !V || !esPaises(vistaId)) return;
+  let items;
+  if (!V.kpis) items = V.indicadores.filter(i => i.tema === E.ttema).map(ind => ({ind, h: ind.nombre, s: `${uni(ind)} · ${ind.fuente}`, k: `IND|${ind.id}`}));
+  else {
+    items = []; const vistos = new Set();
+    for (const k of V.kpis.filter(k => k.tema === E.ttema)) {
+      const ids = E.modo === "resumen" ? [k.principal].filter(Boolean) : k.vars;
+      for (const id of ids) if (!vistos.has(id)) { vistos.add(id); const ind = I[id]; items.push({ind, h: E.modo === "resumen" ? `KPI ${k.n} · ${k.nombre}` : ind.nombre, s: E.modo === "resumen" ? `${ind.nombre} · ${uni(ind)}` : `KPI ${k.n} · ${uni(ind)} · ${ind.fuente}`, k: E.modo === "resumen" ? `KPI|${k.n}` : `IND|${ind.id}`}); }
+    }
+  }
+  $("minis").innerHTML = items.length ? items.map((x, k) => `<div class="mini"><h3 class="tip-host" tabindex="0" data-k="${esc(x.k)}" aria-label="${esc(x.h)}: qué significa este indicador">${esc(x.h)}</h3><p class="u">${esc(x.s)}</p><div class="lect" id="lect${k}"></div><svg class="msvg" data-n="${k}" role="img" aria-label="${esc(x.ind.nombre)} a lo largo del tiempo"></svg></div>`).join("") : `<p class="small">Esta dimensión no tiene variables con datos en la base todavía.</p>`;
+  minisGeo = items.map(x => ({ind: x.ind}));
+  dibujarMinis();
+}
+function dibujarMinis() {
+  const desde = +$("tdesde").value;
+  $("minis").querySelectorAll(".msvg").forEach(svg => {
+    const k = +svg.dataset.n, g = minisGeo[k], ind = g.ind, W = svg.clientWidth, H = svg.clientHeight;
+    const conMed = $("tmed").checked && ind.fmt !== "sino";
+    if (!W) return;
+    const y0 = Math.max(desde, ind.a0), vals = [];
+    let y1 = y0;
+    const mirar = s => s.forEach((v, i) => { const y = ind.a0 + i; if (v != null && y >= y0) { vals.push(v); y1 = Math.max(y1, y); } });
+    sel.forEach(iso => mirar(ind.serie[iso] || []));
+    if (conMed) mirar(ind.mediana);
+    g.ok = vals.length > 0 && sel.some(iso => (ind.serie[iso] || []).some((v, i) => v != null && ind.a0 + i >= y0));
+    if (!g.ok) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Sin datos de los países elegidos desde ${y0}</text>`; g.X = null; lectura(k); return; }
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (ind.fmt === "sino") { lo = 0; hi = 1; }
+    if (lo > 0 && lo < hi * .35) lo = 0;
+    const ticks = ind.fmt === "sino" ? [0, 1] : nice(lo, hi, 3); lo = ticks[0]; hi = ticks[ticks.length - 1];
+    const tl = ticks.map(t => fmt(t, ind));
+    const ml = Math.min(110, 10 + Math.max(...tl.map(t => t.length)) * 6), mr = 18, mt = 8, mb = 22;
+    const X = y => ml + (y1 === y0 ? .5 : (y - y0) / (y1 - y0)) * (W - ml - mr);
+    const Y = v => mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
+    let h = "";
+    ticks.forEach((t, i) => { h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[i])}</text>`; });
+    if (lo < 0 && hi > 0) h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+    const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 56))));
+    for (let y = y0; y <= y1; y += paso) h += `<text x="${X(y)}" y="${H - 5}" text-anchor="middle">${y}</text>`;
+    const linea = (s, color, extra) => {
+      const pts = s.map((v, i) => { const y = ind.a0 + i; return v == null || y < y0 ? null : [X(y).toFixed(1), Y(v).toFixed(1)]; }).filter(Boolean);
+      if (!pts.length) return "";
+      let o = pts.length > 1 ? `<path d="M${pts.join("L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${extra}/>` : "";
+      if (pts.length <= 10) o += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}" stroke="var(--card)" stroke-width="1.5"/>`).join("");
+      return o;
+    };
+    if (conMed) h += linea(ind.mediana, "var(--ink2)", `stroke-dasharray="4 4"`);
+    sel.forEach(iso => { h += linea(ind.serie[iso] || [], col(iso), ""); });
+    h += `<line class="cruz" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+    svg.innerHTML = h;
+    Object.assign(g, {X, y0, y1, ml, mr, W, conMed});
+    lectura(k);
+  });
+}
+function lectura(k) {
+  const g = minisGeo[k], el = $("lect" + k); if (!el) return;
+  if (!g.X) { el.innerHTML = ""; return; }
+  const ind = g.ind, y = hoverY != null ? Math.max(g.y0, Math.min(g.y1, hoverY)) : g.y1;
+  const filas = sel.map(iso => { const v = enAnio(ind, iso, y); return `<span><i style="background:${col(iso)}"></i>${fl(iso)}<b>${esc(fmt(v, ind))}</b></span>`; });
+  if (g.conMed) filas.push(`<span>Mediana <b>${esc(fmt(ind.mediana[y - ind.a0] ?? null, ind))}</b></span>`);
+  el.innerHTML = `<span class="y">${y}</span>` + filas.join("");
+  const c = $("minis").querySelector(`.msvg[data-n="${k}"] .cruz`);
+  if (c) { if (hoverY != null) { c.setAttribute("x1", g.X(y)); c.setAttribute("x2", g.X(y)); c.setAttribute("visibility", "visible"); } else c.setAttribute("visibility", "hidden"); }
+}
+
+/* ---------- Mapa Equal Earth (trazos ya proyectados por Python) ---------- */
+const RAMPA = ["#2c4a66", "#46647f", "#64819b", "#8aa2b9", "#b8c8d8"], SIN = "#1a3653";
+function armarMapa() {
+  if (mapaHecho || !G.mapa) return;
+  const m = G.mapa, svg = $("map");
+  vb = [...m.caja];
+  let h = `<path class="tierra" d="${m.borde}"/>`;
+  for (const iso in m.formas) h += `<path class="${P[iso] ? "p" : "otro"}" d="${m.formas[iso].d}"${P[iso] ? ` data-m="${esc(iso)}"` : ""}/>`;
+  for (const iso in m.puntos) if (P[iso]) h += `<circle class="p" cx="${m.puntos[iso][0]}" cy="${m.puntos[iso][1]}" r="3" data-m="${esc(iso)}"/>`;
+  h += `<g id="etiq"></g>`;
+  svg.innerHTML = h;
+  mapaHecho = true;
+  aplicarVB();
+}
+function cortes(ind) {
+  const v = [...ultimos(ind).vals].sort((a, b) => a - b), q = k => v[Math.min(v.length - 1, Math.floor(k * v.length))];
+  return [q(.2), q(.4), q(.6), q(.8)];
+}
+function colorear() {
+  if (!mapaHecho || sub !== "mapa" || !esPaises(vistaId)) return;
+  const ind = I[E.mapInd], sino = ind.fmt === "sino", c = sino ? null : cortes(ind);
+  for (const el of $("map").querySelectorAll("[data-m]")) {
+    const iso = el.dataset.m, u = ultimo(ind, iso), elegido = sel.includes(iso);
+    el.classList.toggle("sel", elegido);
+    el.style.fill = elegido ? col(iso) : !u ? SIN : sino ? (u.v >= .5 ? RAMPA[4] : RAMPA[1]) : RAMPA[c.filter(x => u.v > x).length];
+  }
+  for (const iso of sel) { const el = $("map").querySelector(`[data-m="${iso}"]`); if (el) el.parentNode.insertBefore(el, $("etiq")); }
+  etiquetas();
+  const cab = `<span style="color:var(--ink)">${esc(ind.nombre)} (${esc(uni(ind))}):</span>`;
+  if (sino) { $("mley").innerHTML = cab + `<span><i style="background:${RAMPA[4]}"></i>Sí</span><span><i style="background:${RAMPA[1]}"></i>No</span><span><i style="background:${SIN}"></i>Sin dato</span>`; return; }
+  const r = (a, b) => `${fmt(a, ind)} a ${fmt(b, ind)}`;
+  const rangos = [`hasta ${fmt(c[0], ind)}`, r(c[0], c[1]), r(c[1], c[2]), r(c[2], c[3]), `más de ${fmt(c[3], ind)}`];
+  $("mley").innerHTML = cab + RAMPA.map((k, i) => `<span><i style="background:${k}"></i>${esc(rangos[i])}</span>`).join("") + `<span><i style="background:${SIN}"></i>Sin dato</span>`;
+}
+function etiquetas() {
+  if (!mapaHecho) return;
+  const W = $("map").clientWidth || 1000, k = vb[2] / W, m = G.mapa;
+  const puestos = [];
+  $("etiq").innerHTML = sel.map(iso => {
+    const c = m.formas[iso] ? m.formas[iso].c : m.puntos[iso]; if (!c) return "";
+    let y = c[1] - (m.formas[iso] ? 0 : 7 * k);
+    const ancho = P[iso].nombre.length * 7.5 * k, alto = 15 * k;
+    while (puestos.some(p => Math.abs(p.x - c[0]) < (p.a + ancho) / 2 && Math.abs(p.y - y) < alto)) y += alto;
+    puestos.push({x: c[0], y, a: ancho});
+    return `<text x="${c[0]}" y="${y}" text-anchor="middle" font-size="${(13 * k).toFixed(2)}" stroke-width="${(3 * k).toFixed(2)}">${esc(P[iso].nombre)}</text>`;
+  }).join("");
+  for (const ci of $("map").querySelectorAll("circle")) ci.setAttribute("r", (sel.includes(ci.dataset.m) ? 6 : 4) * k);
+}
+function aplicarVB() {
+  const c = G.mapa.caja;
+  vb[2] = Math.min(c[2], Math.max(c[2] / 10, vb[2])); vb[3] = vb[2] * c[3] / c[2];
+  vb[0] = Math.min(c[0] + c[2] - vb[2], Math.max(c[0], vb[0])); vb[1] = Math.min(c[1] + c[3] - vb[3], Math.max(c[1], vb[1]));
+  $("map").setAttribute("viewBox", vb.map(x => x.toFixed(2)).join(" "));
+  $("map").style.touchAction = vb[2] < c[2] - .5 ? "none" : "pan-y";
+  etiquetas();
+}
+function zoom(f, px, py) {
+  const r = $("map").getBoundingClientRect();
+  const fx = px == null ? .5 : (px - r.left) / r.width, fy = py == null ? .5 : (py - r.top) / r.height;
+  const x = vb[0] + fx * vb[2], y = vb[1] + fy * vb[3];
+  vb[2] /= f; vb[3] /= f; vb[0] = x - fx * vb[2]; vb[1] = y - fy * vb[3];
+  aplicarVB();
+}
+function tipMapa(el, ev) {
+  const iso = el.dataset.m, ind = I[E.mapInd], u = ultimo(ind, iso), elegido = sel.includes(iso);
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${fl(iso)} ${esc(P[iso].nombre)}</div><p>${esc(ind.nombre)}: <strong>${u ? esc(fmt(u.v, ind)) : "sin dato"}</strong>${u ? ` (${u.y})` : ""}</p><p>${elegido ? "Tocá para quitarlo" : sel.length >= MAX ? "Ya hay 6 elegidos: quitá uno" : "Tocá para sumarlo"}</p>`;
+  tip.hidden = false; posTip(ev);
+}
+function tocar(iso) {
+  $("mmsg").textContent = "";
+  if (sel.includes(iso)) poner(sel.filter(x => x !== iso), true);
+  else if (sel.length >= MAX) $("mmsg").textContent = `Ya elegiste ${MAX} países. Quitá uno para sumar ${P[iso].nombre}.`;
+  else poner([...sel, iso], true);
+}
+
+/* ============ Resiliencia de ciudades ============ */
+let CD = null, CI = {}, csel = [], cmanual = false, cver = {}, ccolr = {}, dgeo = null, cenf = null;
+const pct590 = c => c.tot == null ? null : 100 * c.tot / 590;
+const medianaDe = v => { v = v.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+function ciudadesPorPais() {
+  if (cmanual || !CD) return;
+  csel = [];
+  for (const iso of sel) { const c = CD.ciudades.find(c => c.iso === iso); if (c) csel.push(c.id); }
+  csel = csel.slice(0, MAX);
+}
+function ccol(id) {
+  if (ccolr[id]) return ccolr[id];
+  const usados = csel.filter(x => x !== id && ccolr[x]).map(x => ccolr[x]), c = CI[id];
+  const pref = colr[c.iso] && usados.every(u => dist(u, colr[c.iso]) >= 14) ? colr[c.iso] : null;
+  return ccolr[id] = pref || PALETA.find(p => usados.every(u => dist(u, p) >= 14)) || PALETA[usados.length % PALETA.length];
+}
+function ccolores() { for (const id in ccolr) if (!csel.includes(id)) delete ccolr[id]; for (const id of csel) ccol(id); }
+function armarCiudades() {
+  if (!CD._ok) {
+    CD.ciudades.forEach(c => CI[c.id] = c); CD._ok = true; ciudadesPorPais();
+    CD.med = CD.esenciales.map((e, k) => medianaDe(CD.ciudades.map(c => c.e[k])));
+    CD.medSal = medianaDe(CD.ciudades.map(c => c.sal == null ? null : 100 * c.sal / 115));
+    CD.medTot = medianaDe(CD.ciudades.map(pct590));
+  }
+  csel = csel.filter(id => CI[id]);
+  redibujarCiudades();
+}
+function redibujarCiudades() { ccolores(); ctabla(); cchips(); esenciales(); cperfil(); cenfBotones(); cenfTabla(); dispersion(); }
+function toggleCiudad(id) {
+  $("cmsg").textContent = "";
+  if (csel.includes(id)) csel = csel.filter(x => x !== id);
+  else if (csel.length >= MAX) { $("cmsg").textContent = `Ya hay ${MAX} ciudades en la comparación: quitá una para sumar ${CI[id].n}.`; return; }
+  else csel = [...csel, id];
+  cmanual = true; redibujarCiudades();
+}
+function ctabla() {
+  if (!sel.length) { $("ctabla").innerHTML = `<tbody><tr><td class="vacio">Elegí al menos un país arriba, o sumá una ciudad con el buscador.</td></tr></tbody>`; return; }
+  const head = `<thead><tr><th>Ciudad</th><th>Población</th><th>Puntaje total</th><th>Salud pública</th><th>Amenaza principal</th><th>Índice de amenaza</th><th>Prioridad</th><th>Cómo se evaluó</th><th>Evidencia citada</th></tr></thead>`;
+  let body = "";
+  for (const iso of sel) {
+    const cs = CD.ciudades.filter(c => c.iso === iso).sort((a, b) => b.tot - a.tot);
+    body += `<tr class="tema"><td colspan="9">${fl(iso)} ${esc(P[iso].nombre)} · ${cs.length ? `${cs.length} ${cs.length === 1 ? "ciudad" : "ciudades"} de más de 2 millones` : "sin ciudades de más de 2 millones en el scorecard"}</td></tr>`;
+    const lim = cver[iso] ? cs.length : 8;
+    for (const c of cs.slice(0, lim)) {
+      const on = csel.includes(c.id), p = pct590(c);
+      body += `<tr><td><button type="button" class="tg${on ? " on" : ""}" data-c="${esc(c.id)}" aria-pressed="${on}" aria-label="${on ? "Quitar" : "Comparar"} ${esc(c.n)}" style="${on ? `background:${ccol(c.id)}` : ""}">${on ? "✓" : "+"}</button>${esc(c.n)}${c.tipo ? `<span class="u" style="margin-left:38px">${esc(c.tipo)}</span>` : ""}</td>`
+        + `<td style="white-space:nowrap">${c.pob ? esc(fmt(c.pob, {fmt: "grande", dec: 0})) : "—"}</td>`
+        + `<td style="white-space:nowrap"><span class="cbar"><i style="width:${p.toFixed(1)}%"></i></span><b>${c.tot}</b> <span class="small">de 590 (${nfmt(p, 0)} %)</span></td>`
+        + `<td>${c.sal != null ? `${c.sal} <span class="small">de 115</span>` : "—"}</td>`
+        + `<td style="text-align:left">${esc(c.amp || "—")}</td><td>${c.am != null ? nfmt(c.am, 2) : "—"}</td><td>${c.pri != null ? nfmt(c.pri, 2) : "—"}</td>`
+        + `<td style="text-align:left"><span class="tag${c.mano ? " mano" : ""}">${c.mano ? "A mano" : "Modelo"}</span></td>`
+        + `<td>${c.ac ? `${c.ac.ev} <span class="small">de 141</span>` : `<span class="small">no revisada</span>`}</td></tr>`;
+    }
+    if (cs.length > 8) body += `<tr><td colspan="9"><button type="button" class="verm" data-ver="${esc(iso)}">${cver[iso] ? "Ver menos" : `Ver las ${cs.length} ciudades de ${esc(P[iso].nombre)}`}</button></td></tr>`;
+  }
+  $("ctabla").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+function cchips() {
+  $("cchips").innerHTML = (csel.length ? csel.map(id => { const c = CI[id]; return `<span class="chip"><i style="background:${ccol(id)}"></i>${fl(c.iso)}${esc(c.n)}<button type="button" data-cq="${esc(id)}" aria-label="Quitar ${esc(c.n)}">×</button></span>`; }).join("")
+    : `<span class="small">Ninguna ciudad en la comparación: tocá el + de una ciudad o usá el buscador.</span>`) + (cmanual ? ` <button type="button" class="btn" id="cdef">Volver a la más poblada de cada país</button>` : "");
+}
+function esenciales() {
+  const svg = $("esvg"), W = svg.clientWidth || 600, cs = csel.map(id => CI[id]);
+  const filas = [...CD.esenciales.map((e, k) => ({n: `${k + 1}. ${e.nombre}`, v: c => c.e[k], m: CD.med[k]})),
+    {n: "Salud pública (adenda)", v: c => c.sal == null ? null : 100 * c.sal / 115, m: CD.medSal}, {n: "Total (de 590)", v: pct590, m: CD.medTot}];
+  if (!cs.length) { svg.setAttribute("height", 60); svg.innerHTML = `<text x="${W / 2}" y="34" text-anchor="middle">Sumá ciudades a la comparación</text>`; return; }
+  const bh = Math.max(6, Math.min(12, 44 / cs.length)), rh = cs.length * (bh + 2) + 26, ml = Math.min(270, W * .46), mr = 34;
+  const X = v => ml + (W - ml - mr) * v / 100;
+  let h = "";
+  [0, 25, 50, 75, 100].forEach(t => { h += `<line x1="${X(t)}" x2="${X(t)}" y1="16" y2="${16 + filas.length * rh}" stroke="var(--line)"/><text x="${X(t)}" y="11" text-anchor="middle">${t} %</text>`; });
+  filas.forEach((f, i) => {
+    const y0 = 18 + i * rh, ym = y0 + rh / 2 + 4;
+    if (i >= 10) h += `<line x1="0" x2="${W}" y1="${y0 - 1}" y2="${y0 - 1}" stroke="var(--axis)"/>`;
+    const cab = Math.floor((ml - 10) / 6.6), n = f.n.length > cab ? f.n.slice(0, cab - 1) + "…" : f.n;
+    h += `<text x="0" y="${ym}" style="fill:var(--ink);font-weight:${i >= 10 ? 700 : 500};font-size:12.5px"><title>${esc(f.n)}</title>${esc(n)}</text>`;
+    cs.forEach((c, k) => {
+      const v = f.v(c), yy = y0 + 13 + k * (bh + 2);
+      if (v == null) { h += `<text x="${ml + 2}" y="${yy + bh - 1}" style="font-size:11px">sin dato</text>`; return; }
+      h += `<rect x="${ml}" y="${yy}" width="${Math.max(1, X(v) - ml).toFixed(1)}" height="${bh}" rx="2" fill="${ccol(c.id)}"><title>${esc(c.n)}: ${nfmt(v, 0)} %</title></rect><text x="${X(v) + 4}" y="${yy + bh - 1}" style="font-size:11px">${nfmt(v, 0)}</text>`;
+    });
+    if (f.m != null) h += `<line x1="${X(f.m)}" x2="${X(f.m)}" y1="${y0 + 9}" y2="${y0 + 17 + cs.length * (bh + 2)}" stroke="#d7e3ef" stroke-width="2.5"><title>Mediana de las 375 ciudades: ${nfmt(f.m, 0)} %</title></line>`;
+  });
+  svg.setAttribute("height", 26 + filas.length * rh); svg.innerHTML = h;
+}
+function cperfil() {
+  const cs = csel.map(id => CI[id]);
+  if (!cs.length) { $("cperfil").innerHTML = ""; return; }
+  const f = (n, g) => `<tr><td>${n}</td>${cs.map(c => `<td>${g(c) ?? "—"}</td>`).join("")}</tr>`;
+  const d2 = x => x == null ? null : nfmt(x, 2);
+  let h = `<thead><tr><th></th>${cs.map(c => `<th><span class="n"><i style="background:${ccol(c.id)}"></i>${fl(c.iso)}${esc(c.n)}</span></th>`).join("")}</tr></thead><tbody>`;
+  h += f("Puntaje total (de 590)", c => c.tot) + f("Salud pública (de 115)", c => c.sal) + f("Amenaza principal", c => `<span style="white-space:normal">${esc(c.amp)}</span>`) + f("Índice de amenaza (0-1)", c => d2(c.am)) + f("Prioridad", c => d2(c.pri));
+  h += `<tr class="tema"><td colspan="${cs.length + 1}">Enfoques urbanos (percentil 0-100 entre las 375; más alto = más crítico)</td></tr>`;
+  CD.enfoques.forEach((e, k) => { h += f(esc(e.nombre), c => c.enf && c.enf[k] != null ? nfmt(c.enf[k], 0) : null); });
+  h += f("Tipología de los enfoques", c => c.tip ? `<span style="white-space:normal">${esc(c.tip)}</span>` : null) + f("Grupo k-means (urbano)", c => c.gru ? `<span style="white-space:normal">${esc(c.gru)}</span>` : null);
+  h += `<tr class="tema"><td colspan="${cs.length + 1}">Otros datos</td></tr>`;
+  h += f("Metro o subte (km)", c => c.metro == null ? null : c.metro ? nfmt(c.metro, 1) : "no tiene") + f("Evidencia citada (de 141 preguntas)", c => c.ac ? `${c.ac.ev} (${c.ac.alta} alta)` : "no revisada") + f("Cómo se evaluó", c => c.mano ? "A mano" : "Modelo");
+  $("cperfil").innerHTML = h + "</tbody>";
+}
+function cenfCats() { return CD.enfoques.filter(e => CD.cat_enf && CD.cat_enf[e.id]); }
+function cenfBotones() {
+  const cats = cenfCats();
+  if (!cats.some(e => e.id === cenf)) cenf = null;
+  $("cenfsel").innerHTML = cats.map(e => `<button type="button" class="btn${cenf === e.id ? " on" : ""}" data-e="${esc(e.id)}" aria-pressed="${cenf === e.id}">${esc(e.nombre)}</button>`).join("");
+}
+function cenfTabla() {
+  const cs = csel.map(id => CI[id]);
+  if (!cenf) { $("cenfcab").innerHTML = ""; $("cenftabla").innerHTML = cenfCats().length ? `<tbody><tr><td class="vacio">Elegí un enfoque arriba para ver sus indicadores uno por uno.</td></tr></tbody>` : ""; return; }
+  const cat = CD.cat_enf[cenf];
+  $("cenfcab").innerHTML = `<p class="small" style="margin:0 0 10px"><strong>${esc(cat.indice)}:</strong> ${esc(cat.pregunta)}. Cada indicador está en su propia unidad; el que compara entre ciudades es el percentil ya mostrado arriba, en "Perfil de cada ciudad".</p>`;
+  if (!cs.length) { $("cenftabla").innerHTML = `<tbody><tr><td class="vacio">Sumá ciudades a la comparación.</td></tr></tbody>`; return; }
+  let h = `<thead><tr><th></th>${cs.map(c => `<th><span class="n"><i style="background:${ccol(c.id)}"></i>${fl(c.iso)}${esc(c.n)}</span></th>`).join("")}<th>Mediana de las 375</th></tr></thead><tbody>`;
+  for (const ind of cat.ind) {
+    const vals = cs.map(c => c.sub && c.sub[cenf] ? c.sub[cenf][ind.id] : null);
+    const have = vals.filter(v => v != null);
+    const best = have.length > 1 ? (ind.sentido < 0 ? Math.max(...have) : Math.min(...have)) : null;
+    h += `<tr><td><span class="nom tip-host" tabindex="0" data-k="ENF|${esc(cenf)}|${esc(ind.id)}">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>`;
+    h += vals.map(v => v == null ? `<td class="vacio">sin dato</td>` : `<td>${nfmt(v, ind.dec)}${best != null && v === best ? '<span class="best">menos crítico</span>' : ""}</td>`).join("");
+    h += `<td>${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "—"}</td></tr>`;
+  }
+  $("cenftabla").innerHTML = h + "</tbody>";
+}
+function dispersion() {
+  const svg = $("dsvg"), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const ml = 50, mr = 16, mt = 22, mb = 44;
+  const X = v => ml + v * (W - ml - mr), Y = v => mt + (1 - v / 100) * (H - mt - mb);
+  let h = "";
+  [0, 20, 40, 60, 80, 100].forEach(t => { h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${t} %</text>`; });
+  [0, .2, .4, .6, .8, 1].forEach(t => { h += `<text x="${X(t)}" y="${H - mb + 18}" text-anchor="middle">${nfmt(t, 1)}</text>`; });
+  h += `<text x="${(ml + W - mr) / 2}" y="${H - 6}" text-anchor="middle">Índice de amenaza (0 = baja, 1 = muy alta) →</text><text x="${ml}" y="${mt - 10}">↑ Puntaje del scorecard (% de 590)</text>`;
+  const otros = [], pais = [], elegidas = [];
+  for (const c of CD.ciudades) { if (c.am == null || c.tot == null) continue; (csel.includes(c.id) ? elegidas : sel.includes(c.iso) ? pais : otros).push(c); }
+  otros.forEach(c => { h += `<circle cx="${X(c.am).toFixed(1)}" cy="${Y(pct590(c)).toFixed(1)}" r="3" fill="#5f7d9c" opacity=".55"/>`; });
+  pais.forEach(c => { h += `<circle cx="${X(c.am).toFixed(1)}" cy="${Y(pct590(c)).toFixed(1)}" r="4.5" fill="${col(c.iso)}" opacity=".9"/>`; });
+  const puestos = [];
+  elegidas.forEach(c => {
+    const x = X(c.am), y = Y(pct590(c));
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="${ccol(c.id)}" stroke="#fff" stroke-width="2"/>`;
+    let ly = y - 13; while (puestos.some(p => Math.abs(p.x - x) < 100 && Math.abs(p.y - ly) < 15)) ly -= 15;
+    puestos.push({x, y: ly});
+    h += `<text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${x > W - 90 ? "end" : x < ml + 60 ? "start" : "middle"}" style="fill:#fff;font-weight:700;paint-order:stroke;stroke:#06182b;stroke-width:3px">${esc(c.n)}</text>`;
+  });
+  svg.innerHTML = h;
+  dgeo = {X, Y, puntos: [...elegidas, ...pais, ...otros]};
+  $("dley").innerHTML = sel.filter(iso => CD.ciudades.some(c => c.iso === iso)).map(iso => `<span><i class="o" style="background:${col(iso)}"></i>${fl(iso)}Ciudades de ${esc(P[iso].nombre)}</span>`).join("") + `<span><i class="o" style="background:#5f7d9c"></i>Resto de las 375</span>`;
+}
+function dispTip(ev) {
+  if (!dgeo) return null;
+  const r = $("dsvg").getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  let best = null, bd = 12;
+  for (const c of dgeo.puntos) { const d = Math.hypot(dgeo.X(c.am) - x, dgeo.Y(pct590(c)) - y); if (d < bd) { bd = d; best = c; } }
+  const tip = $("tip");
+  if (!best) { tip.hidden = true; $("dsvg").style.cursor = ""; return null; }
+  $("dsvg").style.cursor = "pointer";
+  tip.innerHTML = `<div class="a">${fl(best.iso)} ${esc(best.n)} · ${esc(best.pais)}</div><p>Puntaje: <strong>${best.tot} de 590</strong> (${nfmt(pct590(best), 0)} %) · ${best.mano ? "a mano" : "modelo"}</p><p>Amenaza principal: ${esc(best.amp)} · índice <strong>${nfmt(best.am, 2)}</strong></p><p>${csel.includes(best.id) ? "Tocá para quitarla de la comparación" : "Tocá para compararla"}</p>`;
+  tip.hidden = false; posTip(ev);
+  return best;
+}
+
+/* ============ Progreso en el tiempo ============ */
+let PD = null, pn = "paises", PE = {}, pVerTodos = false, pgeo = null;
+const TOL = 3;
+const NIVELES = [["paises", "Países"], ["provincias", "Provincias argentinas"], ["latam", "Subdivisiones de Latinoamérica"]];
+const MODOS = [["valor", "Valores"], ["indice", "Índice (base = 100)"], ["ranking", "Ranking"]];
+const ISO2 = {AR:"ARG",BR:"BRA",CL:"CHL",CO:"COL",MX:"MEX",PE:"PER",UY:"URY",PY:"PRY",BO:"BOL",EC:"ECU",VE:"VEN",CR:"CRI",PA:"PAN",GT:"GTM",HN:"HND",SV:"SLV",NI:"NIC",DO:"DOM",CU:"CUB",HT:"HTI"};
+const pnivel = () => PD.niveles[pn];
+function pest() {
+  const n = pnivel();
+  let e = PE[pn];
+  if (!e) {
+    const d = n.defecto;
+    e = PE[pn] = {indicador: d.indicador, modo: d.modo, desde: d.desde, hasta: d.hasta, ents: pn === "paises" ? [] : d.entidades.filter(id => n.entidades[id]).slice(0, MAX)};
+  }
+  if (!n.datos[e.indicador]) e.indicador = n.defecto.indicador;
+  return e;
+}
+const pind = () => pnivel().indicadores.find(i => i.id === pest().indicador);
+const pents = () => pn === "paises" ? sel.filter(iso => pnivel().entidades[iso]) : pest().ents;
+const pcol = id => pn === "paises" ? col(id) : PALETA[pest().ents.indexOf(id) % PALETA.length];
+const pnom = id => { const e = pnivel().entidades[id]; return !e ? id : pn === "latam" ? `${e.n} (${e.g})` : e.n; };
+const pflag = id => pn === "paises" ? fl(id) : pn === "latam" ? fl(ISO2[id.slice(0, 2)]) : fl("ARG");
+function pvalor(ind, id, y) { const s = pnivel().datos[ind][id]; if (!s) return null; const v = s.v[y - s.a0]; return v === undefined ? null : v; }
+function prango() {
+  const e = pest(), i = pind();
+  let a = Math.max(e.desde, i.anios[0]), b = Math.min(e.hasta, i.anios[1]);
+  if (a >= b) { a = i.anios[0]; b = i.anios[1]; }
+  return [a, b];
+}
+const prk = {};
+function prankings(indId) {
+  const k = pn + "|" + indId; if (prk[k]) return prk[k];
+  const ind = pnivel().indicadores.find(i => i.id === indId), datos = pnivel().datos[indId], ents = pnivel().entidades, porAnio = {};
+  for (const [id, s] of Object.entries(datos)) if (ents[id] && ents[id].g !== "Total") s.v.forEach((v, j) => { if (v !== null) (porAnio[s.a0 + j] ||= []).push([id, v]); });
+  const out = {};
+  for (const [a, arr] of Object.entries(porAnio)) { arr.sort((x, y) => ind.mejor === "bajo" ? x[1] - y[1] : y[1] - x[1]); out[a] = {n: arr.length, pos: Object.fromEntries(arr.map(([id], j) => [id, j + 1]))}; }
+  return prk[k] = out;
+}
+function pextremos(id, a, b) {
+  const ind = pind().id; let ini = null, fin = null;
+  for (let y = a; y <= Math.min(b, a + TOL); y++) { const v = pvalor(ind, id, y); if (v !== null) { ini = [y, v]; break; } }
+  for (let y = b; y >= Math.max(a, b - TOL); y--) { const v = pvalor(ind, id, y); if (v !== null) { fin = [y, v]; break; } }
+  return !ini || !fin || ini[0] >= fin[0] ? null : {ini, fin};
+}
+const pcambio = x => pind().cambio === "pct" ? (x.ini[1] === 0 ? null : (x.fin[1] / x.ini[1] - 1) * 100) : x.fin[1] - x.ini[1];
+const pmejora = c => pind().mejor === "bajo" ? -c : c;
+function pfmtC(c) {
+  const i = pind(); if (c === null) return "–";
+  const s = c > 0 ? "+" : c < 0 ? "−" : "", a = Math.abs(c);
+  return i.cambio === "pct" ? `${s}${nfmt(a, a >= 100 ? 0 : 1)} %` : `${s}${nfmt(a, Math.max(i.dec, 1))}`;
+}
+const pfv = (v, i) => v == null ? "—" : Math.abs(v) >= 1e6 ? fmt(v, {fmt: "grande", dec: 0}) : nfmt(v, i.dec);
+function armarProgreso() {
+  $("pnivel").innerHTML = NIVELES.map(([id, n]) => `<button type="button" data-n="${id}" aria-pressed="${pn === id}">${n}</button>`).join("");
+  $("pmodo").innerHTML = MODOS.map(([id, n]) => `<button type="button" data-o="${id}" aria-pressed="${pest().modo === id}">${n}</button>`).join("");
+  $("pind").innerHTML = pnivel().indicadores.map(i => `<option value="${esc(i.id)}">${esc(i.nombre)}</option>`).join("");
+  $("pind").value = pest().indicador;
+  paniosSel(); pentsUI(); dibujarProgreso();
+}
+function paniosSel() {
+  const i = pind(), e = pest(), ops = []; for (let y = i.anios[0]; y <= i.anios[1]; y++) ops.push(`<option>${y}</option>`);
+  const [a, b] = prango(); e.desde = a; e.hasta = b;
+  $("pdesde").innerHTML = ops.join(""); $("phasta").innerHTML = ops.join(""); $("pdesde").value = a; $("phasta").value = b;
+}
+function pentsUI() {
+  if (pn === "paises") { $("pents").innerHTML = `<p class="small">Los países son los elegidos arriba: sumá o quitá con el buscador, los atajos o el mapa.</p>`; return; }
+  const ents = pest().ents;
+  $("pents").innerHTML = `<div class="chips">${ents.map(id => `<span class="chip"><i style="background:${pcol(id)}"></i>${pflag(id)}${esc(pnom(id))}<button type="button" data-pq="${esc(id)}" aria-label="Quitar ${esc(pnom(id))}">×</button></span>`).join("")}${ents.length >= MAX ? `<span class="small">Máximo ${MAX}</span>` : ""}</div>`
+    + `<div class="buscar"><label class="small" for="pq">Sumar ${pn === "latam" ? "una subdivisión" : "una provincia"}</label><input id="pq" type="search" autocomplete="off" placeholder="${pn === "latam" ? "Por ejemplo Antioquia o São Paulo" : "Por ejemplo Mendoza"}" ${ents.length >= MAX ? "disabled" : ""}><ul id="plista" class="lista" hidden></ul></div>`;
+  const q = $("pq");
+  buscador(q, $("plista"), s => Object.entries(pnivel().entidades).filter(([id, en]) => !pest().ents.includes(id) && (norm(en.n).includes(s) || norm(en.g).includes(s))).map(([id, en]) => ({id, h: `${pflag(id)}${esc(en.n)}<span>${esc(en.g)}</span>`})),
+    id => { if (pest().ents.length < MAX) pest().ents.push(id); pentsUI(); dibujarProgreso(); const nq = $("pq"); if (nq && !nq.disabled) nq.focus(); });
+}
+function dibujarProgreso() {
+  if (!PD || vistaId !== "progreso") return;
+  const i = pind(), e = pest(), [a, b] = prango(), ents = pents(), modo = e.modo;
+  $("ptit").textContent = i.nombre + (modo === "indice" ? ` · índice ${a} = 100` : modo === "ranking" ? " · puesto en el ranking" : "");
+  $("psub").textContent = `${modo === "ranking" ? `1.º = ${i.mejor === "bajo" ? "el más bajo" : "el más alto"} entre todos los lugares con dato` : i.unidad} · ${a}-${b} · Fuente: ${i.fuente}${i.nota ? " · " + i.nota : ""}`;
+  const rk = modo === "ranking" ? prankings(i.id) : null;
+  const series = ents.map(id => {
+    let base = null;
+    if (modo === "indice") for (let y = a; y <= Math.min(b, a + TOL); y++) { const v = pvalor(i.id, id, y); if (v) { base = v; break; } }
+    const pts = [];
+    for (let y = a; y <= b; y++) {
+      let v = pvalor(i.id, id, y);
+      if (v != null && modo === "indice") v = base ? 100 * v / base : null;
+      if (v != null && modo === "ranking") v = rk[y] && rk[y].pos[id] || null;
+      pts.push(v);
+    }
+    return {id, pts};
+  });
+  const svg = $("psvg"), W = svg.clientWidth, H = svg.clientHeight;
+  const vals = series.flatMap(s => s.pts.filter(v => v != null));
+  if (!W) {}
+  else if (!vals.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">${ents.length ? "Sin datos de los lugares elegidos en este período" : "Elegí lugares para comparar"}</text>`; $("pley").innerHTML = ""; pgeo = null; }
+  else {
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (modo === "valor" && lo > 0 && lo < hi * .35) lo = 0;
+    const ticks0 = nice(modo === "ranking" ? 1 : lo, hi, H < 330 ? 4 : 5);
+    lo = modo === "ranking" ? 1 : ticks0[0]; hi = ticks0[ticks0.length - 1];
+    const ticks = modo === "ranking" ? [1, ...ticks0.filter(t => t > 1)] : ticks0;
+    const fy = v => modo === "ranking" ? `${Math.round(v)}.º` : modo === "indice" ? nfmt(v, 0) : pfv(v, i);
+    const tl = ticks.map(fy);
+    const ml = Math.min(120, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+    const X = y => ml + (b === a ? .5 : (y - a) / (b - a)) * (W - ml - mr);
+    const Y = v => modo === "ranking" ? mt + (v - lo) / (hi - lo || 1) * (H - mt - mb) : mt + (1 - (v - lo) / (hi - lo || 1)) * (H - mt - mb);
+    let g = "";
+    ticks.forEach((t, k) => { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+    if (modo === "indice" && 100 >= lo && 100 <= hi) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--axis)" stroke-dasharray="4 4"/>`;
+    const paso = Math.max(1, Math.ceil((b - a) / Math.max(2, Math.floor((W - ml) / 64))));
+    for (let y = a; y <= b; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+    series.forEach(s => {
+      const pts = s.pts.map((v, k) => v == null ? null : [X(a + k).toFixed(1), Y(v).toFixed(1)]).filter(Boolean);
+      if (pts.length > 1) g += `<path d="M${pts.join("L")}" fill="none" stroke="${pcol(s.id)}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (pts.length <= 12) g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${pcol(s.id)}" stroke="var(--card)" stroke-width="2"/>`).join("");
+    });
+    g += `<line id="pcross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+    svg.innerHTML = g; pgeo = {X, a, b, ml, mr, W, series, fy};
+    $("pley").innerHTML = ents.map(id => `<span><i style="background:${pcol(id)}"></i>${pflag(id)}${esc(pnom(id))}${pnivel().datos[i.id][id] ? "" : " (sin dato)"}</span>`).join("");
+  }
+  // Cómo cambió cada uno
+  $("pcsub").textContent = `Del primer al último año del período (${a}-${b}); si falta ese año, el más cercano dentro de ${TOL} años.`;
+  const rkAll = prankings(i.id), pc = i.cambio === "pct";
+  let h = `<thead><tr><th>Lugar</th><th>Inicio</th><th>Final</th><th>Cambio</th>${pc ? "<th>Anual prom.</th>" : ""}<th>Puesto</th><th></th></tr></thead><tbody>`;
+  for (const id of ents) {
+    const x = pextremos(id, a, b);
+    if (!x) { h += `<tr><td style="white-space:nowrap">${pflag(id)} ${esc(pnom(id))}</td><td colspan="${pc ? 6 : 5}" class="vacio" style="text-align:left">sin datos suficientes en el período</td></tr>`; continue; }
+    const c = pcambio(x), m = c == null ? 0 : pmejora(c), anios = x.fin[0] - x.ini[0];
+    const anual = pc && x.ini[1] > 0 && x.fin[1] > 0 ? 100 * ((x.fin[1] / x.ini[1]) ** (1 / anios) - 1) : null;
+    const p0 = rkAll[x.ini[0]] && rkAll[x.ini[0]].pos[id], p1 = rkAll[x.fin[0]] && rkAll[x.fin[0]].pos[id];
+    const cls = !i.mejor ? "flat" : m > 0 ? "up" : m < 0 ? "down" : "flat";
+    const lbl = !i.mejor ? (c > 0 ? "Subió" : c < 0 ? "Bajó" : "Igual") : m > 0 ? "▲ Mejoró" : m < 0 ? "▼ Empeoró" : "Igual";
+    h += `<tr><td style="white-space:nowrap"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${pcol(id)};margin-right:6px"></span>${pflag(id)} ${esc(pnom(id))}</td><td style="white-space:nowrap">${pfv(x.ini[1], i)} <span class="small">${x.ini[0]}</span></td><td style="white-space:nowrap">${pfv(x.fin[1], i)} <span class="small">${x.fin[0]}</span></td><td class="${cls}">${pfmtC(c)}</td>${pc ? `<td>${anual == null ? "–" : (anual > 0 ? "+" : anual < 0 ? "−" : "") + nfmt(Math.abs(anual), 1) + " %"}</td>` : ""}<td style="white-space:nowrap">${p0 && p1 ? `${p0}.º → ${p1}.º` : "–"}</td><td class="${cls}" style="white-space:nowrap">${lbl}</td></tr>`;
+  }
+  $("pcambio").innerHTML = h + "</tbody>";
+  // Quién avanzó más
+  const todos = [];
+  for (const id of Object.keys(pnivel().datos[i.id])) { const en = pnivel().entidades[id]; if (!en || en.g === "Total") continue; const x = pextremos(id, a, b); if (!x) continue; const c = pcambio(x); if (c == null || !isFinite(c)) continue; todos.push({id, c, m: i.mejor ? pmejora(c) : c}); }
+  todos.sort((x, y) => y.m - x.m);
+  $("pbtit").textContent = i.mejor ? "Quién avanzó más" : "Quién cambió más";
+  $("pbsub").textContent = `${todos.length} lugares con dato al inicio y al final del período. ${i.mejor ? (i.mejor === "bajo" ? "En este indicador, bajar es mejorar." : "En este indicador, subir es mejorar.") : "Sin juicio de mejor o peor: solo cuánto subió o bajó."}`;
+  let lista = todos.map((t, k) => ({...t, k}));
+  if (!pVerTodos && todos.length > 18) { const keep = new Set([...lista.slice(0, 10), ...lista.slice(-5)].map(t => t.id).concat(ents)); lista = lista.filter(t => keep.has(t.id)); }
+  const maxA = Math.max(1e-9, ...todos.map(t => Math.abs(t.c))), hayNeg = todos.some(t => t.c < 0), z = hayNeg ? 50 : 0;
+  let bh = "", prev = -1;
+  for (const t of lista) {
+    if (prev >= 0 && t.k > prev + 1) bh += `<div class="gap">… ${t.k - prev - 1} más …</div>`;
+    prev = t.k;
+    const w = (hayNeg ? 50 : 100) * Math.abs(t.c) / maxA, left = t.c >= 0 ? z : z - w, elegido = ents.includes(t.id);
+    const cb = elegido ? pcol(t.id) : !i.mejor ? "#64819b" : t.m >= 0 ? "#3f8fcf" : "#c25a5a";
+    bh += `<div class="nm${elegido ? " sel" : ""}" title="${esc(pnom(t.id))}">${elegido ? `<i style="background:${pcol(t.id)}"></i>` : ""}<span>${t.k + 1}. ${esc(pnom(t.id))}</span></div><div class="tr">${hayNeg ? `<span class="zero" style="left:50%"></span>` : ""}<span class="bar" style="left:${left.toFixed(1)}%;width:${Math.max(.5, w).toFixed(1)}%;background:${cb}"></span></div><div class="val">${pfmtC(t.c)}</div>`;
+  }
+  $("pbarras").innerHTML = bh || `<p class="small">Sin datos suficientes.</p>`;
+  $("pvertodos").hidden = todos.length <= 18; $("pvertodos").textContent = pVerTodos ? "Ver solo los extremos" : `Ver los ${todos.length}`;
+}
+function pmover(ev) {
+  if (!pgeo) return;
+  const r = $("psvg").getBoundingClientRect(), x = ev.clientX - r.left, {X, a, b, ml, W, mr, series, fy} = pgeo;
+  if (x < ml - 10 || x > W - mr + 10) { $("tip").hidden = true; $("pcross").setAttribute("visibility", "hidden"); return; }
+  const y = Math.max(a, Math.min(b, Math.round(a + (x - ml) / (W - ml - mr || 1) * (b - a))));
+  const c = $("pcross"); c.setAttribute("x1", X(y)); c.setAttribute("x2", X(y)); c.setAttribute("visibility", "visible");
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${y} · ${esc(pind().nombre)}</div>` + series.map(s => `<div class="r"><em><i style="background:${pcol(s.id)}"></i>${pflag(s.id)}${esc(pnom(s.id))}</em><b>${s.pts[y - a] == null ? "—" : esc(fy(s.pts[y - a]))}</b></div>`).join("");
+  tip.hidden = false; posTip(ev);
+}
+
+/* ---------- Buscadores ---------- */
+function buscador(input, ul, fuente, elegir) {
+  let ops = [], act = -1;
+  const listar = () => {
+    const q = norm(input.value.trim());
+    if (!q) { ul.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
+    ops = fuente(q).slice(0, 12); act = ops.length ? 0 : -1;
+    ul.innerHTML = ops.length ? ops.map((o, k) => `<li><button type="button" role="option" data-a="${esc(o.id)}" class="${k === act ? "act" : ""}">${o.h}</button></li>`).join("") : `<li class="small" style="padding:8px 10px">Sin coincidencias</li>`;
+    ul.hidden = false; input.setAttribute("aria-expanded", "true");
+  };
+  input.addEventListener("input", listar);
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!ops.length) return; act = (act + (e.key === "ArrowDown" ? 1 : -1) + ops.length) % ops.length; [...ul.querySelectorAll("button")].forEach((b, k) => b.classList.toggle("act", k === act)); }
+    else if (e.key === "Enter" && act >= 0 && ops[act]) { e.preventDefault(); const id = ops[act].id; input.value = ""; listar(); elegir(id); }
+    else if (e.key === "Escape") { input.value = ""; listar(); }
+  });
+  ul.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { input.value = ""; listar(); elegir(b.dataset.a); } });
+}
+
+/* ---------- Arranque ---------- */
+const INTROS = {
+  salud: "Carga de enfermedad, sistema de salud, Reglamento Sanitario Internacional, vacunas y resistencia antimicrobiana, salud mental, determinantes, ambiente y una sola salud, e información sanitaria (OMS, Banco Mundial, OIT).",
+  demografia: "Fecundidad, estructura por edad, mortalidad y tablas de vida, migración y desplazamiento, territorio y urbanización, trayectorias de vida y registro civil (ONU WPP, OMS, Banco Mundial, HMD, ACNUR, OIT).",
+  derecho: "Constitución, independencia judicial, acceso a la justicia, propiedad y contratos, insolvencia, control del poder, corrupción, sistema penal, derechos y libertades, privacidad y tratados, de iure y de facto (V-Dem, Comparative Constitutions Project, Banco Mundial, World Justice Project).",
+  macro: "Crecimiento, productividad e inversión, inflación y tasas, crédito y bancos, deuda y resultado fiscal, sector externo y tipo de cambio, mercado laboral, capital humano e instituciones (FMI, Banco Mundial, OCDE, OIT, Penn World Table).",
+  logistica: "Puertos y transporte marítimo, aéreo y terrestre, desempeño logístico (LPI), aduanas y comercio transfronterizo, seguridad de la carga y sostenibilidad (Banco Mundial, UNCTAD, ITF/OCDE, OIT, CIA World Factbook).",
+  educacion: "Aprendizajes reales (PISA, TIMSS, LLECE, pobreza de aprendizaje), trayectorias y acceso, equidad e inclusión, docentes y tiempo escolar, infraestructura y tecnología, pertinencia, clima escolar y gobernanza (UIS-UNESCO, Banco Mundial, OCDE, OIT).",
+  urbano: "Planificación y normas de edificación, permisos de obra, vivienda, servicios urbanos, transporte, ODS 11, forma urbana y expansión, riesgo y gobernanza local (Banco Mundial, ONU vía Our World in Data, Eurostat, GHSL).",
+};
+function arrancar(general, indice) {
+  G = general;
+  G.paises.forEach(p => P[p.iso] = p);
+  G.indicadores.forEach(i => IG[i.id] = i);
+  const f = G.generado.split("-").reverse().join("/");
+  VIS = [{id: "general", nombre: "General", sub: `${G.indicadores.length} indicadores clave`, intro: `<b>General:</b> perfil de cada país y ${G.indicadores.length} indicadores clave de población, economía, deuda, salud, bienestar, educación, instituciones y ambiente, más el último dato de otras ${G.todas.length} variables de la base.`}];
+  for (const v of indice.vistas) VIS.push({id: v.id, nombre: v.nombre, sub: `30 KPI · ${v.variables} variables`, intro: `<b>${esc(v.nombre)}:</b> ${INTROS[v.id] || ""} Cada fila es un KPI de la matriz maestra; el botón i explica qué mide y cómo leerlo.`});
+  VIS.push({id: "ciudades", nombre: "Resiliencia de ciudades", sub: "Scorecard UNDRR · 375 ciudades", intro: "<b>Resiliencia de ciudades:</b> las ciudades de más de 2 millones de habitantes de los países elegidos, con su puntaje en el scorecard de resiliencia ante desastres de la ONU, la amenaza natural que enfrentan y los enfoques urbanos."});
+  VIS.push({id: "progreso", nombre: "Progreso en el tiempo", sub: "Países, provincias y subdivisiones", intro: "<b>Progreso en el tiempo:</b> cómo cambió cada lugar año a año, en valores, en índice (año base = 100) o en el ranking, y quién avanzó más en el período. Además de países, llega a las provincias argentinas y a las subdivisiones de 20 países de Latinoamérica."});
+  $("gen").textContent = `Datos generados el ${f} · ${G.paises.length} países · ${G.indicadores.length} indicadores clave, ${indice.vistas.reduce((s, v) => s + v.variables, 0)} variables en las ${["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][indice.vistas.length] || indice.vistas.length} vistas de 30 KPI y ${G.todas.length} variables más.`;
+  $("fecha").textContent = `Base actualizada el ${f}, con datos hasta ${G.ultimo_anio}. Cada país muestra su último dato disponible, que puede ser de años anteriores.`;
+  $("presets").insertAdjacentHTML("beforeend", PRESETS.map(([n], k) => `<button type="button" data-p="${k}">${esc(n)}</button>`).join("") + `<button type="button" id="copiar">Copiar enlace</button>`);
+
+  let h0 = location.hash.slice(1); if (!leerHash(h0).paises.length) { try { h0 = localStorage.getItem("comparador_integral") || ""; } catch (e) {} }
+  const ini = leerHash(h0);
+  try { sub = localStorage.getItem("comparador_integral_sub") || "tabla"; } catch (e) {}
+  vistaId = ini.vista || "general";
+  sel = (ini.paises.length ? ini.paises : ["ARG", "CHL", "BRA"]).slice(0, MAX); asignar(); chips();
+  irVista(vistaId);
+
+  // Selector de países
+  buscador($("q"), $("lista"), q => G.paises.filter(p => !sel.includes(p.iso) && (norm(p.nombre).includes(q) || p.iso.toLowerCase() === q)).map(p => ({id: p.iso, h: `${fl(p.iso)}${esc(p.nombre)}`})), iso => { poner([...sel, iso], true); if (sel.length < MAX) $("q").focus(); });
+  $("chips").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) poner(sel.filter(x => x !== b.dataset.q), true); });
+  $("presets").addEventListener("click", e => {
+    const b = e.target.closest("[data-p]"); if (b) poner(PRESETS[b.dataset.p][1]);
+    if (e.target.id === "copiar") {
+      const t = e.target, volver = () => setTimeout(() => t.textContent = "Copiar enlace", 1800);
+      try { navigator.clipboard.writeText(location.href).then(() => { t.textContent = "Enlace copiado"; volver(); }, () => { t.textContent = "No se pudo copiar"; volver(); }); }
+      catch (err) { t.textContent = "No se pudo copiar"; volver(); }
+    }
+  });
+  $("vnav").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b && b.dataset.v !== vistaId) irVista(b.dataset.v, true); });
+  $("subtabs").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) irSub(b.dataset.s); });
+  document.addEventListener("click", e => { if (!e.target.closest(".buscar")) document.querySelectorAll(".lista").forEach(u => u.hidden = true); });
+
+  // Tabla, gráfico, tiempo
+  const cambiarModo = e => { const b = e.target.closest("[data-m]"); if (b) { E.modo = b.dataset.m; modoBotones(); if (sub === "tiempo") minis(); else tabla(); } };
+  $("modo").addEventListener("click", cambiarModo); $("tmodo").addEventListener("click", cambiarModo);
+  $("temas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { E.tema = b.dataset.t; temas(); tabla(); } });
+  const elegir = tr => { E.indSel = tr.dataset.i; $("ind").value = E.indSel; tabla(); grafico(); $("evolucion").scrollIntoView({behavior: reducir()}); };
+  $("tabla").addEventListener("click", e => { if (e.target.closest(".info")) { verTip(e.target.closest(".info")); return; } const tr = e.target.closest("tr[data-i]"); if (tr) elegir(tr); });
+  $("tabla").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-i]"); if (tr && e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); elegir(tr); } });
+  $("ind").addEventListener("change", () => { E.indSel = $("ind").value; tabla(); grafico(); });
+  $("vmed").addEventListener("change", grafico);
+  $("svg").addEventListener("pointermove", mover); $("svg").addEventListener("pointerleave", ocultar);
+  $("todas").addEventListener("toggle", todas); $("qv").addEventListener("input", todas);
+  new ResizeObserver(() => { if (V && sub === "tabla" && esPaises(vistaId)) grafico(); }).observe($("svg"));
+  $("ttemas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { E.ttema = b.dataset.t; ttemasBotones(); minis(); } });
+  $("tdesde").addEventListener("change", dibujarMinis); $("tmed").addEventListener("change", dibujarMinis);
+  $("minis").addEventListener("pointermove", e => {
+    const svg = e.target.closest(".msvg"); if (!svg) return;
+    const g = minisGeo[+svg.dataset.n]; if (!g || !g.X) return;
+    const r = svg.getBoundingClientRect(), x = e.clientX - r.left;
+    const y = Math.round(g.y0 + (x - g.ml) / (g.W - g.ml - g.mr || 1) * (g.y1 - g.y0));
+    if (y !== hoverY) { hoverY = y; minisGeo.forEach((_, k) => lectura(k)); }
+  });
+  $("minis").addEventListener("pointerleave", () => { hoverY = null; minisGeo.forEach((_, k) => lectura(k)); });
+  new ResizeObserver(() => { if (sub === "tiempo" && esPaises(vistaId)) dibujarMinis(); }).observe($("minis"));
+
+  // Mapa
+  $("mind").addEventListener("change", () => { E.mapInd = $("mind").value; colorear(); });
+  $("zmas").addEventListener("click", () => zoom(1.6)); $("zmenos").addEventListener("click", () => zoom(1 / 1.6));
+  $("ztodo").addEventListener("click", () => { vb = [...G.mapa.caja]; aplicarVB(); });
+  const map = $("map"); let arr = null;
+  map.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : 1 / 1.25, e.clientX, e.clientY); }, {passive: false});
+  map.addEventListener("pointerdown", e => { arr = {x: e.clientX, y: e.clientY, vb: [...vb], movio: false, id: e.pointerId}; });
+  map.addEventListener("pointermove", e => {
+    const el = e.target.closest("[data-m]");
+    if (arr && e.buttons) {
+      const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+      if (!arr.movio && Math.hypot(dx, dy) > 5 && vb[2] < G.mapa.caja[2] - .5) { arr.movio = true; map.classList.add("mueve"); try { map.setPointerCapture(arr.id); } catch (err) {} }
+      if (arr.movio) { const k = vb[2] / map.clientWidth; vb[0] = arr.vb[0] - dx * k; vb[1] = arr.vb[1] - dy * k; aplicarVB(); $("tip").hidden = true; return; }
+    }
+    if (el && e.pointerType === "mouse") tipMapa(el, e); else if (!el) $("tip").hidden = true;
+  });
+  map.addEventListener("pointerup", e => {
+    const fue = arr && arr.movio; arr = null; map.classList.remove("mueve");
+    if (fue) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-m]");
+    if (el) { tocar(el.dataset.m); if (e.pointerType === "mouse") tipMapa(el, e); }
+  });
+  map.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+  new ResizeObserver(etiquetas).observe(map);
+
+  // Ciudades
+  $("ctabla").addEventListener("click", e => {
+    const t = e.target.closest("[data-c]"); if (t) return toggleCiudad(t.dataset.c);
+    const v = e.target.closest("[data-ver]"); if (v) { cver[v.dataset.ver] = !cver[v.dataset.ver]; ctabla(); }
+  });
+  $("cchips").addEventListener("click", e => {
+    const b = e.target.closest("[data-cq]"); if (b) return toggleCiudad(b.dataset.cq);
+    if (e.target.id === "cdef") { cmanual = false; $("cmsg").textContent = ""; ciudadesPorPais(); redibujarCiudades(); }
+  });
+  $("cenfsel").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { cenf = cenf === b.dataset.e ? null : b.dataset.e; cenfBotones(); cenfTabla(); } });
+  buscador($("cq"), $("clista"), q => (CD ? CD.ciudades : []).filter(c => !csel.includes(c.id) && (norm(c.n).includes(q) || norm(c.pais).includes(q))).map(c => ({id: c.id, h: `${fl(c.iso)}${esc(c.n)}<span>${esc(c.pais)}</span>`})), id => toggleCiudad(id));
+  $("dsvg").addEventListener("pointermove", dispTip);
+  $("dsvg").addEventListener("pointerleave", () => { $("tip").hidden = true; });
+  $("dsvg").addEventListener("click", e => { const c = dispTip(e); if (c) toggleCiudad(c.id); });
+  new ResizeObserver(() => { if (vistaId === "ciudades" && CD && CD._ok) { esenciales(); dispersion(); } }).observe($("panelCiudades"));
+
+  // Progreso
+  $("pnivel").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { pn = b.dataset.n; pVerTodos = false; armarProgreso(); } });
+  $("pmodo").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b) { pest().modo = b.dataset.o; armarProgreso(); } });
+  $("pind").addEventListener("change", () => { const e = pest(); e.indicador = $("pind").value; const i = pind(); e.desde = i.anios[0]; e.hasta = i.anios[1]; paniosSel(); dibujarProgreso(); });
+  $("pdesde").addEventListener("change", () => { pest().desde = +$("pdesde").value; dibujarProgreso(); });
+  $("phasta").addEventListener("change", () => { pest().hasta = +$("phasta").value; dibujarProgreso(); });
+  $("pvertodos").addEventListener("click", () => { pVerTodos = !pVerTodos; dibujarProgreso(); });
+  $("pents").addEventListener("click", e => { const b = e.target.closest("[data-pq]"); if (b) { pest().ents = pest().ents.filter(x => x !== b.dataset.pq); pentsUI(); dibujarProgreso(); } });
+  $("psvg").addEventListener("pointermove", pmover);
+  $("psvg").addEventListener("pointerleave", () => { $("tip").hidden = true; const c = $("pcross"); if (c) c.setAttribute("visibility", "hidden"); });
+  new ResizeObserver(() => { if (vistaId === "progreso" && PD) dibujarProgreso(); }).observe($("psvg"));
+
+  // Carteles
+  document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
+  document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
+  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]"); if (el) verTip(el); });
+  document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]")) $("tip").hidden = true; });
+  addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible" && $("pcross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
+  addEventListener("hashchange", () => {
+    const h = leerHash(location.hash.slice(1));
+    if (h.paises.length && h.paises.join("-") !== sel.join("-")) poner(h.paises);
+    if ((h.vista || "general") !== vistaId) irVista(h.vista || "general");
+  });
+}
+
+$("cargando").hidden = false;
+Promise.all([cargar("general"), cargar("indice")]).then(([g, i]) => { $("cargando").hidden = true; arrancar(g, i); })
+  .catch(() => { $("cargandoTxt").textContent = "No se pudieron cargar los datos (datos/general.json). Abrí comparador_integral.html, que los trae adentro."; });
+}
+</script>
+</body>
+</html>

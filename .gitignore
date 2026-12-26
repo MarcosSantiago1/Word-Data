@@ -60,3 +60,7 @@ etl/base_absoluta/base_absoluta.sqlite
 # Descargas crudas de los 30 KPI logísticos (se vuelven a bajar con extraer_logistica_excom.py)
 etl/logistica_excom/crudos/
 etl/desarrollo_urbano/crudos/
+
+# Versión sin servidor del comparador integral (~22 MB, la misma información que datos/*.json).
+# Se rehace con etl/comparador_integral/exportar_comparador_integral.py
+etl/comparador_integral/comparador_integral.html
