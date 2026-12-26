@@ -44,6 +44,7 @@ from salud_epidemiologica import extraer_salud_epidemiologica as se  # noqa: E40
 from estado_derecho import extraer_estado_derecho as ed  # noqa: E402
 from macroeconomia import extraer_macroeconomia as mac  # noqa: E402
 from desarrollo_urbano import extraer_desarrollo_urbano as du  # noqa: E402
+from agroecologia import extraer_agroecologia as agro  # noqa: E402
 from suicidio_estandarizado import extraer_suicidio_estandarizado as su  # noqa: E402
 
 HISTORIAL = ETL / "actualizaciones" / "estado_fuentes.csv"
@@ -76,6 +77,24 @@ def fuentes():
          [f"{ed.URL_BM}/country/ARG/indicator/ENF.CONT.DURS.DY?format=json&source=1"], {}),
         ("OWID / World Prison Brief presos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="share-of-prisoners-that-are-pre-trial-detainees")], {}),
+        ("OWID / FAOSTAT plaguicidas por hectárea de cultivo", "agroecologia",
+         [agro.URL_OWID.format(slug="pesticide-use-per-hectare-of-cropland")], {}),
+        ("OCDE indicadores agroambientales (balance de N por ha)", "agroecologia",
+         [agro.URL_OCDE.format(flujo="OECD.TAD.ARP,DSD_AGRI_ENV@DF_AEI,", clave="FRA.A.B0_H.....")
+          + "?startPeriod=2020&format=csvfile"], {}),
+        ("OCDE apoyo a la agricultura (GSSE conocimiento)", "agroecologia",
+         [agro.URL_OCDE.format(flujo="OECD.TAD.ARP,DSD_AGR_POLIND@DF_MONEVA,", clave="BRA.A.GSSEH...")
+          + "?startPeriod=2022&format=csvfile"], {}),
+        ("FAOSTAT descarga masiva (lista de datasets)", "agroecologia",
+         ["https://bulks-faostat.fao.org/production/datasets_E.json"], {}),
+        ("EJAtlas conflictos socioambientales (API)", "agroecologia", [agro.extra.URL_EJ + "manifest/"], {}),
+        ("Land Matrix transacciones de tierra (API)", "agroecologia", ["https://landmatrix.org/api/deals/?page_size=1"],
+         {}),
+        ("ASTI investigación agrícola (API pública)", "agroecologia",
+         [agro.extra.URL_ASTI + "countries/list?token=public&version=2"], {}),
+        ("Eurostat edad de los jefes de explotación (ef_m_farmang)", "agroecologia",
+         [agro.URL_EUROSTAT.format(dataset="ef_m_farmang") + "?geo=ES&age=Y_GE65&sex=T&unit=HLD&so_eur=TOTAL"
+          "&uaarea=TOTAL&statinfo=TOTAL"], {}),
         ("OWID / ONU ODS 16.3.2 detenidos sin condena", "estado_derecho",
          [ed.URL_OWID.format(slug="unsentenced-detainees-as-proportion-of-prison-population")], {}),
         ("FMI World Economic Outlook (api.imf.org)", "macroeconomia",
@@ -97,6 +116,11 @@ def fuentes():
          [du.URL_OWID.format(slug="share-of-city-residents-with-convenient-access-to-public-transport")], {}),
         ("Eurostat hacinamiento en ciudades (ilc_lvho05d)", "desarrollo_urbano",
          [du.URL_EUROSTAT.format(dataset="ilc_lvho05d") + "?geo=ES&deg_urb=DEG1&sinceTimePeriod=2023"], {}),
+        ("World Justice Project Rule of Law Index", "estado_derecho",
+         [ed.URL_WJP.format(anio=a) for a in (datetime.now().year + 1, datetime.now().year, datetime.now().year - 1)],
+         {"headers": ed.NAVEGADOR}),
+        ("ONU OHCHR ratificaciones de tratados", "estado_derecho", [ed.URL_OHCHR + "GetRatifications"], {}),
+        ("CIADI casos (Banco Mundial)", "estado_derecho", [ed.URL_CIADI], {}),
         ("OMS GHO HALE (WHOSIS_000002)", "salud_epidemiologica", [f"{se.URL_OMS}/WHOSIS_000002?$top=1"], {}),
         ("Banco Mundial mortalidad materna (SH.STA.MMRT)", "salud_epidemiologica",
          [f"{se.URL_BM}/country/ARG/indicator/SH.STA.MMRT?format=json"], {}),

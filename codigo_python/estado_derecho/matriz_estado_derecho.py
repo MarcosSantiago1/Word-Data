@@ -464,6 +464,145 @@ VARIABLES_DESCARGA = [
         "Resolución alternativa de disputas: arbitraje regulado, mediación voluntaria, incentivos", "iure"),
 ]
 
+
+def _wjp(kpi, columna, codigo, tabla, descripcion):
+    """World Justice Project Rule of Law Index (hoja 'Historical Data'): puntaje 0-1, más alto = mejor.
+    Combina encuesta de hogares (GPP) y de expertos (QRQ): mide la experiencia y la percepción, no la ley."""
+    return _v(kpi, columna, "WJP", codigo, tabla, "0-1", +1, "encuesta", "facto", descripcion)
+
+
+# World Justice Project (worldjusticeproject.org, habilitado 2026-12-20): índice, 8 factores y 44 subfactores.
+# Ediciones 2012-2013 y 2017-2018 se asignan al segundo año.
+VARIABLES_DESCARGA += [
+    _wjp(2, "indice_estado_derecho_wjp_0_1", "rol_score", "constitucional",
+         "Índice general de Estado de derecho del WJP (promedio de los 8 factores)"),
+    _wjp(1, "wjp_limites_al_poder_gobierno_0_1", "f_1", "constitucional",
+         "Factor 1: límites efectivos a los poderes del gobierno"),
+    _wjp(15, "wjp_limites_legislativos_al_gobierno_0_1", "f_1_1", "administrativo",
+         "1.1 El legislativo limita efectivamente al gobierno"),
+    _wjp(4, "wjp_limites_judiciales_al_gobierno_0_1", "f_1_2", "judicial",
+         "1.2 El poder judicial limita efectivamente al gobierno"),
+    _wjp(15, "wjp_control_auditoria_independiente_0_1", "f_1_3", "administrativo",
+         "1.3 Auditoría y revisión independientes limitan al gobierno"),
+    _wjp(19, "wjp_sancion_funcionarios_mala_conducta_0_1", "f_1_4", "administrativo",
+         "1.4 Los funcionarios son sancionados por mala conducta"),
+    _wjp(23, "wjp_controles_no_gubernamentales_0_1", "f_1_5", "derechos",
+         "1.5 Prensa y sociedad civil controlan al gobierno"),
+    _wjp(1, "wjp_transicion_poder_sujeta_ley_0_1", "f_1_6", "constitucional",
+         "1.6 La transición del poder está sujeta a la ley"),
+    _wjp(19, "wjp_ausencia_corrupcion_0_1", "f_2", "administrativo", "Factor 2: ausencia de corrupción"),
+    _wjp(19, "wjp_ausencia_corrupcion_ejecutivo_0_1", "f_2_1", "administrativo",
+         "2.1 Funcionarios del ejecutivo no usan el cargo para beneficio privado"),
+    _wjp([6, 19], "wjp_ausencia_corrupcion_judicial_0_1", "f_2_2", "judicial",
+         "2.2 Funcionarios judiciales no usan el cargo para beneficio privado"),
+    _wjp(19, "wjp_ausencia_corrupcion_policia_fuerzas_0_1", "f_2_3", "administrativo",
+         "2.3 Policía y fuerzas armadas no usan el cargo para beneficio privado"),
+    _wjp(19, "wjp_ausencia_corrupcion_legislativo_0_1", "f_2_4", "administrativo",
+         "2.4 Legisladores no usan el cargo para beneficio privado"),
+    _wjp(21, "wjp_gobierno_abierto_0_1", "f_3", "administrativo", "Factor 3: gobierno abierto"),
+    _wjp(2, "wjp_leyes_y_datos_publicados_0_1", "f_3_1", "constitucional",
+         "3.1 Leyes y datos del gobierno publicados y accesibles"),
+    _wjp(21, "wjp_derecho_informacion_0_1", "f_3_2", "administrativo", "3.2 Derecho a la información"),
+    _wjp(23, "wjp_participacion_civica_0_1", "f_3_3", "derechos", "3.3 Participación cívica"),
+    _wjp(15, "wjp_mecanismos_reclamo_0_1", "f_3_4", "administrativo", "3.4 Mecanismos de reclamo ante el Estado"),
+    _wjp(22, "wjp_derechos_fundamentales_0_1", "f_4", "derechos", "Factor 4: derechos fundamentales"),
+    _wjp(24, "wjp_igualdad_trato_no_discriminacion_0_1", "f_4_1", "derechos",
+         "4.1 Igualdad de trato y ausencia de discriminación"),
+    _wjp(22, "wjp_derecho_vida_seguridad_0_1", "f_4_2", "derechos",
+         "4.2 Derecho a la vida y a la seguridad de la persona garantizado"),
+    _wjp(17, "wjp_debido_proceso_0_1", "f_4_3", "penal", "4.3 Debido proceso legal y derechos del acusado"),
+    _wjp(23, "wjp_libertad_opinion_expresion_0_1", "f_4_4", "derechos", "4.4 Libertad de opinión y expresión"),
+    _wjp(24, "wjp_libertad_creencia_religion_0_1", "f_4_5", "derechos", "4.5 Libertad de creencia y religión"),
+    _wjp(25, "wjp_privacidad_sin_injerencia_arbitraria_0_1", "f_4_6", "digital",
+         "4.6 Ausencia de injerencia arbitraria en la privacidad"),
+    _wjp(23, "wjp_libertad_reunion_asociacion_0_1", "f_4_7", "derechos", "4.7 Libertad de reunión y asociación"),
+    _wjp(22, "wjp_derechos_laborales_0_1", "f_4_8", "derechos", "4.8 Derechos laborales fundamentales"),
+    _wjp(16, "wjp_orden_seguridad_0_1", "f_5", "penal", "Factor 5: orden y seguridad"),
+    _wjp(16, "wjp_delito_controlado_0_1", "f_5_1", "penal", "5.1 El delito está efectivamente controlado"),
+    _wjp(16, "wjp_conflicto_civil_limitado_0_1", "f_5_2", "penal", "5.2 El conflicto civil está limitado"),
+    _wjp(16, "wjp_violencia_no_aceptada_0_1", "f_5_3", "penal",
+         "5.3 La gente no recurre a la violencia para resolver agravios"),
+    _wjp(13, "wjp_cumplimiento_regulatorio_0_1", "f_6", "administrativo", "Factor 6: cumplimiento regulatorio"),
+    _wjp(13, "wjp_regulaciones_aplicadas_0_1", "f_6_1", "administrativo",
+         "6.1 Las regulaciones se aplican efectivamente"),
+    _wjp(13, "wjp_regulacion_sin_influencia_indebida_0_1", "f_6_2", "administrativo",
+         "6.2 Las regulaciones se aplican sin influencia indebida"),
+    _wjp(13, "wjp_procedimientos_admin_sin_demora_0_1", "f_6_3", "administrativo",
+         "6.3 Procedimientos administrativos sin demoras injustificadas"),
+    _wjp(13, "wjp_debido_proceso_administrativo_0_1", "f_6_4", "administrativo",
+         "6.4 Debido proceso en los procedimientos administrativos"),
+    _wjp(11, "wjp_sin_expropiacion_sin_indemnizacion_0_1", "f_6_5", "civil",
+         "6.5 El gobierno no expropia sin indemnización adecuada"),
+    _wjp(10, "wjp_justicia_civil_0_1", "f_7", "civil", "Factor 7: justicia civil"),
+    _wjp(7, "wjp_justicia_civil_accesible_asequible_0_1", "f_7_1", "judicial",
+         "7.1 La gente puede acceder a la justicia civil y pagarla"),
+    _wjp(7, "wjp_justicia_civil_sin_discriminacion_0_1", "f_7_2", "judicial",
+         "7.2 Justicia civil libre de discriminación"),
+    _wjp(10, "wjp_justicia_civil_sin_corrupcion_0_1", "f_7_3", "civil", "7.3 Justicia civil libre de corrupción"),
+    _wjp(4, "wjp_justicia_civil_sin_influencia_gobierno_0_1", "f_7_4", "judicial",
+         "7.4 Justicia civil libre de influencia indebida del gobierno"),
+    _wjp(8, "wjp_justicia_civil_sin_demoras_0_1", "f_7_5", "judicial",
+         "7.5 Justicia civil sin demoras injustificadas"),
+    _wjp(9, "wjp_justicia_civil_ejecucion_efectiva_0_1", "f_7_6", "judicial",
+         "7.6 Las decisiones de la justicia civil se ejecutan efectivamente"),
+    _wjp(30, "wjp_adr_accesible_imparcial_efectivo_0_1", "f_7_7", "civil",
+         "7.7 Mecanismos alternativos de resolución de disputas accesibles, imparciales y efectivos"),
+    _wjp(16, "wjp_justicia_penal_0_1", "f_8", "penal", "Factor 8: justicia penal"),
+    _wjp(16, "wjp_investigacion_penal_efectiva_0_1", "f_8_1", "penal", "8.1 La investigación penal es efectiva"),
+    _wjp(16, "wjp_juzgamiento_penal_oportuno_0_1", "f_8_2", "penal",
+         "8.2 El juzgamiento penal es oportuno y efectivo"),
+    _wjp(18, "wjp_sistema_penitenciario_efectivo_0_1", "f_8_3", "penal",
+         "8.3 El sistema penitenciario reduce efectivamente la conducta delictiva"),
+    _wjp(17, "wjp_justicia_penal_imparcial_0_1", "f_8_4", "penal", "8.4 La justicia penal es imparcial"),
+    _wjp(17, "wjp_justicia_penal_sin_corrupcion_0_1", "f_8_5", "penal", "8.5 Justicia penal libre de corrupción"),
+    _wjp(4, "wjp_justicia_penal_sin_influencia_gobierno_0_1", "f_8_6", "judicial",
+         "8.6 Justicia penal libre de influencia indebida del gobierno"),
+    _wjp(17, "wjp_debido_proceso_acusado_0_1", "f_8_7", "penal",
+         "8.7 Debido proceso legal y derechos del acusado en la justicia penal"),
+]
+
+# OHCHR (indicators.ohchr.org, panel de ratificaciones de los 18 instrumentos internacionales de derechos humanos):
+# Estado parte desde la fecha de ratificación, adhesión o sucesión. codigo = Id de tratado en el panel o un conjunto.
+VARIABLES_DESCARGA += [
+    _v(28, "n_tratados_ddhh_ratificados", "OHCHR", "TODOS", "digital", "tratados (0-18)", +1, "normativo",
+       "iure", "Instrumentos internacionales de derechos humanos de la ONU en los que el país es Estado parte "
+       "(9 tratados principales y 9 protocolos)"),
+    _v(28, "n_tratados_ddhh_nucleo_ratificados", "OHCHR", "NUCLEO", "digital", "tratados (0-9)", +1,
+       "normativo", "iure", "De los 9 tratados principales (CAT, PIDCP, CED, CEDAW, CERD, PIDESC, CMW, CDN, "
+       "CDPD), en cuántos es Estado parte"),
+    _v([18, 22], "es_parte_protocolo_contra_tortura", "OHCHR", "2", "penal", "1/0", +1, "normativo", "iure",
+       "Estado parte del Protocolo Facultativo de la Convención contra la Tortura (OPCAT: visitas a lugares de "
+       "detención y mecanismo nacional de prevención)"),
+    _v(22, "es_parte_convencion_desaparicion_forzada", "OHCHR", "6", "derechos", "1/0", +1, "normativo", "iure",
+       "Estado parte de la Convención Internacional para la Protección de Todas las Personas contra las "
+       "Desapariciones Forzadas"),
+    _v([22, 28], "es_parte_protocolo_denuncias_pidcp", "OHCHR", "4", "derechos", "1/0", +1, "normativo", "iure",
+       "Estado parte del Primer Protocolo Facultativo del PIDCP (denuncias individuales ante el Comité de "
+       "Derechos Humanos)"),
+]
+
+# CIADI (icsid.worldbank.org, base de casos que usa el sitio): casos registrados por año contra cada Estado.
+VARIABLES_DESCARGA += [
+    _v(29, "n_casos_ciadi_demandado", "CIADI", "ANUAL", "digital", "casos", 0, "registro", "facto",
+       "Casos registrados en el CIADI ese año con el Estado como demandado (incluye Mecanismo Complementario "
+       "y conciliaciones; no cuenta empresas estatales demandadas solas)"),
+    _v(29, "n_casos_ciadi_demandado_10a", "CIADI", "DIEZ", "digital", "casos en 10 años", -1, "registro",
+       "facto", "Casos CIADI registrados contra el Estado en los últimos 10 años (incluye el año)"),
+]
+
+# Open Budget Survey (International Budget Partnership, internationalbudget.org): rondas bienales 2006-2025.
+VARIABLES_DESCARGA += [
+    _v([15, 21], "indice_presupuesto_abierto_obs_0_100", "OBS", "OBI (unrounded)", "administrativo", "0-100",
+       +1, "experto", "facto", "Índice de Presupuesto Abierto: publicación oportuna y completa de los 8 "
+       "documentos presupuestarios clave"),
+    _v(15, "supervision_legislativa_presupuesto_obs_0_100", "OBS", "Legislative Oversight", "administrativo",
+       "0-100", +1, "experto", "facto", "Supervisión del presupuesto por el legislativo"),
+    _v(15, "supervision_efs_presupuesto_obs_0_100", "OBS", "SAI Oversight", "administrativo", "0-100", +1,
+       "experto", "facto", "Supervisión por la entidad fiscalizadora superior (auditoría general)"),
+    _v(21, "participacion_publica_presupuesto_obs_0_100", "OBS", "Public Participation", "administrativo",
+       "0-100", +1, "experto", "facto", "Oportunidades de participación pública en el proceso presupuestario"),
+]
+
 # Variables que ya están en el proyecto: columna -> (KPI, tabla o carpeta de origen)
 EXISTENTES = {
     "indice_estado_derecho": ([2, 4, 10], "fuentes_nuevas, gobernanza (WGI, Banco Mundial)"),
@@ -600,8 +739,7 @@ KPIS = [
                 "digestos nacionales.",
         temporalidad="intermedio",
         vacios="Cantidad de normas sancionadas por año, normas vigentes, reformas por código, plazo medio de "
-               "reglamentación (boletines oficiales); OCDE iREG solo para miembros; WJP factor 6 (requiere "
-               "habilitar worldjusticeproject.org).",
+               "reglamentación (boletines oficiales); OCDE iREG solo para miembros.",
     ),
     dict(
         n=3, nombre="Uso y abuso de decretos de necesidad, emergencia o facultades delegadas",
@@ -671,11 +809,11 @@ KPIS = [
         evolucion="5 años: cambios en v2juhcind tras reformas o cambio de gobierno. 10 años: composición de la "
                   "corte. 20 años: cultura judicial. Señales tempranas: purgas, ataques retóricos y ampliación "
                   "de cortes (KPI 5) preceden a la caída de independencia.",
-        fuentes="V-Dem; CCP; Freedom House; WGI; WJP 1.2 y 7.4 (pendiente); CEPEJ (Europa); Justice Barometer "
+        fuentes="V-Dem; CCP; Freedom House; WGI; WJP 1.2, 7.4 y 8.6; CEPEJ (Europa); Justice Barometer "
                 "de la UE.",
         temporalidad="intermedio",
-        vacios="WJP Rule of Law Index (subfactores de independencia, 142 países; requiere habilitar "
-               "worldjusticeproject.org); EU Justice Scoreboard (percepción de independencia, UE).",
+        vacios="EU Justice Scoreboard (percepción de independencia, solo UE). WJP sumado el 2026-12-20 "
+               "(143 países, 2013-2026).",
     ),
     dict(
         n=5, nombre="Imparcialidad y mecanismos de designación, evaluación y remoción de jueces",
@@ -778,8 +916,8 @@ KPIS = [
         fuentes="V-Dem; CCP; ONU (ODS 16.3.1, encuestas de victimización); WJP; UNODC; CEJA; defensorías "
                 "públicas nacionales.",
         temporalidad="intermedio",
-        vacios="Defensores públicos y abogados por 100.000 hab. (UNODC CTS, por habilitar); WJP factor 7.1 y "
-               "encuesta de necesidades legales; casos ingresados por 100 habitantes (CEPEJ, CEJA).",
+        vacios="Defensores públicos y abogados por 100.000 hab. (UNODC CTS: el sitio no responde a este entorno); "
+               "encuesta de necesidades legales del WJP; casos ingresados por 100 habitantes (CEPEJ, CEJA).",
     ),
     dict(
         n=8, nombre="Duración efectiva de procesos civiles, comerciales y laborales",
@@ -866,9 +1004,10 @@ KPIS = [
               "condiciones; la previsibilidad se reemplaza por relaciones personales o protección política.",
         evolucion="5 años: reformas procesales comerciales. 10 años: tribunales comerciales especializados. "
                   "Señal temprana: aumento de cláusulas de arbitraje extranjero (huida de la jurisdicción local).",
-        fuentes="Doing Business; V-Dem; WGI; WJP 7 (justicia civil, pendiente); Enterprise Surveys.",
+        fuentes="Doing Business; V-Dem; WGI; WJP factor 7 (justicia civil); Enterprise Surveys.",
         temporalidad="rezagado",
-        vacios="Serie posterior a 2019: B-READY 2024-2026 (Banco Mundial) por habilitar; WJP 7.",
+        vacios="Serie posterior a 2019: B-READY 2024-2026 (Banco Mundial); el WJP 7 la cubre desde 2013 como "
+               "percepción.",
     ),
     dict(
         n=11, nombre="Seguridad registral y certeza de derechos de propiedad",
@@ -1023,7 +1162,8 @@ KPIS = [
         fuentes="V-Dem; CCP; CPIA; ONU (ODS 16.6.2); Open Budget Survey (International Budget Partnership); "
                 "INTOSAI.",
         temporalidad="adelantado",
-        vacios="Open Budget Survey (internationalbudget.org, por habilitar); SAI PMF de INTOSAI.",
+        vacios="SAI PMF de INTOSAI (no comparable entre países). Open Budget Survey sumado el 2026-12-20 "
+               "(128 países, bienal 2006-2025).",
     ),
     dict(
         n=16, nombre="Eficacia de la investigación penal y tasa de impunidad",
@@ -1053,7 +1193,7 @@ KPIS = [
                 "poderes judiciales.",
         temporalidad="rezagado",
         vacios="Condenados por homicidio por 100 víctimas y personas en contacto formal con el sistema penal "
-               "(UNODC CTS, dataunodc.un.org por habilitar); WJP 8.2.",
+               "(UNODC CTS: el sitio no responde a este entorno).",
     ),
     dict(
         n=17, nombre="Debido proceso, presunción de inocencia y abuso de prisión preventiva",
@@ -1082,7 +1222,7 @@ KPIS = [
         fuentes="ONU (ODS 16.3.2); World Prison Brief (ICPR, vía OWID); V-Dem; CCP; Freedom House; CIDH; "
                 "Comité contra la Tortura.",
         temporalidad="intermedio",
-        vacios="Duración media de la prisión preventiva; WJP 8.7 (debido proceso).",
+        vacios="Duración media de la prisión preventiva.",
     ),
     dict(
         n=18, nombre="Capacidad penitenciaria, hacinamiento y reinserción",
@@ -1163,8 +1303,8 @@ KPIS = [
         fuentes="GAFI / FATF (evaluaciones mutuas y calificaciones consolidadas); GAFILAT; Basel Institute on "
                 "Governance (Basel AML Index).",
         temporalidad="intermedio",
-        vacios="Todo el KPI espera habilitar www.fatf-gafi.org e index.baselgovernance.org (no hay espejo "
-               "abierto en los sitios ya permitidos).",
+        vacios="Todo el KPI: www.fatf-gafi.org rechaza la descarga aun habilitado (403) e "
+               "index.baselgovernance.org exige cuenta registrada. Cargar a mano la lista gris/negra del GAFI.",
     ),
     dict(
         n=21, nombre="Protección de denunciantes y regulación de lobbies y conflictos de interés",
@@ -1192,8 +1332,8 @@ KPIS = [
                   "oficinas de ética. Señal temprana: represalias públicas a denunciantes o periodistas.",
         fuentes="CCP; ONU (ODS 16.10.2, vía OWID); RTI Rating; OCDE; Transparency International.",
         temporalidad="adelantado",
-        vacios="RTI Rating (www.rti-rating.org) y existencia de leyes de denunciantes y lobby (OCDE), por "
-               "habilitar.",
+        vacios="RTI Rating (www.rti-rating.org no responde a este entorno) y leyes de denunciantes y lobby "
+               "(OCDE).",
     ),
     dict(
         n=22, nombre="Cumplimiento de garantías constitucionales y recursos de amparo/hábeas corpus",
@@ -1220,7 +1360,7 @@ KPIS = [
                   "Señal temprana: caída de v2x_clphy y aumento de detenciones arbitrarias.",
         fuentes="CCP; V-Dem; Freedom House (vía OWID); GANHRI/ONU (ODS 16.a.1); CIDH; Corte IDH; TEDH.",
         temporalidad="intermedio",
-        vacios="Amparos y hábeas presentados y resueltos (poderes judiciales); WJP factor 4.",
+        vacios="Amparos y hábeas presentados y resueltos (poderes judiciales).",
     ),
     dict(
         n=23, nombre="Libertad de expresión, prensa y protección frente al acoso judicial (SLAPP)",
@@ -1395,15 +1535,16 @@ KPIS = [
         fuentes="CCP; V-Dem; alianzas del proyecto; OHCHR (ratificaciones); HUDOC-EXEC; Corte IDH (supervisión "
                 "de cumplimiento).",
         temporalidad="estructural",
-        vacios="Ratificaciones de los 18 tratados de DD. HH. (OHCHR, indicators.ohchr.org) y ejecución de "
-               "sentencias (HUDOC-EXEC, www.coe.int), por habilitar.",
+        vacios="Ejecución de sentencias del TEDH (HUDOC-EXEC) y de la Corte IDH (sin base descargable). "
+               "Ratificaciones OHCHR sumadas el 2026-12-20.",
     ),
     dict(
         n=29, nombre="Eficacia de la cooperación jurídica internacional, extradición y arbitraje",
         definicion="Capacidad de cooperar con otros Estados en materia judicial (exhortos, asistencia penal, "
                    "extradición) y de respetar el arbitraje internacional de inversiones y comercial.",
         iure="Regulación constitucional de la extradición (CCP).",
-        facto="(Laudos cumplidos, casos CIADI, extradiciones concedidas: sin base abierta.)",
+        facto="Casos CIADI registrados contra el Estado por año y en 10 años (CIADI); laudos cumplidos y "
+              "extradiciones concedidas: sin base abierta.",
         formula="Membresía CIADI y Convención de Nueva York (1/0); casos CIADI como demandado por década; % de "
                 "laudos cumplidos; tiempo medio de respuesta a exhortos.",
         favorable="Miembro de CIADI y Nueva York, laudos cumplidos, cooperación penal ágil.",
@@ -1421,8 +1562,8 @@ KPIS = [
         fuentes="CCP; CIADI (icsid.worldbank.org); CNUDMI (estado de la Convención de Nueva York); UNCTAD "
                 "Investment Policy Hub.",
         temporalidad="intermedio",
-        vacios="Membresía CIADI y casos (icsid.worldbank.org), Nueva York (uncitral.un.org) y tratados de "
-               "inversión por país (UNCTAD), por habilitar.",
+        vacios="Membresía CIADI, Convención de Nueva York (uncitral.un.org y unctad.org rechazan la descarga "
+               "desde este entorno) y cumplimiento de laudos. Casos CIADI sumados el 2026-12-20.",
     ),
     dict(
         n=30, nombre="Seguridad jurídica para la resolución alternativa de conflictos (ADR)",
@@ -1545,10 +1686,13 @@ entran son las jurídicas (procesos, registro, insolvencia, garantías, minorita
 del sistema de propiedad intelectual. Apertura de empresas, permisos, impuestos y comercio son del hilo
 macroeconómico; permisos de construcción y electricidad, del urbano.
 
-**Fuentes no habilitadas todavía (vacíos declarados).** World Justice Project Rule of Law Index, GAFI y Basel
-AML Index, UNCTAD Cyberlaw Tracker, UNODC (jueces, fiscales, condenas, cárceles), CEPEJ (Consejo de Europa),
-OHCHR (ratificaciones), CIADI y CNUDMI, RTI Rating, Open Budget Survey, RSF 2022 en adelante. Cada ficha dice
-cuál cubriría su vacío.
+**Fuentes sumadas el 2026-12-20.** World Justice Project Rule of Law Index (índice, 8 factores y 44
+subfactores, 143 países, 2013-2026), ratificaciones de los 18 instrumentos de derechos humanos (OHCHR), casos
+del CIADI por Estado demandado y Open Budget Survey (128 países, 2006-2025).
+
+**Vacíos que siguen (declarados).** GAFI (el sitio rechaza la descarga) y Basel AML Index (requiere cuenta):
+el KPI 20 sigue sin datos. UNCTAD Cyberlaw Tracker y CNUDMI (rechazan la descarga), UNODC (no responde), CEPEJ
+(Consejo de Europa), RTI Rating, RSF 2022 en adelante. Cada ficha dice cuál cubriría su vacío.
 """
 
 
@@ -1558,7 +1702,9 @@ def _lista(x):
 
 def tabla_variables(cobertura, panel_cols):
     nombre_fuente = {"VDEM": "V-Dem v16", "CCP": "Comparative Constitutions Project v5",
-                     "BM": "Banco Mundial", "OWID": "Our World in Data"}
+                     "BM": "Banco Mundial", "OWID": "Our World in Data",
+                     "WJP": "World Justice Project Rule of Law Index", "OHCHR": "ONU, OHCHR (ratificaciones)",
+                     "CIADI": "CIADI (Banco Mundial)", "OBS": "Open Budget Survey (IBP)"}
     filas = []
     for v in VARIABLES_DESCARGA:
         c = cobertura.loc[v["columna"]] if v["columna"] in cobertura.index else None

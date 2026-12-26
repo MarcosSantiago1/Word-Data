@@ -65,6 +65,7 @@ ESTADO_DERECHO = ETL / "estado_derecho" / "datos"  # 30 KPI jurídicos
 MACRO = ETL / "macroeconomia" / "datos"  # 30 KPI macroeconómicos
 LOGISTICA = ETL / "logistica_excom" / "datos"  # 30 KPI logísticos y EXCOM
 DESARROLLO_URBANO = ETL / "desarrollo_urbano" / "datos"  # 30 KPI urbanos y territoriales
+AGROECOLOGIA = ETL / "agroecologia" / "datos"  # 30 KPI agroecológicos y de soberanía alimentaria
 
 # Reutilizamos los diccionarios que ya viven en los otros scripts (una sola fuente de verdad)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en las carpetas de los otros pasos
@@ -551,40 +552,48 @@ TABLAS_PAIS_MACRO = {
 TABLAS_PAIS_ESTADO_DERECHO = {
     "pais_jur_constitucional_normativo_anual.csv": ("hecho_pais_jur_constitucional", ["anio"],
                                                     "Comparative Constitutions Project v5 (texto constitucional), "
-                                                    "V-Dem v16 y BTI vía OWID"),
+                                                    "V-Dem v16, BTI vía OWID y World Justice Project"),
     "pais_jur_judicial_procesal_anual.csv": ("hecho_pais_jur_judicial", ["anio"],
                                              "V-Dem v16, CCP v5, Freedom House (vía V-Dem), Banco Mundial (Doing "
-                                             "Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID"),
+                                             "Business 2004-2020 y Enterprise Surveys), ONU ODS 16.3.1 vía OWID, "
+                                             "World Justice Project"),
     "pais_jur_civil_patrimonial_anual.csv": ("hecho_pais_jur_civil", ["anio"],
                                              "Banco Mundial (Doing Business 2004-2020, CPIA), V-Dem v16, CCP v5, "
-                                             "ONU ODS 1.4.2 vía OWID"),
+                                             "ONU ODS 1.4.2 vía OWID, World Justice Project"),
     "pais_jur_administrativo_integridad_anual.csv": ("hecho_pais_jur_administrativo", ["anio"],
                                                      "V-Dem v16, CCP v5, Banco Mundial (Enterprise Surveys, CPIA), "
-                                                     "Transparencia Internacional y ONU ODS 16 vía OWID"),
+                                                     "Transparencia Internacional y ONU ODS 16 vía OWID, "
+                                                     "World Justice Project, Open Budget Survey (IBP)"),
     "pais_jur_penal_garantias_anual.csv": ("hecho_pais_jur_penal", ["anio"],
                                            "World Prison Brief e ONU ODS 16 vía OWID, UNODC vía Banco Mundial, "
-                                           "V-Dem v16, CCP v5"),
+                                           "V-Dem v16, CCP v5, World Justice Project, OHCHR (ratificaciones)"),
     "pais_jur_derechos_humanos_anual.csv": ("hecho_pais_jur_derechos", ["anio"],
                                             "V-Dem v16 (incl. Digital Society Project), CCP v5, Freedom House, RSF, "
-                                            "GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID"),
+                                            "GANHRI (ODS 16.a.1), Banco Mundial WBL y ONU ODS vía OWID, World Justice Project, "
+                                            "OHCHR (ratificaciones)"),
     "pais_jur_digital_internacional_anual.csv": ("hecho_pais_jur_digital", ["anio"],
-                                                 "V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial"),
+                                                 "V-Dem v16 (Digital Society Project), CCP v5, OMPI vía Banco Mundial, "
+                                                 "World Justice Project, OHCHR (ratificaciones), CIADI (casos)"),
 }
 ENTEROS_ESTADO_DERECHO = {"edad_constitucion_anios", "enmiendas_constitucionales_10a",
                           "reemplazos_constitucionales_30a", "patentes_residentes", "patentes_no_residentes",
                           "victimas_trata_detectadas", "n_legitimados_inconstitucionalidad",
                           "n_actores_aprueban_emergencia", "n_actores_nominacion_corte_suprema",
-                          "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion"}
+                          "n_actores_aprobacion_corte_suprema", "n_grupos_protegidos_constitucion",
+                          "n_tratados_ddhh_ratificados", "n_tratados_ddhh_nucleo_ratificados",
+                          "n_casos_ciadi_demandado", "n_casos_ciadi_demandado_10a"}
 # 30 KPI logísticos, aduaneros y multimodales (logistica_excom/extraer_logistica_excom.py): archivo -> (tabla, clave, fuente)
 TABLAS_PAIS_LOGISTICA = {
     "pais_logi_lpi_anual.csv": ("hecho_pais_logi_lpi", ["anio"],
                                 "Banco Mundial, Logistics Performance Index (ediciones 2007-2023, fuente 66 y WDI)"),
     "pais_logi_aduanas_anual.csv": ("hecho_pais_logi_aduanas", ["anio"],
                                     "Banco Mundial: Doing Business, comercio transfronterizo (2006-2019) y "
-                                    "Enterprise Surveys (aduana, licencias)"),
+                                    "Enterprise Surveys (aduana, licencias), Encuesta Global ONU de Facilitación "
+                                    "del Comercio (2015-2025) y OMC, base del AFC (implementación de compromisos)"),
     "pais_logi_maritimo_anual.csv": ("hecho_pais_logi_maritimo", ["anio"],
                                      "UNCTAD vía Banco Mundial (LSCI, TEU), ITF/OCDE (contenedores, cabotaje), OCDE "
-                                     "emisiones marítimas por AIS y CIA World Factbook (puertos, flota)"),
+                                     "emisiones marítimas por AIS, CIA World Factbook (puertos, flota) y FMI "
+                                     "PortWatch (escalas y toneladas por AIS, cuando su servidor responde)"),
     "pais_logi_aereo_anual.csv": ("hecho_pais_logi_aereo", ["anio"],
                                   "OACI vía Banco Mundial, OCDE emisiones de aviación y CIA World Factbook"),
     "pais_logi_terrestre_anual.csv": ("hecho_pais_logi_terrestre", ["anio"],
@@ -620,6 +629,37 @@ TABLAS_PAIS_URBANO = {
                                              "urbanos agregados por país; años = épocas GHSL 1975-2025)"),
 }
 ENTEROS_URBANO = {"n_centros_urbanos", "poblacion_centros_urbanos"}
+# 30 KPI agroecológicos y de soberanía alimentaria (agroecologia/extraer_agroecologia.py): archivo -> (tabla, clave,
+# fuente)
+TABLAS_PAIS_AGRO = {
+    "pais_agro_suelo_tierra_anual.csv": ("hecho_pais_agro_suelo", ["anio"],
+                                         "CNULD y FAO (ODS 15.3.1, 15.4.2, 2.4.1) y FAOSTAT (directo y vía Our World in Data), "
+                                         "OCDE (erosión, CO2 de suelos agrícolas), Eurostat (erosión, cobertura "
+                                         "invernal), Banco Mundial"),
+    "pais_agro_agrobiodiversidad_anual.csv": ("hecho_pais_agro_biodiversidad", ["anio"],
+                                              "FAOSTAT (diversidad de cultivos) y ODS 2.5 y 15.6.1 vía Our World in Data, OCDE (aves "
+                                              "agrícolas, transgénicos, estiércol), Eurostat (explotaciones mixtas)"),
+    "pais_agro_insumos_nutrientes_anual.csv": ("hecho_pais_agro_insumos", ["anio"],
+                                               "FAOSTAT (balance de nutrientes, plaguicidas por tipo) y vía Our World in Data, OCDE (balance de nutrientes, "
+                                               "plaguicidas en aguas, apoyo a insumos), Eurostat (balance de "
+                                               "nutrientes), AEMA, Lassaletta et al. (2014), West et al. (2014), "
+                                               "Mulchandani et al. (2023)"),
+    "pais_agro_agua_anual.csv": ("hecho_pais_agro_agua", ["anio"],
+                                 "FAO AQUASTAT y ODS 6.4.2, 6.5.1, 6.6.1 y 15.1.2 vía Our World in Data, OCDE"),
+    "pais_agro_alimentacion_anual.csv": ("hecho_pais_agro_alimentacion", ["anio"],
+                                         "FAOSTAT (hojas de balance: autoabastecimiento, pérdidas, energía alimentaria) y ODS 12.3.1 y 2.c.1 vía Our World in Data, "
+                                         "Banco Mundial"),
+    "pais_agro_rural_conocimiento_anual.csv": ("hecho_pais_agro_rural", ["anio"],
+                                               "Lowder et al. (2016), FAO (ODS 2.3, 5.a, 2.a), Banco Mundial y "
+                                               "ONU-Hábitat (ODS 1.4.2), OIT, Eurostat (edad de los jefes), OCDE "
+                                               "(apoyo a la agricultura: PSE y GSSE), Wuepper et al. (2024), ASTI (IFPRI), "
+                                               "Land Matrix, EJAtlas, Global Witness"),
+    "pais_agro_clima_territorio_anual.csv": ("hecho_pais_agro_clima", ["anio"],
+                                             "FAOSTAT y FAO FRA, Global Forest Watch, Singh y Persson (2026), "
+                                             "Climate Watch, Global Carbon Budget, Crippa et al. (2021), "
+                                             "PNUMA-WCMC, UICN vía Our World in Data; OCDE (energía en finca); FAOSTAT "
+                                             "(energía en el agro, intensidad de emisiones)"),
+}
 # Documento "demographics" (datos_demograficos/extraer_datos_demograficos.py): archivo -> (tabla, clave extra, fuente)
 TABLAS_PAIS_DEMOGRAFIA = {
     "pais_demografia_anual.csv": ("hecho_pais_demografia", ["anio"],
@@ -738,6 +778,8 @@ def leer_paises(pais):
                          for c in pd.read_csv(LOGISTICA / a, nrows=0).columns if c not in ("iso3", "anio")}
     de_tablas_nuevas |= {c for a in TABLAS_PAIS_URBANO if (DESARROLLO_URBANO / a).exists()
                          for c in pd.read_csv(DESARROLLO_URBANO / a, nrows=0).columns if c not in ("iso3", "anio")}
+    de_tablas_nuevas |= {c for a in TABLAS_PAIS_AGRO if (AGROECOLOGIA / a).exists()
+                         for c in pd.read_csv(AGROECOLOGIA / a, nrows=0).columns if c not in ("iso3", "anio")}
     copias = panel[["iso3", "anio"] + [c for c in panel.columns if c in de_tablas_nuevas]]
     panel = panel.drop(columns=copias.columns[2:])
     # el paso 3 también copia el suicidio de la OMS en formato ancho; en la base vive en hecho_pais_suicidio
@@ -822,7 +864,9 @@ def leer_paises(pais):
                                        | {LOGISTICA / a: v for a, v in TABLAS_PAIS_LOGISTICA.items()
                                           if (LOGISTICA / a).exists()}
                                        | {DESARROLLO_URBANO / a: v for a, v in TABLAS_PAIS_URBANO.items()
-                                          if (DESARROLLO_URBANO / a).exists()}).items():
+                                          if (DESARROLLO_URBANO / a).exists()}
+                                       | {AGROECOLOGIA / a: v for a, v in TABLAS_PAIS_AGRO.items()
+                                          if (AGROECOLOGIA / a).exists()}).items():
         d = enteros(pd.read_csv(archivo))
         faltan = set(d.iso3) - set(id_de)
         assert not faltan, (archivo, faltan)
@@ -840,7 +884,7 @@ def leer_paises(pais):
     for archivo, (tabla, clave, _) in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                        | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                                        | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                                       | TABLAS_PAIS_URBANO).items():
+                                       | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO).items():
         if tabla not in hechos:
             continue
         d = hechos[tabla][0]
@@ -1517,10 +1561,98 @@ LEFT JOIN hecho_pais_urb_forma f ON f.pais_id = b.pais_id AND f.anio = b.anio;
 """
 
 
+# Cálculos sobre las tablas de los 30 KPI agroecológicos (agroecologia/matriz_agroecologia.py, DERIVADAS).
+# Subalimentación para la contradicción "exportador con hambre": hecho_pais_epi_determinantes (salud_epidemiologica).
+VISTA_AGROECOLOGIA = """
+CREATE VIEW v_pais_agroecologia AS
+WITH base AS (
+    SELECT pais_id, anio FROM hecho_pais_agro_suelo UNION SELECT pais_id, anio FROM hecho_pais_agro_biodiversidad
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_insumos UNION SELECT pais_id, anio FROM hecho_pais_agro_agua
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_alimentacion UNION SELECT pais_id, anio FROM hecho_pais_agro_rural
+    UNION SELECT pais_id, anio FROM hecho_pais_agro_clima
+), c AS (
+    SELECT b.pais_id, b.anio,
+           100.0 * a.produccion_cereales_t
+               / NULLIF(a.produccion_cereales_t + a.cereales_importaciones_t - a.cereales_exportaciones_t, 0)
+               AS autoabastecimiento_cereales_pct,
+           100.0 * a.cereales_importaciones_t
+               / NULLIF(a.produccion_cereales_t + a.cereales_importaciones_t - a.cereales_exportaciones_t, 0)
+               AS dependencia_importacion_cereales_pct,
+           (SELECT e.subalimentacion_pct FROM hecho_pais_epi_determinantes e WHERE e.pais_id = b.pais_id
+              AND e.anio = b.anio) AS subalimentacion_pct
+    FROM base b
+    LEFT JOIN hecho_pais_agro_alimentacion a ON a.pais_id = b.pais_id AND a.anio = b.anio
+)
+SELECT p.iso3, b.pais_id, b.anio,
+       100.0 * s.tierra_arable_suelo_desnudo_invierno_ha / NULLIF(s.tierra_arable_relevada_ha, 0)
+           AS tierra_arable_suelo_desnudo_invierno_pct,
+       100.0 * (COALESCE(s.tierra_arable_cultivo_cobertura_ha, 0) + s.tierra_arable_rastrojo_ha)
+           / NULLIF(s.tierra_arable_relevada_ha, 0) AS tierra_arable_cobertura_invierno_pct,
+       100.0 * s.praderas_pasturas_permanentes_ha / NULLIF(s.tierra_agricola_ha, 0) AS praderas_pct_tierra_agricola,
+       CASE WHEN COALESCE(bi.cosechada_soja_ha, bi.cosechada_maiz_ha, bi.cosechada_trigo_ha, bi.cosechada_arroz_ha,
+                          bi.cosechada_cana_azucar_ha, bi.cosechada_colza_ha) IS NULL THEN NULL
+            ELSE 100.0 * (COALESCE(bi.cosechada_soja_ha, 0) + COALESCE(bi.cosechada_maiz_ha, 0)
+                          + COALESCE(bi.cosechada_trigo_ha, 0) + COALESCE(bi.cosechada_arroz_ha, 0)
+                          + COALESCE(bi.cosechada_cana_azucar_ha, 0) + COALESCE(bi.cosechada_colza_ha, 0))
+                 / NULLIF(s.tierras_cultivo_ha, 0) END AS commodities_pct_tierras_cultivo,
+       100.0 * bi.cultivos_transgenicos_ha / NULLIF(s.tierras_cultivo_ha, 0) AS transgenicos_pct_tierras_cultivo,
+       bi.bovinos_cabezas / NULLIF(s.tierra_agricola_ha, 0) AS bovinos_por_ha_agricola,
+       100.0 * bi.sau_explotaciones_mixtas_ha / NULLIF(bi.sau_relevada_ha, 0) AS sau_explotaciones_mixtas_pct,
+       100.0 * i.fijacion_biologica_n_t / NULLIF(i.entradas_n_t, 0) AS fijacion_biologica_pct_entradas_n,
+       100.0 * (COALESCE(i.fertilizantes_organicos_n_t, 0) + COALESCE(i.estiercol_aporte_neto_n_t, 0)
+                + i.fijacion_biologica_n_t) / NULLIF(i.entradas_n_t, 0) AS aportes_organicos_pct_entradas_n,
+       1000.0 * i.fertilizante_p2o5_t / NULLIF(s.tierras_cultivo_ha, 0) AS fertilizante_p2o5_kg_ha_cultivo,
+       i.fertilizante_n_t / NULLIF(bi.estiercol_produccion_n_t, 0) AS relacion_n_mineral_estiercol,
+       ag.extraccion_agua_agricola_m3 / NULLIF(s.tierra_agricola_ha * ag.tierra_agricola_irrigada_pct / 100.0, 0)
+           AS agua_agricola_m3_por_ha_irrigada,
+       100.0 * ag.agua_agricola_subterranea_m3 / NULLIF(ag.agua_agricola_total_ocde_m3, 0)
+           AS agua_agricola_subterranea_pct,
+       c.autoabastecimiento_cereales_pct, c.dependencia_importacion_cereales_pct,
+       (a.oferta_frutas_kg_hab + a.oferta_hortalizas_kg_hab) * 1000.0 / 365 AS frutas_hortalizas_g_dia,
+       100.0 * a.proteina_animal_g_dia / NULLIF(a.proteina_animal_g_dia + a.proteina_vegetal_g_dia, 0)
+           AS proteina_animal_pct,
+       a.desperdicio_hogares_kg_hab + a.desperdicio_minorista_kg_hab + a.desperdicio_servicios_comida_kg_hab
+           AS desperdicio_total_kg_hab,
+       r.ingreso_pequenos_productores_ppa / NULLIF(r.ingreso_grandes_productores_ppa, 0)
+           AS brecha_ingreso_pequenos_grandes_ratio,
+       100.0 * r.explotaciones_jefe_menor_40_n / NULLIF(r.explotaciones_total_n, 0) AS jefes_menores_40_pct,
+       100.0 * r.explotaciones_jefe_65_mas_n / NULLIF(r.explotaciones_total_n, 0) AS jefes_65_mas_pct,
+       1.0 * r.explotaciones_jefe_menor_40_n / NULLIF(r.explotaciones_jefe_65_mas_n, 0) AS indice_relevo_generacional,
+       r.sistema_conocimiento_innovacion_agricola_usd / NULLIF(r.ocupados_agricultura_n, 0)
+           AS conocimiento_agricola_usd_por_ocupado,
+       k.energia_directa_finca_tep * 41.868 / NULLIF(s.tierra_agricola_ha, 0) AS energia_directa_gj_por_ha,
+       (k.metano_agricola_t_co2e + k.oxido_nitroso_agricola_t_co2e) / NULLIF(s.tierra_agricola_ha, 0)
+           AS emisiones_ch4_n2o_agricolas_t_co2e_ha,
+       s.co2_tierras_cultivo_lulucf_t + s.co2_pastizales_lulucf_t AS captura_neta_suelos_agricolas_t_co2e,
+       100.0 * k.bosque_plantado_ha / NULLIF(k.bosque_plantado_ha + k.bosque_regeneracion_natural_ha, 0)
+           AS bosque_plantado_pct,
+       100.0 * k.perdida_arborea_agricultura_permanente_ha / NULLIF(k.perdida_cobertura_arborea_ha, 0)
+           AS deforestacion_commodities_pct_perdida,
+       CASE WHEN k.superficie_organica_pct_agricola IS NULL OR i.plaguicidas_kg_ha_cultivo IS NULL THEN NULL
+            WHEN k.superficie_organica_pct_agricola >= 10 AND i.plaguicidas_kg_ha_cultivo >= 5 THEN 1
+            ELSE 0 END AS es_organico_alto_y_plaguicidas_altos,
+       CASE WHEN c.autoabastecimiento_cereales_pct IS NULL OR c.subalimentacion_pct IS NULL THEN NULL
+            WHEN c.autoabastecimiento_cereales_pct > 120 AND c.subalimentacion_pct >= 5 THEN 1
+            ELSE 0 END AS es_exportador_cereales_con_subalimentacion
+FROM base b
+JOIN dim_pais p ON p.pais_id = b.pais_id
+JOIN c ON c.pais_id = b.pais_id AND c.anio = b.anio
+LEFT JOIN hecho_pais_agro_suelo s ON s.pais_id = b.pais_id AND s.anio = b.anio
+LEFT JOIN hecho_pais_agro_biodiversidad bi ON bi.pais_id = b.pais_id AND bi.anio = b.anio
+LEFT JOIN hecho_pais_agro_insumos i ON i.pais_id = b.pais_id AND i.anio = b.anio
+LEFT JOIN hecho_pais_agro_agua ag ON ag.pais_id = b.pais_id AND ag.anio = b.anio
+LEFT JOIN hecho_pais_agro_alimentacion a ON a.pais_id = b.pais_id AND a.anio = b.anio
+LEFT JOIN hecho_pais_agro_rural r ON r.pais_id = b.pais_id AND r.anio = b.anio
+LEFT JOIN hecho_pais_agro_clima k ON k.pais_id = b.pais_id AND k.anio = b.anio;
+"""
+
+
 def vista_pais_anual(hechos):
     cols_h = [c for c in hechos["hecho_pais_anual"][0].columns if c not in ("pais_id", "anio")]
     cols_r = [c for c in hechos["hecho_pais_relaciones_anual"][0].columns if c not in ("pais_id", "anio")]
-    # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv)
+    # las tablas país-año de las dimensiones nuevas también van a la vista ancha (como en paises_anual.csv).
+    # SQLite admite como máximo 64 tablas en un JOIN: desde agroecologia/ (TABLAS_PAIS_AGRO) las tablas nuevas ya no
+    # entran a v_pais_anual; se leen en su tabla hecho_*, en su vista propia (v_pais_agroecologia) o en el panel CSV.
     nuevas = [t for t, clave, _ in (TABLAS_PAIS_NUEVAS | TABLAS_PAIS_DEMOGRAFIA
                                     | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                                     | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
@@ -1639,6 +1771,8 @@ def main():
         con.executescript(VISTA_LOGISTICA)
     if all(t in hechos for t, _, _ in TABLAS_PAIS_URBANO.values()):
         con.executescript(VISTA_DESARROLLO_URBANO)
+    if all(t in hechos for t, _, _ in TABLAS_PAIS_AGRO.values()):
+        con.executescript(VISTA_AGROECOLOGIA)
     errores = con.execute("PRAGMA foreign_key_check").fetchall()
     assert not errores, errores[:10]
 
@@ -1663,7 +1797,8 @@ def main():
         t: f"estado_derecho/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_ESTADO_DERECHO.items()} | {
         t: f"macroeconomia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_MACRO.items()} | {
         t: f"logistica_excom/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_LOGISTICA.items()} | {
-        t: f"desarrollo_urbano/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_URBANO.items()}
+        t: f"desarrollo_urbano/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_URBANO.items()} | {
+        t: f"agroecologia/datos/{a}" for a, (t, _, _) in TABLAS_PAIS_AGRO.items()}
     fuentes = FUENTE_PROVINCIA | {
         "hecho_pais_anual": "Banco Mundial, OMS, ILOSTAT, World Happiness Report (pasos 1 y 2)",
         "rel_pais_organizacion": "COW IGO v3 + carga manual verificada con Wikidata",
@@ -1688,7 +1823,7 @@ def main():
                              | TABLAS_PAIS_METRO | TABLAS_PAIS_DEMOGRAFIA
                              | TABLAS_PAIS_DEMOG_POBLACIONAL | TABLAS_PAIS_SALUD_EPI
                              | TABLAS_PAIS_ESTADO_DERECHO | TABLAS_PAIS_MACRO | TABLAS_PAIS_LOGISTICA
-                             | TABLAS_PAIS_URBANO).values()} | {
+                             | TABLAS_PAIS_URBANO | TABLAS_PAIS_AGRO).values()} | {
         t: f for t, _, f, _ in TABLAS_PAIS_SUICIDIO.values()}
     catalogo, diccionario = [], []
     for t in list(dims) + list(hechos):
