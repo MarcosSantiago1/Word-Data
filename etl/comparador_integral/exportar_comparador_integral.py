@@ -99,6 +99,16 @@ ENFOQUES = [
     ("epu", "Ecología política urbana"), ("vse", "Vulnerabilidad socioeconómica"),
     ("mu", "Metabolismo urbano"), ("pg", "Gobernanza (débil)"), ("viv", "Vivienda precaria"),
 ]
+# código del enfoque -> (índice, pregunta que responde; de GUIA_ENFOQUES_URBANOS.md) y nombre del enfoque en diccionario_indicadores.csv
+ENF_INFO = {
+    "epu": ("Producción del riesgo", "Cómo el poder y la transformación del ambiente producen riesgo", "Ecología política urbana"),
+    "vse": ("Vulnerabilidad socio-espacial", "Cómo las desigualdades condicionan la exposición y la recuperación", "Vulnerabilidad socio-espacial"),
+    "mu": ("Presión metabólica", "Cómo los flujos de agua, energía, materiales y residuos condicionan la resiliencia", "Metabolismo urbano"),
+    "pg": ("Déficit de gobernanza", "Cómo las instituciones y las normas condicionan el espacio y la gestión del riesgo", "Planificación y gobernanza"),
+    "viv": ("Precariedad habitacional", "Cuánta vivienda informal o precaria hay (subíndice de vulnerabilidad socio-espacial, criterio de tugurio ONU-Hábitat)", None),
+}
+# "viv" no tiene su propio grupo en diccionario_indicadores.csv: toma estos 5 de vse (ver GUIA_ENFOQUES_URBANOS.md)
+ENF_VIV_IND = ["tugurios", "sin_saneamiento", "hacinamiento", "vivienda_baja", "baja_costera_baja"]
 
 
 def norm(s):
@@ -301,7 +311,27 @@ def armar_ciudades():
             hit = hechas[hechas.ciudad.map(lambda c: clave in norm(c).replace("santiago de ", "").split(" ")[:2])]
             if len(hit) == 1 and len(cols_e) == 10:
                 mano[hit.id.iloc[0]] = [int(f[c]) for c in cols_e]
+    def num(x, k=None):
+        if x is None or pd.isna(x):
+            return None
+        return round(float(x), k) if k is not None else int(round(float(x)))
+
     enf = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "indices_enfoques.csv").set_index("id")
+    ind_raw = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "indicadores_enfoques.csv").set_index("id")
+    dicc_ind = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "diccionario_indicadores.csv")
+    nom2cod = {v[2]: k for k, v in ENF_INFO.items() if v[2]}   # "Ecología política urbana" -> "epu", etc.
+    enf_ind = {cod: [] for cod in ENF_INFO}
+    ind_meta = {}
+    for _, r in dicc_ind.iterrows():
+        cod = nom2cod.get(r.enfoque)
+        if cod and r.indicador in ind_raw.columns:
+            enf_ind[cod].append(r.indicador)
+            dec = 0 if "0 o" in str(r.unidad) or "cantidad" in str(r.unidad) else (1 if ind_raw[r.indicador].abs().median() >= 10 else 2)
+            ind_meta[r.indicador] = {"nombre": r.nombre, "unidad": "" if pd.isna(r.unidad) else str(r.unidad),
+                                      "sentido": int(r.sentido), "dec": dec,
+                                      "fuente": "" if pd.isna(r.fuente) else str(r.fuente),
+                                      "mediana": num(ind_raw[r.indicador].median(), dec)}
+    enf_ind["viv"] = [i for i in ENF_VIV_IND if i in ind_raw.columns]   # ya tienen su meta: están también en "vse"
     clu_f = ETL / "clusters_ciudades" / "datos" / "urbano" / "asignacion_ciudades.csv"
     clu = pd.read_csv(clu_f).set_index("id") if clu_f.exists() else pd.DataFrame()
     grupos = {}
@@ -311,11 +341,6 @@ def armar_ciudades():
     met = pd.read_csv(ETL / "metro_ciudades" / "datos" / "metro_ciudades.csv").set_index("ciudad_id")
     ac = RAIZ / "consultas" / "scorecard_undrr" / "alta_confianza" / "datos" / "resumen_ciudades.csv"
     alta = pd.read_csv(ac).set_index("id") if ac.exists() else pd.DataFrame()
-
-    def num(x, k=None):
-        if x is None or pd.isna(x):
-            return None
-        return round(float(x), k) if k is not None else int(round(float(x)))
 
     ciudades = []
     for _, f in a.iterrows():
@@ -333,6 +358,14 @@ def armar_ciudades():
             c["enf"] = [num(enf.at[cid, f"indice_{k}"], 2) for k, _ in ENFOQUES]
             if not pd.isna(enf.at[cid, "tipo_nombre"]):
                 c["tip"] = enf.at[cid, "tipo_nombre"]
+        if cid in ind_raw.index:
+            sub = {}
+            for cod, ids in enf_ind.items():
+                vals = {i: num(ind_raw.at[cid, i], ind_meta[i]["dec"]) for i in ids if not pd.isna(ind_raw.at[cid, i])}
+                if vals:
+                    sub[cod] = vals
+            if sub:
+                c["sub"] = sub
         if cid in clu.index and not pd.isna(clu.at[cid, "grupo"]):
             c["gru"] = grupos.get(int(clu.at[cid, "grupo"]), str(int(clu.at[cid, "grupo"])))
         if cid in met.index:
@@ -344,8 +377,11 @@ def armar_ciudades():
         ciudades.append(c)
     ciudades.sort(key=lambda c: -(c["pob"] or 0))
     print(f"  Ciudades: {len(ciudades)} (a mano con detalle por Esencial: {len(mano)}; con evidencia citada: {len(alta)})")
+    cat_enf = {cod: {"indice": ENF_INFO[cod][0], "pregunta": ENF_INFO[cod][1],
+                      "ind": [{"id": i, **ind_meta[i]} for i in ids]}
+               for cod, ids in enf_ind.items() if ids}
     return {"esenciales": [{"id": e, "nombre": n, "max": maximo[e]} for e, n in ESENCIALES],
-            "enfoques": [{"id": k, "nombre": n} for k, n in ENFOQUES], "ciudades": ciudades}
+            "enfoques": [{"id": k, "nombre": n} for k, n in ENFOQUES], "cat_enf": cat_enf, "ciudades": ciudades}
 
 
 def escribir(nombre, obj):

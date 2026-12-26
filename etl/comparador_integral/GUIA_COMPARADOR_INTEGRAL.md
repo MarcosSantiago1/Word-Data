@@ -48,6 +48,7 @@ Para actualizar la página publicada: subir `plantilla_integral.html` como `inde
 - Puntaje por Esencial en % de su máximo (5 puntos × preguntas de ese Esencial en la herramienta detallada: 45, 30, 50, 50, 30, 65, 50, 165, 85, 20 = 590). Para las 16 hechas a mano se usa el % por Esencial del `Resumen_comparativo_scorecards_UNDRR.xlsx`; para las otras 359, el del modelo.
 - Enfoques urbanos: percentil 0-100 entre las 375 ciudades, más alto = más crítico.
 - La correlación entre amenaza y puntaje es casi nula: la página no dice "más amenaza, menos capacidad".
+- 2026-12-26: "Desagregar un enfoque" (a pedido de la usuaria) deja elegir uno de los cinco enfoques (producción del riesgo/ecología política, vulnerabilidad socio-espacial, presión metabólica, déficit de gobernanza, precariedad habitacional) y ver sus indicadores uno por uno, en su propia unidad, para las ciudades comparadas, con la mediana de las 375 y quién es "menos crítico" según el sentido de cada indicador (`etl/enfoques_urbanos/datos/diccionario_indicadores.csv`, columna `sentido`: −1 = más alto es mejor). "Vivienda precaria" reusa 5 de los indicadores de vulnerabilidad socio-espacial (es su subíndice, ver `GUIA_ENFOQUES_URBANOS.md`). Datos en `cat_enf` de `ciudades.json` y en `sub` de cada ciudad.
 
 ## Privacidad
 

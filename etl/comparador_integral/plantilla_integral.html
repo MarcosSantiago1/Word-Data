@@ -379,6 +379,15 @@ footer{border-top:1px solid var(--line)}
 </section>
 <section class="band" style="padding-top:0">
   <div class="in">
+    <h2>Desagregar un enfoque</h2>
+    <p class="small" style="margin-bottom:14px;max-width:90ch">Cada enfoque resume varios indicadores en un solo percentil. Elegí uno para ver sus indicadores uno por uno, en las ciudades comparadas.</p>
+    <div class="temas" id="cenfsel" role="group" aria-label="Elegir enfoque" style="margin-bottom:14px"></div>
+    <div id="cenfcab"></div>
+    <div class="scroll"><table class="ctabla" id="cenftabla"></table></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
     <h2>Amenaza y capacidad</h2>
     <p class="small" style="margin-bottom:14px;max-width:90ch">Cada punto es una ciudad: a la derecha, más amenaza natural (0 a 1); arriba, más puntaje en el scorecard. Las de los países elegidos llevan su color; las comparadas, borde blanco y nombre. En las 375 casi no hay relación entre las dos cosas: más amenaza no implica menos capacidad. Tocá un punto para sumar o quitar esa ciudad.</p>
     <div class="graf"><svg id="dsvg" role="img" aria-label="Dispersión de amenaza y puntaje de las 375 ciudades"></svg><div class="ley" id="dley"></div></div>
@@ -821,6 +830,11 @@ function tipDato(k) {
     const ind = I[b], y = +c, n = delAnio(ind, y).length;
     return `<div class="a">Mediana mundial · ${esc(ind.nombre)}</div><p>Mediana de <strong>${n} países</strong> con dato en <strong>${y}</strong> (${hace(y)}).</p><p>Fuente: ${esc(ind.fuente)}</p>`;
   }
+  if (a === "ENF") {
+    const cat = CD.cat_enf[b], ind = cat.ind.find(i => i.id === c); if (!ind) return "";
+    const nomEnf = (CD.enfoques.find(e => e.id === b) || {}).nombre || b;
+    return `<div class="a">${esc(ind.nombre)}</div><p>Unidad: ${esc(ind.unidad)} · ${ind.sentido < 0 ? "más alto = menos crítico" : "más alto = más crítico"}</p><p>Indicador de "${esc(cat.indice)}" (${esc(nomEnf)}).</p>${ind.fuente ? `<p>Fuente: ${esc(ind.fuente)}</p>` : ""}<p>Mediana de las 375 ciudades: ${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "sin dato"}.</p>`;
+  }
   const iso = b, pais = P[iso] ? P[iso].nombre : iso;
   if (a === "T") {
     const t = G.todas[+c], x = t.d[iso];
@@ -1009,7 +1023,7 @@ function tocar(iso) {
 }
 
 /* ============ Resiliencia de ciudades ============ */
-let CD = null, CI = {}, csel = [], cmanual = false, cver = {}, ccolr = {}, dgeo = null;
+let CD = null, CI = {}, csel = [], cmanual = false, cver = {}, ccolr = {}, dgeo = null, cenf = null;
 const pct590 = c => c.tot == null ? null : 100 * c.tot / 590;
 const medianaDe = v => { v = v.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
 function ciudadesPorPais() {
@@ -1035,7 +1049,7 @@ function armarCiudades() {
   csel = csel.filter(id => CI[id]);
   redibujarCiudades();
 }
-function redibujarCiudades() { ccolores(); ctabla(); cchips(); esenciales(); cperfil(); dispersion(); }
+function redibujarCiudades() { ccolores(); ctabla(); cchips(); esenciales(); cperfil(); cenfBotones(); cenfTabla(); dispersion(); }
 function toggleCiudad(id) {
   $("cmsg").textContent = "";
   if (csel.includes(id)) csel = csel.filter(x => x !== id);
@@ -1105,6 +1119,29 @@ function cperfil() {
   h += `<tr class="tema"><td colspan="${cs.length + 1}">Otros datos</td></tr>`;
   h += f("Metro o subte (km)", c => c.metro == null ? null : c.metro ? nfmt(c.metro, 1) : "no tiene") + f("Evidencia citada (de 141 preguntas)", c => c.ac ? `${c.ac.ev} (${c.ac.alta} alta)` : "no revisada") + f("Cómo se evaluó", c => c.mano ? "A mano" : "Modelo");
   $("cperfil").innerHTML = h + "</tbody>";
+}
+function cenfCats() { return CD.enfoques.filter(e => CD.cat_enf && CD.cat_enf[e.id]); }
+function cenfBotones() {
+  const cats = cenfCats();
+  if (!cats.some(e => e.id === cenf)) cenf = null;
+  $("cenfsel").innerHTML = cats.map(e => `<button type="button" class="btn${cenf === e.id ? " on" : ""}" data-e="${esc(e.id)}" aria-pressed="${cenf === e.id}">${esc(e.nombre)}</button>`).join("");
+}
+function cenfTabla() {
+  const cs = csel.map(id => CI[id]);
+  if (!cenf) { $("cenfcab").innerHTML = ""; $("cenftabla").innerHTML = cenfCats().length ? `<tbody><tr><td class="vacio">Elegí un enfoque arriba para ver sus indicadores uno por uno.</td></tr></tbody>` : ""; return; }
+  const cat = CD.cat_enf[cenf];
+  $("cenfcab").innerHTML = `<p class="small" style="margin:0 0 10px"><strong>${esc(cat.indice)}:</strong> ${esc(cat.pregunta)}. Cada indicador está en su propia unidad; el que compara entre ciudades es el percentil ya mostrado arriba, en "Perfil de cada ciudad".</p>`;
+  if (!cs.length) { $("cenftabla").innerHTML = `<tbody><tr><td class="vacio">Sumá ciudades a la comparación.</td></tr></tbody>`; return; }
+  let h = `<thead><tr><th></th>${cs.map(c => `<th><span class="n"><i style="background:${ccol(c.id)}"></i>${fl(c.iso)}${esc(c.n)}</span></th>`).join("")}<th>Mediana de las 375</th></tr></thead><tbody>`;
+  for (const ind of cat.ind) {
+    const vals = cs.map(c => c.sub && c.sub[cenf] ? c.sub[cenf][ind.id] : null);
+    const have = vals.filter(v => v != null);
+    const best = have.length > 1 ? (ind.sentido < 0 ? Math.max(...have) : Math.min(...have)) : null;
+    h += `<tr><td><span class="nom tip-host" tabindex="0" data-k="ENF|${esc(cenf)}|${esc(ind.id)}">${esc(ind.nombre)}</span><span class="u">${esc(ind.unidad)}</span></td>`;
+    h += vals.map(v => v == null ? `<td class="vacio">sin dato</td>` : `<td>${nfmt(v, ind.dec)}${best != null && v === best ? '<span class="best">menos crítico</span>' : ""}</td>`).join("");
+    h += `<td>${ind.mediana != null ? nfmt(ind.mediana, ind.dec) : "—"}</td></tr>`;
+  }
+  $("cenftabla").innerHTML = h + "</tbody>";
 }
 function dispersion() {
   const svg = $("dsvg"), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
@@ -1431,6 +1468,7 @@ function arrancar(general, indice) {
     const b = e.target.closest("[data-cq]"); if (b) return toggleCiudad(b.dataset.cq);
     if (e.target.id === "cdef") { cmanual = false; $("cmsg").textContent = ""; ciudadesPorPais(); redibujarCiudades(); }
   });
+  $("cenfsel").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { cenf = cenf === b.dataset.e ? null : b.dataset.e; cenfBotones(); cenfTabla(); } });
   buscador($("cq"), $("clista"), q => (CD ? CD.ciudades : []).filter(c => !csel.includes(c.id) && (norm(c.n).includes(q) || norm(c.pais).includes(q))).map(c => ({id: c.id, h: `${fl(c.iso)}${esc(c.n)}<span>${esc(c.pais)}</span>`})), id => toggleCiudad(id));
   $("dsvg").addEventListener("pointermove", dispTip);
   $("dsvg").addEventListener("pointerleave", () => { $("tip").hidden = true; });
