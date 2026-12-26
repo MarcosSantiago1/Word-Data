@@ -42,12 +42,14 @@ def leer(ruta, **kw):
 # cambio: "pct" = cambio relativo en %, "pts" = diferencia en la unidad
 #         (se usa para porcentajes, años, °C, índices acotados).
 # ---------------------------------------------------------------------------
-def ind(id_, nombre, unidad, fuente, mejor, cambio, dec=1, nota="", escala=None):
+def ind(id_, nombre, unidad, fuente, mejor, cambio, dec=1, nota="", escala=None, quiebres=None):
     """escala="intervalo": el cero no es "nada" (°C), así que no tiene sentido dividir por el año
     inicial; en el modo índice la página muestra la diferencia con ese año en la misma unidad."""
     d = dict(id=id_, nombre=nombre, unidad=unidad, fuente=fuente, mejor=mejor, cambio=cambio, dec=dec, nota=nota)
     if escala:
         d["escala"] = escala
+    if quiebres:   # cambios de método o de registro en la fuente: la página los marca con una línea vertical
+        d["quiebres"] = quiebres
     return d
 
 
@@ -92,8 +94,12 @@ IND_PROVINCIAS = [
     ind("gini_eph", "Desigualdad (Gini, grandes ciudades)", "0 a 1", "Cálculo propio con microdatos EPH (INDEC)", "bajo", "pts", 3),
     ind("medicos_cada_10000_hab", "Médicos", "por 10.000 habitantes",
         "Ministerio de Salud, REFEPS: Serie de profesionales de medicina (datos.salud.gob.ar)", "alto", "pct", 1,
-        "Médicos con matrícula, contados por provincia de residencia, divididos por la población del INDEC. "
-        "CABA sale muy alta (unos 220) porque concentra médicos que atienden a todo el conurbano."),
+        "Médicos habilitados (con al menos una matrícula vigente, cada persona contada una vez, aunque no ejerza), "
+        "por provincia de residencia (domicilio del RENAPER), divididos por la población del INDEC. Por eso da más "
+        "que los médicos en ejercicio (OMS: unos 40 cada 10.000 en el país). La caída de 2023 (CABA pierde 12.600) es una "
+        "depuración del padrón por la reinscripción obligatoria de la Res. 404/2008 y la receta electrónica, "
+        "no una salida real de médicos (Ministerio de Salud, metodología de la serie revisada, sept. 2026).",
+        quiebres=[{"anio": 2023, "texto": "Depuración del padrón"}]),
     ind("vacuna_srp", "Vacuna triple viral (1.ª dosis)", "% de cobertura",
         "Ministerio de Salud, DiCEI (coberturas de vacunación por jurisdicción)", "alto", "pts", 1,
         "Vacunas aplicadas en la provincia divididas por los chicos de 1 año que estima la proyección de población. "
