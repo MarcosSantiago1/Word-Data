@@ -113,6 +113,17 @@ td .best{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;
 td.med{color:var(--ink2)}
 td.pos{min-width:180px;width:22%}
 .track{position:relative;height:26px;margin-top:2px}
+.rtabla th{white-space:normal;vertical-align:bottom;min-width:6.5em;max-width:10em;line-height:1.25}
+.rtabla th button{all:unset;cursor:pointer;display:block}
+.rtabla th button:focus-visible{outline:2px solid var(--accent,#8fd3ff);outline-offset:2px}
+.rtabla th.on button{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.rtabla td{padding:7px 10px;white-space:nowrap}
+.rtabla th:nth-child(2),.rtabla td:nth-child(2){text-align:left}
+.rtabla th.num,.rtabla th:first-child{text-align:right}
+.rtabla td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rtabla tr.fila.elegido td{font-weight:700;color:#fff}
+.rtabla .barra{display:inline-block;height:8px;border-radius:4px;background:#4da3ff;vertical-align:middle;margin-left:8px}
+.rtabla .pt{display:inline-block;min-width:2.6em;padding:2px 6px;border-radius:6px;text-align:right}
 .track::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(143,211,255,.5))}
 .track.neutro::before{background:rgba(255,255,255,.16)}
 .track b{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card)}
@@ -250,6 +261,7 @@ footer{border-top:1px solid var(--line)}
       <button type="button" role="tab" data-s="tabla" aria-selected="true">Tabla y gráfico</button>
       <button type="button" role="tab" data-s="tiempo" aria-selected="false">A lo largo del tiempo</button>
       <button type="button" role="tab" data-s="mapa" aria-selected="false">Mapa</button>
+      <button type="button" role="tab" data-s="ranking" aria-selected="false" id="tabRanking">Ranking</button>
     </div>
   </div>
 </header>
@@ -339,6 +351,23 @@ footer{border-top:1px solid var(--line)}
     <div class="mley" id="mley"></div>
     <p id="mmsg" class="aviso" aria-live="polite"></p>
     <p class="small">Proyección Equal Earth, que respeta el tamaño real de cada país. Límites: Natural Earth, escala 1:110 millones. Los elegidos llevan su color y borde blanco.</p>
+  </div>
+</section>
+
+<!-- ============ Ranking de países de cada vista de 30 KPI ============ -->
+<section class="band" id="vistaRanking" hidden>
+  <div class="in">
+    <div class="cab">
+      <div>
+        <h2 id="rTit">Ranking</h2>
+        <p class="small">Todos los países ordenados por un puntaje de 0 a 100 que resume los KPI de esta vista. Tocá un encabezado para ordenar por esa dimensión y una fila para sumar o quitar el país de la comparación.</p>
+      </div>
+      <div class="ctl" style="margin:0"><label><input type="checkbox" id="rsolo"> Solo los países elegidos</label></div>
+    </div>
+    <div class="modo" id="rmodo"></div>
+    <p id="rmsg" class="aviso" aria-live="polite"></p>
+    <div class="tabla scroll"><table id="rtabla" class="rtabla"></table></div>
+    <p class="small" id="rnota" style="margin-top:10px"></p>
   </div>
 </section>
 </div>
@@ -649,22 +678,24 @@ async function irVista(id, desdeUsuario) {
     if (!I[E.mapInd]) E.mapInd = E.indSel;
     $("secTodas").hidden = id !== "general";
     $("tLado").textContent = id === "general" ? "Lado a lado" : `${info.nombre}: los 30 KPI lado a lado`;
+    $("tabRanking").hidden = !V.kpis;
     modoBotones(); temas(); selectInd(); ttemasBotones();
     irSub(sub);
   }
   if (desdeUsuario) $("vnav").scrollIntoView({behavior: reducir(), block: "start"});
 }
 function irSub(s) {
-  if (!["tabla", "tiempo", "mapa"].includes(s)) s = "tabla";
+  if (!["tabla", "tiempo", "mapa", "ranking"].includes(s) || (s === "ranking" && !V.kpis)) s = "tabla";
   sub = s; guardar();
   for (const b of $("subtabs").querySelectorAll("[data-s]")) b.setAttribute("aria-selected", b.dataset.s === s);
   $("vistaTabla").hidden = s !== "tabla"; $("vistaTiempo").hidden = s !== "tiempo"; $("vistaMapa").hidden = s !== "mapa";
+  $("vistaRanking").hidden = s !== "ranking";
   $("tip").hidden = true;
-  if (s === "mapa") { armarMapa(); colorear(); } else if (s === "tiempo") minis(); else { cifras(); tabla(); grafico(); todas(); }
+  if (s === "mapa") { armarMapa(); colorear(); } else if (s === "tiempo") minis(); else if (s === "ranking") ranking(); else { cifras(); tabla(); grafico(); todas(); }
 }
 function todo() {
   chips();
-  if (esPaises(vistaId) && V) { if (sub === "tabla") { cifras(); tabla(); grafico(); todas(); } else if (sub === "mapa") colorear(); else minis(); }
+  if (esPaises(vistaId) && V) { if (sub === "tabla") { cifras(); tabla(); grafico(); todas(); } else if (sub === "mapa") colorear(); else if (sub === "ranking") ranking(); else minis(); }
   else if (vistaId === "ciudades" && CD) { ciudadesPorPais(); armarCiudades(); }
   else if (vistaId === "progreso" && PD) { pentsUI(); dibujarProgreso(); }
 }
@@ -672,7 +703,7 @@ function todo() {
 /* ---------- Tabla lado a lado ---------- */
 function modoBotones() {
   const h = V.kpis ? [["resumen", "Una métrica por KPI"], ["todas", "Todas las variables"]].map(([id, n]) => `<button type="button" class="btn${E.modo === id ? " on" : ""}" data-m="${id}" aria-pressed="${E.modo === id}">${n}</button>`).join("") : "";
-  $("modo").innerHTML = h; $("tmodo").innerHTML = h;
+  $("modo").innerHTML = h; $("tmodo").innerHTML = h; $("rmodo").innerHTML = h;
 }
 function temas() {
   const ops = [["todos", V.kpis ? "Todas las dimensiones" : "Todo"], ...(V.kpis ? [] : [["perfil", "Perfil"]]), ...V.temas.map(t => [t.id, t.nombre])];
@@ -1045,6 +1076,71 @@ function tocar(iso) {
   $("mmsg").textContent = "";
   if (sel.includes(iso)) poner(sel.filter(x => x !== iso), true);
   else if (sel.length >= MAX) $("mmsg").textContent = `Ya elegiste ${MAX} países. Quitá uno para sumar ${P[iso].nombre}.`;
+  else poner([...sel, iso], true);
+}
+
+/* ============ Ranking de cada vista de 30 KPI ============ */
+// Cada KPI se pasa a percentil entre todos los países (100 = el mejor, 0 = el peor), con el último
+// dato de cada uno dentro de los 5 años más recientes, como la columna "Posición entre países".
+// Dimensión = promedio de sus KPI; total = promedio de las dimensiones (cada una pesa igual).
+const promedio = v => v.reduce((a, b) => a + b, 0) / v.length;
+function puntajeInd(ind, iso) {
+  if (!ind || !ind.mejor || ind.fmt === "sino") return null;
+  const u = ultimo(ind, iso); if (!u || u.y < ultimos(ind).desde) return null;
+  const p = puesto(ind, iso);
+  return p && p.n >= 20 ? 100 * p.pct : null;
+}
+function calcularRanking() {
+  const clave = E.modo; V._rk ||= {};
+  if (V._rk[clave]) return V._rk[clave];
+  const kp = V.kpis.map(k => ({k, inds: (E.modo === "resumen" ? [k.principal] : k.vars).map(id => I[id]).filter(i => i && i.mejor && i.fmt !== "sino")})).filter(x => x.inds.length);
+  const dims = V.temas.filter(t => kp.some(x => x.k.tema === t.id));
+  // Para entrar: dato en al menos 60 % de los KPI y en todas las dimensiones menos una
+  // (si no, un país chico con pocos datos buenos queda arriba de todo).
+  const minimo = Math.ceil(kp.length * .6);
+  const filas = [];
+  let fuera = 0;
+  for (const p of G.paises) {
+    const porTema = {}; let nk = 0;
+    for (const x of kp) {
+      const vs = x.inds.map(i => puntajeInd(i, p.iso)).filter(v => v != null);
+      if (!vs.length) continue;
+      nk++; (porTema[x.k.tema] ||= []).push(promedio(vs));
+    }
+    if (!nk) continue;
+    const d = dims.map(t => porTema[t.id] ? promedio(porTema[t.id]) : null), dd = d.filter(v => v != null);
+    if (nk < minimo || dd.length < dims.length - 1) { fuera++; continue; }
+    filas.push({iso: p.iso, nk, d, tot: promedio(dd)});
+  }
+  return V._rk[clave] = {filas, dims, nkpi: kp.length, minimo, fuera};
+}
+function ranking() {
+  const R = calcularRanking(), orden = E.rOrden ?? -1;
+  const val = f => orden < 0 ? f.tot : f.d[orden];
+  const lista = R.filas.filter(f => val(f) != null).sort((a, b) => val(b) - val(a));
+  lista.forEach((f, k) => f.pos = k + 1);
+  const sinDato = R.filas.length - lista.length;
+  const ver = $("rsolo").checked ? lista.filter(f => sel.includes(f.iso)) : lista;
+  const info = VIS.find(v => v.id === vistaId);
+  $("rTit").textContent = `Ranking de ${info.nombre.toLowerCase()}`;
+  const color = v => `background:rgba(77,163,255,${(.08 + .5 * v / 100).toFixed(2)})`;
+  const th = (o, txt) => `<th class="${orden === o ? "on" : ""}${o === -1 ? " num" : ""}" aria-sort="${orden === o ? "descending" : "none"}"><button type="button" data-o="${o}">${txt}</button></th>`;
+  const head = `<thead><tr><th class="num">Puesto</th><th>País</th>${th(-1, "Puntaje total (0-100)")}${R.dims.map((t, k) => th(k, esc(t.nombre))).join("")}<th class="num">KPI con dato</th></tr></thead>`;
+  const body = ver.map(f => {
+    const el = sel.includes(f.iso);
+    return `<tr class="fila${el ? " elegido" : ""}" data-r="${esc(f.iso)}" tabindex="0" aria-label="${esc(P[f.iso].nombre)}: puesto ${f.pos}"><td class="num">${f.pos}.º</td><td>${el ? `<i class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${col(f.iso)}"></i>` : ""}${fl(f.iso)}${esc(P[f.iso].nombre)}</td>`
+      + `<td class="num"><b>${nfmt(f.tot, 0)}</b><span class="barra" style="width:${(f.tot * .6).toFixed(1)}px"></span></td>`
+      + f.d.map(v => v == null ? `<td class="num vacio">—</td>` : `<td class="num"><span class="pt" style="${color(v)}">${nfmt(v, 0)}</span></td>`).join("")
+      + `<td class="num">${f.nk} de ${R.nkpi}</td></tr>`;
+  }).join("");
+  $("rtabla").innerHTML = head + "<tbody>" + (body || `<tr><td colspan="${R.dims.length + 4}" class="vacio">Ninguno de los países elegidos entra en el ranking de esta vista.</td></tr>`) + "</tbody>";
+  const neutros = V.kpis.length - R.nkpi;
+  $("rnota").innerHTML = `Cómo se calcula: para cada KPI se toma el último dato de cada país dentro de los 5 años más recientes (${E.modo === "resumen" ? "su métrica principal" : "todas sus variables, promediadas"}) y se lo convierte en percentil: 100 es el mejor de todos los países, 0 el peor y 50 la mitad. Cada dimensión promedia sus KPI y el puntaje total promedia las dimensiones, así todas pesan igual. Cuentan ${R.nkpi} de los ${V.kpis.length} KPI${neutros ? `; quedan afuera ${neutros} que no tienen un "mejor" (por ejemplo, un tamaño o una estructura), son preguntas de sí o no o no tienen datos` : ""}. Entran los países con dato en al menos ${R.minimo} de esos KPI y en todas las dimensiones menos una: ${lista.length} países${R.fuera ? `, y ${R.fuera} quedan afuera por tener menos datos` : ""}${sinDato && orden >= 0 ? ` (${sinDato} sin dato en esta dimensión)` : ""}. Es una comparación relativa: dice cómo está cada país frente a los demás, no si alcanza una meta.`;
+}
+function tocarRanking(iso) {
+  $("rmsg").textContent = "";
+  if (sel.includes(iso)) poner(sel.filter(x => x !== iso), true);
+  else if (sel.length >= MAX) $("rmsg").textContent = `Ya elegiste ${MAX} países. Quitá uno para sumar ${P[iso].nombre}.`;
   else poner([...sel, iso], true);
 }
 
@@ -1444,8 +1540,15 @@ function arrancar(general, indice) {
   document.addEventListener("click", e => { if (!e.target.closest(".buscar")) document.querySelectorAll(".lista").forEach(u => u.hidden = true); });
 
   // Tabla, gráfico, tiempo
-  const cambiarModo = e => { const b = e.target.closest("[data-m]"); if (b) { E.modo = b.dataset.m; modoBotones(); if (sub === "tiempo") minis(); else tabla(); } };
-  $("modo").addEventListener("click", cambiarModo); $("tmodo").addEventListener("click", cambiarModo);
+  const cambiarModo = e => { const b = e.target.closest("[data-m]"); if (b) { E.modo = b.dataset.m; modoBotones(); if (sub === "tiempo") minis(); else if (sub === "ranking") ranking(); else tabla(); } };
+  $("modo").addEventListener("click", cambiarModo); $("tmodo").addEventListener("click", cambiarModo); $("rmodo").addEventListener("click", cambiarModo);
+  // Ranking
+  $("rtabla").addEventListener("click", e => {
+    const o = e.target.closest("[data-o]"); if (o) { E.rOrden = +o.dataset.o; ranking(); return; }
+    const tr = e.target.closest("tr[data-r]"); if (tr) tocarRanking(tr.dataset.r);
+  });
+  $("rtabla").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-r]"); if (tr && e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tocarRanking(tr.dataset.r); } });
+  $("rsolo").addEventListener("change", ranking);
   $("temas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { E.tema = b.dataset.t; temas(); tabla(); } });
   const elegir = tr => { E.indSel = tr.dataset.i; $("ind").value = E.indSel; tabla(); grafico(); $("evolucion").scrollIntoView({behavior: reducir()}); };
   $("tabla").addEventListener("click", e => { if (e.target.closest(".info")) { verTip(e.target.closest(".info")); return; } const tr = e.target.closest("tr[data-i]"); if (tr) elegir(tr); });
