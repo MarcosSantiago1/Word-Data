@@ -16,6 +16,7 @@ De dónde sale cada cosa:
          porque las alianzas, fronteras y socios comerciales nombran países de afuera.
   2. Lo que el master todavía no tiene se carga desde sus CSV (tabla COMPLEMENTOS):
        latam_subnacional/*.csv (OCDE, temperatura, gobernantes, Brasil, agro, ganado, petróleo),
+       subnacional_mundo/*.csv (IDH, PIB regional, OCDE, temperatura, Wikidata de todo el mundo),
        argentina_provincias/festivales_*.csv y los resultados de kpis/resultados/*.csv.
   3. Se rehacen el catálogo (ref_catalogo_tabla) y el diccionario (ref_diccionario_columna) con
      las filas y los nulos de cada base, y se agrega ref_alcance_base, que dice qué hay adentro.
@@ -25,10 +26,13 @@ Orden de ejecución: al final del pipeline, después de modelo_unificado/constru
     cd etl/bases_regionales
     python construir_bases_regionales.py
 
-Salidas (en esta carpeta): las tres .sqlite y resumen_bases.csv (filas de cada tabla por base).
+Salidas (en esta carpeta): las tres .sqlite, resumen_bases.csv (filas de cada tabla por base) y
+base_mundial.sqlite.gz, la copia comprimida que va a GitHub (la base mundial pasa los 100 MB).
 """
 
 import ast
+import gzip
+import shutil
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -73,6 +77,23 @@ COMPLEMENTOS = [
      ["subdivision_id", "anio", "especie_original"], "MAGyP/SENASA, IBGE y otros (formato común)"),
     ("hecho_subdivision_latam_petroleo_gas", "latam_subnacional/petroleo_gas_subdivision_anual.csv",
      ["subdivision_id", "anio"], "Secretaría de Energía, ANP y otros (formato común)"),
+    # El mundo por subdivisión (subnacional_mundo/): incluye también a los países latinoamericanos
+    ("hecho_subdivision_mundo_idh", "subnacional_mundo/idh_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "Global Data Lab, Subnational HDI"),
+    ("hecho_subdivision_mundo_economia", "subnacional_mundo/economia_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "DOSE (Wenz et al.) y Kummu et al."),
+    ("hecho_subdivision_mundo_ocde", "subnacional_mundo/ocde_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "OCDE, Regional Database (TL2/TL3)"),
+    ("hecho_subdivision_mundo_temperatura", "subnacional_mundo/temperatura_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "Banco Mundial CCKP, OCDE y DOSE (ERA5)"),
+    ("hecho_subdivision_mundo_poblacion_wikidata", "subnacional_mundo/poblacion_wikidata_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "Wikidata"),
+    ("hecho_subdivision_mundo_datos_fijos", "subnacional_mundo/datos_fijos_subdivision.csv",
+     ["subdivision_id"], "Wikidata"),
+    ("hecho_subdivision_mundo_gobierno", "subnacional_mundo/gobierno_subdivision_anual.csv",
+     ["subdivision_id", "anio"], "Wikidata (gobernante al cierre de cada año)"),
+    ("rel_subdivision_gobernante_mundo", "subnacional_mundo/gobernantes_subdivision.csv",
+     ["subdivision_id", "persona_wikidata", "inicio"], "Wikidata"),
     ("hecho_subdivision_metro", "metro_ciudades/datos/metro_subdivision_anual.csv",
      ["subdivision_id", "anio"], "Wikipedia, List of metro systems (red ubicada en la subdivisión)"),
     ("hecho_subdivision_festivales", "argentina_provincias/festivales_provincia.csv",
@@ -351,6 +372,11 @@ def main():
     con.close()
     print("   control: la base mundial tiene todas las filas del master")
     print(f"   resumen por tabla en {(AQUI / 'resumen_bases.csv').relative_to(ETL)}")
+    # La base mundial pasa los 100 MB que GitHub acepta por archivo: al repositorio va comprimida
+    # (base_mundial.sqlite.gz; el .sqlite está en .gitignore). Para usarla: gunzip -k base_mundial.sqlite.gz
+    with open(AQUI / "base_mundial.sqlite", "rb") as origen, gzip.open(AQUI / "base_mundial.sqlite.gz", "wb") as destino:
+        shutil.copyfileobj(origen, destino)
+    print(f"   base_mundial.sqlite.gz: {(AQUI / 'base_mundial.sqlite.gz').stat().st_size / 1e6:.1f} MB (la copia para GitHub)")
 
 
 if __name__ == "__main__":
