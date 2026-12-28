@@ -1,265 +1,574 @@
-provincia_iso,provincia,anio,trimestres_con_dato,pct_personas_pobres_estimado,pct_personas_indigentes_estimado,gini_ingreso_per_capita_familiar_estimado_grandes_ciudades,casos_encuestados
-AR-B,Buenos Aires,2016,3,33.8,7.3,0.42,27449
-AR-B,Buenos Aires,2017,4,30.1,6.6,0.419,35183
-AR-B,Buenos Aires,2018,4,32.6,7.1,0.422,35133
-AR-B,Buenos Aires,2019,4,38.7,9.8,0.437,35644
-AR-B,Buenos Aires,2020,4,47.4,13.8,0.448,20128
-AR-B,Buenos Aires,2021,4,42.3,12.1,0.425,19708
-AR-B,Buenos Aires,2022,4,42.0,10.3,0.419,24380
-AR-B,Buenos Aires,2023,4,45.1,12.8,0.451,24652
-AR-B,Buenos Aires,2024,4,49.5,15.4,0.449,25014
-AR-B,Buenos Aires,2025,4,33.5,8.2,0.423,23181
-AR-B,Buenos Aires,2026,2,35.9,9.0,0.429,10711
-AR-K,Catamarca,2016,3,34.7,6.0,0.409,5482
-AR-K,Catamarca,2017,4,29.0,5.1,0.422,7170
-AR-K,Catamarca,2018,4,31.3,5.1,0.417,6947
-AR-K,Catamarca,2019,4,39.7,6.4,0.404,6622
-AR-K,Catamarca,2020,4,35.5,6.5,0.378,5920
-AR-K,Catamarca,2021,4,42.4,10.6,0.397,5687
-AR-K,Catamarca,2022,4,42.6,7.5,0.383,5330
-AR-K,Catamarca,2023,4,43.6,10.4,0.4,5344
-AR-K,Catamarca,2024,4,50.8,13.2,0.394,5646
-AR-K,Catamarca,2025,4,34.5,6.8,0.41,5518
-AR-K,Catamarca,2026,2,36.8,8.3,0.414,2556
-AR-H,Chaco,2016,3,36.8,5.4,0.364,3729
-AR-H,Chaco,2017,4,36.8,7.0,0.38,4696
-AR-H,Chaco,2018,4,35.2,8.3,0.405,5264
-AR-H,Chaco,2019,3,49.0,14.9,0.436,4925
-AR-H,Chaco,2020,4,50.8,14.2,0.418,4325
-AR-H,Chaco,2021,4,52.1,18.6,0.387,4315
-AR-H,Chaco,2022,4,51.5,14.4,0.385,4736
-AR-H,Chaco,2023,4,62.2,22.0,0.398,4248
-AR-H,Chaco,2024,4,68.6,30.1,0.42,3544
-AR-H,Chaco,2025,4,44.6,14.2,0.391,2198
-AR-H,Chaco,2026,2,48.5,17.3,0.39,1133
-AR-U,Chubut,2016,3,21.6,2.3,0.398,6424
-AR-U,Chubut,2017,4,19.4,2.1,0.384,8622
-AR-U,Chubut,2018,4,23.2,3.1,0.395,8782
-AR-U,Chubut,2019,4,32.4,5.2,0.426,9385
-AR-U,Chubut,2020,4,35.0,6.0,0.428,7254
-AR-U,Chubut,2021,4,29.2,3.6,0.379,8669
-AR-U,Chubut,2022,4,30.6,5.7,0.4,7959
-AR-U,Chubut,2023,4,38.5,6.9,0.424,7479
-AR-U,Chubut,2024,4,44.6,8.3,0.45,6621
-AR-U,Chubut,2025,4,28.8,4.2,0.391,5305
-AR-U,Chubut,2026,2,36.5,6.0,0.408,2370
-AR-C,Ciudad de Buenos Aires,2016,3,10.3,2.2,0.415,4525
-AR-C,Ciudad de Buenos Aires,2017,4,11.1,2.5,0.397,5984
-AR-C,Ciudad de Buenos Aires,2018,4,11.6,2.4,0.408,5490
-AR-C,Ciudad de Buenos Aires,2019,4,13.9,3.0,0.408,5722
-AR-C,Ciudad de Buenos Aires,2020,4,17.1,4.5,0.409,2958
-AR-C,Ciudad de Buenos Aires,2021,4,15.2,2.2,0.416,2813
-AR-C,Ciudad de Buenos Aires,2022,4,16.2,3.6,0.409,4177
-AR-C,Ciudad de Buenos Aires,2023,4,19.6,5.2,0.448,3780
-AR-C,Ciudad de Buenos Aires,2024,4,19.6,5.0,0.452,3617
-AR-C,Ciudad de Buenos Aires,2025,4,12.0,2.7,0.413,3399
-AR-C,Ciudad de Buenos Aires,2026,2,10.5,1.7,0.4,1516
-AR-W,Corrientes,2016,3,41.5,7.1,0.403,3023
-AR-W,Corrientes,2017,4,38.0,7.9,0.411,3879
-AR-W,Corrientes,2018,4,42.0,8.9,0.42,3523
-AR-W,Corrientes,2019,4,39.2,8.7,0.443,5427
-AR-W,Corrientes,2020,4,41.8,10.2,0.416,5097
-AR-W,Corrientes,2021,4,34.8,8.2,0.392,4846
-AR-W,Corrientes,2022,4,42.4,7.9,0.381,4500
-AR-W,Corrientes,2023,4,39.3,7.7,0.402,4270
-AR-W,Corrientes,2024,4,44.3,9.9,0.361,4177
-AR-W,Corrientes,2025,4,34.1,6.8,0.347,3906
-AR-W,Corrientes,2026,2,40.5,8.5,0.401,1940
-AR-X,Córdoba,2016,3,37.9,9.4,0.438,7974
-AR-X,Córdoba,2017,4,31.8,6.3,0.437,13097
-AR-X,Córdoba,2018,4,32.8,6.5,0.429,14628
-AR-X,Córdoba,2019,4,36.4,7.2,0.422,14593
-AR-X,Córdoba,2020,4,40.5,7.6,0.414,10110
-AR-X,Córdoba,2021,4,43.0,8.9,0.427,12381
-AR-X,Córdoba,2022,4,39.5,8.3,0.411,12328
-AR-X,Córdoba,2023,4,39.4,8.9,0.431,11733
-AR-X,Córdoba,2024,4,43.0,11.4,0.424,10233
-AR-X,Córdoba,2025,4,26.0,4.4,0.393,10757
-AR-X,Córdoba,2026,2,30.6,6.7,0.406,5371
-AR-E,Entre Ríos,2016,3,31.2,4.0,0.376,6676
-AR-E,Entre Ríos,2017,4,27.0,4.9,0.409,9786
-AR-E,Entre Ríos,2018,4,30.2,7.1,0.413,9037
-AR-E,Entre Ríos,2019,4,39.1,8.2,0.416,11956
-AR-E,Entre Ríos,2020,4,42.5,7.4,0.377,7941
-AR-E,Entre Ríos,2021,4,41.3,9.0,0.369,8114
-AR-E,Entre Ríos,2022,4,41.9,8.3,0.374,6689
-AR-E,Entre Ríos,2023,4,44.1,11.5,0.427,6654
-AR-E,Entre Ríos,2024,4,49.7,13.5,0.408,6916
-AR-E,Entre Ríos,2025,4,37.4,9.3,0.408,7540
-AR-E,Entre Ríos,2026,2,42.3,8.6,0.404,3796
-AR-P,Formosa,2016,3,32.2,4.9,0.372,3619
-AR-P,Formosa,2017,4,25.9,3.6,0.361,5445
-AR-P,Formosa,2018,4,28.5,3.8,0.383,5216
-AR-P,Formosa,2019,4,40.7,6.6,0.401,5347
-AR-P,Formosa,2020,4,40.6,6.0,0.371,5140
-AR-P,Formosa,2021,4,46.8,13.5,0.39,4601
-AR-P,Formosa,2022,4,30.7,11.0,0.357,4540
-AR-P,Formosa,2023,4,39.3,12.1,0.362,4402
-AR-P,Formosa,2024,4,57.8,13.9,0.357,4546
-AR-P,Formosa,2025,4,28.7,2.6,0.346,3970
-AR-P,Formosa,2026,2,30.1,5.7,0.371,2197
-AR-Y,Jujuy,2016,3,27.1,4.1,0.379,5342
-AR-Y,Jujuy,2017,4,24.4,2.9,0.397,7007
-AR-Y,Jujuy,2018,4,31.3,5.5,0.41,7103
-AR-Y,Jujuy,2019,4,37.0,6.0,0.408,6935
-AR-Y,Jujuy,2020,4,38.2,5.0,0.352,6714
-AR-Y,Jujuy,2021,4,39.4,6.6,0.355,7249
-AR-Y,Jujuy,2022,4,38.5,7.4,0.364,6814
-AR-Y,Jujuy,2023,4,42.4,11.0,0.411,6322
-AR-Y,Jujuy,2024,4,47.9,13.3,0.409,6002
-AR-Y,Jujuy,2025,4,29.2,4.2,0.39,6036
-AR-Y,Jujuy,2026,2,27.5,2.0,0.354,2791
-AR-L,La Pampa,2016,3,32.3,7.0,0.439,1885
-AR-L,La Pampa,2017,4,27.6,5.2,0.453,2511
-AR-L,La Pampa,2018,4,28.9,4.4,0.429,3023
-AR-L,La Pampa,2019,4,35.4,7.4,0.51,2962
-AR-L,La Pampa,2020,4,33.3,8.1,0.479,2415
-AR-L,La Pampa,2021,4,35.4,11.6,0.453,1957
-AR-L,La Pampa,2022,4,38.5,13.0,0.475,2316
-AR-L,La Pampa,2023,4,36.0,14.4,0.497,2638
-AR-L,La Pampa,2024,4,35.8,13.6,0.461,2533
-AR-L,La Pampa,2025,4,25.6,9.1,0.468,3026
-AR-L,La Pampa,2026,2,25.3,4.9,0.499,1433
-AR-F,La Rioja,2016,3,27.6,2.0,0.32,3820
-AR-F,La Rioja,2017,4,20.4,0.8,0.342,4584
-AR-F,La Rioja,2018,4,26.9,2.3,0.358,5128
-AR-F,La Rioja,2019,4,34.1,3.9,0.333,5906
-AR-F,La Rioja,2020,4,32.2,3.4,0.318,5216
-AR-F,La Rioja,2021,4,35.3,4.0,0.307,5781
-AR-F,La Rioja,2022,4,40.0,5.4,0.314,5411
-AR-F,La Rioja,2023,4,45.5,7.3,0.319,5129
-AR-F,La Rioja,2024,4,55.7,10.3,0.322,4223
-AR-F,La Rioja,2025,4,34.4,3.8,0.307,4455
-AR-F,La Rioja,2026,2,38.0,4.7,0.296,2349
-AR-M,Mendoza,2016,3,33.8,4.0,0.391,5516
-AR-M,Mendoza,2017,4,28.9,4.4,0.405,7482
-AR-M,Mendoza,2018,4,29.5,4.0,0.411,7136
-AR-M,Mendoza,2019,4,38.1,7.3,0.432,7880
-AR-M,Mendoza,2020,4,42.7,7.4,0.419,7210
-AR-M,Mendoza,2021,4,44.4,7.0,0.417,6862
-AR-M,Mendoza,2022,4,40.0,6.1,0.411,6235
-AR-M,Mendoza,2023,4,44.0,11.1,0.411,5635
-AR-M,Mendoza,2024,4,47.7,10.0,0.423,4950
-AR-M,Mendoza,2025,4,32.6,4.9,0.398,4605
-AR-M,Mendoza,2026,2,37.4,7.3,0.399,1993
-AR-N,Misiones,2016,3,29.3,6.2,0.428,4005
-AR-N,Misiones,2017,4,29.2,3.3,0.401,5180
-AR-N,Misiones,2018,4,32.2,4.3,0.398,4964
-AR-N,Misiones,2019,4,40.8,8.5,0.406,4663
-AR-N,Misiones,2020,4,38.1,5.4,0.384,4024
-AR-N,Misiones,2021,4,35.4,5.3,0.383,4006
-AR-N,Misiones,2022,4,32.4,5.1,0.386,3646
-AR-N,Misiones,2023,4,37.7,8.8,0.425,3180
-AR-N,Misiones,2024,4,49.9,13.7,0.416,2959
-AR-N,Misiones,2025,4,32.8,4.9,0.389,2122
-AR-N,Misiones,2026,2,41.7,8.2,0.392,1135
-AR-Q,Neuquén,2016,3,32.5,3.5,0.375,1364
-AR-Q,Neuquén,2017,4,24.1,2.8,0.382,3097
-AR-Q,Neuquén,2018,4,27.3,2.8,0.404,3689
-AR-Q,Neuquén,2019,4,28.0,3.9,0.409,3973
-AR-Q,Neuquén,2020,4,38.8,8.2,0.436,2566
-AR-Q,Neuquén,2021,4,37.0,7.9,0.407,3328
-AR-Q,Neuquén,2022,4,37.7,5.0,0.376,2928
-AR-Q,Neuquén,2023,4,32.9,6.4,0.432,3338
-AR-Q,Neuquén,2024,4,35.9,7.7,0.43,2816
-AR-Q,Neuquén,2025,4,23.9,3.7,0.404,3108
-AR-Q,Neuquén,2026,2,19.4,3.0,0.402,1384
-AR-R,Río Negro,2016,3,39.9,8.5,0.387,2291
-AR-R,Río Negro,2017,4,31.4,5.0,0.372,3716
-AR-R,Río Negro,2018,4,27.1,2.6,0.356,3778
-AR-R,Río Negro,2019,4,34.7,4.5,0.363,4798
-AR-R,Río Negro,2020,4,39.3,5.5,0.391,2727
-AR-R,Río Negro,2021,4,32.7,4.1,0.369,3516
-AR-R,Río Negro,2022,4,37.8,3.5,0.366,3705
-AR-R,Río Negro,2023,4,43.5,6.5,0.379,3371
-AR-R,Río Negro,2024,4,47.7,9.0,0.402,2954
-AR-R,Río Negro,2025,4,25.8,3.2,0.349,1966
-AR-R,Río Negro,2026,2,33.3,5.2,0.355,995
-AR-A,Salta,2016,3,35.8,6.6,0.429,7975
-AR-A,Salta,2017,4,26.1,4.5,0.427,10758
-AR-A,Salta,2018,4,31.9,5.0,0.429,10807
-AR-A,Salta,2019,4,43.7,7.4,0.441,10666
-AR-A,Salta,2020,4,43.4,11.0,0.437,8524
-AR-A,Salta,2021,4,41.0,9.4,0.424,9811
-AR-A,Salta,2022,4,36.9,5.6,0.398,8944
-AR-A,Salta,2023,4,39.8,8.3,0.41,7562
-AR-A,Salta,2024,4,47.5,11.8,0.419,7474
-AR-A,Salta,2025,4,29.1,3.9,0.394,7766
-AR-A,Salta,2026,2,28.7,4.7,0.401,4128
-AR-J,San Juan,2016,3,42.5,5.7,0.394,4691
-AR-J,San Juan,2017,4,26.4,3.8,0.382,7390
-AR-J,San Juan,2018,4,29.0,3.7,0.397,7029
-AR-J,San Juan,2019,4,31.7,4.9,0.385,8042
-AR-J,San Juan,2020,4,35.1,4.8,0.38,7502
-AR-J,San Juan,2021,4,36.9,5.3,0.382,7301
-AR-J,San Juan,2022,4,33.9,2.6,0.36,7138
-AR-J,San Juan,2023,4,40.9,5.6,0.371,6534
-AR-J,San Juan,2024,4,47.4,10.7,0.396,5781
-AR-J,San Juan,2025,4,34.8,4.2,0.391,5099
-AR-J,San Juan,2026,2,37.0,1.7,0.377,2409
-AR-D,San Luis,2016,3,29.0,3.1,0.369,4828
-AR-D,San Luis,2017,4,25.3,1.9,0.376,6192
-AR-D,San Luis,2018,4,24.7,2.1,0.365,5735
-AR-D,San Luis,2019,4,35.0,3.2,0.371,5276
-AR-D,San Luis,2020,4,40.0,5.5,0.362,3964
-AR-D,San Luis,2021,4,45.8,5.4,0.387,3896
-AR-D,San Luis,2022,4,42.4,5.1,0.38,4372
-AR-D,San Luis,2023,4,42.0,7.1,0.428,4670
-AR-D,San Luis,2024,4,46.0,6.9,0.368,4281
-AR-D,San Luis,2025,4,30.2,3.0,0.36,3920
-AR-D,San Luis,2026,2,36.1,2.8,0.356,1974
-AR-Z,Santa Cruz,2016,3,15.5,2.6,0.379,2601
-AR-Z,Santa Cruz,2017,4,14.2,2.0,0.371,2917
-AR-Z,Santa Cruz,2018,4,18.2,2.8,0.396,3029
-AR-Z,Santa Cruz,2019,4,24.4,3.7,0.385,3263
-AR-Z,Santa Cruz,2020,4,30.4,5.5,0.396,2547
-AR-Z,Santa Cruz,2021,4,35.6,4.9,0.407,2985
-AR-Z,Santa Cruz,2022,4,34.0,5.8,0.419,2271
-AR-Z,Santa Cruz,2023,4,33.9,5.3,0.393,1990
-AR-Z,Santa Cruz,2024,4,41.7,6.6,0.4,1937
-AR-Z,Santa Cruz,2025,4,28.9,3.9,0.392,1689
-AR-Z,Santa Cruz,2026,2,25.8,2.6,0.367,1048
-AR-S,Santa Fe,2016,3,29.3,6.1,0.405,7205
-AR-S,Santa Fe,2017,4,24.2,5.1,0.397,11334
-AR-S,Santa Fe,2018,4,29.5,4.9,0.382,10936
-AR-S,Santa Fe,2019,4,35.4,6.6,0.407,10652
-AR-S,Santa Fe,2020,4,40.1,10.2,0.405,9704
-AR-S,Santa Fe,2021,4,38.4,9.1,0.411,8981
-AR-S,Santa Fe,2022,4,34.5,5.7,0.393,7949
-AR-S,Santa Fe,2023,4,37.7,9.9,0.427,7752
-AR-S,Santa Fe,2024,4,43.1,12.7,0.446,7438
-AR-S,Santa Fe,2025,4,27.5,6.0,0.42,7088
-AR-S,Santa Fe,2026,2,27.6,7.4,0.405,3834
-AR-G,Santiago del Estero,2016,3,44.7,7.8,0.393,3689
-AR-G,Santiago del Estero,2017,4,41.5,9.7,0.419,5212
-AR-G,Santiago del Estero,2018,4,41.9,6.9,0.4,6119
-AR-G,Santiago del Estero,2019,4,44.8,3.8,0.365,7188
-AR-G,Santiago del Estero,2020,4,40.8,6.2,0.349,6272
-AR-G,Santiago del Estero,2021,4,43.8,5.2,0.361,6780
-AR-G,Santiago del Estero,2022,4,44.3,7.0,0.352,6530
-AR-G,Santiago del Estero,2023,4,51.0,11.2,0.367,6166
-AR-G,Santiago del Estero,2024,4,55.0,18.0,0.391,5525
-AR-G,Santiago del Estero,2025,4,30.6,4.2,0.368,5268
-AR-G,Santiago del Estero,2026,2,39.3,5.8,0.364,2614
-AR-V,Tierra del Fuego,2016,3,10.3,2.1,0.372,3573
-AR-V,Tierra del Fuego,2017,4,11.7,2.5,0.38,4541
-AR-V,Tierra del Fuego,2018,4,14.4,3.1,0.368,4279
-AR-V,Tierra del Fuego,2019,4,28.2,4.4,0.415,4071
-AR-V,Tierra del Fuego,2020,3,36.6,8.1,0.401,1906
-AR-V,Tierra del Fuego,2021,4,31.2,4.4,0.417,3808
-AR-V,Tierra del Fuego,2022,4,26.9,3.2,0.454,3737
-AR-V,Tierra del Fuego,2023,4,26.5,3.6,0.452,3262
-AR-V,Tierra del Fuego,2024,4,39.9,7.7,0.449,3702
-AR-V,Tierra del Fuego,2025,4,22.1,3.8,0.424,3880
-AR-V,Tierra del Fuego,2026,2,25.4,3.1,0.42,1903
-AR-T,Tucumán,2016,3,29.4,4.4,0.393,6392
-AR-T,Tucumán,2017,4,23.2,3.2,0.376,8121
-AR-T,Tucumán,2018,4,28.8,2.9,0.402,9223
-AR-T,Tucumán,2019,4,39.5,6.4,0.417,9365
-AR-T,Tucumán,2020,4,42.3,7.9,0.412,4949
-AR-T,Tucumán,2021,4,44.1,9.8,0.396,7611
-AR-T,Tucumán,2022,4,39.2,6.6,0.379,7547
-AR-T,Tucumán,2023,4,42.5,10.1,0.388,7258
-AR-T,Tucumán,2024,4,48.0,11.7,0.394,6748
-AR-T,Tucumán,2025,4,27.1,3.9,0.39,6628
-AR-T,Tucumán,2026,2,27.7,4.4,0.375,3175
+provincia_iso,provincia,anio,trimestres_con_dato,pct_personas_pobres_estimado,pct_personas_indigentes_estimado,gini_ingreso_per_capita_familiar_estimado_grandes_ciudades,casos_encuestados,serie
+AR-B,Buenos Aires,2003,2,62.7,26.7,0.49,21142,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2004,4,59.2,22.6,0.476,45246,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2005,4,52.7,17.9,0.46,46342,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2006,4,45.3,13.8,0.451,49286,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2007,3,41.3,10.9,0.437,36781,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2008,4,36.3,9.4,0.427,50010,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2009,4,34.4,8.8,0.425,47643,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2010,4,32.6,7.5,0.414,47825,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2011,4,30.0,6.6,0.406,47635,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2012,4,30.0,6.6,0.405,45035,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2013,4,30.1,6.1,0.397,46731,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2014,4,34.7,7.5,0.404,55431,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2015,2,35.7,7.3,0.396,28169,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-B,Buenos Aires,2016,3,33.8,7.3,0.42,27449,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2017,4,30.1,6.6,0.419,35183,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2018,4,32.6,7.1,0.422,35133,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2019,4,38.7,9.8,0.437,35644,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2020,4,47.4,13.8,0.448,20128,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2021,4,42.3,12.1,0.425,19708,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2022,4,42.0,10.3,0.419,24380,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2023,4,45.1,12.8,0.451,24652,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2024,4,49.5,15.4,0.449,25014,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2025,4,33.5,8.2,0.423,23181,canastas INDEC (2016 en adelante)
+AR-B,Buenos Aires,2026,2,35.9,9.0,0.429,10711,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2003,2,63.1,26.8,0.472,2236,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2004,4,64.3,28.2,0.503,4056,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2005,4,59.4,21.9,0.494,4138,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2006,4,53.2,16.6,0.482,6270,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2007,3,46.7,14.9,0.458,6071,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2008,4,40.7,11.6,0.451,7538,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2009,4,41.1,11.0,0.447,7418,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2010,4,42.4,12.1,0.444,7465,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2011,4,38.7,10.4,0.443,7543,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2012,4,39.2,10.2,0.473,7317,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2013,4,35.6,8.3,0.449,7330,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2014,4,30.4,5.5,0.413,7580,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2015,2,31.4,5.7,0.388,3583,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-K,Catamarca,2016,3,34.7,6.0,0.409,5482,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2017,4,29.0,5.1,0.422,7170,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2018,4,31.3,5.1,0.417,6947,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2019,4,39.7,6.4,0.404,6622,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2020,4,35.5,6.5,0.378,5920,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2021,4,42.4,10.6,0.397,5687,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2022,4,42.6,7.5,0.383,5330,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2023,4,43.6,10.4,0.4,5344,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2024,4,50.8,13.2,0.394,5646,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2025,4,34.5,6.8,0.41,5518,canastas INDEC (2016 en adelante)
+AR-K,Catamarca,2026,2,36.8,8.3,0.414,2556,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2003,2,74.4,40.0,0.51,3074,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2004,4,72.4,37.9,0.485,6252,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2005,4,67.2,33.8,0.503,6228,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2006,4,63.5,33.9,0.522,7032,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2007,3,61.1,30.3,0.501,5893,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2008,4,55.6,23.8,0.491,7444,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2009,4,49.3,19.4,0.458,7122,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2010,4,49.2,17.1,0.441,6936,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2011,4,51.3,15.8,0.44,6603,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2012,4,47.9,8.4,0.386,6064,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2013,4,47.0,12.5,0.403,5231,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2014,4,50.7,12.8,0.405,5393,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2015,2,53.9,12.0,0.364,2605,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-H,Chaco,2016,3,36.8,5.4,0.364,3729,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2017,4,36.8,7.0,0.38,4696,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2018,4,35.2,8.3,0.405,5264,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2019,3,49.0,14.9,0.436,4925,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2020,4,50.8,14.2,0.418,4325,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2021,4,52.1,18.6,0.387,4315,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2022,4,51.5,14.4,0.385,4736,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2023,4,62.2,22.0,0.398,4248,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2024,4,68.6,30.1,0.42,3544,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2025,4,44.6,14.2,0.391,2198,canastas INDEC (2016 en adelante)
+AR-H,Chaco,2026,2,48.5,17.3,0.39,1133,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2003,2,47.8,12.9,0.468,1724,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2004,4,43.4,12.9,0.479,3482,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2005,4,37.4,10.0,0.456,3437,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2006,4,32.6,7.4,0.472,7488,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2007,3,26.2,3.8,0.427,9219,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2008,4,23.5,4.4,0.417,12076,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2009,4,25.7,5.5,0.42,12276,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2010,4,24.9,4.7,0.44,11918,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2011,4,21.7,3.4,0.436,11194,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2012,4,19.8,3.6,0.416,10824,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2013,4,23.6,3.1,0.408,10563,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2014,4,22.6,3.7,0.413,11051,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2015,2,25.2,4.4,0.425,5222,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-U,Chubut,2016,3,21.6,2.3,0.398,6424,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2017,4,19.4,2.1,0.384,8622,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2018,4,23.2,3.1,0.395,8782,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2019,4,32.4,5.2,0.426,9385,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2020,4,35.0,6.0,0.428,7254,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2021,4,29.2,3.6,0.379,8669,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2022,4,30.6,5.7,0.4,7959,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2023,4,38.5,6.9,0.424,7479,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2024,4,44.6,8.3,0.45,6621,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2025,4,28.8,4.2,0.391,5305,canastas INDEC (2016 en adelante)
+AR-U,Chubut,2026,2,36.5,6.0,0.408,2370,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2003,2,28.3,8.5,0.509,4452,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2004,4,26.2,7.0,0.469,8675,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2005,4,20.6,5.2,0.458,9237,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2006,4,18.9,5.2,0.44,9424,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2007,3,18.2,4.2,0.447,6387,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2008,4,13.9,3.7,0.44,8195,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2009,4,14.3,4.8,0.419,7972,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2010,4,13.6,3.2,0.421,7691,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2011,4,11.0,2.0,0.401,7715,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2012,4,11.5,3.2,0.397,7369,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2013,4,11.8,1.9,0.405,7043,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2014,4,15.3,2.3,0.405,9030,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2015,2,15.6,2.3,0.399,4448,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-C,Ciudad de Buenos Aires,2016,3,10.3,2.2,0.415,4525,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2017,4,11.1,2.5,0.397,5984,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2018,4,11.6,2.4,0.408,5490,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2019,4,13.9,3.0,0.408,5722,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2020,4,17.1,4.5,0.409,2958,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2021,4,15.2,2.2,0.416,2813,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2022,4,16.2,3.6,0.409,4177,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2023,4,19.6,5.2,0.448,3780,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2024,4,19.6,5.0,0.452,3617,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2025,4,12.0,2.7,0.413,3399,canastas INDEC (2016 en adelante)
+AR-C,Ciudad de Buenos Aires,2026,2,10.5,1.7,0.4,1516,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2003,2,77.2,50.5,0.545,2952,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2004,4,73.8,42.9,0.512,5765,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2005,4,67.5,32.0,0.459,5800,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2006,4,61.3,27.1,0.493,7099,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2007,3,56.8,24.8,0.485,5724,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2008,4,49.3,17.1,0.468,7757,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2009,4,49.3,17.4,0.465,7789,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2010,4,48.3,16.7,0.46,7792,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2011,4,42.8,11.7,0.458,7705,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2012,4,38.5,9.1,0.428,7305,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2013,4,42.5,10.5,0.426,6984,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2014,4,41.4,10.7,0.415,6369,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2015,2,41.7,10.7,0.395,3295,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-W,Corrientes,2016,3,41.5,7.1,0.403,3023,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2017,4,38.0,7.9,0.411,3879,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2018,4,42.0,8.9,0.42,3523,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2019,4,39.2,8.7,0.443,5427,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2020,4,41.8,10.2,0.416,5097,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2021,4,34.8,8.2,0.392,4846,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2022,4,42.4,7.9,0.381,4500,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2023,4,39.3,7.7,0.402,4270,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2024,4,44.3,9.9,0.361,4177,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2025,4,34.1,6.8,0.347,3906,canastas INDEC (2016 en adelante)
+AR-W,Corrientes,2026,2,40.5,8.5,0.401,1940,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2003,2,60.7,25.9,0.488,7150,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2004,4,59.7,22.0,0.474,14281,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2005,4,53.0,19.4,0.471,14260,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2006,4,43.3,14.3,0.461,15697,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2007,3,40.0,10.6,0.437,12385,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2008,4,32.9,7.7,0.43,15806,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2009,4,32.0,7.6,0.434,15387,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2010,4,31.9,7.1,0.421,14603,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2011,4,30.5,5.8,0.422,13837,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2012,4,28.3,5.9,0.402,13447,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2013,4,27.2,6.3,0.407,14078,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2014,4,33.0,7.8,0.426,15396,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2015,2,37.0,8.0,0.426,7368,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-X,Córdoba,2016,3,37.9,9.4,0.438,7974,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2017,4,31.8,6.3,0.437,13097,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2018,4,32.8,6.5,0.429,14628,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2019,4,36.4,7.2,0.422,14593,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2020,4,40.5,7.6,0.414,10110,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2021,4,43.0,8.9,0.427,12381,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2022,4,39.5,8.3,0.411,12328,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2023,4,39.4,8.9,0.431,11733,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2024,4,43.0,11.4,0.424,10233,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2025,4,26.0,4.4,0.393,10757,canastas INDEC (2016 en adelante)
+AR-X,Córdoba,2026,2,30.6,6.7,0.406,5371,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2003,2,69.7,35.1,0.506,4519,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2004,4,67.0,31.1,0.485,8808,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2005,4,59.9,22.2,0.466,8759,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2006,4,50.6,16.0,0.447,11532,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2007,3,47.4,13.0,0.431,10441,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2008,4,41.1,11.5,0.433,13743,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2009,4,41.7,12.6,0.432,13255,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2010,4,41.6,11.1,0.431,13389,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2011,4,37.6,9.0,0.429,12935,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2012,4,34.1,7.9,0.405,13175,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2013,4,32.9,6.2,0.404,12706,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2014,4,32.0,6.0,0.4,12025,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2015,2,32.3,6.1,0.393,5741,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-E,Entre Ríos,2016,3,31.2,4.0,0.376,6676,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2017,4,27.0,4.9,0.409,9786,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2018,4,30.2,7.1,0.413,9037,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2019,4,39.1,8.2,0.416,11956,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2020,4,42.5,7.4,0.377,7941,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2021,4,41.3,9.0,0.369,8114,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2022,4,41.9,8.3,0.374,6689,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2023,4,44.1,11.5,0.427,6654,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2024,4,49.7,13.5,0.408,6916,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2025,4,37.4,9.3,0.408,7540,canastas INDEC (2016 en adelante)
+AR-E,Entre Ríos,2026,2,42.3,8.6,0.404,3796,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2003,2,72.9,39.1,0.47,2025,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2004,4,72.8,35.4,0.472,4165,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2005,4,68.8,29.2,0.436,4127,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2006,4,63.8,23.9,0.45,6086,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2007,3,61.1,20.2,0.438,5910,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2008,4,56.0,16.5,0.405,7360,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2009,4,55.5,18.2,0.431,7256,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2010,4,53.4,14.0,0.423,7355,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2011,4,44.1,8.8,0.394,6802,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2012,4,39.3,9.2,0.379,6627,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2013,4,43.6,9.3,0.38,6699,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2014,4,41.3,6.5,0.378,6812,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2015,2,43.6,4.6,0.361,3156,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-P,Formosa,2016,3,32.2,4.9,0.372,3619,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2017,4,25.9,3.6,0.361,5445,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2018,4,28.5,3.8,0.383,5216,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2019,4,40.7,6.6,0.401,5347,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2020,4,40.6,6.0,0.371,5140,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2021,4,46.8,13.5,0.39,4601,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2022,4,30.7,11.0,0.357,4540,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2023,4,39.3,12.1,0.362,4402,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2024,4,57.8,13.9,0.357,4546,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2025,4,28.7,2.6,0.346,3970,canastas INDEC (2016 en adelante)
+AR-P,Formosa,2026,2,30.1,5.7,0.371,2197,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2003,2,74.1,39.5,0.487,2981,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2004,4,75.8,40.8,0.505,5604,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2005,4,66.3,25.3,0.47,5903,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2006,4,57.7,20.2,0.473,6774,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2007,3,55.4,17.9,0.458,5769,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2008,4,50.4,15.9,0.452,7723,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2009,4,46.7,11.9,0.442,7629,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2010,4,42.2,9.8,0.423,7048,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2011,4,41.4,7.6,0.435,6971,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2012,4,38.4,4.9,0.42,6857,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2013,4,35.1,5.8,0.377,6931,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2014,4,36.1,5.0,0.402,7153,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2015,2,30.2,3.6,0.357,3522,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Y,Jujuy,2016,3,27.1,4.1,0.379,5342,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2017,4,24.4,2.9,0.397,7007,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2018,4,31.3,5.5,0.41,7103,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2019,4,37.0,6.0,0.408,6935,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2020,4,38.2,5.0,0.352,6714,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2021,4,39.4,6.6,0.355,7249,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2022,4,38.5,7.4,0.364,6814,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2023,4,42.4,11.0,0.411,6322,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2024,4,47.9,13.3,0.409,6002,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2025,4,29.2,4.2,0.39,6036,canastas INDEC (2016 en adelante)
+AR-Y,Jujuy,2026,2,27.5,2.0,0.354,2791,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2003,2,56.5,21.8,0.5,1464,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2004,4,51.4,18.6,0.467,2829,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2005,4,45.8,13.4,0.439,2763,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2006,4,41.8,10.7,0.446,4163,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2007,3,33.7,8.6,0.43,4063,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2008,4,28.4,7.4,0.447,5317,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2009,4,24.3,6.3,0.409,5024,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2010,4,25.2,5.6,0.41,4742,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2011,4,23.2,6.2,0.42,4820,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2012,4,19.6,3.9,0.398,4597,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2013,4,21.5,4.7,0.396,4385,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2014,4,24.0,3.7,0.38,4415,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2015,2,30.4,5.0,0.387,2215,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-L,La Pampa,2016,3,32.3,7.0,0.439,1885,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2017,4,27.6,5.2,0.453,2511,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2018,4,28.9,4.4,0.429,3023,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2019,4,35.4,7.4,0.51,2962,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2020,4,33.3,8.1,0.479,2415,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2021,4,35.4,11.6,0.453,1957,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2022,4,38.5,13.0,0.475,2316,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2023,4,36.0,14.4,0.497,2638,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2024,4,35.8,13.6,0.461,2533,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2025,4,25.6,9.1,0.468,3026,canastas INDEC (2016 en adelante)
+AR-L,La Pampa,2026,2,25.3,4.9,0.499,1433,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2003,2,55.8,21.6,0.464,2139,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2004,4,55.6,20.0,0.46,4378,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2005,4,49.5,12.2,0.446,4272,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2006,4,38.9,10.1,0.446,6364,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2007,3,40.9,12.6,0.44,6309,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2008,4,35.9,9.2,0.412,8122,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2009,4,36.9,9.8,0.42,7839,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2010,4,36.2,8.1,0.407,7209,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2011,4,31.3,6.1,0.4,6754,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2012,4,23.4,2.5,0.361,6415,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2013,4,32.4,4.1,0.364,6754,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2014,4,28.7,3.1,0.369,7203,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2015,2,28.6,2.2,0.371,3754,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-F,La Rioja,2016,3,27.6,2.0,0.32,3820,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2017,4,20.4,0.8,0.342,4584,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2018,4,26.9,2.3,0.358,5128,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2019,4,34.1,3.9,0.333,5906,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2020,4,32.2,3.4,0.318,5216,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2021,4,35.3,4.0,0.307,5781,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2022,4,40.0,5.4,0.314,5411,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2023,4,45.5,7.3,0.319,5129,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2024,4,55.7,10.3,0.322,4223,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2025,4,34.4,3.8,0.307,4455,canastas INDEC (2016 en adelante)
+AR-F,La Rioja,2026,2,38.0,4.7,0.296,2349,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2003,2,65.0,26.8,0.48,5034,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2004,4,59.8,22.4,0.473,9701,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2005,4,53.0,15.2,0.44,9487,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2006,4,42.9,10.9,0.439,9343,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2007,3,38.5,8.1,0.428,6618,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2008,4,32.0,6.7,0.416,8904,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2009,4,33.4,8.2,0.408,9149,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2010,4,36.9,5.7,0.414,9075,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2011,4,29.6,3.8,0.385,8958,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2012,4,26.6,3.1,0.377,8691,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2013,4,25.3,2.4,0.381,8517,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2014,4,30.8,5.0,0.394,9473,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2015,2,29.7,2.7,0.393,4735,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-M,Mendoza,2016,3,33.8,4.0,0.391,5516,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2017,4,28.9,4.4,0.405,7482,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2018,4,29.5,4.0,0.411,7136,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2019,4,38.1,7.3,0.432,7880,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2020,4,42.7,7.4,0.419,7210,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2021,4,44.4,7.0,0.417,6862,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2022,4,40.0,6.1,0.411,6235,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2023,4,44.0,11.1,0.411,5635,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2024,4,47.7,10.0,0.423,4950,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2025,4,32.6,4.9,0.398,4605,canastas INDEC (2016 en adelante)
+AR-M,Mendoza,2026,2,37.4,7.3,0.399,1993,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2003,2,69.1,33.6,0.55,2681,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2004,4,67.0,32.7,0.478,5822,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2005,4,62.0,30.1,0.481,5822,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2006,4,57.2,21.4,0.477,6537,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2007,3,53.6,20.4,0.488,5224,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2008,4,48.8,18.0,0.468,6493,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2009,4,49.7,16.7,0.47,6432,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2010,4,49.2,15.2,0.454,6393,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2011,4,44.2,10.7,0.454,6124,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2012,4,40.0,7.8,0.423,5863,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2013,4,38.7,10.2,0.437,5535,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2014,4,37.0,7.4,0.416,6076,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2015,2,38.3,6.9,0.418,2958,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-N,Misiones,2016,3,29.3,6.2,0.428,4005,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2017,4,29.2,3.3,0.401,5180,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2018,4,32.2,4.3,0.398,4964,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2019,4,40.8,8.5,0.406,4663,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2020,4,38.1,5.4,0.384,4024,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2021,4,35.4,5.3,0.383,4006,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2022,4,32.4,5.1,0.386,3646,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2023,4,37.7,8.8,0.425,3180,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2024,4,49.9,13.7,0.416,2959,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2025,4,32.8,4.9,0.389,2122,canastas INDEC (2016 en adelante)
+AR-N,Misiones,2026,2,41.7,8.2,0.392,1135,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2003,2,62.9,25.7,0.481,1611,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2004,4,58.3,19.0,0.481,3257,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2005,4,57.7,18.7,0.478,3170,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2006,4,44.8,12.7,0.482,3300,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2007,3,40.5,9.6,0.447,3930,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2008,4,35.6,7.9,0.438,5422,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2009,4,34.5,9.1,0.437,5129,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2010,4,34.7,9.0,0.449,5458,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2011,4,35.0,7.0,0.418,5261,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2012,4,31.6,5.3,0.431,5257,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2013,4,30.9,5.8,0.403,5052,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2014,4,35.2,6.8,0.421,4787,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2015,2,29.1,4.8,0.398,2437,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Q,Neuquén,2016,3,32.5,3.5,0.375,1364,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2017,4,24.1,2.8,0.382,3097,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2018,4,27.3,2.8,0.404,3689,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2019,4,28.0,3.9,0.409,3973,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2020,4,38.8,8.2,0.436,2566,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2021,4,37.0,7.9,0.407,3328,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2022,4,37.7,5.0,0.376,2928,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2023,4,32.9,6.4,0.432,3338,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2024,4,35.9,7.7,0.43,2816,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2025,4,23.9,3.7,0.404,3108,canastas INDEC (2016 en adelante)
+AR-Q,Neuquén,2026,2,19.4,3.0,0.402,1384,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2006,2,48.8,14.3,0.473,2539,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2007,3,47.1,12.5,0.48,4258,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2008,4,43.0,11.7,0.494,5708,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2009,4,42.5,12.9,0.472,5548,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2010,4,39.9,9.8,0.46,5597,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2011,4,35.1,7.6,0.453,5550,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2012,4,35.1,7.1,0.455,5585,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2013,4,35.4,6.4,0.443,5404,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2014,4,35.0,6.4,0.411,5859,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2015,2,34.1,6.3,0.404,2906,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-R,Río Negro,2016,3,39.9,8.5,0.387,2291,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2017,4,31.4,5.0,0.372,3716,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2018,4,27.1,2.6,0.356,3778,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2019,4,34.7,4.5,0.363,4798,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2020,4,39.3,5.5,0.391,2727,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2021,4,32.7,4.1,0.369,3516,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2022,4,37.8,3.5,0.366,3705,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2023,4,43.5,6.5,0.379,3371,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2024,4,47.7,9.0,0.402,2954,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2025,4,25.8,3.2,0.349,1966,canastas INDEC (2016 en adelante)
+AR-R,Río Negro,2026,2,33.3,5.2,0.355,995,canastas INDEC (2016 en adelante)
+AR-A,Salta,2003,2,71.8,36.4,0.548,3525,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2004,4,66.2,33.5,0.536,6977,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2005,4,62.9,28.0,0.5,6861,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2006,4,57.1,23.7,0.485,8055,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2007,3,55.0,20.0,0.469,6877,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2008,4,49.5,16.2,0.457,8792,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2009,4,42.9,12.4,0.455,8170,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2010,4,39.6,11.4,0.45,8388,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2011,4,39.2,9.3,0.446,8033,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2012,4,34.7,6.1,0.431,7865,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2013,4,33.6,6.0,0.423,8064,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2014,4,36.7,6.5,0.442,10739,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2015,2,36.5,6.8,0.405,5707,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-A,Salta,2016,3,35.8,6.6,0.429,7975,canastas INDEC (2016 en adelante)
+AR-A,Salta,2017,4,26.1,4.5,0.427,10758,canastas INDEC (2016 en adelante)
+AR-A,Salta,2018,4,31.9,5.0,0.429,10807,canastas INDEC (2016 en adelante)
+AR-A,Salta,2019,4,43.7,7.4,0.441,10666,canastas INDEC (2016 en adelante)
+AR-A,Salta,2020,4,43.4,11.0,0.437,8524,canastas INDEC (2016 en adelante)
+AR-A,Salta,2021,4,41.0,9.4,0.424,9811,canastas INDEC (2016 en adelante)
+AR-A,Salta,2022,4,36.9,5.6,0.398,8944,canastas INDEC (2016 en adelante)
+AR-A,Salta,2023,4,39.8,8.3,0.41,7562,canastas INDEC (2016 en adelante)
+AR-A,Salta,2024,4,47.5,11.8,0.419,7474,canastas INDEC (2016 en adelante)
+AR-A,Salta,2025,4,29.1,3.9,0.394,7766,canastas INDEC (2016 en adelante)
+AR-A,Salta,2026,2,28.7,4.7,0.401,4128,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2003,2,68.9,27.8,0.529,2979,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2004,4,65.9,24.7,0.482,6014,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2005,4,61.3,19.7,0.476,6179,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2006,4,58.3,16.8,0.477,6827,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2007,3,52.9,14.9,0.441,5549,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2008,4,46.7,11.0,0.426,7521,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2009,4,48.1,12.3,0.456,7214,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2010,4,49.6,10.9,0.427,7042,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2011,4,44.2,10.4,0.416,6851,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2012,4,43.9,7.7,0.395,6514,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2013,4,41.2,5.1,0.393,6384,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2014,4,44.5,6.7,0.407,7362,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2015,2,40.1,5.5,0.394,3912,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-J,San Juan,2016,3,42.5,5.7,0.394,4691,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2017,4,26.4,3.8,0.382,7390,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2018,4,29.0,3.7,0.397,7029,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2019,4,31.7,4.9,0.385,8042,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2020,4,35.1,4.8,0.38,7502,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2021,4,36.9,5.3,0.382,7301,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2022,4,33.9,2.6,0.36,7138,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2023,4,40.9,5.6,0.371,6534,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2024,4,47.4,10.7,0.396,5781,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2025,4,34.8,4.2,0.391,5099,canastas INDEC (2016 en adelante)
+AR-J,San Juan,2026,2,37.0,1.7,0.377,2409,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2003,2,66.4,24.3,0.46,2001,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2004,4,62.9,19.1,0.428,3736,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2005,4,57.0,16.1,0.413,3545,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2006,4,51.0,11.1,0.405,5138,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2007,3,47.5,9.7,0.42,5183,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2008,4,45.9,9.1,0.416,7111,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2009,4,46.9,11.6,0.437,7087,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2010,4,44.9,8.7,0.43,6844,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2011,4,38.6,5.9,0.394,6769,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2012,4,34.2,5.3,0.393,6840,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2013,4,31.3,3.7,0.381,6569,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2014,4,33.8,3.1,0.386,6503,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2015,2,30.6,3.4,0.373,3345,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-D,San Luis,2016,3,29.0,3.1,0.369,4828,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2017,4,25.3,1.9,0.376,6192,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2018,4,24.7,2.1,0.365,5735,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2019,4,35.0,3.2,0.371,5276,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2020,4,40.0,5.5,0.362,3964,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2021,4,45.8,5.4,0.387,3896,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2022,4,42.4,5.1,0.38,4372,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2023,4,42.0,7.1,0.428,4670,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2024,4,46.0,6.9,0.368,4281,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2025,4,30.2,3.0,0.36,3920,canastas INDEC (2016 en adelante)
+AR-D,San Luis,2026,2,36.1,2.8,0.356,1974,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2003,2,47.0,12.5,0.47,1706,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2004,4,42.4,10.3,0.434,3217,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2005,4,27.9,4.1,0.391,3349,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2006,4,19.2,2.0,0.408,4892,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2007,3,14.7,1.3,0.407,4947,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2008,4,13.2,1.4,0.43,6139,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2009,4,10.2,0.8,0.421,5834,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2010,4,10.7,1.7,0.408,5770,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2011,4,10.4,1.0,0.394,5853,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2012,4,13.9,1.8,0.408,5523,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2013,4,14.9,1.4,0.391,5152,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2014,4,13.8,2.1,0.396,4795,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2015,2,10.8,1.8,0.378,2374,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-Z,Santa Cruz,2016,3,15.5,2.6,0.379,2601,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2017,4,14.2,2.0,0.371,2917,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2018,4,18.2,2.8,0.396,3029,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2019,4,24.4,3.7,0.385,3263,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2020,4,30.4,5.5,0.396,2547,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2021,4,35.6,4.9,0.407,2985,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2022,4,34.0,5.8,0.419,2271,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2023,4,33.9,5.3,0.393,1990,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2024,4,41.7,6.6,0.4,1937,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2025,4,28.9,3.9,0.392,1689,canastas INDEC (2016 en adelante)
+AR-Z,Santa Cruz,2026,2,25.8,2.6,0.367,1048,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2003,2,63.5,30.5,0.493,7605,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2004,4,59.0,24.0,0.461,15473,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2005,4,51.3,18.8,0.456,14876,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2006,4,44.2,13.9,0.439,16463,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2007,3,37.1,9.7,0.426,12252,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2008,4,34.4,9.6,0.434,16598,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2009,4,36.0,11.8,0.443,16261,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2010,4,36.0,9.9,0.433,15632,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2011,4,29.7,6.8,0.411,15665,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2012,4,25.3,5.1,0.396,14828,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2013,4,26.4,4.8,0.396,15055,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2014,4,27.4,5.0,0.384,14832,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2015,2,29.6,4.9,0.382,7737,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-S,Santa Fe,2016,3,29.3,6.1,0.405,7205,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2017,4,24.2,5.1,0.397,11334,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2018,4,29.5,4.9,0.382,10936,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2019,4,35.4,6.6,0.407,10652,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2020,4,40.1,10.2,0.405,9704,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2021,4,38.4,9.1,0.411,8981,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2022,4,34.5,5.7,0.393,7949,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2023,4,37.7,9.9,0.427,7752,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2024,4,43.1,12.7,0.446,7438,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2025,4,27.5,6.0,0.42,7088,canastas INDEC (2016 en adelante)
+AR-S,Santa Fe,2026,2,27.6,7.4,0.405,3834,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2003,2,68.1,34.6,0.526,3154,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2004,4,67.2,35.0,0.507,6085,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2005,4,60.3,27.7,0.479,5899,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2006,4,57.7,23.9,0.484,7016,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2007,3,55.8,21.1,0.455,6367,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2008,4,52.3,17.2,0.445,7854,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2009,4,54.3,18.3,0.434,7418,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2010,4,50.3,10.9,0.4,7448,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2011,4,47.8,9.5,0.403,7079,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2012,4,41.0,9.4,0.41,7016,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2013,4,39.2,7.6,0.409,6734,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2014,4,48.7,11.7,0.405,7113,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2015,2,51.7,10.4,0.404,3646,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-G,Santiago del Estero,2016,3,44.7,7.8,0.393,3689,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2017,4,41.5,9.7,0.419,5212,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2018,4,41.9,6.9,0.4,6119,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2019,4,44.8,3.8,0.365,7188,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2020,4,40.8,6.2,0.349,6272,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2021,4,43.8,5.2,0.361,6780,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2022,4,44.3,7.0,0.352,6530,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2023,4,51.0,11.2,0.367,6166,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2024,4,55.0,18.0,0.391,5525,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2025,4,30.6,4.2,0.368,5268,canastas INDEC (2016 en adelante)
+AR-G,Santiago del Estero,2026,2,39.3,5.8,0.364,2614,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2003,2,47.7,10.6,0.439,1609,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2004,4,38.5,9.9,0.451,3374,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2005,4,23.8,3.3,0.431,3491,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2006,4,19.7,2.9,0.428,4813,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2007,3,13.2,3.0,0.414,4347,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2008,4,13.2,2.3,0.414,5822,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2009,4,15.4,3.9,0.429,5919,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2010,4,14.4,2.0,0.4,5655,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2011,4,11.7,2.1,0.383,5361,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2012,4,9.8,1.6,0.383,5274,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2013,4,9.6,2.8,0.392,4999,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2014,4,13.2,2.1,0.393,5343,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2015,2,9.9,2.1,0.38,2392,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-V,Tierra del Fuego,2016,3,10.3,2.1,0.372,3573,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2017,4,11.7,2.5,0.38,4541,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2018,4,14.4,3.1,0.368,4279,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2019,4,28.2,4.4,0.415,4071,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2020,3,36.6,8.1,0.401,1906,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2021,4,31.2,4.4,0.417,3808,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2022,4,26.9,3.2,0.454,3737,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2023,4,26.5,3.6,0.452,3262,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2024,4,39.9,7.7,0.449,3702,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2025,4,22.1,3.8,0.424,3880,canastas INDEC (2016 en adelante)
+AR-V,Tierra del Fuego,2026,2,25.4,3.1,0.42,1903,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2003,2,68.7,35.6,0.507,5481,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2004,4,65.2,31.0,0.494,10733,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2005,4,61.1,26.7,0.492,10810,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2006,4,53.8,19.9,0.559,10830,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2007,3,47.7,14.0,0.514,7929,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2008,4,42.2,12.1,0.466,10364,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2009,4,40.7,13.0,0.471,10196,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2010,4,36.2,7.4,0.451,9780,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2011,4,30.4,5.7,0.421,9639,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2012,4,27.2,4.4,0.404,9334,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2013,4,27.5,5.6,0.41,9330,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2014,4,29.5,3.3,0.388,10441,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2015,2,28.4,4.4,0.388,4946,empalmada: canastas de 2016 deflactadas (2003-2015)
+AR-T,Tucumán,2016,3,29.4,4.4,0.393,6392,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2017,4,23.2,3.2,0.376,8121,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2018,4,28.8,2.9,0.402,9223,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2019,4,39.5,6.4,0.417,9365,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2020,4,42.3,7.9,0.412,4949,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2021,4,44.1,9.8,0.396,7611,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2022,4,39.2,6.6,0.379,7547,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2023,4,42.5,10.1,0.388,7258,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2024,4,48.0,11.7,0.394,6748,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2025,4,27.1,3.9,0.39,6628,canastas INDEC (2016 en adelante)
+AR-T,Tucumán,2026,2,27.7,4.4,0.375,3175,canastas INDEC (2016 en adelante)

@@ -1,0 +1,1113 @@
+anio,codigo_delito_snic_id,codigo_delito_snic_nombre,cantidad_hechos,cantidad_victimas,cantidad_victimas_masc,cantidad_victimas_fem,cantidad_victimas_sd,tasa_hechos,tasa_victimas,tasa_victimas_masc,tasa_victimas_fem
+2000,1,Homicidios dolosos,2653,2805,2167,369,269,7.2270207,7.6410828,12.048265,1.9707898
+2000,2,Homicidios dolosos en grado de tentativa,884,942,641,135,177,2.4080989,2.5660963,3.5638845,0.72102064
+2000,3,Muertes en accidentes viales,3686,4297,2932,927,438,10.041009,11.705431,16.301575,4.9510083
+2000,4,Homicidios culposos por otros hechos,1058,1119,663,262,194,2.882091,3.0482609,3.686202,1.3993142
+2000,5,Lesiones dolosas,107864,112475,55115,39485,17875,293.83163,306.39243,306.43292,210.88519
+2000,6,Lesiones culposas en Accidentes Viales,54429,61882,36408,17283,8191,148.2697,168.57237,202.42419,92.306664
+2000,7,Lesiones culposas por otros hechos,11024,11410,4286,2557,4567,30.030409,31.081909,23.829657,13.656666
+2000,8,Otros delitos contra las personas,21232,22033,10689,5274,6070,57.837955,60.019955,59.429585,28.167873
+2000,9,Delitos contra el honor,372,383,98,231,54,1.0133629,1.0433279,0.54486847,1.2337464
+2000,10,Abusos sexuales con acceso carnal (violaciones),3023,3107,325,2284,498,8.2349348,8.4637594,1.8069618,12.198602
+2000,11,Otros delitos contra la integridad sexual,5911,6173,784,3959,1430,16.102118,16.81583,4.3589478,21.144598
+2000,12,Delitos contra el estado civil,178,,,,,0.48488867,,,
+2000,13,Amenazas,92826,,,,,252.86671,,,
+2000,14,Otros delitos contra la libertad,15628,15628,0,0,15628,42.572136,42.572136,0,0
+2000,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),320649,,,,,873.47791,,,
+2000,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),21223,,,,,57.813438,,,
+2000,17,Robos agravados por el resultado de lesiones y/o muertes,14819,,,,,40.368343,,,
+2000,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,2541,,,,,6.9219222,,,
+2000,19,Hurtos,293888,,,,,800.57843,,,
+2000,20,Tentativas de hurto,11432,,,,,31.141838,,,
+2000,21,Otros delitos contra la propiedad,89175,,,,,242.92105,,,
+2000,22,Delitos contra la seguridad pública,5147,,,,,14.02091,,,
+2000,23,Delitos contra el orden público,1558,,,,,4.2441378,,,
+2000,24,Delitos contra la seguridad de la nación,34,,,,,0.092619188,,,
+2000,25,Delitos contra los poderes públicos y el orden constitucional,85,,,,,0.23154797,,,
+2000,26,Delitos contra la administración pública,10110,,,,,27.540586,,,
+2000,27,Delitos contra la fe pública,5868,,,,,15.984982,,,
+2000,28,Ley 23.737 (estupefacientes),15994,,,,,43.569153,,,
+2000,29,Delitos previstos en otras leyes,16195,,,,,44.116695,,,
+2000,30,Contravenciones,130384,,,,,355.17822,,,
+2000,31,Suicidios (consumados),3129,3129,0,0,3129,9.3990049,9.3990049,0,0
+2001,1,Homicidios dolosos,3053,3143,2529,399,215,8.2166653,8.4588852,13.89465,2.1049914
+2001,2,Homicidios dolosos en grado de tentativa,888,985,710,154,121,2.3899109,2.6509712,3.9008312,0.81245285
+2001,3,Muertes en accidentes viales,3797,4339,2980,963,396,10.219023,11.67773,16.372503,5.0804682
+2001,4,Homicidios culposos por otros hechos,625,678,437,158,83,1.6820883,1.8247293,2.4009342,0.83355552
+2001,5,Lesiones dolosas,117745,124273,61686,44408,18179,316.89197,334.46106,338.9108,234.28186
+2001,6,Lesiones culposas en Accidentes Viales,58530,68583,40014,18362,10207,157.5242,184.58026,219.84206,96.871811
+2001,7,Lesiones culposas por otros hechos,8907,9287,3837,2142,3308,23.971777,24.994486,21.080971,11.300481
+2001,8,Otros delitos contra las personas,17979,18965,10374,5437,3154,48.387623,51.041286,56.99609,28.683805
+2001,9,Delitos contra el honor,379,408,118,250,40,1.0200183,1.0980673,0.64830714,1.3189169
+2001,10,Abusos sexuales con acceso carnal (violaciones),3289,3377,281,2449,647,8.8518209,9.0886593,1.5438501,12.920111
+2001,11,Otros delitos contra la integridad sexual,5803,6002,674,4217,1111,15.617853,16.153431,3.7030425,22.247492
+2001,12,Delitos contra el estado civil,99,,,,,0.26644278,,,
+2001,13,Amenazas,108340,,,,,291.5799,,,
+2001,14,Otros delitos contra la libertad,13729,13729,0,0,13729,36.949425,36.949425,0,0
+2001,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),345725,,,,,930.46393,,,
+2001,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),19898,,,,,53.552307,,,
+2001,17,Robos agravados por el resultado de lesiones y/o muertes,16029,,,,,43.139507,,,
+2001,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,2082,,,,,5.6033726,,,
+2001,19,Hurtos,304122,,,,,818.49609,,,
+2001,20,Tentativas de hurto,10594,,,,,28.51207,,,
+2001,21,Otros delitos contra la propiedad,84334,,,,,226.97157,,,
+2001,22,Delitos contra la seguridad pública,5736,,,,,15.437533,,,
+2001,23,Delitos contra el orden público,4734,,,,,12.740809,,,
+2001,24,Delitos contra la seguridad de la nación,34,,,,,0.091505602,,,
+2001,25,Delitos contra los poderes públicos y el orden constitucional,110,,,,,0.29604754,,,
+2001,26,Delitos contra la administración pública,11662,,,,,31.386421,,,
+2001,27,Delitos contra la fe pública,5387,,,,,14.498256,,,
+2001,28,Ley 23.737 (estupefacientes),15364,,,,,41.349766,,,
+2001,29,Delitos previstos en otras leyes,17956,,,,,48.325722,,,
+2001,30,Contravenciones,202813,,,,,545.83899,,,
+2001,31,Suicidios (consumados),3167,3167,0,0,3167,9.3887501,9.3887501,0,0
+2002,1,Homicidios dolosos,3459,3571,2903,402,266,9.2133732,9.5116959,15.788522,2.0985076
+2002,2,Homicidios dolosos en grado de tentativa,862,922,713,139,70,2.2960184,2.4558342,3.8777871,0.7256034
+2002,3,Muertes en accidentes viales,3178,3550,2461,698,391,8.4649029,9.45576,13.384621,3.6436775
+2002,4,Homicidios culposos por otros hechos,589,621,439,122,60,1.5688571,1.6540922,2.3875856,0.63686049
+2002,5,Lesiones dolosas,125267,130786,63066,46301,21419,333.66049,348.36087,342.99652,241.69901
+2002,6,Lesiones culposas en Accidentes Viales,53527,61253,33794,16928,10531,142.57422,163.15315,183.79515,88.367004
+2002,7,Lesiones culposas por otros hechos,7181,7524,3421,1738,2365,19.127272,20.040884,18.605764,9.0726519
+2002,8,Otros delitos contra las personas,16947,17741,9915,5009,2817,45.139935,47.254829,53.924629,26.147821
+2002,9,Delitos contra el honor,295,308,80,199,29,0.78576034,0.82038707,0.43509534,1.0388135
+2002,10,Abusos sexuales con acceso carnal (violaciones),3037,3098,250,2161,687,8.0893364,8.2518158,1.3596729,11.280784
+2002,11,Otros delitos contra la integridad sexual,5773,5997,704,4087,1206,15.37693,15.973576,3.8288388,21.334827
+2002,12,Delitos contra el estado civil,219,,,,,0.58332717,,,
+2002,13,Amenazas,114247,,,,,304.30768,,,
+2002,14,Otros delitos contra la libertad,13921,13921,0,0,13921,37.079899,37.079899,0,0
+2002,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),423478,,,,,1127.9736,,,
+2002,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),25500,,,,,67.921661,,,
+2002,17,Robos agravados por el resultado de lesiones y/o muertes,17906,,,,,47.694321,,,
+2002,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,3015,,,,,8.0307369,,,
+2002,19,Hurtos,372905,,,,,993.2677,,,
+2002,20,Tentativas de hurto,13813,,,,,36.792229,,,
+2002,21,Otros delitos contra la propiedad,80247,,,,,213.74547,,,
+2002,22,Delitos contra la seguridad pública,5199,,,,,13.848027,,,
+2002,23,Delitos contra el orden público,1241,,,,,3.3055208,,,
+2002,24,Delitos contra la seguridad de la nación,59,,,,,0.15715207,,,
+2002,25,Delitos contra los poderes públicos y el orden constitucional,159,,,,,0.42351151,,,
+2002,26,Delitos contra la administración pública,12330,,,,,32.842121,,,
+2002,27,Delitos contra la fe pública,5495,,,,,14.636452,,,
+2002,28,Ley 23.737 (estupefacientes),15508,,,,,41.307022,,,
+2002,29,Delitos previstos en otras leyes,23139,,,,,61.632912,,,
+2002,30,Contravenciones,118238,,,,,314.93808,,,
+2002,31,Suicidios (consumados),2966,2966,0,0,2966,8.6973391,8.6973391,0,0
+2003,1,Homicidios dolosos,2883,2967,2354,349,264,7.5999737,7.8214087,12.673499,1.802673
+2003,2,Homicidios dolosos en grado de tentativa,928,974,770,115,89,2.446332,2.5675943,4.1455369,0.59400398
+2003,3,Muertes en accidentes viales,3125,3531,2432,771,328,8.2379179,9.3081884,13.093436,3.9824095
+2003,4,Homicidios culposos por otros hechos,665,688,419,217,52,1.7530289,1.81366,2.2558181,1.1208597
+2003,5,Lesiones dolosas,131360,137578,66664,48817,22097,346.28253,362.67401,358.90659,252.15211
+2003,6,Lesiones culposas en Accidentes Viales,56678,64881,36250,18194,10437,149.41078,171.03499,195.16327,93.976601
+2003,7,Lesiones culposas por otros hechos,7356,7664,3251,1868,2545,19.391399,20.203329,17.502781,9.6486912
+2003,8,Otros delitos contra las personas,16509,17239,9585,4830,2824,43.519932,45.444309,51.603859,24.948168
+2003,9,Delitos contra el honor,328,332,71,211,50,0.86465186,0.8751964,0.38225082,1.0898682
+2003,10,Abusos sexuales con acceso carnal (violaciones),3451,3521,297,2407,817,9.0972977,9.281827,1.5989928,12.432762
+2003,11,Otros delitos contra la integridad sexual,6484,6698,752,4711,1235,17.092691,17.656824,4.0486283,24.333504
+2003,12,Delitos contra el estado civil,196,,,,,0.51668221,,,
+2003,13,Amenazas,117234,,,,,309.04449,,,
+2003,14,Otros delitos contra la libertad,13267,13267,0,0,13267,34.973587,34.973587,0,0
+2003,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),393547,,,,,1037.4425,,,
+2003,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),21547,,,,,56.800774,,,
+2003,17,Robos agravados por el resultado de lesiones y/o muertes,16552,,,,,43.633286,,,
+2003,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,2216,,,,,5.8416724,,,
+2003,19,Hurtos,334916,,,,,882.88336,,,
+2003,20,Tentativas de hurto,11070,,,,,29.181999,,,
+2003,21,Otros delitos contra la propiedad,76862,,,,,202.61852,,,
+2003,22,Delitos contra la seguridad pública,4934,,,,,13.006683,,,
+2003,23,Delitos contra el orden público,987,,,,,2.6018639,,,
+2003,24,Delitos contra la seguridad de la nación,56,,,,,0.14762349,,,
+2003,25,Delitos contra los poderes públicos y el orden constitucional,135,,,,,0.35587806,,,
+2003,26,Delitos contra la administración pública,13127,,,,,34.604527,,,
+2003,27,Delitos contra la fe pública,5000,,,,,13.180669,,,
+2003,28,Ley 23.737 (estupefacientes),15378,,,,,40.538464,,,
+2003,29,Delitos previstos en otras leyes,22004,,,,,58.005486,,,
+2003,30,Contravenciones,130115,,,,,343.00055,,,
+2003,31,Suicidios (consumados),2860,2860,0,0,2860,8.2953911,8.2953911,0,0
+2004,1,Homicidios dolosos,2264,2341,1780,350,211,5.9066768,6.1075664,9.4864931,1.7888199
+2004,2,Homicidios dolosos en grado de tentativa,876,931,644,132,155,2.2854455,2.4289382,3.4321921,0.67464066
+2004,3,Muertes en accidentes viales,3506,3982,2667,874,441,9.1470003,10.388863,14.213752,4.466939
+2004,4,Homicidios culposos por otros hechos,716,785,498,207,80,1.8680125,2.0480306,2.6540864,1.0579592
+2004,5,Lesiones dolosas,142257,148802,71774,54355,22673,371.14227,388.2179,382.51886,277.80374
+2004,6,Lesiones culposas en Accidentes Viales,64717,74394,43193,20915,10286,168.84381,194.09068,230.19669,106.89477
+2004,7,Lesiones culposas por otros hechos,8620,8931,3665,2440,2826,22.489201,23.300587,19.532583,12.47063
+2004,8,Otros delitos contra las personas,16708,17619,9002,5320,3297,43.590439,45.967197,47.976074,27.190062
+2004,9,Delitos contra el honor,381,392,84,272,36,0.99401224,1.0227108,0.44767722,1.3901685
+2004,10,Abusos sexuales con acceso carnal (violaciones),3452,3529,334,2515,680,9.0061159,9.2070055,1.7800499,12.853949
+2004,11,Otros delitos contra la integridad sexual,6921,7152,800,5001,1351,18.056585,18.659254,4.2635927,25.559681
+2004,12,Delitos contra el estado civil,156,,,,,0.40699714,,,
+2004,13,Amenazas,130448,,,,,340.3331,,,
+2004,14,Otros delitos contra la libertad,13238,13238,0,0,13238,34.537361,34.537361,0,0
+2004,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),352554,,,,,919.79791,,,
+2004,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),21468,,,,,56.009068,,,
+2004,17,Robos agravados por el resultado de lesiones y/o muertes,11157,,,,,29.108124,,,
+2004,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1737,,,,,4.5317569,,,
+2004,19,Hurtos,316886,,,,,826.74164,,,
+2004,20,Tentativas de hurto,11332,,,,,29.56469,,,
+2004,21,Otros delitos contra la propiedad,77755,,,,,202.85938,,,
+2004,22,Delitos contra la seguridad pública,4833,,,,,12.609085,,,
+2004,23,Delitos contra el orden público,1350,,,,,3.5220907,,,
+2004,24,Delitos contra la seguridad de la nación,61,,,,,0.15914632,,,
+2004,25,Delitos contra los poderes públicos y el orden constitucional,140,,,,,0.36525384,,,
+2004,26,Delitos contra la administración pública,13531,,,,,35.301785,,,
+2004,27,Delitos contra la fe pública,4989,,,,,13.016082,,,
+2004,28,Ley 23.737 (estupefacientes),18341,,,,,47.850864,,,
+2004,29,Delitos previstos en otras leyes,22522,,,,,58.758907,,,
+2004,30,Contravenciones,128199,,,,,334.46555,,,
+2004,31,Suicidios (consumados),2843,2843,0,0,2843,8.1564884,8.1564884,0,0
+2005,1,Homicidios dolosos,2120,2203,1689,322,192,5.4739642,5.6882753,8.9106827,1.6284015
+2005,2,Homicidios dolosos en grado de tentativa,916,978,694,151,133,2.3651657,2.5252533,3.6613464,0.76362926
+2005,3,Muertes en accidentes viales,3443,3983,2771,919,293,8.890028,10.28434,14.619007,4.6475186
+2005,4,Homicidios culposos por otros hechos,895,941,593,198,150,2.3109424,2.4297173,3.128499,1.0013152
+2005,5,Lesiones dolosas,142135,149315,71766,53782,23767,367.00092,385.5401,378.61697,271.98352
+2005,6,Lesiones culposas en Accidentes Viales,73066,84614,47303,25673,11638,188.66071,218.47832,249.55716,129.83215
+2005,7,Lesiones culposas por otros hechos,9532,9937,4231,2704,3002,24.612183,25.657917,22.32155,13.674527
+2005,8,Otros delitos contra las personas,15832,16625,8411,5083,3131,40.879154,42.926723,44.374043,25.705481
+2005,9,Delitos contra el honor,316,329,69,227,33,0.81593055,0.84949732,0.36402434,1.1479725
+2005,10,Abusos sexuales con acceso carnal (violaciones),3156,3223,272,2409,542,8.1489773,8.3219748,1.4349946,12.182669
+2005,11,Otros delitos contra la integridad sexual,6852,7087,752,4896,1439,17.692266,18.299049,3.9673378,24.759794
+2005,12,Delitos contra el estado civil,85,,,,,0.21947499,,,
+2005,13,Amenazas,131288,,,,,338.99332,,,
+2005,14,Otros delitos contra la libertad,13210,13213,3,0,13210,34.108994,34.116741,0.015827145,0
+2005,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),322267,,,,,832.1123,,,
+2005,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),20767,,,,,53.621613,,,
+2005,17,Robos agravados por el resultado de lesiones y/o muertes,10823,,,,,27.945621,,,
+2005,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1475,,,,,3.8085365,,,
+2005,19,Hurtos,292455,,,,,755.13599,,,
+2005,20,Tentativas de hurto,11214,,,,,28.955206,,,
+2005,21,Otros delitos contra la propiedad,80249,,,,,207.20763,,,
+2005,22,Delitos contra la seguridad pública,5381,,,,,13.894057,,,
+2005,23,Delitos contra el orden público,1371,,,,,3.5400023,,,
+2005,24,Delitos contra la seguridad de la nación,37,,,,,0.095536172,,,
+2005,25,Delitos contra los poderes públicos y el orden constitucional,120,,,,,0.30984703,,,
+2005,26,Delitos contra la administración pública,13891,,,,,35.867378,,,
+2005,27,Delitos contra la fe pública,5428,,,,,14.015414,,,
+2005,28,Ley 23.737 (estupefacientes),22378,,,,,57.781307,,,
+2005,29,Delitos previstos en otras leyes,25332,,,,,65.408707,,,
+2005,30,Contravenciones,126279,,,,,326.05978,,,
+2005,31,Suicidios (consumados),2709,2712,3,0,2709,7.6876025,7.696116,0.017472014,0
+2006,1,Homicidios dolosos,2057,2111,1602,315,194,5.256537,5.3945308,8.366416,1.5762432
+2006,2,Homicidios dolosos en grado de tentativa,836,894,631,160,103,2.1363466,2.2845621,3.2953863,0.80063146
+2006,3,Muertes en accidentes viales,3695,4326,2982,1011,333,9.4423456,11.054827,15.573442,5.05899
+2006,4,Homicidios culposos por otros hechos,743,797,467,184,146,1.8986908,2.0366845,2.4388993,0.92072618
+2006,5,Lesiones dolosas,143482,150367,70691,55364,24312,366.65942,384.25363,369.1825,277.03851
+2006,6,Lesiones culposas en Accidentes Viales,83888,96221,53947,28597,13677,214.37062,245.88686,281.73724,143.09785
+2006,7,Lesiones culposas por otros hechos,11483,11814,5151,3120,3543,29.344101,30.189951,26.901005,15.612313
+2006,8,Otros delitos contra las personas,17544,18381,8351,7018,3012,44.832615,46.971516,43.612949,35.117699
+2006,9,Delitos contra el honor,358,373,79,247,47,0.91484702,0.95317858,0.41257608,1.2359748
+2006,10,Abusos sexuales con acceso carnal (violaciones),3272,3386,262,2411,713,8.3613949,8.6527147,1.3682903,12.064515
+2006,11,Otros delitos contra la integridad sexual,7353,7683,826,5336,1521,18.79014,19.633434,4.3137703,26.701059
+2006,12,Delitos contra el estado civil,168,,,,,0.42931366,,,
+2006,13,Amenazas,136351,,,,,348.43658,,,
+2006,14,Otros delitos contra la libertad,15810,15810,0,0,15810,40.401482,40.401482,0,0
+2006,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),318613,,,,,814.19592,,,
+2006,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),21061,,,,,53.820091,,,
+2006,17,Robos agravados por el resultado de lesiones y/o muertes,12605,,,,,32.211304,,,
+2006,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1761,,,,,4.5001273,,,
+2006,19,Hurtos,280619,,,,,717.10461,,,
+2006,20,Tentativas de hurto,11422,,,,,29.188219,,,
+2006,21,Otros delitos contra la propiedad,83264,,,,,212.77603,,,
+2006,22,Delitos contra la seguridad pública,5614,,,,,14.346231,,,
+2006,23,Delitos contra el orden público,1457,,,,,3.723274,,,
+2006,24,Delitos contra la seguridad de la nación,25,,,,,0.063885964,,,
+2006,25,Delitos contra los poderes públicos y el orden constitucional,184,,,,,0.47020069,,,
+2006,26,Delitos contra la administración pública,14740,,,,,37.667164,,,
+2006,27,Delitos contra la fe pública,5039,,,,,12.876855,,,
+2006,28,Ley 23.737 (estupefacientes),24552,,,,,62.741127,,,
+2006,29,Delitos previstos en otras leyes,26042,,,,,66.548729,,,
+2006,30,Contravenciones,145785,,,,,372.54462,,,
+2006,31,Suicidios (consumados),2746,2746,0,0,2746,7.7079339,7.7079339,0,0
+2007,1,Homicidios dolosos,2071,2139,1779,315,45,5.237751,5.4097295,9.1970501,1.5596611
+2007,2,Homicidios dolosos en grado de tentativa,780,827,607,159,61,1.9726924,2.0915596,3.1380606,0.78725749
+2007,3,Muertes en accidentes viales,3786,4364,3050,945,369,9.5751457,11.036961,15.767849,4.6789832
+2007,4,Homicidios culposos por otros hechos,681,727,386,184,157,1.7223122,1.8386505,1.9955376,0.91104013
+2007,5,Lesiones dolosas,139142,146308,68955,54432,22921,351.90302,370.02652,356.48264,269.50943
+2007,6,Lesiones culposas en Accidentes Viales,97056,111177,62776,30321,18080,245.46362,281.17694,324.53851,150.12852
+2007,7,Lesiones culposas por otros hechos,10355,10920,5563,3382,1975,26.188755,27.617693,28.759523,16.745314
+2007,8,Otros delitos contra las personas,22601,23753,9868,10705,3180,57.160027,60.07354,51.015453,53.003723
+2007,9,Delitos contra el honor,640,650,86,235,329,1.6186194,1.6439103,0.44460166,1.1635567
+2007,10,Abusos sexuales con acceso carnal (violaciones),3281,3352,317,2173,862,8.2979536,8.477519,1.6388223,10.759186
+2007,11,Otros delitos contra la integridad sexual,7283,7486,721,4557,2208,18.419382,18.932789,3.7274163,22.563097
+2007,12,Delitos contra el estado civil,90,,,,,0.22761835,,,
+2007,13,Amenazas,133472,,,,,337.56308,,,
+2007,14,Otros delitos contra la libertad,25395,25395,0,0,25395,64.226311,64.226311,0,0
+2007,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),331723,,,,,838.95825,,,
+2007,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),21846,,,,,55.250561,,,
+2007,17,Robos agravados por el resultado de lesiones y/o muertes,12797,,,,,32.364799,,,
+2007,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1315,,,,,3.325757,,,
+2007,19,Hurtos,248510,,,,,628.50482,,,
+2007,20,Tentativas de hurto,16287,,,,,41.191334,,,
+2007,21,Otros delitos contra la propiedad,79509,,,,,201.08563,,,
+2007,22,Delitos contra la seguridad pública,5421,,,,,13.710212,,,
+2007,23,Delitos contra el orden público,1815,,,,,4.5903034,,,
+2007,24,Delitos contra la seguridad de la nación,112,,,,,0.28325838,,,
+2007,25,Delitos contra los poderes públicos y el orden constitucional,767,,,,,1.9398142,,,
+2007,26,Delitos contra la administración pública,13258,,,,,33.530712,,,
+2007,27,Delitos contra la fe pública,4249,,,,,10.746116,,,
+2007,28,Ley 23.737 (estupefacientes),23638,,,,,59.782696,,,
+2007,29,Delitos previstos en otras leyes,23066,,,,,58.336056,,,
+2007,30,Contravenciones,133316,,,,,337.16855,,,
+2007,31,Suicidios (consumados),2768,2768,0,0,2768,7.6852694,7.6852694,0,0
+2008,1,Homicidios dolosos,2305,2377,1952,358,67,5.7694583,5.9496756,9.9895992,1.75392
+2008,2,Homicidios dolosos en grado de tentativa,993,1036,702,193,141,2.4854975,2.5931275,3.592571,0.94554901
+2008,3,Muertes en accidentes viales,3997,4554,3260,954,340,10.004566,11.398747,16.683449,4.6738539
+2008,4,Homicidios culposos por otros hechos,617,641,427,131,83,1.5443625,1.604435,2.1852248,0.64179754
+2008,5,Lesiones dolosas,146338,154360,73586,58955,21819,366.28674,386.36597,376.58536,288.83337
+2008,6,Lesiones culposas en Accidentes Viales,105615,121598,71923,34013,15662,264.35632,304.36206,368.07477,166.63708
+2008,7,Lesiones culposas por otros hechos,9801,10335,4586,2821,2928,24.532085,25.868698,23.469416,13.820693
+2008,8,Otros delitos contra las personas,29335,30411,12389,11426,6596,73.426056,76.119301,63.402225,55.978462
+2008,9,Delitos contra el honor,247,257,47,201,9,0.6182456,0.6432758,0.24052826,0.98474276
+2008,10,Abusos sexuales con acceso carnal (violaciones),3368,3494,358,2687,449,8.4301672,8.7455473,1.8321089,13.164198
+2008,11,Otros delitos contra la integridad sexual,6994,7297,713,5070,1514,17.506113,18.264528,3.6488647,24.839033
+2008,12,Delitos contra el estado civil,124,,,,,0.31037432,,,
+2008,13,Amenazas,142714,,,,,357.21582,,,
+2008,14,Otros delitos contra la libertad,14914,14916,0,4,14912,37.330021,37.335026,0,0.019596871
+2008,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),361716,,,,,905.3819,,,
+2008,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),25116,,,,,62.865818,,,
+2008,17,Robos agravados por el resultado de lesiones y/o muertes,10048,,,,,25.150331,,,
+2008,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1485,,,,,3.7169828,,,
+2008,19,Hurtos,272825,,,,,682.88605,,,
+2008,20,Tentativas de hurto,11380,,,,,28.484352,,,
+2008,21,Otros delitos contra la propiedad,86661,,,,,216.91411,,,
+2008,22,Delitos contra la seguridad pública,5992,,,,,14.998088,,,
+2008,23,Delitos contra el orden público,2126,,,,,5.3214178,,,
+2008,24,Delitos contra la seguridad de la nación,36,,,,,0.09010867,,,
+2008,25,Delitos contra los poderes públicos y el orden constitucional,144,,,,,0.36043468,,,
+2008,26,Delitos contra la administración pública,16101,,,,,40.301105,,,
+2008,27,Delitos contra la fe pública,3567,,,,,8.9282675,,,
+2008,28,Ley 23.737 (estupefacientes),30003,,,,,75.098068,,,
+2008,29,Delitos previstos en otras leyes,30986,,,,,77.55854,,,
+2008,30,Contravenciones,115342,,,,,288.70319,,,
+2008,31,Suicidios (consumados),3127,3130,0,4,3126,8.5876913,8.5959301,0,0.021402759
+2009,1,Homicidios dolosos,2616,2645,1048,198,1399,6.4803905,6.5522299,5.3091521,0.9598403
+2009,2,Homicidios dolosos en grado de tentativa,1232,1258,522,165,571,3.0519271,3.1163344,2.644444,0.79986691
+2009,3,Muertes en accidentes viales,3483,3824,2023,568,1233,8.6281347,9.4728642,10.248487,2.7534811
+2009,4,Homicidios culposos por otros hechos,937,990,347,152,208,2.3211491,2.4524415,1.7578967,0.7368471
+2009,5,Lesiones dolosas,151408,156621,48801,38760,69060,375.06995,387.98364,247.22511,187.89601
+2009,6,Lesiones culposas en Accidentes Viales,99233,115188,46978,22212,10485,245.82132,285.34528,237.98982,107.67663
+2009,7,Lesiones culposas por otros hechos,17621,18167,2545,1455,10624,43.650978,45.003536,12.892931,7.0533719
+2009,8,Otros delitos contra las personas,29097,29715,11141,12256,6318,72.079483,73.610397,56.440136,59.413143
+2009,9,Delitos contra el honor,340,352,24,105,102,0.84225255,0.87197912,0.12158363,0.5090062
+2009,10,Abusos sexuales con acceso carnal (violaciones),4386,4429,238,2130,2061,10.865058,10.971579,1.2057043,10.325555
+2009,11,Otros delitos contra la integridad sexual,7615,7893,561,4323,1628,18.863981,19.552647,2.8420174,20.956512
+2009,12,Delitos contra el estado civil,168,,,,,0.41617188,,,
+2009,13,Amenazas,141543,,,,,350.63223,,,
+2009,14,Otros delitos contra la libertad,9576,9593,3,11,8500,23.721796,23.763908,0.015197954,0.053324461
+2009,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),367975,,,,,911.55261,,,
+2009,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),15340,,,,,38.000454,,,
+2009,17,Robos agravados por el resultado de lesiones y/o muertes,8200,,,,,20.31315,,,
+2009,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,567,,,,,1.40458,,,
+2009,19,Hurtos,271860,,,,,673.45526,,,
+2009,20,Tentativas de hurto,6519,,,,,16.148954,,,
+2009,21,Otros delitos contra la propiedad,91413,,,,,226.44951,,,
+2009,22,Delitos contra la seguridad pública,21978,,,,,54.444199,,,
+2009,23,Delitos contra el orden público,1404,,,,,3.4780078,,,
+2009,24,Delitos contra la seguridad de la nación,41,,,,,0.10156576,,,
+2009,25,Delitos contra los poderes públicos y el orden constitucional,164,,,,,0.40626302,,,
+2009,26,Delitos contra la administración pública,23537,,,,,58.306175,,,
+2009,27,Delitos contra la fe pública,4198,,,,,10.399343,,,
+2009,28,Ley 23.737 (estupefacientes),38996,,,,,96.601418,,,
+2009,29,Delitos previstos en otras leyes,29270,,,,,72.508041,,,
+2009,30,Contravenciones,99126,,,,,245.55626,,,
+2009,31,Suicidios (consumados),3069,3087,112,42,1974,8.3368311,8.3857269,0.62529135,0.22221188
+2010,1,Homicidios dolosos,2345,2383,959,200,1224,5.749176,5.8423395,4.8092585,0.95933616
+2010,2,Homicidios dolosos en grado de tentativa,1201,1247,418,197,632,2.9444609,3.0572379,2.0962148,0.94494617
+2010,3,Muertes en accidentes viales,3571,3980,2236,617,1127,8.7549286,9.7576637,11.213245,2.959552
+2010,4,Homicidios culposos por otros hechos,706,754,217,51,140,1.730882,1.8485624,1.0882263,0.24463072
+2010,5,Lesiones dolosas,148376,154692,47940,38274,68478,363.76962,379.25439,240.41278,183.58817
+2010,6,Lesiones culposas en Accidentes Viales,95876,112648,47192,22918,8329,235.05672,276.17621,236.66165,109.93034
+2010,7,Lesiones culposas por otros hechos,19499,20244,2330,1624,11194,47.805195,49.631695,11.684643,7.7898097
+2010,8,Otros delitos contra las personas,30098,30631,12681,12632,5318,73.790489,75.097237,63.593544,60.591675
+2010,9,Delitos contra el honor,236,244,22,80,34,0.5785951,0.59820855,0.11032709,0.38373446
+2010,10,Abusos sexuales con acceso carnal (violaciones),4278,4330,269,2244,1817,10.488262,10.615749,1.3489995,10.763752
+2010,11,Otros delitos contra la integridad sexual,8039,8468,617,4457,1711,19.709009000000002,20.760778,3.0941737,21.378807
+2010,12,Delitos contra el estado civil,119,,,,,0.29174924,,,
+2010,13,Amenazas,140877,,,,,345.38452,,,
+2010,14,Otros delitos contra la libertad,10415,10435,0,12,9318,25.534187,25.583221,0,0.057560172
+2010,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),372723,,,,,913.79541,,,
+2010,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),15946,,,,,39.094398,,,
+2010,17,Robos agravados por el resultado de lesiones y/o muertes,6918,,,,,16.960682,,,
+2010,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,509,,,,,1.2479022,,,
+2010,19,Hurtos,266043,,,,,652.25079,,,
+2010,20,Tentativas de hurto,6684,,,,,16.386992,,,
+2010,21,Otros delitos contra la propiedad,91575,,,,,224.51207,,,
+2010,22,Delitos contra la seguridad pública,22044,,,,,54.044708,,,
+2010,23,Delitos contra el orden público,1249,,,,,3.0621412,,,
+2010,24,Delitos contra la seguridad de la nación,33,,,,,0.080905251,,,
+2010,25,Delitos contra los poderes públicos y el orden constitucional,157,,,,,0.38491285,,,
+2010,26,Delitos contra la administración pública,23866,,,,,58.511658,,,
+2010,27,Delitos contra la fe pública,4446,,,,,10.900144,,,
+2010,28,Ley 23.737 (estupefacientes),39730,,,,,97.405022,,,
+2010,29,Delitos previstos en otras leyes,29502,,,,,72.329292,,,
+2010,30,Contravenciones,97594,,,,,239.26869,,,
+2010,31,Suicidios (consumados),3068,3093,104,33,2000,8.2435637,8.3107376,0.57452428,0.17263947
+2011,1,Homicidios dolosos,2471,2516,1049,212,1255,5.9886351,6.0976954,5.1980124,1.0056592
+2011,2,Homicidios dolosos en grado de tentativa,1407,1499,536,215,748,3.4099593,3.6329274,2.6559911,1.0198903
+2011,3,Muertes en accidentes viales,3793,4163,2338,641,1184,9.1925907,10.089311,11.585275,3.0406961
+2011,4,Homicidios culposos por otros hechos,938,1026,331,118,167,2.2733061,2.4865801,1.6401736,0.55975372
+2011,5,Lesiones dolosas,165148,171561,46447,38763,86351,400.24731,415.78964,230.15451,183.8791
+2011,6,Lesiones culposas en Accidentes Viales,95111,112757,47691,23201,8953,230.50792,273.27417,236.31879,110.05802
+2011,7,Lesiones culposas por otros hechos,24185,25299,3510,2223,12924,58.613976,61.313831,17.392776,10.545191
+2011,8,Otros delitos contra las personas,32740,33239,14912,12369,5958,79.347595,80.556953,73.892052,58.674526
+2011,9,Delitos contra el honor,312,319,34,127,64,0.75615299,0.77311796,0.16847704,0.60244679
+2011,10,Abusos sexuales con acceso carnal (violaciones),4224,4299,255,1992,2052,10.237148,10.418916,1.2635778,9.4494019
+2011,11,Otros delitos contra la integridad sexual,8466,9003,640,4545,1830,20.517921,21.819376,3.1713326,21.560007
+2011,12,Delitos contra el estado civil,88,,,,,0.21327393,,,
+2011,13,Amenazas,157264,,,,,381.13989,,,
+2011,14,Otros delitos contra la libertad,10910,10928,0,0,9802,26.44112,26.484743,0,0
+2011,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),392641,,,,,951.59192,,,
+2011,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),15779,,,,,38.24147,,,
+2011,17,Robos agravados por el resultado de lesiones y/o muertes,6475,,,,,15.692598,,,
+2011,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,556,,,,,1.3475034,,,
+2011,19,Hurtos,263701,,,,,639.09711,,,
+2011,20,Tentativas de hurto,6328,,,,,15.336334,,,
+2011,21,Otros delitos contra la propiedad,93217,,,,,225.91768,,,
+2011,22,Delitos contra la seguridad pública,24276,,,,,58.834522,,,
+2011,23,Delitos contra el orden público,1271,,,,,3.0803542,,,
+2011,24,Delitos contra la seguridad de la nación,45,,,,,0.10906053,,,
+2011,25,Delitos contra los poderes públicos y el orden constitucional,152,,,,,0.36838225,,,
+2011,26,Delitos contra la administración pública,24492,,,,,59.358013,,,
+2011,27,Delitos contra la fe pública,4107,,,,,9.9535913,,,
+2011,28,Ley 23.737 (estupefacientes),39176,,,,,94.945671,,,
+2011,29,Delitos previstos en otras leyes,33725,,,,,81.73481,,,
+2011,30,Contravenciones,91448,,,,,221.63039,,,
+2011,31,Suicidios (consumados),3103,3126,99,24,2097,8.2442122,8.3053198,0.54054046,0.12420093
+2012,1,Homicidios dolosos,2628,2656,917,160,1579,6.2971339,6.3642268,4.4906096,0.75071973
+2012,2,Homicidios dolosos en grado de tentativa,1496,1561,586,219,749,3.5846698,3.7404208,2.8696806,1.0275477
+2012,3,Muertes en accidentes viales,3502,4076,2172,638,1036,8.391386,9.7667875,10.636427,2.993495
+2012,4,Homicidios culposos por otros hechos,1111,1191,326,179,187,2.6621447,2.8538382,1.5964435,0.83986771
+2012,5,Lesiones dolosas,165530,171662,44779,37883,89000,396.63797,411.3313,219.28571,177.74698
+2012,6,Lesiones culposas en Accidentes Viales,89736,106256,42205,19689,8662,215.02269,254.60741,206.68066,92.38076
+2012,7,Lesiones culposas por otros hechos,26360,27664,3917,2248,13064,63.163033,66.287636,19.181807,10.547612
+2012,8,Otros delitos contra las personas,35970,30792,11032,11206,8051,86.190224,73.78286,54.024429,52.578533
+2012,9,Delitos contra el honor,442,433,43,136,69,1.0591071,1.0375415,0.21057384,0.63811177
+2012,10,Abusos sexuales con acceso carnal (violaciones),4314,4430,241,1944,2214,10.337076,10.615032,1.1801928,9.1212454
+2012,11,Otros delitos contra la integridad sexual,8506,8873,585,4170,1849,20.381819,21.261213,2.8647835,19.565634
+2012,12,Delitos contra el estado civil,96,,,,,0.23003229,,,
+2012,13,Amenazas,171952,,,,,412.02618,,,
+2012,14,Otros delitos contra la libertad,10616,10597,0,0,9146,25.437738,25.39221,0,0
+2012,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),419171,,,,,1004.4048,,,
+2012,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),17029,,,,,40.804375,,,
+2012,17,Robos agravados por el resultado de lesiones y/o muertes,6616,,,,,15.853059,,,
+2012,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,738,,,,,1.7683733,,,
+2012,19,Hurtos,273490,,,,,655.32843,,,
+2012,20,Tentativas de hurto,6577,,,,,15.759608,,,
+2012,21,Otros delitos contra la propiedad,95477,,,,,228.7791,,,
+2012,22,Delitos contra la seguridad pública,25392,,,,,60.84354,,,
+2012,23,Delitos contra el orden público,5001,,,,,11.983245,,,
+2012,24,Delitos contra la seguridad de la nación,442,,,,,1.0591071,,,
+2012,25,Delitos contra los poderes públicos y el orden constitucional,119,,,,,0.28514421,,,
+2012,26,Delitos contra la administración pública,27595,,,,,66.122307,,,
+2012,27,Delitos contra la fe pública,7706,,,,,18.464884,,,
+2012,28,Ley 23.737 (estupefacientes),36179,,,,,86.691025,,,
+2012,29,Delitos previstos en otras leyes,29655,,,,,71.058411,,,
+2012,30,Contravenciones,109532,,,,,262.45728,,,
+2012,31,Suicidios (consumados),3018,3067,96,21,1834,7.9291139,8.0578508,0.51808602,0.10751302
+2013,1,Homicidios dolosos,3125,3173,1070,181,1922,7.4046984,7.5184345,5.1793313,0.84014511
+2013,2,Homicidios dolosos en grado de tentativa,1590,1658,636,187,823,3.7675104,3.9286368,3.0785558,0.8679952
+2013,3,Muertes en accidentes viales,3957,4633,2398,724,1086,9.3761253,10.977909,11.607511,3.3605804
+2013,4,Homicidios culposos por otros hechos,920,1009,167,78,193,2.1799431,2.3908291,0.80836296,0.36205149
+2013,5,Lesiones dolosas,161403,167288,42771,46508,78009,382.44498,396.3895,207.03288,215.87552
+2013,6,Lesiones culposas en Accidentes Viales,85777,102165,39930,19974,5184,203.2489,242.08032,193.28104,92.713028
+2013,7,Lesiones culposas por otros hechos,28235,29929,3824,2259,13252,66.902931,70.91687,18.510059,10.485568
+2013,8,Otros delitos contra las personas,40909,38746,5086,3566,8954,96.934013,91.808777,24.618767,16.55225
+2013,9,Delitos contra el honor,602,609,54,147,69,1.4264411,1.4430276,0.26138681,0.68232775
+2013,10,Abusos sexuales con acceso carnal (violaciones),4279,4504,254,2077,1853,10.139105,10.672243,1.2294861,9.6407804
+2013,11,Otros delitos contra la integridad sexual,9551,10208,599,4665,1615,22.631128,24.187891,2.8994575,21.653463
+2013,12,Delitos contra el estado civil,112,,,,,0.26538438,,,
+2013,13,Amenazas,181085,,,,,429.08154,,,
+2013,14,Otros delitos contra la libertad,9586,9689,311,351,7769,22.71406,22.958118,1.5053945,1.6292316
+2013,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),426600,,,,,1010.8302,,,
+2013,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),17786,,,,,42.14399,,,
+2013,17,Robos agravados por el resultado de lesiones y/o muertes,7206,,,,,17.074642,,,
+2013,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,645,,,,,1.5283297,,,
+2013,19,Hurtos,270312,,,,,640.50519,,,
+2013,20,Tentativas de hurto,6201,,,,,14.693291,,,
+2013,21,Otros delitos contra la propiedad,98100,,,,,232.44829,,,
+2013,22,Delitos contra la seguridad pública,27212,,,,,64.478928,,,
+2013,23,Delitos contra el orden público,6870,,,,,16.278488,,,
+2013,24,Delitos contra la seguridad de la nación,88,,,,,0.2085163,,,
+2013,25,Delitos contra los poderes públicos y el orden constitucional,192,,,,,0.45494467,,,
+2013,26,Delitos contra la administración pública,30417,,,,,72.073189,,,
+2013,27,Delitos contra la fe pública,7169,,,,,16.986971,,,
+2013,28,Ley 23.737 (estupefacientes),35557,,,,,84.252434,,,
+2013,29,Delitos previstos en otras leyes,34633,,,,,82.063011,,,
+2013,30,Contravenciones,103947,,,,,246.30278,,,
+2013,31,Suicidios (consumados),2998,3060,278,85,1393,7.7889705,7.9500499,1.4828837,0.43053085
+2014,1,Homicidios dolosos,3202,3253,2709,375,169,7.504189,7.6237125,12.964078,1.7222931
+2014,2,Homicidios dolosos en grado de tentativa,1776,1925,1402,303,220,4.1622238,4.5114193,6.709353,1.3916129
+2014,3,Muertes en accidentes viales,3627,4635,3131,998,506,8.5002165,10.86256,14.983583,4.5835962
+2014,4,Homicidios culposos por otros hechos,1496,1587,917,398,272,3.5060172,3.7192843,4.3883572,1.8279271
+2014,5,Lesiones dolosas,170921,184038,68857,83791,31390,400.56949,431.31042,329.5192,384.83377
+2014,6,Lesiones culposas en Accidentes Viales,79478,94717,58761,27274,8682,186.26419,221.97823,281.20419,125.26353
+2014,7,Lesiones culposas por otros hechos,27475,29367,11483,5650,12234,64.390259,68.824333,54.952568,25.949217
+2014,8,Otros delitos contra las personas,49548,50901,17544,24601,8756,116.12041,119.2913,83.95784,112.98702
+2014,9,Delitos contra el honor,846,863,334,314,215,1.9826808,2.022522,1.5983765,1.4421334
+2014,10,Abusos sexuales con acceso carnal (violaciones),3748,3943,407,2822,714,8.7837915,9.2407923,1.9477223,12.96083
+2014,11,Otros delitos contra la integridad sexual,9498,10382,1174,6917,2291,22.259459,24.331196,5.6182456,31.76827
+2014,12,Delitos contra el estado civil,212,,,,,0.496842,,,
+2014,13,Amenazas,184844,,,,,433.19937,,,
+2014,14,Otros delitos contra la libertad,10530,10588,571,791,9226,24.678049,24.813976,2.732554,3.6328902
+2014,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),448317,,,,,1050.6732,,,
+2014,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),29380,,,,,68.854805,,,
+2014,17,Robos agravados por el resultado de lesiones y/o muertes,8703,,,,,20.396301,,,
+2014,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1412,,,,,3.3091552,,,
+2014,19,Hurtos,278394,,,,,652.44263,,,
+2014,20,Tentativas de hurto,11438,,,,,26.806032,,,
+2014,21,Otros delitos contra la propiedad,104841,,,,,245.70477,,,
+2014,22,Delitos contra la seguridad pública,7971,,,,,18.68079,,,
+2014,23,Delitos contra el orden público,15185,,,,,35.587479,,,
+2014,24,Delitos contra la seguridad de la nación,93,,,,,0.21795428,,,
+2014,25,Delitos contra los poderes públicos y el orden constitucional,585,,,,,1.3710027,,,
+2014,26,Delitos contra la administración pública,28374,,,,,66.497147,,,
+2014,27,Delitos contra la fe pública,6820,,,,,15.983314,,,
+2014,28,Ley 23.737 (estupefacientes),30796,,,,,72.173332,,,
+2014,29,Delitos previstos en otras leyes,35104,,,,,82.269539,,,
+2014,30,Contravenciones,110581,,,,,259.15701,,,
+2014,31,Suicidios (consumados),3242,3296,1051,315,1930,8.3290081,8.4677401,5.5408297,1.5784787
+2015,1,Homicidios dolosos,2761,2846,2337,377,132,6.4012847,6.5983543,11.0594,1.7135881
+2015,2,Homicidios dolosos en grado de tentativa,1597,1724,1158,282,284,3.7025902,3.9970355,5.4800105,1.281782
+2015,3,Muertes en accidentes viales,3641,4330,2753,853,724,8.441535,10.038959,13.028039,3.8771634
+2015,4,Homicidios culposos por otros hechos,967,1081,577,224,280,2.2419567,2.5062618,2.7305408,1.0181531
+2015,5,Lesiones dolosas,171324,179769,61327,77391,41051,397.20889,416.78833,290.21814,351.76736
+2015,6,Lesiones culposas en Accidentes Viales,84033,97260,56832,28065,12363,194.82767,225.494,268.94644,127.56459
+2015,7,Lesiones culposas por otros hechos,24807,25887,9012,5020,11855,57.514187,60.018131,42.647545,22.817539
+2015,8,Otros delitos contra las personas,44803,45812,15645,20753,9414,103.87424,106.21357,74.036934,94.329163
+2015,9,Delitos contra el honor,413,431,140,182,109,0.9575265,0.99925888,0.66252285,0.82724941
+2015,10,Abusos sexuales con acceso carnal (violaciones),3418,3666,397,2571,698,7.9245172,8.4994965,1.8787255,11.686034
+2015,11,Otros delitos contra la integridad sexual,12313,13236,1457,8450,3329,28.547274,30.687218,6.8949699,38.408009
+2015,12,Delitos contra el estado civil,144,,,,,0.33385912,,,
+2015,13,Amenazas,187094,,,,,433.77109,,,
+2015,14,Otros delitos contra la libertad,10604,10663,1310,1596,7757,24.585014,24.721804,6.1993213,7.2543411
+2015,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),419305,,,,,972.14441,,,
+2015,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),28406,,,,,65.858345,,,
+2015,17,Robos agravados por el resultado de lesiones y/o muertes,8175,,,,,18.953461,,,
+2015,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1054,,,,,2.4436634,,,
+2015,19,Hurtos,260471,,,,,603.89319,,,
+2015,20,Tentativas de hurto,9472,,,,,21.96051,,,
+2015,21,Otros delitos contra la propiedad,104360,,,,,241.95512,,,
+2015,22,Delitos contra la seguridad pública,8028,,,,,18.612646,,,
+2015,23,Delitos contra el orden público,12187,,,,,28.255146,,,
+2015,24,Delitos contra la seguridad de la nación,230,,,,,0.53324717,,,
+2015,25,Delitos contra los poderes públicos y el orden constitucional,389,,,,,0.9018833,,,
+2015,26,Delitos contra la administración pública,32791,,,,,76.024818,,,
+2015,27,Delitos contra la fe pública,6766,,,,,15.686742,,,
+2015,28,Ley 23.737 (estupefacientes),31447,,,,,72.908806,,,
+2015,29,Delitos previstos en otras leyes,35282,,,,,81.800117,,,
+2015,30,Contravenciones,93633,,,,,217.08493000000001,,,
+2015,31,Suicidios (consumados),2915,2953,1189,304,1460,7.4046359,7.501163,6.1945028,1.5069803
+2016,1,Homicidios dolosos,2607,2628,2156,347,125,5.980679,6.0288548,10.091521,1.5612417
+2016,2,Homicidios dolosos en grado de tentativa,1659,1777,1334,298,145,3.8058867,4.0765886,6.2440119,1.3407782
+2016,3,Muertes en accidentes viales,3919,4302,3087,895,320,8.9905186,9.869153,14.449224,4.026834
+2016,4,Homicidios culposos por otros hechos,582,599,294,129,176,1.3351574,1.3741568,1.3761165,0.58040398
+2016,5,Lesiones dolosas,141311,147343,59695,62689,24959,324.17941,338.01733,279.41251,282.05383
+2016,6,Lesiones culposas en Accidentes Viales,94016,106556,64255,31828,10473,215.68068,244.4485,300.75635,143.20232
+2016,7,Lesiones culposas por otros hechos,15483,15926,3890,2755,9281,35.519314,36.535595,18.2078,12.39545
+2016,8,Otros delitos contra las personas,54877,55836,17664,28753,9419,125.89249,128.09251,82.679329,129.3671
+2016,9,Delitos contra el honor,466,473,95,246,132,1.0690435,1.0851021,0.44466349,1.1068169
+2016,10,Abusos sexuales con acceso carnal (violaciones),3677,3787,383,2791,613,8.4353495,8.6876993,1.792696,12.557423
+2016,11,Otros delitos contra la integridad sexual,8981,9326,927,5925,2474,20.603176,21.394634,4.3389797,26.658091
+2016,12,Delitos contra el estado civil,100,,,,,0.22940847,,,
+2016,13,Amenazas,168109,,,,,385.65631,,,
+2016,14,Otros delitos contra la libertad,12260,12447,2244,1988,8215,28.125479,28.554474,10.50342,8.944521
+2016,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),420589,,,,,964.86682,,,
+2016,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),30095,,,,,69.040482,,,
+2016,17,Robos agravados por el resultado de lesiones y/o muertes,9254,,,,,21.22946,,,
+2016,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,992,,,,,2.275732,,,
+2016,19,Hurtos,265889,,,,,609.97192,,,
+2016,20,Tentativas de hurto,10333,,,,,23.704779,,,
+2016,21,Otros delitos contra la propiedad,101189,,,,,232.13614,,,
+2016,22,Delitos contra la seguridad pública,15711,,,,,36.042366,,,
+2016,23,Delitos contra el orden público,9160,,,,,21.013817,,,
+2016,24,Delitos contra la seguridad de la nación,80,,,,,0.18352678,,,
+2016,25,Delitos contra los poderes públicos y el orden constitucional,421,,,,,0.9658097,,,
+2016,26,Delitos contra la administración pública,37305,,,,,85.580833,,,
+2016,27,Delitos contra la fe pública,6972,,,,,15.994359,,,
+2016,28,Ley 23.737 (estupefacientes),35256,,,,,80.880257,,,
+2016,29,Delitos previstos en otras leyes,34504,,,,,79.155098,,,
+2016,29_1,Ley de residuos peligrosos,0,,,,,0,,,
+2016,29_2,Ley de fauna,7,,,,,0.016058594,,,
+2016,29_3,Delitos migratorios,2,,,,,0.0045881695,,,
+2016,29_4,Obstrucción del código aduanero,25,,,,,0.057352118,,,
+2016,29_5,Contrabando Simple,72,,,,,0.16517411,,,
+2016,29_6,Contrabando Agravado,2,,,,,0.0045881695,,,
+2016,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,0,,,,,0,,,
+2016,29_8,Otros delitos previstos en leyes especiales,1256,,,,,2.8813705,,,
+2016,30,Contravenciones,102938,,,,,236.1485,,,
+2016,31,Suicidios (consumados),3002,2897,1426,367,1104,7.5365291,7.2729263,7.3387475,1.798883
+2016,32,Delitos contra el orden económico y financiero,132,,,,,0.30281919,,,
+2017,1,Homicidios dolosos,2224,2313,1908,405,0,5.04940298188588,5.251469917761709,8.835123672977621,1.804074160722428
+2017,2,Homicidios dolosos en grado de tentativa,1588,1808,1306,337,165,3.605419035627148,4.104910337792118,6.047521759386149,1.501167881885082
+2017,3,Muertes en accidentes viales,4193,4730,3671,1039,20,9.519850136262363,10.739062996546856,16.998814991352646,4.6282297604706235
+2017,4,Homicidios culposos por otros hechos,593,694,343,134,217,1.3463561008355787,1.5756680168294968,1.5882848112323502,0.5969035494735935
+2017,5,Lesiones dolosas,142111,159792,66566,75712,17514,322.6509474634821,362.79415525247686,308.2383870101826,337.2594144607814
+2017,6,Lesiones culposas en Accidentes Viales,97709,112818,70743,35176,6899,221.8399801965321,256.14368058021637,327.58026939070015,156.69163624091883
+2017,7,Lesiones culposas por otros hechos,17861,18265,4241,3546,10478,40.551882490766054,41.46913015474173,19.638238730135267,15.79567154054748
+2017,8,Otros delitos contra las personas,52759,53630,16423,29628,7579,119.78482550418937,121.76235697776067,76.04781765267897,131.97804749107183
+2017,9,Delitos contra el honor,449,460,82,165,213,1.0194163394185072,1.0443909045267559,0.37970657294767557,0.7349931765906188
+2017,10,Abusos sexuales con acceso carnal (violaciones),3755,3919,385,2875,659,8.525408361952104,8.89775642356599,1.7827686656689645,12.806699289078963
+2017,11,Otros delitos contra la integridad sexual,11035,11631,1170,7536,2925,25.054029633592933,26.407196979458035,5.417764516448542,33.56914290173881
+2017,12,Delitos contra el estado civil,79,,,,,0.1793627857774211,,,
+2017,13,Amenazas,178598,,,,,405.49157992754243,,,
+2017,14,Otros delitos contra la libertad,11623,12481,3872,4153,4456,26.389033659379308,28.33704973782269,17.929559151870727,18.499555529580846
+2017,14_1,Trata de personas simple,173,329,74,186,69,0.39278179670245383,0.7469665382376144,0.3426620292454633,0.8285377627021521
+2017,14_2,Trata de personas agravado,17,26,7,8,11,0.03859705516729314,0.059030790255860104,0.03241397573943572,0.03563603280439363
+2017,14_3,Otros delitos contra la libertad,11433,12126,3791,3959,4376,25.95765480750956,27.531052409329217,17.55448314688583,17.6353817340743
+2017,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),393367,,,,,893.1063411760355,,,
+2017,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),29100,,,,,66.06907678636651,,,
+2017,17,Robos agravados por el resultado de lesiones y/o muertes,9535,,,,,21.648407118831773,,,
+2017,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1168,,,,,2.6518447314940232,,,
+2017,19,Hurtos,252807,,,,,573.9768073928165,,,
+2017,20,Tentativas de hurto,10214,,,,,23.190018910513658,,,
+2017,21,Otros delitos contra la propiedad,104043,,,,,236.22078886886356,,,
+2017,22,Delitos contra la seguridad pública,29115,,,,,66.10313301151412,,,
+2017,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,123,,,,,0.2792610462104151,,,
+2017,22_2,Tenencia ilegal de armas de fuego,3243,,,,,7.362955876913627,,,
+2017,22_3,Portación ilegal de armas de fuego,1693,,,,,3.8438126116604296,,,
+2017,22_4,Acopio y fabricación ilegal de armas piezas y municiones,73,,,,,0.16574029571837645,,,
+2017,22_5,Entrega y comercialización ilegal de armas de fuego,3,,,,,0.006811245029522319,,,
+2017,22_6,Omisión adulteración y supresión de marcaje,85,,,,,0.19298527583646574,,,
+2017,22_7,Otros delitos contra la seguridad pública,23895,,,,,54.25156666014528,,,
+2017,23,Delitos contra el orden público,9109,,,,,20.681210324639604,,,
+2017,24,Delitos contra la seguridad de la nación,45,,,,,0.10216867544283481,,,
+2017,25,Delitos contra los poderes públicos y el orden constitucional,628,,,,,1.4258206261800055,,,
+2017,26,Delitos contra la administración pública,44104,,,,,100.13438359401748,,,
+2017,27,Delitos contra la fe pública,9492,,,,,21.55077927340862,,,
+2017,28,Ley 23.737 (estupefacientes),47358,,,,,107.52231403603933,,,
+2017,28_1,Siembra y producción de estupefacientes,273,,,,,0.6198232976865311,,,
+2017,28_2,Comercialización y entrega de estupefacientes,4513,,,,,10.24638293941141,,,
+2017,28_3,Tenencia o entrega atenuada de estupefacientes,263,,,,,0.5971191475881233,,,
+2017,28_4,Desvío de Importación de estupefacientes,45,,,,,0.10216867544283481,,,
+2017,28_5,Organización y financiación de estupefacientes,97,,,,,0.220230255954555,,,
+2017,28_6,Tenencia simple de estupefacientes,7965,,,,,18.08385555338176,,,
+2017,28_7,Tenencia simple atenuada para uso personal de estupefacientes,21530,,,,,48.88203516187185,,,
+2017,28_8,Confabulación de estupefacientes,86,,,,,0.1952556908463065,,,
+2017,28_9,Contrabando de estupefacientes,1315,,,,,2.9855957379406166,,,
+2017,28_10,Otros delitos previstos en la ley 23.737,11271,,,,,25.589847575915353,,,
+2017,29,Delitos previstos en otras leyes,38945,,,,,88.42131255824891,,,
+2017,29_1,Ley de residuos peligrosos,53,,,,,0.12033199552156097,,,
+2017,29_2,Ley de fauna,756,,,,,1.7164337474396247,,,
+2017,29_3,Delitos migratorios,218,,,,,0.4949504721452886,,,
+2017,29_4,Obstrucción del código aduanero,482,,,,,1.0943400347432528,,,
+2017,29_5,Contrabando Simple,6825,,,,,15.495582442163277,,,
+2017,29_6,Contrabando Agravado,300,,,,,0.681124502952232,,,
+2017,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,4,,,,,0.009081660039363093,,,
+2017,29_8,Otros delitos previstos en leyes especiales,30307,,,,,68.80946770324431,,,
+2017,30,Contravenciones,161897,,,,,367.5733788481917,,,
+2017,31,Suicidios (consumados),3299,3304,2567,723,14,8.186923926502319,8.19933211675164,13.052469146317163,3.504742891479781
+2017,32,Delitos contra el orden económico y financiero,771,,,,,1.750489972587236,,,
+2018,1,Homicidios dolosos,2282,2384,1988,396,0,5.128723544315655,5.357965350415653,9.109082268209137,1.7467919239986711
+2018,2,Homicidios dolosos en grado de tentativa,1512,1698,1253,331,114,3.3981726551293914,3.8162018309588004,5.741287767638858,1.4600710273827278
+2018,3,Muertes en accidentes viales,4294,4803,3764,1022,17,9.65063054307249,10.79459210488523,17.246773469587122,4.508134712946066
+2018,4,Homicidios culposos por otros hechos,536,631,348,135,148,1.20464321636862,1.4181527416578346,1.59454760027001,0.5954972468177289
+2018,5,Lesiones dolosas,136843,143329,59928,67843,15558,307.55035757002065,322.1274394755559,274.59209364649763,299.26162752485317
+2018,6,Lesiones culposas en Accidentes Viales,95082,111129,69709,34703,6717,213.69381772156927,249.7589477459485,319.4089616874199,153.07808115789368
+2018,7,Lesiones culposas por otros hechos,17463,17750,3901,3530,10319,39.24754568553212,39.89256919877427,17.874512036360084,15.571150231604317
+2018,8,Otros delitos contra las personas,59316,61084,20335,36379,4370,133.31085265321096,137.2843772922776,93.17564784911107,160.47106919986786
+2018,9,Delitos contra el honor,534,548,196,283,69,1.2001482789941103,1.2316128406156788,0.898078533485408,1.2483386729586463
+2018,10,Abusos sexuales con acceso carnal (violaciones),4204,4282,399,3367,516,9.44835836121955,9.623660918825431,1.8282313003095805,14.852142444705876
+2018,11,Otros delitos contra la integridad sexual,12858,13279,1392,8371,3516,28.89795238072335,29.84413669805766,6.37819040108004,36.92524039341636
+2018,12,Delitos contra el estado civil,178,,,,,0.40004942633137014,,,
+2018,13,Amenazas,176661,,,,,397.0400657591358,,,
+2018,14,Otros delitos contra la libertad,11361,12138,3855,5051,3232,25.533491755902787,27.279774925899837,17.66373850299106,22.280419212417396
+2018,14_1,Trata de personas simple,172,221,69,108,44,0.3865646142078408,0.4966905798833303,0.3161603000535365,0.47639779745418315
+2018,14_2,Trata de personas agravado,23,30,4,10,16,0.05169177980686243,0.06742406061764665,0.0183281333364369,0.044110907171683623
+2018,14_3,Otros delitos contra la libertad,11166,11887,3782,4933,3172,25.095235361888086,26.715660285398858,17.329250069601084,21.75991050779153
+2018,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),415256,,,,,933.2748571947158,,,
+2018,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),29011,,,,,65.20131408595157,,,
+2018,17,Robos agravados por el resultado de lesiones y/o muertes,8821,,,,,19.82492129027537,,,
+2018,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1310,,,,,2.9441839803039036,,,
+2018,19,Hurtos,276745,,,,,621.975721854354,,,
+2018,20,Tentativas de hurto,11832,,,,,26.59204950759984,,,
+2018,21,Otros delitos contra la propiedad,109635,,,,,246.40122952718966,,,
+2018,22,Delitos contra la seguridad pública,31157,,,,,70.02438188880055,,,
+2018,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,146,,,,,0.3281304283392137,,,
+2018,22_2,Tenencia ilegal de armas de fuego,3163,,,,,7.108743457787212,,,
+2018,22_3,Portación ilegal de armas de fuego,1873,,,,,4.209508851228406,,,
+2018,22_4,Acopio y fabricación ilegal de armas piezas y municiones,46,,,,,0.10338355961372486,,,
+2018,22_5,Entrega y comercialización ilegal de armas de fuego,4,,,,,0.008989874749019553,,,
+2018,22_6,Omisión adulteración y supresión de marcaje,178,,,,,0.40004942633137014,,,
+2018,22_7,Otros delitos contra la seguridad pública,25747,,,,,57.86557629075161,,,
+2018,23,Delitos contra el orden público,7264,,,,,16.32561254421951,,,
+2018,24,Delitos contra la seguridad de la nación,86,,,,,0.1932823071039204,,,
+2018,25,Delitos contra los poderes públicos y el orden constitucional,930,,,,,2.090145879147046,,,
+2018,26,Delitos contra la administración pública,41892,,,,,94.15095824648178,,,
+2018,27,Delitos contra la fe pública,8901,,,,,20.00471878525576,,,
+2018,28,Ley 23.737 (estupefacientes),61502,,,,,138.22381920355014,,,
+2018,28_1,Siembra y producción de estupefacientes,222,,,,,0.4989380485705852,,,
+2018,28_2,Comercialización y entrega de estupefacientes,5958,,,,,13.390418438664623,,,
+2018,28_3,Tenencia o entrega atenuada de estupefacientes,645,,,,,1.4496173032794029,,,
+2018,28_4,Desvío de Importación de estupefacientes,20,,,,,0.04494937374509776,,,
+2018,28_5,Organización y financiación de estupefacientes,173,,,,,0.38881208289509567,,,
+2018,28_6,Tenencia simple de estupefacientes,8110,,,,,18.226971053637143,,,
+2018,28_7,Tenencia simple atenuada para uso personal de estupefacientes,28688,,,,,64.47538169996824,,,
+2018,28_8,Confabulación de estupefacientes,123,,,,,0.27643864853235123,,,
+2018,28_9,Contrabando de estupefacientes,899,,,,,2.0204743498421442,,,
+2018,28_10,Otros delitos previstos en la ley 23.737,16664,,,,,37.45181820441545,,,
+2018,29,Delitos previstos en otras leyes,40064,,,,,90.04258548617985,,,
+2018,29_1,Ley de residuos peligrosos,51,,,,,0.1146209030499993,,,
+2018,29_2,Ley de fauna,787,,,,,1.768757856869597,,,
+2018,29_3,Delitos migratorios,604,,,,,1.3574710871019526,,,
+2018,29_4,Obstrucción del código aduanero,332,,,,,0.7461596041686229,,,
+2018,29_5,Contrabando Simple,5295,,,,,11.900346699014632,,,
+2018,29_6,Contrabando Agravado,170,,,,,0.382069676833331,,,
+2018,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,6,,,,,0.01348481212352933,,,
+2018,29_8,Otros delitos previstos en leyes especiales,32819,,,,,73.75967484701818,,,
+2018,30,Contravenciones,178813,,,,,401.8766183741083,,,
+2018,31,Suicidios (consumados),3902,3903,3122,780,1,9.57398631616782,9.576439926192466,15.687710643443362,3.7400484144472315
+2018,32,Delitos contra el orden económico y financiero,239,,,,,0.5371450162539183,,,
+2019,1,Homicidios dolosos,2239,2308,1896,408,4,4.982341282945537,5.13588373427347,8.598509990688575,1.7825639036052356
+2019,2,Homicidios dolosos en grado de tentativa,1582,1802,1318,354,130,3.5203501159534794,4.009905757868627,5.977234265679083,1.546636328128072
+2019,3,Muertes en accidentes viales,3671,4189,3285,897,7,8.168903461229597,9.321584472647992,14.897734873107579,3.9190191704262163
+2019,4,Homicidios culposos por otros hechos,435,550,329,126,95,0.967985019241317,1.223889104787872,1.4920410268652644,0.5504976761133815
+2019,5,Lesiones dolosas,145145,154209,64125,73335,16749,322.9843347535194,343.1540272004235,290.81194786545615,320.4027545855146
+2019,6,Lesiones culposas en Accidentes Viales,92935,107344,67055,34845,5444,206.80387991538342,238.86754920790787,304.0997296548642,152.238821620403
+2019,7,Lesiones culposas por otros hechos,15766,16109,3073,3102,9934,35.083337501973794,35.84659925277788,13.936298101996833,13.552728502410393
+2019,8,Otros delitos contra las personas,53582,55282,19235,31321,4726,119.23350184135228,123.0164318016057,87.23224666186432,136.84236280593035
+2019,9,Delitos contra el honor,699,726,259,427,40,1.5554517895394955,1.615533618319991,1.1745854892343572,1.8655754579397932
+2019,10,Abusos sexuales con acceso carnal (violaciones),5544,5627,600,4314,713,12.33680217626175,12.521498168438828,2.721047465407777,18.847991863120065
+2019,11,Otros delitos contra la integridad sexual,16461,17164,1782,11126,4256,36.62988827984211,38.194241081052795,8.081510972261098,48.60981860664669
+2019,12,Delitos contra el estado civil,121,,,,,0.26925560305333185,,,
+2019,13,Amenazas,185685,,,,,413.1960880409746,,,
+2019,14,Otros delitos contra la libertad,12699,13637,4667,5175,3795,28.258486803093067,30.345774039985837,21.165214201763494,22.60972598322817
+2019,14_1,Trata de personas simple,129,178,26,78,74,0.28705762639570087,0.3960950193677113,0.11791205683433702,0.3407842756892362
+2019,14_2,Trata de personas agravado,18,25,0,16,9,0.040054552520330355,0.05563132294490327,0,0.06990446680804845
+2019,14_3,Otros delitos contra la libertad,12552,13434,4641,5081,3712,27.931374624177035,29.894047697673223,21.047302144929155,22.199037240730885
+2019,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),472655,,,,,1051.7769178609303,,,
+2019,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),28579,,,,,63.59550313769563,,,
+2019,17,Robos agravados por el resultado de lesiones y/o muertes,6960,,,,,15.487760307861071,,,
+2019,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1423,,,,,3.166534902023894,,,
+2019,19,Hurtos,334016,,,,,743.2700785905924,,,
+2019,20,Tentativas de hurto,13582,,,,,30.22338512950705,,,
+2019,21,Otros delitos contra la propiedad,125537,,,,,279.3515755413729,,,
+2019,22,Delitos contra la seguridad pública,33494,,,,,74.53262122866361,,,
+2019,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,116,,,,,0.2581293384643512,,,
+2019,22_2,Tenencia ilegal de armas de fuego,3055,,,,,6.798147663867179,,,
+2019,22_3,Portación ilegal de armas de fuego,1739,,,,,3.8697148240474717,,,
+2019,22_4,Acopio y fabricación ilegal de armas piezas y municiones,63,,,,,0.14019093382115624,,,
+2019,22_5,Entrega y comercialización ilegal de armas de fuego,6,,,,,0.013351517506776786,,,
+2019,22_6,Omisión adulteración y supresión de marcaje,130,,,,,0.289282879313497,,,
+2019,22_7,Otros delitos contra la seguridad pública,28385,,,,,63.16380407164318,,,
+2019,23,Delitos contra el orden público,5376,,,,,11.962959686071999,,,
+2019,24,Delitos contra la seguridad de la nación,116,,,,,0.2581293384643512,,,
+2019,25,Delitos contra los poderes públicos y el orden constitucional,1321,,,,,2.939559104408689,,,
+2019,26,Delitos contra la administración pública,42224,,,,,93.95907920102384,,,
+2019,27,Delitos contra la fe pública,10919,,,,,24.297536609415953,,,
+2019,28,Ley 23.737 (estupefacientes),99777,,,,,222.02906037894454,,,
+2019,28_1,Siembra y producción de estupefacientes,848,,,,,1.887014474291119,,,
+2019,28_2,Comercialización y entrega de estupefacientes,6634,,,,,14.762327856659532,,,
+2019,28_3,Tenencia o entrega atenuada de estupefacientes,1298,,,,,2.888378287299378,,,
+2019,28_4,Desvío de Importación de estupefacientes,1475,,,,,3.2822480537492926,,,
+2019,28_5,Organización y financiación de estupefacientes,208,,,,,0.46285260690159524,,,
+2019,28_6,Tenencia simple de estupefacientes,12257,,,,,27.27492501342718,,,
+2019,28_7,Tenencia simple atenuada para uso personal de estupefacientes,53624,,,,,119.32696246389973,,,
+2019,28_8,Confabulación de estupefacientes,107,,,,,0.238102062204186,,,
+2019,28_9,Contrabando de estupefacientes,560,,,,,1.2461416339658333,,,
+2019,28_10,Otros delitos previstos en la ley 23.737,22766,,,,,50.66010792654672,,,
+2019,29,Delitos previstos en otras leyes,72618,,,,,161.59341638451943,,,
+2019,29_1,Ley de residuos peligrosos,95,,,,,0.21139902719063244,,,
+2019,29_2,Ley de fauna,1621,,,,,3.6071349797475283,,,
+2019,29_3,Delitos migratorios,3739,,,,,8.320220659639734,,,
+2019,29_4,Obstrucción del código aduanero,368,,,,,0.8188930737489761,,,
+2019,29_5,Contrabando Simple,25805,,,,,57.42265154372915,,,
+2019,29_6,Contrabando Agravado,224,,,,,0.49845665358633334,,,
+2019,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,20,,,,,0.04450505835592262,,,
+2019,29_8,Otros delitos previstos en leyes especiales,40746,,,,,90.67015538852114,,,
+2019,30,Contravenciones,148812,,,,,331.14433720307784,,,
+2019,31,Suicidios (consumados),3647,3647,2893,721,33,8.84924616409322,8.84924616409322,14.36940823021888,3.4203845717220727
+2019,32,Delitos contra el orden económico y financiero,353,,,,,0.7855142799820343,,,
+2020,1,Homicidios dolosos,2350,2419,2045,372,2,5.178862141400435,5.330922348956448,9.181465812711028,1.6101365192337085
+2020,2,Homicidios dolosos en grado de tentativa,1548,1755,1314,299,142,3.411437699952286,3.8676183226203245,5.899484634671047,1.2941688689539754
+2020,3,Muertes en accidentes viales,2746,2983,2416,512,55,6.051555506504507,6.573849262892551,10.84714983056716,2.2161018759345663
+2020,4,Homicidios culposos por otros hechos,491,580,338,153,89,1.0820516218840908,1.2781872519201072,1.51752344483928,0.6622335683945091
+2020,5,Lesiones dolosas,136122,144747,57496,72184,15067,299.98173294115315,318.98925888565475,258.14061533869597,312.4357379149624
+2020,6,Lesiones culposas en Accidentes Viales,62335,72666,48157,21776,2733,137.37207301455152,160.13923249659743,216.2111731749266,94.25358291084203
+2020,7,Lesiones culposas por otros hechos,10396,10554,2389,1951,6214,22.910404605105924,23.25860044269795,10.725927543553372,8.4445600780241
+2020,8,Otros delitos contra las personas,50044,51487,17833,29466,4188,110.28552212946525,113.46556386139751,80.06507571544047,127.53839428962486
+2020,9,Delitos contra el honor,768,788,332,399,57,1.6924962232321419,1.7365716457121458,1.4905851588362158,1.7270012665974452
+2020,10,Abusos sexuales con acceso carnal (violaciones),5710,5799,592,4564,643,12.583533118041055,12.779668748077073,2.657910885635662,19.75447062844797
+2020,11,Otros delitos contra la integridad sexual,21734,23999,2762,17522,3715,47.89676160902002,52.88830320488043,12.400590990077191,75.84089271508881
+2020,12,Delitos contra el estado civil,60,,,,,0.1322262674400111,,,
+2020,13,Amenazas,194471,,,,,428.56957425544,,,
+2020,14,Otros delitos contra la libertad,12654,13526,4287,5203,4036,27.886519803098338,29.8082082232265,19.24740534918933,22.520269649389743
+2020,14_1,Trata de personas simple,185,271,62,105,104,0.40769765794003415,0.5972219746040501,0.27836228869832946,0.4544740175256435
+2020,14_2,Trata de personas agravado,126,129,6,5,118,0.2776751616240233,0.28428647499602383,0.02693828600306414,0.0216416198821735
+2020,14_3,Otros delitos contra la libertad,12343,13126,4219,5093,3814,27.201146983534283,28.926699773626424,18.942104774487934,22.044154011981927
+2020,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),336222,,,,,740.9563348535902,,,
+2020,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),24912,,,,,54.9003462410926,,,
+2020,17,Robos agravados por el resultado de lesiones y/o muertes,4015,,,,,8.848141062860742,,,
+2020,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1322,,,,,2.913385425928244,,,
+2020,19,Hurtos,231121,,,,,509.3377859500467,,,
+2020,20,Tentativas de hurto,11208,,,,,24.699866757794073,,,
+2020,21,Otros delitos contra la propiedad,124898,,,,,275.2466058453751,,,
+2020,22,Delitos contra la seguridad pública,101289,,,,,223.21777337885473,,,
+2020,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,75,,,,,0.16528283430001386,,,
+2020,22_2,Tenencia ilegal de armas de fuego,2928,,,,,6.452641851072541,,,
+2020,22_3,Portación ilegal de armas de fuego,1650,,,,,3.6362223546003047,,,
+2020,22_4,Acopio y fabricación ilegal de armas piezas y municiones,59,,,,,0.1300224963160109,,,
+2020,22_5,Entrega y comercialización ilegal de armas de fuego,6,,,,,0.013222626744001108,,,
+2020,22_6,Omisión adulteración y supresión de marcaje,116,,,,,0.25563745038402147,,,
+2020,22_7,Otros delitos contra la seguridad pública,96455,,,,,212.56474376543784,,,
+2020,23,Delitos contra el orden público,4006,,,,,8.828307122744741,,,
+2020,24,Delitos contra la seguridad de la nación,690,,,,,1.5206020755601277,,,
+2020,25,Delitos contra los poderes públicos y el orden constitucional,969,,,,,2.135454219156179,,,
+2020,26,Delitos contra la administración pública,60453,,,,,133.22457575918318,,,
+2020,27,Delitos contra la fe pública,8975,,,,,19.77884583790166,,,
+2020,28,Ley 23.737 (estupefacientes),58973,,,,,129.9629944956629,,,
+2020,28_1,Siembra y producción de estupefacientes,956,,,,,2.106805194544177,,,
+2020,28_2,Comercialización y entrega de estupefacientes,5023,,,,,11.069542355852928,,,
+2020,28_3,Tenencia o entrega atenuada de estupefacientes,630,,,,,1.3883758081201165,,,
+2020,28_4,Desvío de Importación de estupefacientes,72,,,,,0.15867152092801332,,,
+2020,28_5,Organización y financiación de estupefacientes,167,,,,,0.36802977770803086,,,
+2020,28_6,Tenencia simple de estupefacientes,9239,,,,,20.36064141463771,,,
+2020,28_7,Tenencia simple atenuada para uso personal de estupefacientes,31939,,,,,70.3862459294419,,,
+2020,28_8,Confabulación de estupefacientes,68,,,,,0.14985643643201257,,,
+2020,28_9,Contrabando de estupefacientes,382,,,,,0.8418405693680706,,,
+2020,28_10,Otros delitos previstos en la ley 23.737,10497,,,,,23.13298548862994,,,
+2020,29,Delitos previstos en otras leyes,61460,,,,,135.44377328105136,,,
+2020,29_1,Ley de residuos peligrosos,18,,,,,0.03966788023200333,,,
+2020,29_2,Ley de fauna,1170,,,,,2.5784122150802165,,,
+2020,29_3,Delitos migratorios,1899,,,,,4.184961364476351,,,
+2020,29_4,Obstrucción del código aduanero,190,,,,,0.41871651356003514,,,
+2020,29_5,Contrabando Simple,18884,,,,,41.61601390561949,,,
+2020,29_6,Contrabando Agravado,118,,,,,0.2600449926320218,,,
+2020,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,6,,,,,0.013222626744001108,,,
+2020,29_8,Otros delitos previstos en leyes especiales,39175,,,,,86.33273378270724,,,
+2020,30,Contravenciones,119532,,,,,263.4211699939901,,,
+2020,31,Suicidios (consumados),3261,3262,2611,643,8,7.826943377717055,7.829343544346223,12.822547096095782,3.018608571674701
+2020,32,Delitos contra el orden económico y financiero,326,,,,,0.7184293864240603,,,
+2021,1,Homicidios dolosos,2021,2094,1786,308,0,4.411821174676531,4.571179386329864,7.9403123254720676,1.3209853229523902
+2021,2,Homicidios dolosos en grado de tentativa,1478,1678,1134,336,208,3.226458038679818,3.663055878825937,5.041609281682713,1.4410748977662438
+2021,3,Muertes en accidentes viales,3444,3827,2754,730,343,7.518214807316165,8.354299671195983,12.24390825551516,3.1309067719326134
+2021,4,Homicidios culposos por otros hechos,501,648,365,152,131,1.0936775895660278,1.414577002073425,1.6227402008943477,0.651914834703777
+2021,5,Lesiones dolosas,156802,166098,59897,84953,21248,342.2970726529586,362.59014026295023,266.29388989854453,364.3560588986182
+2021,6,Lesiones culposas en Accidentes Viales,80272,94606,59302,30659,4645,175.23290912104625,206.52387632431856,263.6486010779085,131.49379550778355
+2021,7,Lesiones culposas por otros hechos,13532,13860,2779,2421,8660,29.5402098642864,30.256230322126036,12.355054844617513,10.383459308012132
+2021,8,Otros delitos contra las personas,46549,47674,17148,26213,4313,101.61596430480841,104.07182715563034,76.23766839708568,112.42528659269806
+2021,9,Delitos contra el honor,791,811,255,484,72,1.7267444577778999,1.7704042417925119,1.1336952088439964,2.0758340789251846
+2021,10,Abusos sexuales con acceso carnal (violaciones),6919,7051,642,5709,700,15.104102279854981,15.392256854351418,2.854244408148414,24.485406521867517
+2021,11,Otros delitos contra la integridad sexual,32099,35641,3781,25857,6003,70.07177035425134,77.8039181032391,16.809810135839804,110.89843342720764
+2021,12,Delitos contra el estado civil,79,,,,,0.17245614685771693,,,
+2021,13,Amenazas,218155,,,,,476.2300090853828,,,
+2021,14,Otros delitos contra la libertad,14009,15023,4465,6375,4183,30.581495713034894,32.795046762575716,19.85078081368017,27.34182283708275
+2021,14_1,Trata de personas simple,175,246,51,76,119,0.38202311012785395,0.5370153433797261,0.22673904176879928,0.3259574173518885
+2021,14_2,Trata de personas agravado,96,99,11,18,70,0.20956696327013705,0.2161159308723288,0.04890449920503514,0.07720044095176307
+2021,14_3,Otros delitos contra la libertad,13738,14678,4403,6281,3994,29.989905639636902,32.04191548832366,19.575137272706336,26.938664978779098
+2021,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),370467,,,,,808.725460227061,,,
+2021,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),24688,,,,,53.89363738763691,,,
+2021,17,Robos agravados por el resultado de lesiones y/o muertes,5373,,,,,11.729200975525481,,,
+2021,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1477,,,,,3.2242750494790875,,,
+2021,19,Hurtos,271324,,,,,592.2973618990277,,,
+2021,20,Tentativas de hurto,11454,,,,,25.003958305168226,,,
+2021,21,Otros delitos contra la propiedad,160497,,,,,350.3632177496582,,,
+2021,22,Delitos contra la seguridad pública,49492,,,,,108.04050152255856,,,
+2021,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,124,,,,,0.2706906608905937,,,
+2021,22_2,Tenencia ilegal de armas de fuego,2810,,,,,6.13419965405297,,,
+2021,22_3,Portación ilegal de armas de fuego,1426,,,,,3.1129426002418272,,,
+2021,22_4,Acopio y fabricación ilegal de armas piezas y municiones,57,,,,,0.12443038444164388,,,
+2021,22_5,Entrega y comercialización ilegal de armas de fuego,10,,,,,0.02182989200730594,,,
+2021,22_6,Omisión adulteración y supresión de marcaje,104,,,,,0.22703087687598178,,,
+2021,22_7,Otros delitos contra la seguridad pública,44961,,,,,98.14937745404825,,,
+2021,23,Delitos contra el orden público,3528,,,,,7.701585900177536,,,
+2021,24,Delitos contra la seguridad de la nación,112,,,,,0.24449479048182654,,,
+2021,25,Delitos contra los poderes públicos y el orden constitucional,700,,,,,1.5280924405114158,,,
+2021,26,Delitos contra la administración pública,49605,,,,,108.28717930224111,,,
+2021,27,Delitos contra la fe pública,10596,,,,,23.130953570941376,,,
+2021,28,Ley 23.737 (estupefacientes),72043,,,,,157.26909098823418,,,
+2021,28_1,Siembra y producción de estupefacientes,1113,,,,,2.429666980413151,,,
+2021,28_2,Comercialización y entrega de estupefacientes,5505,,,,,12.01735555002192,,,
+2021,28_3,Tenencia o entrega atenuada de estupefacientes,880,,,,,1.9210304966429226,,,
+2021,28_4,Desvío de Importación de estupefacientes,10,,,,,0.02182989200730594,,,
+2021,28_5,Organización y financiación de estupefacientes,206,,,,,0.44969577535050237,,,
+2021,28_6,Tenencia simple de estupefacientes,8393,,,,,18.321828361731875,,,
+2021,28_7,Tenencia simple atenuada para uso personal de estupefacientes,44588,,,,,97.33512248217572,,,
+2021,28_8,Confabulación de estupefacientes,105,,,,,0.2292138660767124,,,
+2021,28_9,Contrabando de estupefacientes,623,,,,,1.3600022720551601,,,
+2021,28_10,Otros delitos previstos en la ley 23.737,10620,,,,,23.18334531175891,,,
+2021,29,Delitos previstos en otras leyes,70887,,,,,154.74555547218964,,,
+2021,29_1,Ley de residuos peligrosos,54,,,,,0.11788141683945208,,,
+2021,29_2,Ley de fauna,1649,,,,,3.5997491920047495,,,
+2021,29_3,Delitos migratorios,3970,,,,,8.666467126900459,,,
+2021,29_4,Obstrucción del código aduanero,261,,,,,0.5697601813906851,,,
+2021,29_5,Contrabando Simple,17056,,,,,37.23306380766101,,,
+2021,29_6,Contrabando Agravado,183,,,,,0.3994870237336987,,,
+2021,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,7,,,,,0.015280924405114159,,,
+2021,29_8,Otros delitos previstos en leyes especiales,47707,,,,,104.14386579925446,,,
+2021,30,Contravenciones,88850,,,,,193.9585904849133,,,
+2021,31,Suicidios (consumados),3648,3648,2882,754,12,8.663038987427527,8.663038987427527,13.997425872410696,3.503646813070777
+2021,32,Delitos contra el orden económico y financiero,671,,,,,1.4647857536902287,,,
+2022,1,Homicidios dolosos,1887,1957,1613,344,0,4.090118821311422,4.24184553964306,7.114360948447964,1.4661301766755055
+2022,2,Homicidios dolosos en grado de tentativa,1309,1488,1051,324,113,2.837289632801617,3.22527652682109,4.635581746322884,1.380890050124604
+2022,3,Muertes en accidentes viales,3781,4183,3114,949,120,8.195410314456009,9.066755182589125,13.734730312130788,4.044644004840275
+2022,4,Homicidios culposos por otros hechos,567,725,407,180,138,1.228986418486262,1.5714552970062432,1.795130133923324,0.7671611389581133
+2022,5,Lesiones dolosas,167994,177267,61377,91917,23973,364.1311188486439,384.2305739784906,270.7117990904468,391.7508356089606
+2022,6,Lesiones culposas en Accidentes Viales,89877,104372,62797,34245,7330,194.8106037641795,226.22887208156635,276.97490668300486,145.95240668678105
+2022,7,Lesiones culposas por otros hechos,13947,14130,2551,2488,9091,30.230464865304935,30.627121857514783,11.251540470856018,10.603871742932144
+2022,8,Otros delitos contra las personas,42226,43183,13166,23498,6519,91.52589154673879,93.60021253878703,58.070475044802166,100.14862468465415
+2022,9,Delitos contra el honor,645,663,208,336,119,1.3980533331986578,1.4370687750553646,0.9174129431352614,1.4320341260551448
+2022,10,Abusos sexuales con acceso carnal (violaciones),7063,7161,555,5610,996,15.3092258796622,15.521643285326494,2.44790472807726,23.909855497527865
+2022,11,Otros delitos contra la integridad sexual,32903,36753,3686,27209,5858,71.31806018951231,79.66302969775236,16.257615905752758,115.96493016617393
+2022,12,Delitos contra el estado civil,160,,,,,0.3468039276151709,,,
+2022,13,Amenazas,211707,,,,,458.88011939765624,,,
+2022,14,Otros delitos contra la libertad,14348,15331,4516,6677,4138,31.099642208890454,33.230318839176164,19.918446399994423,28.45741624901846
+2022,14_1,Trata de personas simple,332,425,63,123,239,0.7196181498014798,0.9211979327277978,0.2778702664303917,0.5242267782880441
+2022,14_2,Trata de personas agravado,83,90,8,7,75,0.17990453745036994,0.19507720928353361,0.03528511319751005,0.029834044292815515
+2022,14_3,Otros delitos contra la libertad,13933,14816,4445,6547,3824,30.2001195216386,32.11404369716483,19.605291020366522,27.903355426437603
+2022,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),396930,,,,,860.3555186768112,,,
+2022,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),24661,,,,,53.45332286823581,,,
+2022,17,Robos agravados por el resultado de lesiones y/o muertes,5699,,,,,12.352722396742871,,,
+2022,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1403,,,,,3.04103694027553,,,
+2022,19,Hurtos,313767,,,,,680.0976747251833,,,
+2022,20,Tentativas de hurto,12404,,,,,26.885974488366124,,,
+2022,21,Otros delitos contra la propiedad,186154,,,,,403.49336463296584,,,
+2022,22,Delitos contra la seguridad pública,33477,,,,,72.56221927983174,,,
+2022,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,131,,,,,0.28394571573492117,,,
+2022,22_2,Tenencia ilegal de armas de fuego,2619,,,,,5.676746790150829,,,
+2022,22_3,Portación ilegal de armas de fuego,1365,,,,,2.958671007466927,,,
+2022,22_4,Acopio y fabricación ilegal de armas piezas y municiones,35,,,,,0.07586335916581864,,,
+2022,22_5,Entrega y comercialización ilegal de armas de fuego,55,,,,,0.11921385011771501,,,
+2022,22_6,Omisión adulteración y supresión de marcaje,164,,,,,0.3554740258055502,,,
+2022,22_7,Otros delitos contra la seguridad pública,29108,,,,,63.09230453138997,,,
+2022,23,Delitos contra el orden público,3139,,,,,6.803859554900135,,,
+2022,24,Delitos contra la seguridad de la nación,56,,,,,0.12138137466530982,,,
+2022,25,Delitos contra los poderes públicos y el orden constitucional,308,,,,,0.6675975606592041,,,
+2022,26,Delitos contra la administración pública,39550,,,,,85.72559585737507,,,
+2022,27,Delitos contra la fe pública,10995,,,,,23.831932400805027,,,
+2022,28,Ley 23.737 (estupefacientes),77414,,,,,167.79674532750528,,,
+2022,28_1,Siembra y producción de estupefacientes,1002,,,,,2.1718595966900076,,,
+2022,28_2,Comercialización y entrega de estupefacientes,6321,,,,,13.700922665346846,,,
+2022,28_3,Tenencia o entrega atenuada de estupefacientes,1078,,,,,2.336591462307214,,,
+2022,28_4,Desvío de Importación de estupefacientes,116,,,,,0.2514328475209989,,,
+2022,28_5,Organización y financiación de estupefacientes,227,,,,,0.49202807230402373,,,
+2022,28_6,Tenencia simple de estupefacientes,10528,,,,,22.819698437078245,,,
+2022,28_7,Tenencia simple atenuada para uso personal de estupefacientes,48942,,,,,106.08298640838561,,,
+2022,28_8,Confabulación de estupefacientes,188,,,,,0.40749461494782585,,,
+2022,28_9,Contrabando de estupefacientes,779,,,,,1.6885016225763634,,,
+2022,28_10,Otros delitos previstos en la ley 23.737,8233,,,,,17.845229600348137,,,
+2022,29,Delitos previstos en otras leyes,65612,,,,,142.2156206167912,,,
+2022,29_1,Ley de residuos peligrosos,326,,,,,0.7066130025159107,,,
+2022,29_2,Ley de fauna,1715,,,,,3.7173045991251135,,,
+2022,29_3,Delitos migratorios,3388,,,,,7.343573167251244,,,
+2022,29_4,Obstrucción del código aduanero,327,,,,,0.7087805270635056,,,
+2022,29_5,Contrabando Simple,15494,,,,,33.58362534043411,,,
+2022,29_6,Contrabando Agravado,396,,,,,0.8583397208475481,,,
+2022,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,120,,,,,0.2601029457113782,,,
+2022,29_8,Otros delitos previstos en leyes especiales,43846,,,,,95.0372813138424,,,
+2022,30,Contravenciones,74313,,,,,161.07525170541373,,,
+2022,31,Suicidios (consumados),3959,3959,3063,859,37,9.1652972352889,9.1652972352889,14.468135195772337,3.900134402536186
+2022,32,Delitos contra el orden económico y financiero,359,,,,,0.7781413125865398,,,
+2023,1,Homicidios dolosos,1997,2048,1685,363,0,4.32115816905972,4.431513234969607,7.418203628941191,1.5446763813619604
+2023,2,Homicidios dolosos en grado de tentativa,1488,1675,1091,401,183,3.219771334782606,3.6244065764521936,4.803121756186848,1.7063780411188596
+2023,3,Muertes en accidentes viales,3568,3956,3066,873,17,7.720526964048613,8.560090994892464,13.498048858358272,3.714882867572979
+2023,4,Homicidios culposos por otros hechos,628,821,456,188,177,1.3588819880668523,1.7765001786670156,2.0075375992861617,0.7999976851130813
+2023,5,Lesiones dolosas,168619,177213,62690,95602,18921,364.8619776207716,383.45788813899856,275.9923949544945,406.81584410734473
+2023,6,Lesiones culposas en Accidentes Viales,89058,104825,58418,35219,11188,192.70591097652505,226.82293694125445,257.18493744539256,149.8676514467958
+2023,7,Lesiones culposas por otros hechos,15211,15442,3234,3053,9155,32.91393936382944,33.41378289765658,14.237667973884752,12.991451769416157
+2023,8,Otros delitos contra las personas,46209,47129,14319,25782,7028,99.98818118882352,101.97890002484505,63.039322114426646,109.71032083822055
+2023,9,Delitos contra el honor,821,847,298,408,141,1.7765001786670156,1.8327596240328408,1.311943431112448,1.736165188968815
+2023,10,Abusos sexuales con acceso carnal (violaciones),6387,6473,568,5079,826,13.820349136597113,14.006438071268688,2.500617009637149,21.61270341856032
+2023,11,Otros delitos contra la integridad sexual,32124,35113,3938,25797,5378,69.51070857429866,75.9783809665468,17.337024267519528,109.77415044075617
+2023,11_1,Tentativa de abuso sexual con acceso carnal,360,382,49,298,35,0.7789769358345013,0.8265810819132765,0.21572224202855686,1.2680814370409481
+2023,11_2,Abuso sexual simple,15817,17065,1741,12078,3246,34.22521720581752,36.925670583377126,7.664743334116683,51.39559596167977
+2023,11_3,Abuso sexual agravado,1395,1503,190,1217,96,3.0185356263586924,3.252228707109043,0.8364739997025675,5.178708419056489
+2023,11_4,Ciberdelitos sexuales vinculados a menores,1366,1380,64,356,960,2.95578470652758,2.9860782540322552,0.28175966305770694,1.5148892335120052
+2023,11_5,Otros delitos contra la integridad sexual,13186,14783,1894,11848,1041,28.532194099760375,31.987822340115095,8.338325028614015,50.41687538946696
+2023,12,Delitos contra el estado civil,189,,,,,0.40896289131311314,,,
+2023,13,Amenazas,214848,,,,,464.89343530603037,,,
+2023,14,Otros delitos contra la libertad,15196,16565,4932,6733,4900,32.881481991503,35.843758172495875,21.713104034384543,28.650980924821152
+2023,14_1,Trata de personas simple,302,1081,596,331,154,0.6534750961722762,2.3390946323252666,2.623886862224896,1.408506562619308
+2023,14_2,Trata de personas agravado,48,134,79,25,30,0.10386359144460018,0.2899525261161755,0.347797084086857,0.106382670892697
+2023,14_3,Otros delitos contra la libertad,14846,15350,4257,6377,4716,32.12414330388613,33.21471101405444,18.74142008807279,27.136091691309147
+2023,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),455271,,,,,985.1266904286368,,,
+2023,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),32503,,,,,70.33079818174666,,,
+2023,17,Robos agravados por el resultado de lesiones y/o muertes,4815,,,,,10.418816516786455,,,
+2023,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1469,,,,,3.178658663169118,,,
+2023,19,Hurtos,366516,,,,,793.0764183731058,,,
+2023,20,Tentativas de hurto,17211,,,,,37.24158900735445,,,
+2023,21,Otros delitos contra la propiedad,215513,,,,,466.3323788125025,,,
+2023,21_1,Extorsiones,2210,,,,,4.782052856095134,,,
+2023,21_2,Secuestros extorsivos,105,,,,,0.22720160628506292,,,
+2023,21_3,Estafas y defraudaciones (no incluye virtuales) y usura,73584,,,,,159.22288568457208,,,
+2023,21_4,Estafas y defraudaciones asistidas virtualmente,34801,,,,,75.3032676221569,,,
+2023,21_5,Daños (no incluye informáticos),75053,,,,,162.40154434774118,,,
+2023,21_6,Acceso ilegal a sistemas informáticos y daños informáticos,404,,,,,0.8741852279920516,,,
+2023,21_7,Otros delitos contra la propiedad,29356,,,,,63.52124146766006,,,
+2023,22,Delitos contra la seguridad pública,34038,,,,,73.6522692831521,,,
+2023,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,69,,,,,0.14930391270161275,,,
+2023,22_2,Tenencia ilegal de armas de fuego,2469,,,,,5.342483484931622,,,
+2023,22_3,Portación ilegal de armas de fuego,1407,,,,,3.0445015242198425,,,
+2023,22_4,Acopio y fabricación ilegal de armas piezas y municiones,81,,,,,0.1752698105627628,,,
+2023,22_5,Entrega y comercialización ilegal de armas de fuego,65,,,,,0.14064861341456272,,,
+2023,22_6,Omisión adulteración y supresión de marcaje,137,,,,,0.29644400058146303,,,
+2023,22_7,Otros delitos contra la seguridad pública,29810,,,,,64.50361793674023,,,
+2023,23,Delitos contra el orden público,3628,,,,,7.850356453354363,,,
+2023,24,Delitos contra la seguridad de la nación,13,,,,,0.028129722682912545,,,
+2023,25,Delitos contra los poderes públicos y el orden constitucional,130,,,,,0.28129722682912545,,,
+2023,26,Delitos contra la administración pública,42856,,,,,92.73287656145386,,,
+2023,27,Delitos contra la fe pública,11979,,,,,25.92045753989303,,,
+2023,28,Ley 23.737 (estupefacientes),74048,,,,,160.22690040186987,,,
+2023,28_1,Siembra y producción de estupefacientes,1171,,,,,2.533838866283892,,,
+2023,28_2,Comercialización y entrega de estupefacientes,6954,,,,,15.04723781053645,,,
+2023,28_3,Tenencia o entrega atenuada de estupefacientes,845,,,,,1.8284319743893156,,,
+2023,28_4,Desvío de Importación de estupefacientes,0,,,,,0,,,
+2023,28_5,Organización y financiación de estupefacientes,135,,,,,0.292116350937938,,,
+2023,28_6,Tenencia simple de estupefacientes,10355,,,,,22.406406029350723,,,
+2023,28_7,Tenencia simple atenuada para uso personal de estupefacientes,46452,,,,,100.51399062051183,,,
+2023,28_8,Confabulación de estupefacientes,154,,,,,0.33322902255142556,,,
+2023,28_9,Contrabando de estupefacientes,502,,,,,1.0862400605247768,,,
+2023,28_10,Otros delitos previstos en la ley 23.737,7480,,,,,16.185409666783528,,,
+2023,29,Delitos previstos en otras leyes,64064,,,,,138.62327338139303,,,
+2023,29_1,Ley de residuos peligrosos,43,,,,,0.09304446733578765,,,
+2023,29_2,Ley de fauna,1582,,,,,3.423170868028281,,,
+2023,29_3,Delitos migratorios,2838,,,,,6.140934844161986,,,
+2023,29_4,Obstrucción del código aduanero,98,,,,,0.21205483253272533,,,
+2023,29_5,Contrabando Simple,17898,,,,,38.728136659905296,,,
+2023,29_6,Contrabando Agravado,448,,,,,0.9693935201496017,,,
+2023,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,7,,,,,0.015146773752337526,,,
+2023,29_8,Otros delitos previstos en leyes especiales,41150,,,,,89.04139141552703,,,
+2023,30,Contravenciones,75953,,,,,164.34898668732745,,,
+2023,31,Suicidios (consumados),4205,4205,3279,868,58,9.668777571967839,9.668777571967839,15.377811585931203,3.9156293744921915
+2023,32,Delitos contra el orden económico y financiero,320,,,,,0.6924239429640011,,,
+2024,1,Homicidios dolosos,1737,1805,1493,312,0,3.751478643039421,3.898341364816439,6.559048481955895,1.3254432641249452
+2024,2,Homicidios dolosos en grado de tentativa,1407,1527,1119,317,91,3.0387624932391857,3.2979320022574523,4.915991461023876,1.3466843420756653
+2024,3,Muertes en accidentes viales,3221,3555,2742,806,7,6.956541571231995,7.677896704666172,12.046156019774322,3.424061765656108
+2024,4,Homicidios culposos por otros hechos,553,591,317,127,147,1.1943394873925155,1.276409831914967,1.3926445872605617,0.5395233799482949
+2024,5,Lesiones dolosas,169104,180418,63140,88292,28986,365.2216721085424,389.6570373171481,277.3866852985233,375.08345088499885
+2024,6,Lesiones culposas en Accidentes Viales,89882,105460,61252,35339,8869,194.12228174649925,227.76680350888734,269.0923225832301,150.12769074010075
+2024,7,Lesiones culposas por otros hechos,13675,14019,2014,1746,10259,29.534525298540057,30.27747789105909,8.8479059897248309,7.41738442039152
+2024,8,Otros delitos contra las personas,49482,50175,14769,26528,8878,106.86854704368258,108.36525095826308,64.88317952445186,112.69666317534148
+2024,9,Delitos contra el honor,899,918,318,480,120,1.9416115717285198,1.9826467439897457,1.3970377878512892,2.039143483269146
+2024,10,Abusos sexuales con acceso carnal (violaciones),6174,6353,541,4945,867,13.334271238989858,13.720865756608772,2.3767215195834823,21.007426093262353
+2024,11,Otros delitos contra la integridad sexual,27129,30760,3620,22309,4831,58.591746751304804,66.43378414501588,15.903386138432914,94.77344160052373
+2024,11_1,Tentativa de abuso sexual con acceso carnal,230,242,21,210,11,0.49674155895167926,0.5226585098535059,0.09225721240527382,0.8921252739302515
+2024,11_2,Abuso sexual simple,17518,20274,2358,14814,3102,37.83442882485007,43.78668854863628,10.35916699293503,62.93306575239402
+2024,11_3,Abuso sexual agravado,1600,1770,228,1359,183,3.4555934535768986,3.8227502580194446,1.00164973468583,5.773324987005771
+2024,11_4,Ciberdelitos sexuales vinculados a menores,824,848,56,292,500,1.779630628592103,1.8314645303957566,0.24601923308073018,1.240478952322064
+2024,11_5,Otros delitos contra la integridad sexual,6957,7626,957,5634,1035,15.025352285334053,16.470222298110894,4.20429296532605,23.934446634871605
+2024,12,Delitos contra el estado civil,119,,,,,0.25700976310978185,,,
+2024,13,Amenazas,206450,,,,,445.87954280684426,,,
+2024,14,Otros delitos contra la libertad,15732,17218,4781,7219,5218,33.97712263229486,37.1865050523044,21.003892024267337,30.66786834524993
+2024,14_1,Trata de personas simple,341,588,133,267,188,0.7364733547935766,1.2699305941895103,0.584295678566734,1.1342735625684628
+2024,14_2,Trata de personas agravado,48,224,140,71,13,0.10366780360730696,0.4837830835007659,0.6150480827018254,0.30162330690022787
+2024,14_3,Otros delitos contra la libertad,15343,16406,4508,6881,5017,33.136981473893975,35.432791374614126,19.80454826299878,29.231971475781243
+2024,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),464318,,,,,1002.808900736199,,,
+2024,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),35469,,,,,76.60402762807439,,,
+2024,17,Robos agravados por el resultado de lesiones y/o muertes,5709,,,,,12.329989391544071,,,
+2024,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1431,,,,,3.0905963950428386,,,
+2024,19,Hurtos,372840,,,,,805.2396645197568,,,
+2024,20,Tentativas de hurto,20390,,,,,44.037219074020605,,,
+2024,21,Otros delitos contra la propiedad,236753,,,,,511.3263230716822,,,
+2024,21_1,Extorsiones,1758,,,,,3.7968333071176175,,,
+2024,21_2,Secuestros extorsivos,120,,,,,0.2591695090182674,,,
+2024,21_3,Estafas y defraudaciones (no incluye virtuales) y usura,82231,,,,,177.59806580067624,,,
+2024,21_4,Estafas y defraudaciones asistidas virtualmente,48916,,,,,105.64613085947974,,,
+2024,21_5,Daños (no incluye informáticos),78367,,,,,169.25280761028802,,,
+2024,21_6,Acceso ilegal a sistemas informáticos y daños informáticos,231,,,,,0.49890130486016476,,,
+2024,21_7,Otros delitos contra la propiedad,25130,,,,,54.27441468024216,,,
+2024,22,Delitos contra la seguridad pública,21330,,,,,46.06738022799703,,,
+2024,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,58,,,,,0.1252652626921626,,,
+2024,22_2,Tenencia ilegal de armas de fuego,3232,,,,,6.980298776225336,,,
+2024,22_3,Portación ilegal de armas de fuego,2052,,,,,4.431798604212373,,,
+2024,22_4,Acopio y fabricación ilegal de armas piezas y municiones,181,,,,,0.3909140094358867,,,
+2024,22_5,Entrega y comercialización ilegal de armas de fuego,95,,,,,0.2051758613061284,,,
+2024,22_6,Omisión adulteración y supresión de marcaje,148,,,,,0.3196423944558631,,,
+2024,22_7,Otros delitos contra la seguridad pública,15564,,,,,33.61428531966928,,,
+2024,23,Delitos contra el orden público,2038,,,,,4.401562161493575,,,
+2024,24,Delitos contra la seguridad de la nación,68,,,,,0.1468627217770182,,,
+2024,25,Delitos contra los poderes públicos y el orden constitucional,118,,,,,0.2548500172012963,,,
+2024,26,Delitos contra la administración pública,50288,,,,,108.60930224592194,,,
+2024,27,Delitos contra la fe pública,11234,,,,,24.2625855359268,,,
+2024,28,Ley 23.737 (estupefacientes),99035,,,,,213.89043604686762,,,
+2024,28_1,Siembra y producción de estupefacientes,1051,,,,,2.2698929498183253,,,
+2024,28_2,Comercialización y entrega de estupefacientes,11234,,,,,24.2625855359268,,,
+2024,28_3,Tenencia o entrega atenuada de estupefacientes,538,,,,,1.1619432987652323,,,
+2024,28_4,Desvío de Importación de estupefacientes,1,,,,,0.0021597459084855618,,,
+2024,28_5,Organización y financiación de estupefacientes,127,,,,,0.27428773037766635,,,
+2024,28_6,Tenencia simple de estupefacientes,20891,,,,,45.11925177417187,,,
+2024,28_7,Tenencia simple atenuada para uso personal de estupefacientes,55594,,,,,120.06891403634633,,,
+2024,28_8,Confabulación de estupefacientes,135,,,,,0.29156569764555085,,,
+2024,28_9,Contrabando de estupefacientes,570,,,,,1.2310551678367703,,,
+2024,28_10,Otros delitos previstos en la ley 23.737,8894,,,,,19.208780110070588,,,
+2024,29,Delitos previstos en otras leyes,72568,,,,,156.72844108698024,,,
+2024,29_1,Ley de residuos peligrosos,108,,,,,0.23325255811644066,,,
+2024,29_2,Ley de fauna,1373,,,,,2.9653311323506766,,,
+2024,29_3,Delitos migratorios,2244,,,,,4.846469818641601,,,
+2024,29_4,Obstrucción del código aduanero,150,,,,,0.3239618862728343,,,
+2024,29_5,Contrabando Simple,17068,,,,,36.86254316603157,,,
+2024,29_6,Contrabando Agravado,584,,,,,1.261291610555568,,,
+2024,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,16,,,,,0.03455593453576899,,,
+2024,29_8,Otros delitos previstos en leyes especiales,51025,,,,,110.2010349804758,,,
+2024,30,Contravenciones,85492,,,,,184.64099720824763,,,
+2024,31,Suicidios (consumados),4245,4249,3420,812,17,9.698602172112194,9.707741019859768,15.930513151174281,3.6410990217954304
+2024,32,Delitos contra el orden económico y financiero,1019,,,,,2.2007810807467876,,,
+2025,1,Homicidios dolosos,1613,1676,1396,279,1,3.4772599915605844,3.613073618013354,6.120007919185032,1.1833732244629966
+2025,2,Homicidios dolosos en grado de tentativa,1464,1609,1207,370,32,3.156049986140543,3.468636904166758,5.291439511788205,1.5693480037681318
+2025,3,Muertes en accidentes viales,3244,3583,2809,772,2,6.993323876393388,7.724130533020195,12.314543155437503,3.274423402456751
+2025,4,Homicidios culposos por otros hechos,485,643,364,122,157,1.0455493465014778,1.386161298557629,1.595761377208705,0.5174606931343569
+2025,5,Lesiones dolosas,179710,190447,66354,96325,27768,387.41375888614544,410.56028122302456,290.8932703936989,408.56066611612243
+2025,6,Lesiones culposas en Accidentes Viales,101312,117178,62893,36225,18060,218.4055575108406,252.60903365845394,275.7203854307337,153.64765253108263
+2025,7,Lesiones culposas por otros hechos,16715,17351,3504,2988,10859,36.03372644695298,37.40479734257142,15.36139523554753,12.673545500700481
+2025,8,Otros delitos contra las personas,52996,54367,16969,31302,6096,114.24728488080888,117.20284808504296,74.39141431278712,132.76684111878396
+2025,9,Delitos contra el honor,1428,1461,466,770,225,3.078442199596103,3.1495826705951733,2.042925279613342,3.2659404402742203
+2025,10,Abusos sexuales con acceso carnal (violaciones),6344,6409,640,4751,1018,13.676216606609017,13.8163417767587,2.8057342895977224,20.151276664601067
+2025,11,Otros delitos contra la integridad sexual,27054,30023,3501,20184,6338,58.322251588146344,64.72273820621415,15.34824335606504,85.61005434609723
+2025,11_1,Tentativa de abuso sexual con acceso carnal,230,234,16,213,5,0.4958275251450306,0.5044506125388573,0.07014335723994307,0.9034354724394922
+2025,11_2,Abuso sexual simple,18796,21384,2567,15089,3728,40.519887663591284,46.099025207397105,11.253624877183364,63.99970818610092
+2025,11_3,Abuso sexual agravado,1720,1836,236,1348,252,3.707927579345446,3.9579971137664183,1.0346145192891603,5.717516511025518
+2025,11_4,Ciberdelitos sexuales vinculados a menores,1460,1476,101,362,1013,3.1474268987467164,3.1819192483220227,0.4427799425771406,1.53541615503801
+2025,11_5,Otros delitos contra la integridad sexual,4848,5093,581,3172,1340,10.451181921317863,10.979346024189743,2.5470806597754327,13.453978021493281
+2025,12,Delitos contra el estado civil,119,,,,,0.2565368499663419,,,
+2025,13,Amenazas,217883,,,,,469.70603765728134,,,
+2025,14,Otros delitos contra la libertad,17728,18627,4487,7194,6946,38.21752332943958,40.15556222120211,19.670827745976535,30.513214970562004
+2025,14_1,Trata de personas simple,378,768,257,310,201,0.8148817587166155,1.655632779614711,1.1266776756665855,1.3148591382922186
+2025,14_2,Trata de personas agravado,46,93,36,44,13,0.09916550502900613,0.2004867819064689,0.1578225537898719,0.18662516801566972
+2025,14_3,Otros delitos contra la libertad,17304,17766,4194,6840,6732,37.30347606569396,38.29944265968093,18.386327516520076,29.01173066425411
+2025,15,Robos (excluye los agravados por el resultado de lesiones y/o muertes),360946,,,,,778.1172256130358,,,
+2025,16,Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte),28884,,,,,62.26731407082202,,,
+2025,17,Robos agravados por el resultado de lesiones y/o muertes,8293,,,,,17.87781593925104,,,
+2025,18,Tentativas de robo agravado por el resultado de lesiones y/o muertes,1553,,,,,3.347913680653185,,,
+2025,19,Hurtos,308523,,,,,665.1051980013925,,,
+2025,20,Tentativas de hurto,17762,,,,,38.290819572287106,,,
+2025,21,Otros delitos contra la propiedad,228054,,,,,491.63239312793394,,,
+2025,21_1,Extorsiones,2070,,,,,4.4624477263052755,,,
+2025,21_2,Secuestros extorsivos,101,,,,,0.21773295669412215,,,
+2025,21_3,Estafas y defraudaciones (no incluye virtuales) y usura,72953,,,,,157.27002366045835,,,
+2025,21_4,Estafas y defraudaciones asistidas virtualmente,50155,,,,,108.12273705934352,,,
+2025,21_5,Daños (no incluye informáticos),80852,,,,,174.29846549141746,,,
+2025,21_6,Acceso ilegal a sistemas informáticos y daños informáticos,223,,,,,0.48073712220583403,,,
+2025,21_7,Otros delitos contra la propiedad,21700,,,,,46.78024911150941,,,
+2025,22,Delitos contra la seguridad pública,12390,,,,,26.710013202377954,,,
+2025,22_1,Fabricación adquisición transferencia y tenencia de explosivos y otros materiales peligrosos,36,,,,,0.07760778654443957,,,
+2025,22_2,Tenencia ilegal de armas de fuego,2955,,,,,6.3703058121894145,,,
+2025,22_3,Portación ilegal de armas de fuego,2261,,,,,4.8742001493604965,,,
+2025,22_4,Acopio y fabricación ilegal de armas piezas y municiones,147,,,,,0.3168984617231283,,,
+2025,22_5,Entrega y comercialización ilegal de armas de fuego,115,,,,,0.2479137625725153,,,
+2025,22_6,Omisión adulteración y supresión de marcaje,118,,,,,0.2543810781178853,,,
+2025,22_7,Otros delitos contra la seguridad pública,6758,,,,,14.568706151870073,,,
+2025,23,Delitos contra el orden público,1750,,,,,3.772600734799146,,,
+2025,24,Delitos contra la seguridad de la nación,30,,,,,0.06467315545369964,,,
+2025,25,Delitos contra los poderes públicos y el orden constitucional,493,,,,,1.062795521289131,,,
+2025,26,Delitos contra la administración pública,63075,,,,,135.97530934140352,,,
+2025,27,Delitos contra la fe pública,5674,,,,,12.231849468143059,,,
+2025,28,Ley 23.737 (estupefacientes),99806,,,,,215.1589651070649,,,
+2025,28_1,Siembra y producción de estupefacientes,1007,,,,,2.1708622513958518,,,
+2025,28_2,Comercialización y entrega de estupefacientes,15664,,,,,33.768010234225045,,,
+2025,28_3,Tenencia o entrega atenuada de estupefacientes,730,,,,,1.5737134493733582,,,
+2025,28_4,Desvío de Importación de estupefacientes,2,,,,,0.004311543696913309,,,
+2025,28_5,Organización y financiación de estupefacientes,136,,,,,0.2931849713901051,,,
+2025,28_6,Tenencia simple de estupefacientes,26491,,,,,57.108552037465245,,,
+2025,28_7,Tenencia simple atenuada para uso personal de estupefacientes,45202,,,,,97.44519909393772,,,
+2025,28_8,Confabulación de estupefacientes,90,,,,,0.19401946636109893,,,
+2025,28_9,Contrabando de estupefacientes,571,,,,,1.23094572546875,,,
+2025,28_10,Otros delitos previstos en la ley 23.737,9913,,,,,21.37016633375082,,,
+2025,29,Delitos previstos en otras leyes,79544,,,,,171.47871591363617,,,
+2025,29_1,Ley de residuos peligrosos,95,,,,,0.2047983256033822,,,
+2025,29_2,Ley de fauna,2006,,,,,4.32447832800405,,,
+2025,29_3,Delitos migratorios,4567,,,,,9.845410031901542,,,
+2025,29_4,Obstrucción del código aduanero,227,,,,,0.4893602095996607,,,
+2025,29_5,Contrabando Simple,15997,,,,,34.48588225976111,,,
+2025,29_6,Contrabando Agravado,715,,,,,1.5413768716465082,,,
+2025,29_7,Contrabando de elementos nucleares agresivos químicos armas y municiones,4,,,,,0.008623087393826619,,,
+2025,29_8,Otros delitos previstos en leyes especiales,55933,,,,,120.57878679972607,,,
+2025,30,Contravenciones,103046,,,,,222.14366589606445,,,
+2025,31,Suicidios (consumados),5204,5209,4093,1113,3,11.829960279157964,11.8413264977198,18.9625462608759,4.9675635506698175
+2025,32,Delitos contra el orden económico y financiero,902,,,,,1.944506207307903,,,

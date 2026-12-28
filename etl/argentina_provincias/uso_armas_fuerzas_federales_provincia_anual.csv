@@ -1,0 +1,530 @@
+provincia_iso,provincia,anio,fuerza,tipo_hecho,hechos,personal_interviniente,personal_herido,personal_fallecido,personal_fallecido_por_suicidio,civiles_intervinientes,civil_interviniente_herido,civil_interviniente_fallecido,civil_tercero_herido,civil_tercero_fallecido
+AR-A,Salta,2020,GNA,En tareas de prevención,30,139,6,0,0,5,5,0,0,0
+AR-A,Salta,2020,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-A,Salta,2020,PFA,Intervención como auxiliar de la justicia,1,8,0,0,0,0,0,0,0,0
+AR-A,Salta,2020,PFA,Personal policial autor de ilícitos,1,1,0,0,0,0,0,0,0,0
+AR-A,Salta,2020,PFA,Personal policial víctima de robo o agresiones,2,2,0,0,0,1,1,0,0,0
+AR-A,Salta,2021,GNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-A,Salta,2021,GNA,En tareas de prevención,19,97,11,0,0,4,4,0,0,0
+AR-A,Salta,2021,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-A,Salta,2022,GNA,En tareas de prevención,18,123,19,0,0,594,3,0,0,0
+AR-A,Salta,2022,GNA,Intervención como auxiliar de la justicia,2,26,0,0,0,26,1,0,0,0
+AR-A,Salta,2022,GNA,Personal policial autor de ilícitos,1,1,0,0,0,4,4,0,1,0
+AR-A,Salta,2022,GNA,Personal policial víctima de robo o agresiones,2,8,2,0,0,42,0,0,0,0
+AR-A,Salta,2022,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-A,Salta,2023,GNA,Accidente con armas de fuego,2,4,2,0,0,0,0,0,0,0
+AR-A,Salta,2023,GNA,En tareas de prevención,65,657,21,0,0,2049,5,0,0,0
+AR-A,Salta,2023,GNA,Otros,1,2,0,0,0,0,0,0,0,0
+AR-A,Salta,2023,PFA,Intervención como auxiliar de la justicia,1,1,1,0,0,4,0,0,0,0
+AR-A,Salta,2024,GNA,En tareas de prevención,52,438,40,0,0,3042,9,2,0,0
+AR-A,Salta,2024,GNA,Personal policial autor de ilícitos,1,1,0,0,0,1,0,0,0,0
+AR-A,Salta,2024,PSA,Intervención como auxiliar de la justicia,1,6,0,0,0,1,0,0,0,0
+AR-A,Salta,2025,GNA,Accidente con armas de fuego,1,1,1,0,0,1,0,0,0,0
+AR-A,Salta,2025,GNA,En tareas de prevención,44,346,17,0,0,659,6,0,0,0
+AR-A,Salta,2025,GNA,Intervención como auxiliar de la justicia,1,4,1,0,0,1,0,0,0,0
+AR-A,Salta,2025,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,1,0,0,0
+AR-A,Salta,2025,PFA,En tareas de prevención,2,7,2,0,0,4,1,0,0,0
+AR-A,Salta,2025,PNA,En tareas de prevención,4,27,1,0,0,17,0,0,0,0
+AR-B,Buenos Aires,2020,GNA,En tareas de prevención,16,53,13,0,0,6,6,0,0,0
+AR-B,Buenos Aires,2020,GNA,Intervención en conflictos entre civiles,3,3,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,GNA,Intervención en robo a terceros,4,14,1,0,0,3,1,2,0,0
+AR-B,Buenos Aires,2020,GNA,Personal policial autor de ilícitos,2,2,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,GNA,Personal policial víctima de robo o agresiones,13,16,2,1,0,3,3,0,1,0
+AR-B,Buenos Aires,2020,PFA,En tareas de prevención,4,6,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PFA,Intervención como auxiliar de la justicia,4,13,0,0,0,1,0,1,1,0
+AR-B,Buenos Aires,2020,PFA,Intervención en conflictos entre civiles,3,3,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2020,PFA,Intervención en robo a terceros,23,25,2,1,0,14,9,5,1,0
+AR-B,Buenos Aires,2020,PFA,Personal policial autor de ilícitos,5,5,0,0,0,2,1,1,0,0
+AR-B,Buenos Aires,2020,PFA,Personal policial víctima de robo o agresiones,114,126,16,1,0,51,32,19,1,1
+AR-B,Buenos Aires,2020,PFA,Violencia familiar o de género,3,3,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2020,PNA,En tareas de prevención,2,5,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PNA,Intervención en robo a terceros,3,5,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PNA,Otros,2,2,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PNA,Personal policial víctima de robo o agresiones,7,7,3,0,0,3,3,0,0,0
+AR-B,Buenos Aires,2020,PSA,En tareas de prevención,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PSA,Intervención en conflictos entre civiles,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2020,PSA,Personal policial víctima de robo o agresiones,3,5,0,0,0,2,1,1,0,0
+AR-B,Buenos Aires,2021,GNA,Accidente con armas de fuego,2,2,1,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2021,GNA,En tareas de prevención,2,8,2,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,GNA,Intervención en robo a terceros,8,12,0,0,0,4,1,3,0,0
+AR-B,Buenos Aires,2021,GNA,Personal policial autor de ilícitos,3,3,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,GNA,Personal policial víctima de robo o agresiones,14,18,5,1,0,2,2,0,0,0
+AR-B,Buenos Aires,2021,GNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-B,Buenos Aires,2021,GNA,Violencia familiar o de género,1,1,0,0,0,2,0,2,0,0
+AR-B,Buenos Aires,2021,PFA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,PFA,En tareas de prevención,4,12,1,0,0,1,0,1,0,0
+AR-B,Buenos Aires,2021,PFA,Intervención como auxiliar de la justicia,4,18,1,0,0,1,0,1,3,0
+AR-B,Buenos Aires,2021,PFA,Intervención en conflictos entre civiles,1,1,1,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,PFA,Intervención en robo a terceros,19,24,0,0,0,5,5,0,0,0
+AR-B,Buenos Aires,2021,PFA,Otros,3,3,0,1,0,1,0,1,0,0
+AR-B,Buenos Aires,2021,PFA,Personal policial autor de ilícitos,4,4,0,1,0,2,1,1,0,0
+AR-B,Buenos Aires,2021,PFA,Personal policial víctima de robo o agresiones,119,130,15,3,0,50,29,21,1,1
+AR-B,Buenos Aires,2021,PFA,Suicidios o intento de suicidio,3,3,0,0,3,0,0,0,0,0
+AR-B,Buenos Aires,2021,PFA,Violencia familiar o de género,2,2,0,1,0,1,0,1,0,0
+AR-B,Buenos Aires,2021,PNA,Accidente con armas de fuego,2,5,1,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2021,PNA,En tareas de prevención,2,5,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2021,PNA,Intervención en robo a terceros,6,10,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,PNA,Personal policial víctima de robo o agresiones,6,6,2,0,0,3,2,1,0,0
+AR-B,Buenos Aires,2021,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-B,Buenos Aires,2021,PSA,En tareas de prevención,1,2,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,PSA,Personal policial víctima de robo o agresiones,4,9,1,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2021,PSA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,Accidente con armas de fuego,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,En tareas de prevención,3,6,0,0,0,18,1,0,0,0
+AR-B,Buenos Aires,2022,GNA,Intervención como auxiliar de la justicia,1,4,0,0,0,7,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,Intervención en robo a terceros,3,3,1,0,0,10,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,Personal policial autor de ilícitos,2,2,0,0,0,2,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,Personal policial víctima de robo o agresiones,19,31,8,1,0,43,2,1,0,0
+AR-B,Buenos Aires,2022,GNA,Suicidios o intento de suicidio,3,3,1,0,2,0,0,0,0,0
+AR-B,Buenos Aires,2022,GNA,Violencia familiar o de género,1,2,1,0,0,1,0,0,0,0
+AR-B,Buenos Aires,2022,PFA,Accidente con armas de fuego,4,4,3,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2022,PFA,En tareas de prevención,3,7,0,0,0,9,1,0,0,0
+AR-B,Buenos Aires,2022,PFA,Intervención como auxiliar de la justicia,1,5,0,0,0,1,0,1,0,0
+AR-B,Buenos Aires,2022,PFA,Intervención en conflictos entre civiles,1,1,0,0,0,5,0,0,0,0
+AR-B,Buenos Aires,2022,PFA,Intervención en robo a terceros,12,14,0,0,0,30,1,2,1,0
+AR-B,Buenos Aires,2022,PFA,Otros,5,5,1,1,0,6,1,1,0,0
+AR-B,Buenos Aires,2022,PFA,Personal policial autor de ilícitos,4,5,0,0,0,8,2,1,0,0
+AR-B,Buenos Aires,2022,PFA,Personal policial víctima de robo o agresiones,84,98,15,4,0,243,13,7,1,0
+AR-B,Buenos Aires,2022,PFA,Suicidios o intento de suicidio,4,4,0,0,3,1,0,1,0,0
+AR-B,Buenos Aires,2022,PFA,Violencia familiar o de género,2,2,0,0,0,2,1,0,0,0
+AR-B,Buenos Aires,2022,PNA,En tareas de prevención,2,5,0,0,0,31,0,0,0,0
+AR-B,Buenos Aires,2022,PNA,Intervención en conflictos entre civiles,1,9,0,0,0,75,0,0,0,0
+AR-B,Buenos Aires,2022,PNA,Intervención en robo a terceros,3,7,0,0,0,6,0,0,1,0
+AR-B,Buenos Aires,2022,PNA,Personal policial víctima de robo o agresiones,10,10,2,0,0,24,3,1,0,0
+AR-B,Buenos Aires,2022,PSA,Intervención en robo a terceros,1,1,0,0,0,2,1,1,0,0
+AR-B,Buenos Aires,2022,PSA,Otros,1,1,0,0,0,3,1,0,0,0
+AR-B,Buenos Aires,2022,PSA,Personal policial víctima de robo o agresiones,2,8,2,0,0,14,0,0,0,0
+AR-B,Buenos Aires,2022,PSA,Suicidios o intento de suicidio,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2023,GNA,Accidente con armas de fuego,3,3,3,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2023,GNA,En tareas de prevención,5,13,1,0,0,210,2,0,0,0
+AR-B,Buenos Aires,2023,GNA,Intervención en robo a terceros,1,1,0,0,0,4,0,0,0,0
+AR-B,Buenos Aires,2023,GNA,Personal policial autor de ilícitos,1,1,1,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2023,GNA,Personal policial víctima de robo o agresiones,18,23,3,2,0,40,4,2,1,0
+AR-B,Buenos Aires,2023,GNA,Violencia familiar o de género,1,1,0,1,0,1,0,1,0,0
+AR-B,Buenos Aires,2023,PFA,Accidente con armas de fuego,1,1,1,0,0,1,0,0,0,0
+AR-B,Buenos Aires,2023,PFA,En tareas de prevención,2,3,0,0,0,2,0,0,0,0
+AR-B,Buenos Aires,2023,PFA,Intervención como auxiliar de la justicia,4,24,1,0,0,7,1,0,0,0
+AR-B,Buenos Aires,2023,PFA,Intervención en conflictos entre civiles,1,1,0,0,0,2,2,0,0,0
+AR-B,Buenos Aires,2023,PFA,Intervención en robo a terceros,18,21,1,0,0,45,6,2,1,0
+AR-B,Buenos Aires,2023,PFA,Otros,5,6,1,0,0,6,1,0,0,0
+AR-B,Buenos Aires,2023,PFA,Personal policial víctima de robo o agresiones,99,110,16,0,0,260,19,11,1,0
+AR-B,Buenos Aires,2023,PFA,Suicidios o intento de suicidio,4,4,1,0,3,0,0,0,0,0
+AR-B,Buenos Aires,2023,PFA,Violencia familiar o de género,4,5,0,1,1,3,1,1,0,0
+AR-B,Buenos Aires,2023,PNA,En tareas de prevención,2,8,1,0,0,3,0,1,0,0
+AR-B,Buenos Aires,2023,PNA,Intervención en robo a terceros,1,3,0,0,0,3,0,0,0,0
+AR-B,Buenos Aires,2023,PNA,Personal policial víctima de robo o agresiones,2,2,0,0,0,6,0,1,0,0
+AR-B,Buenos Aires,2023,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-B,Buenos Aires,2023,PSA,Personal policial víctima de robo o agresiones,7,7,1,0,0,26,1,1,1,0
+AR-B,Buenos Aires,2023,PSA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-B,Buenos Aires,2024,GNA,Accidente con armas de fuego,3,3,3,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2024,GNA,En tareas de prevención,10,43,2,0,0,86,1,0,0,0
+AR-B,Buenos Aires,2024,GNA,Intervención en robo a terceros,1,2,0,0,0,6,0,0,0,0
+AR-B,Buenos Aires,2024,GNA,Personal policial víctima de robo o agresiones,14,16,6,1,0,39,3,3,0,0
+AR-B,Buenos Aires,2024,GNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-B,Buenos Aires,2024,PFA,Accidente con armas de fuego,2,2,2,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2024,PFA,En tareas de prevención,1,4,0,0,0,3,0,0,0,0
+AR-B,Buenos Aires,2024,PFA,Intervención como auxiliar de la justicia,3,8,0,0,0,8,0,0,0,0
+AR-B,Buenos Aires,2024,PFA,Intervención en robo a terceros,18,19,0,0,0,52,0,0,3,0
+AR-B,Buenos Aires,2024,PFA,Otros,2,2,0,0,0,5,1,0,0,0
+AR-B,Buenos Aires,2024,PFA,Personal policial autor de ilícitos,2,2,0,0,0,2,0,1,0,0
+AR-B,Buenos Aires,2024,PFA,Personal policial víctima de robo o agresiones,120,136,20,1,0,359,28,24,0,2
+AR-B,Buenos Aires,2024,PFA,Suicidios o intento de suicidio,8,8,0,0,7,2,1,1,0,0
+AR-B,Buenos Aires,2024,PFA,Violencia familiar o de género,2,3,0,1,0,2,0,1,1,1
+AR-B,Buenos Aires,2024,PNA,En tareas de prevención,14,48,5,0,0,63,2,0,2,0
+AR-B,Buenos Aires,2024,PNA,Intervención en conflictos entre civiles,3,13,0,0,0,62,0,0,1,0
+AR-B,Buenos Aires,2024,PNA,Intervención en robo a terceros,1,1,0,0,0,2,0,0,1,0
+AR-B,Buenos Aires,2024,PNA,Personal policial víctima de robo o agresiones,8,8,2,1,0,17,1,1,0,0
+AR-B,Buenos Aires,2024,PNA,Suicidios o intento de suicidio,1,2,0,1,1,0,0,0,0,0
+AR-B,Buenos Aires,2024,PSA,En tareas de prevención,1,1,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2024,PSA,Intervención como auxiliar de la justicia,1,2,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2024,PSA,Personal policial víctima de robo o agresiones,4,5,1,0,0,5,0,0,1,0
+AR-B,Buenos Aires,2024,PSA,Violencia familiar o de género,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Accidente con armas de fuego,2,2,2,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,En tareas de prevención,11,71,31,0,0,154,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Intervención como auxiliar de la justicia,1,3,0,0,0,2,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Intervención en alteración al orden público,2,9,4,0,0,300,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Intervención en conflictos entre civiles,1,1,0,0,0,29,0,0,1,0
+AR-B,Buenos Aires,2025,GNA,Intervención en robo a terceros,1,3,1,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2025,GNA,Otros,1,1,0,0,0,2,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Personal policial autor de ilícitos,1,1,0,0,0,5,0,0,0,0
+AR-B,Buenos Aires,2025,GNA,Personal policial víctima de robo o agresiones,24,28,12,0,0,61,3,3,4,0
+AR-B,Buenos Aires,2025,GNA,Suicidios o intento de suicidio,2,2,0,0,1,1,0,0,0,1
+AR-B,Buenos Aires,2025,PFA,Accidente con armas de fuego,4,4,4,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2025,PFA,En tareas de prevención,3,5,2,0,0,6,1,0,0,0
+AR-B,Buenos Aires,2025,PFA,Intervención como auxiliar de la justicia,6,25,4,0,0,6,1,0,1,0
+AR-B,Buenos Aires,2025,PFA,Intervención en robo a terceros,20,25,3,0,0,56,2,2,1,0
+AR-B,Buenos Aires,2025,PFA,Otros,8,9,1,1,0,21,6,1,0,0
+AR-B,Buenos Aires,2025,PFA,Personal policial autor de ilícitos,4,4,0,0,0,8,2,0,1,0
+AR-B,Buenos Aires,2025,PFA,Personal policial víctima de robo o agresiones,90,95,25,2,0,250,14,16,1,1
+AR-B,Buenos Aires,2025,PFA,Suicidios o intento de suicidio,10,16,2,0,3,7,1,4,0,0
+AR-B,Buenos Aires,2025,PFA,Violencia familiar o de género,1,1,0,0,1,1,0,1,0,0
+AR-B,Buenos Aires,2025,PNA,Accidente con armas de fuego,1,2,1,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2025,PNA,En tareas de prevención,9,33,3,0,0,82,1,0,1,0
+AR-B,Buenos Aires,2025,PNA,Intervención en alteración al orden público,1,18,0,0,0,80,0,0,0,0
+AR-B,Buenos Aires,2025,PNA,Intervención en robo a terceros,1,1,0,0,0,6,0,0,0,0
+AR-B,Buenos Aires,2025,PNA,Personal policial autor de ilícitos,1,1,0,0,0,0,0,0,0,0
+AR-B,Buenos Aires,2025,PNA,Personal policial víctima de robo o agresiones,10,10,3,0,0,27,2,1,0,0
+AR-B,Buenos Aires,2025,PNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-B,Buenos Aires,2025,PNA,Violencia familiar o de género,1,1,0,0,0,1,0,0,0,0
+AR-B,Buenos Aires,2025,PSA,En tareas de prevención,2,4,0,0,0,9,1,0,0,0
+AR-B,Buenos Aires,2025,PSA,Intervención como auxiliar de la justicia,1,1,0,0,0,1,1,0,0,0
+AR-B,Buenos Aires,2025,PSA,Personal policial víctima de robo o agresiones,7,10,2,1,0,17,0,0,0,0
+AR-B,Buenos Aires,2025,SPF,Accidente con armas de fuego,2,2,0,0,0,1,0,0,0,0
+AR-B,Buenos Aires,2025,SPF,Alteración al orden,2,4,0,0,0,50,0,0,0,0
+AR-B,Buenos Aires,2025,SPF,Registro de carácter ordinario,2,2,0,0,0,2,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,GNA,En tareas de prevención,9,31,7,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,GNA,Intervención en conflictos entre civiles,1,3,0,0,0,1,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2020,GNA,Intervención en robo a terceros,1,1,0,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,1,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,En tareas de prevención,2,3,0,1,0,1,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,Intervención en robo a terceros,1,2,0,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,Otros,2,2,1,0,0,1,1,0,1,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,Personal policial autor de ilícitos,1,1,0,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PFA,Personal policial víctima de robo o agresiones,6,8,1,1,0,2,1,1,0,0
+AR-C,Ciudad de Buenos Aires,2020,PNA,En tareas de prevención,12,50,9,0,0,2,2,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PNA,Intervención en conflictos entre civiles,1,1,0,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PNA,Intervención en robo a terceros,4,9,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2020,PNA,Personal policial víctima de robo o agresiones,2,2,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,GNA,En tareas de prevención,13,57,10,0,0,8,8,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,GNA,Intervención como auxiliar de la justicia,2,6,0,0,0,0,0,0,1,0
+AR-C,Ciudad de Buenos Aires,2021,GNA,Intervención en conflictos entre civiles,1,3,1,0,0,1,1,0,1,0
+AR-C,Ciudad de Buenos Aires,2021,GNA,Intervención en robo a terceros,2,7,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,GNA,Personal policial víctima de robo o agresiones,4,6,2,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,En tareas de prevención,1,1,0,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,Intervención como auxiliar de la justicia,2,2,0,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,Intervención en robo a terceros,1,4,0,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,Personal policial autor de ilícitos,2,2,0,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,Personal policial víctima de robo o agresiones,2,2,0,1,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PFA,Suicidios o intento de suicidio,7,7,0,0,7,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PNA,En tareas de prevención,2,4,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PNA,Intervención en conflictos entre civiles,1,5,3,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2021,PNA,Intervención en robo a terceros,2,8,1,0,0,0,0,0,2,0
+AR-C,Ciudad de Buenos Aires,2021,PNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2022,GNA,En tareas de prevención,6,23,9,0,0,216,4,0,1,0
+AR-C,Ciudad de Buenos Aires,2022,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2022,PFA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2022,PFA,Intervención en conflictos entre civiles,1,4,0,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2022,PFA,Intervención en robo a terceros,1,1,0,0,0,2,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2022,PFA,Personal policial víctima de robo o agresiones,3,3,1,0,0,6,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2022,PFA,Suicidios o intento de suicidio,2,3,0,0,2,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,GNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,GNA,En tareas de prevención,11,67,14,0,0,51,5,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,GNA,Intervención como auxiliar de la justicia,1,29,0,0,0,50,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Accidente con armas de fuego,3,4,2,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,En tareas de prevención,1,1,0,0,0,2,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Intervención en robo a terceros,1,1,0,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Otros,1,1,0,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Personal policial víctima de robo o agresiones,9,10,3,0,0,20,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2023,PFA,Violencia familiar o de género,1,5,3,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,GNA,En tareas de prevención,4,15,3,0,0,12,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,En tareas de prevención,1,2,0,0,0,3,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Intervención como auxiliar de la justicia,1,3,0,0,0,3,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Intervención en robo a terceros,5,6,1,0,0,15,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Otros,1,1,1,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Personal policial autor de ilícitos,1,1,0,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Personal policial víctima de robo o agresiones,10,11,1,0,0,31,1,0,3,0
+AR-C,Ciudad de Buenos Aires,2024,PFA,Suicidios o intento de suicidio,6,7,0,0,6,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2024,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,GNA,Intervención en alteración al orden público,1,38,12,0,0,300,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Accidente con armas de fuego,4,7,3,0,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Intervención como auxiliar de la justicia,1,9,1,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Intervención en alteración al orden público,9,54,1,0,0,2,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Intervención en robo a terceros,2,2,0,0,0,5,1,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Personal policial autor de ilícitos,1,2,0,1,0,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Personal policial víctima de robo o agresiones,13,14,1,0,0,32,0,2,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Suicidios o intento de suicidio,4,5,0,0,4,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PFA,Violencia familiar o de género,3,5,1,2,0,1,0,1,0,0
+AR-C,Ciudad de Buenos Aires,2025,PNA,En tareas de prevención,1,1,0,0,0,2,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,1,0
+AR-C,Ciudad de Buenos Aires,2025,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,PSA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,SPF,Alteración al orden,1,3,0,0,0,73,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,SPF,Intento de Evasión o Fuga,2,2,0,0,0,3,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,SPF,Intento de arrojo de elementos prohibidos,4,4,0,0,0,4,0,0,0,0
+AR-C,Ciudad de Buenos Aires,2025,SPF,Registro de carácter ordinario,4,7,0,0,0,5,0,0,0,0
+AR-D,San Luis,2021,PFA,Accidente con armas de fuego,1,3,1,0,0,0,0,0,0,0
+AR-D,San Luis,2021,PFA,Intervención como auxiliar de la justicia,1,12,0,0,0,1,1,0,0,0
+AR-D,San Luis,2023,PSA,Personal policial víctima de robo o agresiones,4,4,0,0,0,4,0,0,0,0
+AR-D,San Luis,2024,PFA,Intervención en robo a terceros,1,1,0,0,0,3,0,0,0,0
+AR-D,San Luis,2025,PSA,Suicidios o intento de suicidio,1,1,0,0,0,1,0,0,0,0
+AR-E,Entre Ríos,2020,GNA,En tareas de prevención,2,5,1,0,0,0,0,0,0,0
+AR-E,Entre Ríos,2020,GNA,Personal policial autor de ilícitos,1,1,0,0,0,0,0,0,0,0
+AR-E,Entre Ríos,2020,PFA,Intervención como auxiliar de la justicia,1,6,0,0,0,0,0,0,0,0
+AR-E,Entre Ríos,2021,GNA,Suicidios o intento de suicidio,1,1,0,0,0,0,0,0,0,1
+AR-E,Entre Ríos,2021,PNA,Personal policial autor de ilícitos,1,3,0,0,0,0,0,0,0,0
+AR-E,Entre Ríos,2022,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-E,Entre Ríos,2023,PFA,Violencia familiar o de género,1,1,0,0,0,2,1,0,0,0
+AR-E,Entre Ríos,2025,GNA,Intervención como auxiliar de la justicia,1,4,1,0,0,1,0,0,0,0
+AR-E,Entre Ríos,2025,PNA,En tareas de prevención,1,3,0,0,0,20,0,0,0,0
+AR-F,La Rioja,2021,GNA,En tareas de prevención,2,6,1,0,0,0,0,0,0,0
+AR-F,La Rioja,2022,GNA,Personal policial autor de ilícitos,1,2,0,0,0,1,0,1,0,0
+AR-F,La Rioja,2023,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-G,Santiago del Estero,2020,GNA,En tareas de prevención,1,2,0,0,0,0,0,0,0,0
+AR-G,Santiago del Estero,2021,GNA,Otros,1,1,0,0,0,0,0,0,1,0
+AR-G,Santiago del Estero,2021,PFA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-G,Santiago del Estero,2022,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-G,Santiago del Estero,2023,GNA,En tareas de prevención,1,4,0,0,0,4,1,0,0,0
+AR-G,Santiago del Estero,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-G,Santiago del Estero,2023,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-G,Santiago del Estero,2024,GNA,Suicidios o intento de suicidio,1,1,1,0,0,0,0,0,0,0
+AR-G,Santiago del Estero,2024,PSA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-G,Santiago del Estero,2025,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,1,0,0
+AR-H,Chaco,2021,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,0,0,0,0,0
+AR-H,Chaco,2021,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-H,Chaco,2021,PFA,En tareas de prevención,1,1,0,0,0,1,1,0,0,0
+AR-H,Chaco,2021,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-H,Chaco,2022,GNA,Violencia familiar o de género,1,2,0,0,0,1,0,0,0,0
+AR-H,Chaco,2022,PFA,Otros,1,1,0,0,0,1,0,0,0,0
+AR-H,Chaco,2023,PFA,Intervención en robo a terceros,1,1,0,0,0,2,0,0,0,0
+AR-H,Chaco,2023,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,0,0,0,0
+AR-H,Chaco,2024,GNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-H,Chaco,2025,GNA,En tareas de prevención,2,8,0,0,0,3,0,0,0,0
+AR-H,Chaco,2025,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-H,Chaco,2025,PNA,En tareas de prevención,2,8,0,0,0,4,1,0,0,0
+AR-H,Chaco,2025,SPF,Alteración al orden,2,6,5,0,0,31,19,0,0,0
+AR-H,Chaco,2025,SPF,Intento de Evasión o Fuga,1,1,0,0,0,1,0,0,0,0
+AR-H,Chaco,2025,SPF,Intento de arrojo de elementos prohibidos,29,35,0,0,0,33,0,0,0,0
+AR-H,Chaco,2025,SPF,Intrusión o Intento de violación del perímetro,9,12,0,0,0,14,0,0,0,0
+AR-J,San Juan,2021,GNA,En tareas de prevención,1,1,0,0,0,0,0,0,0,0
+AR-J,San Juan,2021,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,2,0,0,0
+AR-J,San Juan,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-J,San Juan,2024,GNA,Suicidios o intento de suicidio,1,1,0,0,0,0,0,0,0,0
+AR-J,San Juan,2024,PFA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-K,Catamarca,2021,PFA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-K,Catamarca,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-K,Catamarca,2025,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,2,0,0,0,0
+AR-L,La Pampa,2020,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-L,La Pampa,2022,PFA,Violencia familiar o de género,1,1,0,1,0,1,0,1,0,0
+AR-M,Mendoza,2020,PFA,Intervención como auxiliar de la justicia,2,44,0,0,0,0,0,0,0,0
+AR-M,Mendoza,2021,PFA,En tareas de prevención,1,2,0,0,0,1,0,1,0,0
+AR-M,Mendoza,2021,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-M,Mendoza,2022,GNA,Intervención en robo a terceros,1,1,0,0,0,3,0,0,0,0
+AR-M,Mendoza,2022,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,3,0,0,0,0
+AR-M,Mendoza,2024,PFA,Personal policial víctima de robo o agresiones,2,2,1,0,0,6,0,0,0,0
+AR-M,Mendoza,2025,SPF,Intrusión o Intento de violación del perímetro,1,2,0,0,0,1,0,0,0,0
+AR-N,Misiones,2020,GNA,En tareas de prevención,2,10,2,0,0,1,0,1,0,0
+AR-N,Misiones,2020,GNA,Intervención en conflictos entre civiles,1,2,1,0,0,3,3,0,0,0
+AR-N,Misiones,2020,PFA,Otros,1,1,0,0,0,1,1,0,0,0
+AR-N,Misiones,2020,PNA,En tareas de prevención,26,134,3,0,0,4,4,0,0,0
+AR-N,Misiones,2020,PNA,Otros,2,2,0,0,0,0,0,0,0,0
+AR-N,Misiones,2020,PNA,Personal policial víctima de robo o agresiones,1,2,0,0,0,0,0,0,0,0
+AR-N,Misiones,2021,GNA,Accidente con armas de fuego,1,10,1,0,0,0,0,0,0,0
+AR-N,Misiones,2021,GNA,En tareas de prevención,3,14,1,0,0,1,1,0,0,0
+AR-N,Misiones,2021,GNA,Personal policial víctima de robo o agresiones,1,2,2,0,0,0,0,0,0,0
+AR-N,Misiones,2021,GNA,Violencia familiar o de género,1,1,0,0,0,0,0,0,0,0
+AR-N,Misiones,2021,PFA,En tareas de prevención,1,1,0,0,0,1,1,0,0,0
+AR-N,Misiones,2021,PNA,Accidente con armas de fuego,1,1,0,0,0,0,0,0,1,0
+AR-N,Misiones,2021,PNA,En tareas de prevención,22,101,7,0,0,3,3,0,0,0
+AR-N,Misiones,2021,PNA,Personal policial autor de ilícitos,1,5,0,0,0,0,0,0,0,0
+AR-N,Misiones,2021,PNA,Violencia familiar o de género,1,1,1,0,0,0,0,0,0,0
+AR-N,Misiones,2022,GNA,En tareas de prevención,3,13,1,0,0,8,0,0,0,0
+AR-N,Misiones,2022,GNA,Intervención como auxiliar de la justicia,1,3,0,0,0,30,0,0,0,0
+AR-N,Misiones,2022,GNA,Personal policial autor de ilícitos,1,1,0,0,0,1,0,0,0,0
+AR-N,Misiones,2022,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,4,0,0,0,0
+AR-N,Misiones,2022,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-N,Misiones,2022,PNA,En tareas de prevención,24,86,1,0,0,196,1,0,0,0
+AR-N,Misiones,2022,PNA,Sin datos,3,21,0,0,0,18,0,0,0,0
+AR-N,Misiones,2022,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-N,Misiones,2023,GNA,En tareas de prevención,3,18,1,0,0,7,1,0,0,0
+AR-N,Misiones,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-N,Misiones,2023,PNA,En tareas de prevención,23,94,4,0,0,129,0,0,0,0
+AR-N,Misiones,2024,GNA,En tareas de prevención,1,3,0,0,0,4,0,0,0,0
+AR-N,Misiones,2024,PFA,Personal policial autor de ilícitos,1,2,0,0,0,2,0,0,0,0
+AR-N,Misiones,2024,PNA,En tareas de prevención,7,47,3,0,0,71,0,0,0,0
+AR-N,Misiones,2025,GNA,En tareas de prevención,1,1,0,0,0,1,0,0,0,0
+AR-N,Misiones,2025,PFA,Accidente con armas de fuego,1,1,0,1,0,0,0,0,0,0
+AR-N,Misiones,2025,PFA,En tareas de prevención,1,2,1,0,0,4,0,0,0,0
+AR-N,Misiones,2025,PFA,Personal policial autor de ilícitos,1,1,1,0,0,2,0,0,0,0
+AR-N,Misiones,2025,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-N,Misiones,2025,PNA,En tareas de prevención,10,93,12,0,0,223,0,0,0,0
+AR-N,Misiones,2025,PNA,Personal policial víctima de robo o agresiones,1,3,0,0,0,6,0,0,0,0
+AR-P,Formosa,2020,GNA,Personal policial autor de ilícitos,1,1,0,0,0,0,0,0,0,0
+AR-P,Formosa,2020,PNA,En tareas de prevención,7,45,1,0,0,2,2,0,0,0
+AR-P,Formosa,2021,GNA,En tareas de prevención,1,3,0,0,0,0,0,0,0,0
+AR-P,Formosa,2021,GNA,Intervención como auxiliar de la justicia,1,15,6,0,0,0,0,0,0,0
+AR-P,Formosa,2021,GNA,Intervención en robo a terceros,1,2,0,0,0,0,0,0,0,0
+AR-P,Formosa,2021,GNA,Personal policial víctima de robo o agresiones,1,6,0,0,0,0,0,0,0,0
+AR-P,Formosa,2021,PNA,En tareas de prevención,6,52,0,0,0,1,1,0,0,0
+AR-P,Formosa,2021,PNA,Violencia familiar o de género,1,1,0,1,0,2,1,1,0,0
+AR-P,Formosa,2022,GNA,En tareas de prevención,3,12,0,0,0,7,1,0,0,0
+AR-P,Formosa,2022,GNA,Personal policial autor de ilícitos,2,2,0,0,0,3,0,0,0,0
+AR-P,Formosa,2022,PFA,Otros,1,1,0,0,0,1,0,1,0,0
+AR-P,Formosa,2022,PNA,En tareas de prevención,15,170,2,0,0,380,0,0,0,1
+AR-P,Formosa,2022,PNA,Sin datos,1,6,2,0,0,40,0,0,0,0
+AR-P,Formosa,2023,GNA,En tareas de prevención,1,3,0,0,0,3,0,0,0,0
+AR-P,Formosa,2023,GNA,Intervención como auxiliar de la justicia,2,62,12,0,0,91,1,0,0,0
+AR-P,Formosa,2023,PNA,En tareas de prevención,9,77,0,0,0,196,0,0,0,0
+AR-P,Formosa,2024,GNA,En tareas de prevención,2,8,2,0,0,7,0,0,0,0
+AR-P,Formosa,2024,PNA,En tareas de prevención,8,68,4,0,0,95,1,0,0,0
+AR-P,Formosa,2024,PNA,Personal policial autor de ilícitos,1,1,0,0,0,1,0,0,0,0
+AR-P,Formosa,2025,GNA,En tareas de prevención,2,11,3,0,0,5,0,0,0,0
+AR-P,Formosa,2025,GNA,Suicidios o intento de suicidio,1,1,0,0,0,0,0,0,0,1
+AR-P,Formosa,2025,PFA,Personal policial víctima de robo o agresiones,1,1,1,0,0,1,1,0,0,0
+AR-P,Formosa,2025,PNA,En tareas de prevención,6,32,0,0,0,55,0,0,0,0
+AR-Q,Neuquén,2021,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-Q,Neuquén,2022,PNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-Q,Neuquén,2024,GNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-Q,Neuquén,2024,PSA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-R,Río Negro,2020,PNA,En tareas de prevención,2,7,0,0,0,1,1,0,0,0
+AR-R,Río Negro,2021,GNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-R,Río Negro,2021,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-R,Río Negro,2022,GNA,Intervención como auxiliar de la justicia,1,20,0,0,0,20,0,0,0,0
+AR-R,Río Negro,2022,GNA,Personal policial víctima de robo o agresiones,1,5,0,0,0,15,0,0,0,0
+AR-R,Río Negro,2022,PFA,Personal policial víctima de robo o agresiones,2,2,1,0,0,5,1,0,1,0
+AR-R,Río Negro,2023,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,6,0,0,0,0
+AR-R,Río Negro,2024,PNA,Personal policial víctima de robo o agresiones,1,2,1,0,0,3,0,0,0,0
+AR-R,Río Negro,2025,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-R,Río Negro,2025,PNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-R,Río Negro,2025,SPF,Alteración al orden,1,3,0,0,0,1,0,0,0,0
+AR-S,Santa Fe,2020,GNA,En tareas de prevención,2,3,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2020,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,0,0,0,0,0
+AR-S,Santa Fe,2020,PFA,En tareas de prevención,1,5,0,0,0,1,1,0,0,0
+AR-S,Santa Fe,2020,PNA,En tareas de prevención,1,3,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2020,PNA,Intervención en robo a terceros,2,4,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2020,PNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,GNA,Accidente con armas de fuego,2,4,2,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,GNA,En tareas de prevención,1,6,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,GNA,Intervención en robo a terceros,1,1,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,GNA,Personal policial víctima de robo o agresiones,4,4,1,0,0,2,1,1,0,0
+AR-S,Santa Fe,2021,PFA,Intervención como auxiliar de la justicia,1,1,0,0,0,1,1,0,0,0
+AR-S,Santa Fe,2021,PFA,Intervención en robo a terceros,2,2,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,PFA,Personal policial autor de ilícitos,1,1,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,PFA,Personal policial víctima de robo o agresiones,4,7,2,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,PNA,En tareas de prevención,1,7,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2021,PNA,Intervención en conflictos entre civiles,3,8,2,0,0,3,3,0,2,0
+AR-S,Santa Fe,2022,GNA,En tareas de prevención,2,9,0,0,0,64,0,0,0,0
+AR-S,Santa Fe,2022,GNA,Personal policial víctima de robo o agresiones,1,1,0,1,0,1,0,0,0,0
+AR-S,Santa Fe,2022,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-S,Santa Fe,2022,PNA,En tareas de prevención,1,3,0,0,0,2,1,0,0,0
+AR-S,Santa Fe,2022,PNA,Intervención en robo a terceros,1,1,0,0,0,2,0,0,0,0
+AR-S,Santa Fe,2022,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-S,Santa Fe,2023,GNA,Accidente con armas de fuego,1,1,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2023,GNA,En tareas de prevención,5,13,0,0,0,7,1,0,0,0
+AR-S,Santa Fe,2023,GNA,Personal policial autor de ilícitos,1,1,0,0,0,1,0,0,0,0
+AR-S,Santa Fe,2023,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,0,1,0,0
+AR-S,Santa Fe,2023,PFA,En tareas de prevención,1,2,0,0,0,2,0,0,0,0
+AR-S,Santa Fe,2023,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,4,1,0,0,0
+AR-S,Santa Fe,2023,PNA,Intervención en conflictos entre civiles,1,8,0,0,0,1,0,0,0,0
+AR-S,Santa Fe,2023,PNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,0,0,0,0
+AR-S,Santa Fe,2024,GNA,En tareas de prevención,6,27,2,0,0,121,1,0,0,0
+AR-S,Santa Fe,2024,GNA,Intervención en robo a terceros,1,1,1,0,0,2,0,0,0,0
+AR-S,Santa Fe,2024,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-S,Santa Fe,2024,PFA,En tareas de prevención,1,4,0,0,0,3,0,0,0,0
+AR-S,Santa Fe,2024,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,0,0,0
+AR-S,Santa Fe,2024,PNA,En tareas de prevención,4,12,1,0,0,19,0,0,0,0
+AR-S,Santa Fe,2024,PSA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-S,Santa Fe,2025,GNA,Accidente con armas de fuego,2,2,0,0,0,0,0,0,0,0
+AR-S,Santa Fe,2025,GNA,En tareas de prevención,5,16,1,0,0,8,3,1,2,1
+AR-S,Santa Fe,2025,GNA,Intervención en conflictos entre civiles,1,1,0,0,0,2,0,0,0,0
+AR-S,Santa Fe,2025,GNA,Personal policial víctima de robo o agresiones,2,3,1,0,0,3,2,0,0,0
+AR-S,Santa Fe,2025,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-S,Santa Fe,2025,PFA,Intervención como auxiliar de la justicia,1,3,0,0,0,3,0,0,0,0
+AR-S,Santa Fe,2025,PNA,En tareas de prevención,3,7,0,0,0,35,0,0,0,0
+AR-S,Santa Fe,2025,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-S,Santa Fe,2025,PSA,Accidente con armas de fuego,1,2,1,0,0,0,0,0,0,0
+AR-S,Santa Fe,2025,PSA,En tareas de prevención,3,5,0,0,0,7,0,0,0,0
+AR-S,Santa Fe,2025,SPF,Registro de carácter ordinario,1,2,0,0,0,13,0,0,0,0
+AR-T,Tucumán,2020,GNA,En tareas de prevención,1,1,0,0,0,0,0,0,0,0
+AR-T,Tucumán,2020,GNA,Intervención en robo a terceros,2,2,2,0,0,0,0,0,0,0
+AR-T,Tucumán,2020,GNA,Personal policial autor de ilícitos,1,2,0,0,0,0,0,0,0,0
+AR-T,Tucumán,2020,PFA,Intervención en conflictos entre civiles,1,1,0,0,0,0,0,0,0,0
+AR-T,Tucumán,2020,PFA,Intervención en robo a terceros,1,1,0,0,0,1,1,0,0,0
+AR-T,Tucumán,2020,PFA,Personal policial víctima de robo o agresiones,5,5,2,0,0,3,1,2,0,0
+AR-T,Tucumán,2020,PSA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,1,0,0
+AR-T,Tucumán,2021,PFA,En tareas de prevención,1,1,0,0,0,0,0,0,0,0
+AR-T,Tucumán,2021,PFA,Intervención en robo a terceros,3,3,0,0,0,2,2,0,1,0
+AR-T,Tucumán,2021,PFA,Personal policial víctima de robo o agresiones,3,3,1,0,0,4,3,1,0,0
+AR-T,Tucumán,2022,PFA,Intervención en robo a terceros,1,3,0,0,0,1,1,0,0,0
+AR-T,Tucumán,2022,PFA,Personal policial víctima de robo o agresiones,2,2,0,0,0,3,0,0,0,0
+AR-T,Tucumán,2022,PSA,Personal policial víctima de robo o agresiones,2,2,0,0,0,4,0,0,0,0
+AR-T,Tucumán,2023,PFA,Intervención en robo a terceros,1,1,0,0,0,1,0,0,0,0
+AR-T,Tucumán,2023,PFA,Personal policial víctima de robo o agresiones,3,3,1,0,0,7,1,1,0,0
+AR-T,Tucumán,2023,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-T,Tucumán,2024,GNA,En tareas de prevención,2,13,0,0,0,6,0,0,0,0
+AR-T,Tucumán,2024,PFA,Otros,1,1,1,0,0,4,1,0,0,0
+AR-T,Tucumán,2024,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-T,Tucumán,2025,GNA,Personal policial víctima de robo o agresiones,1,1,1,0,0,5,0,0,0,0
+AR-T,Tucumán,2025,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,5,0,0,0,0
+AR-U,Chubut,2020,PFA,Intervención en robo a terceros,1,1,0,0,0,0,0,0,0,0
+AR-U,Chubut,2020,PFA,Violencia familiar o de género,1,1,1,0,0,0,0,0,0,0
+AR-U,Chubut,2020,PNA,En tareas de prevención,1,3,0,0,0,0,0,0,0,0
+AR-U,Chubut,2021,PNA,En tareas de prevención,1,6,0,0,0,0,0,0,0,0
+AR-U,Chubut,2022,GNA,En tareas de prevención,1,5,0,0,0,1,0,0,0,0
+AR-U,Chubut,2022,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,0,0,0
+AR-U,Chubut,2023,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-U,Chubut,2024,GNA,Accidente con armas de fuego,1,3,1,0,0,0,0,0,0,0
+AR-U,Chubut,2025,PFA,Personal policial víctima de robo o agresiones,1,1,1,0,0,2,0,0,0,0
+AR-V,Tierra del Fuego,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-W,Corrientes,2020,PFA,Intervención como auxiliar de la justicia,1,3,1,0,0,1,1,0,0,0
+AR-W,Corrientes,2020,PFA,Intervención en robo a terceros,1,1,0,0,0,0,0,0,0,0
+AR-W,Corrientes,2020,PNA,En tareas de prevención,5,16,0,0,0,0,0,0,0,0
+AR-W,Corrientes,2020,PSA,Otros,1,1,0,0,0,0,0,0,0,0
+AR-W,Corrientes,2021,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-W,Corrientes,2021,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-W,Corrientes,2021,PNA,En tareas de prevención,6,24,1,0,0,0,0,0,0,0
+AR-W,Corrientes,2021,PNA,Personal policial víctima de robo o agresiones,1,5,1,0,0,0,0,0,0,0
+AR-W,Corrientes,2022,GNA,Otros,1,1,0,1,0,1,0,0,0,0
+AR-W,Corrientes,2022,PFA,Intervención en robo a terceros,1,1,0,0,0,2,0,0,0,0
+AR-W,Corrientes,2022,PNA,En tareas de prevención,4,13,4,0,0,9,0,0,0,0
+AR-W,Corrientes,2022,PNA,Personal policial víctima de robo o agresiones,1,2,0,0,0,6,0,0,0,0
+AR-W,Corrientes,2022,PNA,Sin datos,2,2,0,0,0,18,0,0,0,0
+AR-W,Corrientes,2023,GNA,Personal policial víctima de robo o agresiones,1,1,0,1,0,3,0,0,0,0
+AR-W,Corrientes,2023,PFA,Intervención como auxiliar de la justicia,1,7,2,0,0,1,0,1,0,0
+AR-W,Corrientes,2023,PNA,En tareas de prevención,2,5,0,0,0,7,0,0,0,0
+AR-W,Corrientes,2024,GNA,En tareas de prevención,2,10,1,0,0,4,1,0,0,0
+AR-W,Corrientes,2024,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-W,Corrientes,2024,GNA,Violencia familiar o de género,1,1,0,1,0,0,0,0,0,0
+AR-W,Corrientes,2024,PFA,Personal policial víctima de robo o agresiones,1,2,0,0,0,2,0,0,0,0
+AR-W,Corrientes,2024,PNA,En tareas de prevención,2,8,1,0,0,9,0,0,0,0
+AR-W,Corrientes,2024,PNA,Intervención como auxiliar de la justicia,1,7,1,0,0,0,0,0,0,0
+AR-W,Corrientes,2024,PNA,Intervención en conflictos entre civiles,1,1,0,0,0,1,1,0,0,0
+AR-W,Corrientes,2024,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-W,Corrientes,2025,PFA,Accidente con armas de fuego,1,1,0,1,0,0,0,0,0,0
+AR-W,Corrientes,2025,PNA,En tareas de prevención,6,18,1,0,0,25,1,0,1,0
+AR-W,Corrientes,2025,PNA,Personal policial víctima de robo o agresiones,2,6,0,0,0,57,0,0,0,0
+AR-W,Corrientes,2025,PNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-X,Córdoba,2020,PFA,Intervención en robo a terceros,1,1,0,0,0,0,0,0,0,0
+AR-X,Córdoba,2020,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-X,Córdoba,2021,GNA,Violencia familiar o de género,2,3,0,0,0,1,1,0,0,0
+AR-X,Córdoba,2021,PFA,Intervención en conflictos entre civiles,1,1,1,0,0,4,4,0,0,0
+AR-X,Córdoba,2021,PFA,Personal policial víctima de robo o agresiones,3,3,0,0,0,0,0,0,0,0
+AR-X,Córdoba,2021,PSA,Personal policial víctima de robo o agresiones,1,1,1,0,0,0,0,0,0,0
+AR-X,Córdoba,2022,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,1,0,0,0
+AR-X,Córdoba,2023,GNA,Intervención en robo a terceros,1,1,0,0,0,3,0,0,0,0
+AR-X,Córdoba,2023,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,4,0,0,0,0
+AR-X,Córdoba,2023,GNA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-X,Córdoba,2023,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-X,Córdoba,2024,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,1,0,0,0
+AR-X,Córdoba,2024,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,3,1,0,0,0
+AR-X,Córdoba,2025,GNA,Accidente con armas de fuego,1,1,1,0,0,0,0,0,0,0
+AR-X,Córdoba,2025,GNA,Personal policial víctima de robo o agresiones,2,2,2,0,0,3,1,0,0,0
+AR-X,Córdoba,2025,PFA,Intervención como auxiliar de la justicia,1,6,0,0,0,1,0,0,0,0
+AR-X,Córdoba,2025,PFA,Intervención en robo a terceros,2,2,0,0,0,4,0,0,0,0
+AR-X,Córdoba,2025,PFA,Personal policial autor de ilícitos,1,4,0,0,0,0,0,0,0,0
+AR-X,Córdoba,2025,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,0,0,0
+AR-Y,Jujuy,2020,GNA,En tareas de prevención,1,2,1,0,0,1,1,0,0,0
+AR-Y,Jujuy,2020,PSA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-Y,Jujuy,2021,GNA,En tareas de prevención,1,2,0,0,0,0,0,0,0,0
+AR-Y,Jujuy,2021,GNA,Intervención en robo a terceros,1,1,1,0,0,0,0,0,0,0
+AR-Y,Jujuy,2021,GNA,Personal policial víctima de robo o agresiones,1,1,0,0,0,0,0,0,0,0
+AR-Y,Jujuy,2022,GNA,En tareas de prevención,1,8,0,0,0,1,0,0,0,0
+AR-Y,Jujuy,2022,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,2,0,0,0,0
+AR-Y,Jujuy,2024,GNA,Accidente con armas de fuego,2,2,2,0,0,0,0,0,0,0
+AR-Y,Jujuy,2024,GNA,En tareas de prevención,1,5,0,0,0,8,0,0,0,0
+AR-Y,Jujuy,2024,PFA,Personal policial víctima de robo o agresiones,1,1,0,0,0,1,0,0,0,0
+AR-Y,Jujuy,2025,GNA,Accidente con armas de fuego,1,2,0,0,0,0,0,0,0,0
+AR-Y,Jujuy,2025,GNA,En tareas de prevención,1,4,0,0,0,1,0,1,0,0
+AR-Y,Jujuy,2025,PFA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-Y,Jujuy,2025,PFA,Violencia familiar o de género,1,1,0,0,0,1,0,0,0,0
+AR-Y,Jujuy,2025,SPF,Registro de carácter ordinario,1,2,0,0,0,1,0,0,0,0
+AR-Z,Santa Cruz,2020,GNA,Intervención como auxiliar de la justicia,1,2,1,0,0,0,0,0,0,0
+AR-Z,Santa Cruz,2020,PNA,En tareas de prevención,1,6,0,1,0,1,0,1,0,0
+AR-Z,Santa Cruz,2021,GNA,Suicidios o intento de suicidio,2,2,0,0,2,0,0,0,0,0
+AR-Z,Santa Cruz,2021,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-Z,Santa Cruz,2024,PFA,Violencia familiar o de género,1,2,0,1,0,0,0,0,0,0
+AR-Z,Santa Cruz,2025,GNA,Suicidios o intento de suicidio,1,1,0,0,0,0,0,0,0,0
+AR-Z,Santa Cruz,2025,PFA,Suicidios o intento de suicidio,1,1,0,0,1,0,0,0,0,0
+AR-Z,Santa Cruz,2025,SPF,Alteración al orden,1,22,0,0,0,45,0,0,0,0

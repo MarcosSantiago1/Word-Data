@@ -3,8 +3,9 @@ Comparador integral: una sola página con todas las vistas del proyecto.
 
 Pestañas de la página:
     General                      los 62 indicadores clave del comparador de países (datos_comparador.json)
-    Seis vistas de 30 KPI        salud epidemiológica, demografía, estado de derecho, macroeconomía,
-                                 logística y comercio exterior, desarrollo urbano (sus matrices maestras)
+    Siete vistas de 30 KPI       salud epidemiológica, demografía, estado de derecho, macroeconomía,
+                                 logística y comercio exterior, desarrollo urbano, sistema educativo
+                                 (sus matrices maestras; la que no esté en etl/ se saltea)
     Resiliencia de ciudades      scorecard UNDRR de las 375 ciudades de +2 millones (10 Esenciales,
                                  salud pública, amenaza, prioridad, evidencia, enfoques y metro)
     Progreso en el tiempo        países, provincias argentinas y subdivisiones de Latinoamérica
@@ -72,9 +73,12 @@ VISTAS = [
      dict(n="kpi", nombre="nombre", que="A_definicion", bien="C_favorable", mal="C_desfavorable")),
     ("urbano", "Desarrollo urbano y territorial", "desarrollo_urbano", "matriz_maestra_30_kpi.csv", "variables_kpi.csv",
      dict(n="kpi", nombre="nombre", que="A_definicion", bien="C_favorable", mal="C_desfavorable")),
+    ("educacion", "Sistema educativo", "educacion_sistema", "matriz_maestra_30_kpi.csv", "variables_kpi.csv",
+     dict(n="kpi", nombre="nombre", que="que_mide", bien="alerta_roja", mal="base_alerta", dim="eje")),
 ]
 # Etiqueta de las columnas "bien" y "mal" de cada matriz
-ETIQ = {"macro": ("Umbral de alerta", "Interdependencia clave"), "demografia": ("Lectura favorable", "Referencia")}
+ETIQ = {"macro": ("Umbral de alerta", "Interdependencia clave"), "demografia": ("Lectura favorable", "Referencia"),
+        "educacion": ("Alerta roja", "De dónde sale la alerta")}
 
 # La matriz demográfica no trae el sentido de cada variable: (patrón, mejor)
 SENTIDO_DEMO = [
@@ -95,6 +99,16 @@ ENFOQUES = [
     ("epu", "Ecología política urbana"), ("vse", "Vulnerabilidad socioeconómica"),
     ("mu", "Metabolismo urbano"), ("pg", "Gobernanza (débil)"), ("viv", "Vivienda precaria"),
 ]
+# código del enfoque -> (índice, pregunta que responde; de GUIA_ENFOQUES_URBANOS.md) y nombre del enfoque en diccionario_indicadores.csv
+ENF_INFO = {
+    "epu": ("Producción del riesgo", "Cómo el poder y la transformación del ambiente producen riesgo", "Ecología política urbana"),
+    "vse": ("Vulnerabilidad socio-espacial", "Cómo las desigualdades condicionan la exposición y la recuperación", "Vulnerabilidad socio-espacial"),
+    "mu": ("Presión metabólica", "Cómo los flujos de agua, energía, materiales y residuos condicionan la resiliencia", "Metabolismo urbano"),
+    "pg": ("Déficit de gobernanza", "Cómo las instituciones y las normas condicionan el espacio y la gestión del riesgo", "Planificación y gobernanza"),
+    "viv": ("Precariedad habitacional", "Cuánta vivienda informal o precaria hay (subíndice de vulnerabilidad socio-espacial, criterio de tugurio ONU-Hábitat)", None),
+}
+# "viv" no tiene su propio grupo en diccionario_indicadores.csv: toma estos 5 de vse (ver GUIA_ENFOQUES_URBANOS.md)
+ENF_VIV_IND = ["tugurios", "sin_saneamiento", "hacinamiento", "vivienda_baja", "baja_costera_baja"]
 
 
 def norm(s):
@@ -112,7 +126,7 @@ ACENTOS = {"indice": "índice", "razon": "razón", "poblacion": "población", "m
            "urbanizacion": "urbanización", "inflacion": "inflación", "pib": "PIB", "co2": "CO2", "tcre": "TCRE",
            "lpi": "LPI", "db": "Doing Business:", "km2": "km²", "teu": "TEU", "ods": "ODS", "fmi": "FMI", "hab": "hab.",
            "vdem": "(V-Dem)", "pct": "%", "x100k": "por 100.000", "x1000": "por 1.000", "x100": "por 100",
-           "usd": "US$", "ppa": "PPA", "edad": "edad", "media": "media", "mediana": "mediana"}
+           "usd": "US$", "ppa": "PPA", "edad": "edad", "media": "media", "mediana": "mediana", "ugm3": "(µg/m³)"}
 
 
 def humano(v):
@@ -154,6 +168,76 @@ def formato(var, unidad, valores):
     return "num", dec
 
 
+# ---------------------------------------------------------------------------
+# Variables combinadas (pedido de la usuaria, 2026-12-26: "complementá las bases tal como recomendás";
+# la lista sale de SIGLAS_Y_VARIABLES_REPETIDAS.md, sección "Variables que conviene combinar").
+# Mismo concepto medido por dos fuentes: se arma una variable nueva sin tocar las originales.
+#   modo "pais": a cada país se le asigna la primera fuente de la lista que tenga algún dato y se usa
+#                solo esa (no se mezclan fuentes dentro de la serie de un país, para no inventar saltos).
+#   modo "anio": además se rellenan los años que le faltan con la fuente siguiente (solo cuando las
+#                dos fuentes publican el mismo número, como la inflación o las camas de la OMS).
+# Estado de derecho no se combina: V-Dem, WJP y BTI miden constructos distintos en escalas distintas,
+# y V-Dem sola ya cubre casi todos los países.
+# ---------------------------------------------------------------------------
+COMBINAR = [
+    dict(id="combinada_inflacion_ipc_pct", modo="anio", unidad="% anual", mejor="bajo",
+         nombre="Inflación anual (Banco Mundial, completada con FMI)",
+         fuentes=[("inflacion_ipc_pct", 1, "Banco Mundial"), ("inflacion_ipc_fmi_pct", 1, "FMI WEO")]),
+    dict(id="combinada_pib_pc_ppa", modo="pais", unidad="US$ PPA constantes", mejor="alto",
+         nombre="PIB per cápita PPA (Banco Mundial; si no tiene, FMI)",
+         fuentes=[("pib_pc_ppp", 1, "Banco Mundial"), ("pib_pc_ppa_constante_fmi", 1, "FMI WEO")]),
+    dict(id="combinada_camas_hospital_x1000", modo="anio", unidad="por 1.000 hab.", mejor="alto",
+         nombre="Camas de hospital (OMS, completada con Banco Mundial)",
+         fuentes=[("camas_hospital_oms_x10000", 0.1, "OMS GHO"), ("camas_hospital_x1000", 1, "Banco Mundial")]),
+    dict(id="combinada_red_ferroviaria_km", modo="pais", unidad="km", mejor="alto",
+         nombre="Red ferroviaria (UIC vía Banco Mundial; si no tiene, CIA World Factbook)",
+         fuentes=[("red_ferroviaria_km", 1, "UIC vía Banco Mundial"), ("red_ferroviaria_km_factbook", 1, "CIA World Factbook")]),
+    dict(id="combinada_contenedores_teu", modo="pais", unidad="TEU", mejor="alto",
+         nombre="Tráfico portuario de contenedores (UNCTAD vía Banco Mundial; si no tiene, ITF/OCDE)",
+         fuentes=[("trafico_contenedores_teu", 1, "UNCTAD vía Banco Mundial"), ("itf_contenedores_maritimos_teu", 1, "ITF/OCDE")]),
+    dict(id="combinada_residuos_municipales_kg_hab", modo="pais", unidad="kg por habitante", mejor="bajo",
+         nombre="Residuos municipales generados por habitante (Eurostat en la UE, OCDE en el resto)",
+         fuentes=[("residuos_municipales_generados_kg_hab", 1, "Eurostat"), ("residuos_municipales_kg_hab", 1, "OCDE")]),
+]
+
+
+def agregar_combinadas(b, anios):
+    """Suma a la base una fila por país para cada variable combinada; devuelve también qué fuente usó cada país."""
+    filas, fuente_pais = [], {}
+    for c in COMBINAR:
+        partes = []
+        for var, factor, nombre in c["fuentes"]:
+            g = b[b.variable == var].drop_duplicates("pais_iso3").set_index("pais_iso3")[anios] * factor
+            partes.append((g, nombre))
+        if not any(len(g) for g, _ in partes):
+            continue
+        isos = sorted(set().union(*[set(g.index) for g, _ in partes]))
+        usado = {}
+        for iso in isos:
+            serie, origen = None, []
+            for g, nombre in partes:
+                if iso not in g.index or not g.loc[iso].notna().any():
+                    continue
+                if serie is None:
+                    serie, origen = g.loc[iso].copy(), [nombre]
+                    if c["modo"] == "pais":
+                        break
+                else:
+                    hueco = serie.isna() & g.loc[iso].notna()
+                    if hueco.any():
+                        serie[hueco] = g.loc[iso][hueco]
+                        origen.append(nombre)
+            if serie is None:
+                continue
+            usado[iso] = " + ".join(origen)
+            fila = {"pais_iso3": iso, "variable": c["id"], **serie.to_dict()}
+            filas.append(fila)
+        fuente_pais[c["id"]] = usado
+    if filas:
+        b = pd.concat([b, pd.DataFrame(filas)], ignore_index=True)
+    return b, fuente_pais
+
+
 def leer_base(isos):
     con = sqlite3.connect(BASE)
     b = pd.read_sql("select * from base_absoluta where nivel='pais' and (apertura is null or apertura='')", con)
@@ -161,7 +245,8 @@ def leer_base(isos):
     anios = [c for c in b.columns if c.isdigit() and ANIO_DESDE <= int(c) <= date.today().year]
     b[anios] = b[anios].apply(pd.to_numeric, errors="coerce")
     b = b[b.pais_iso3.isin(isos) & b[anios].notna().any(axis=1)]
-    return b, anios
+    b, fuente_pais = agregar_combinadas(b, anios)
+    return b, anios, fuente_pais
 
 
 def serie_indicador(g, anios, dec):
@@ -181,6 +266,28 @@ def serie_indicador(g, anios, dec):
     minimo = max(20, 0.6 * n[n > 0].median())
     mediana = [redondear(g[c].median(), dec) if n[c] >= minimo else None for c in cols]
     return a0, serie, mediana
+
+
+def construir_desc_global():
+    """variable -> {desc, unidad}: la mejor descripción/unidad de cualquier vista. Una variable repetida
+    en varias matrices (ver SIGLAS_Y_VARIABLES_REPETIDAS.md) a veces trae descripción solo en una de ellas;
+    esto evita que la otra vista caiga en el nombre crudo de la variable (humano(var)) por las dudas."""
+    out = {}
+    for vid, nombre, carpeta, matriz, archivo_vars, cols in VISTAS:
+        if not archivo_vars or not (ETL / carpeta / archivo_vars).exists():
+            continue
+        v = pd.read_csv(ETL / carpeta / archivo_vars)
+        cvar = "variable" if "variable" in v.columns else "columna"
+        for _, r in v.iterrows():
+            var = str(r[cvar]).strip()
+            desc = "" if pd.isna(r.get("descripcion")) else str(r["descripcion"]).strip()
+            unidad = "" if pd.isna(r.get("unidad")) else str(r["unidad"]).strip()
+            d = out.setdefault(var, {"desc": "", "unidad": ""})
+            if desc and not d["desc"]:
+                d["desc"] = desc
+            if unidad and not d["unidad"]:
+                d["unidad"] = unidad
+    return out
 
 
 def variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base):
@@ -216,15 +323,35 @@ def variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base):
                     for p, m in SENTIDO_DEMO:
                         if d["mejor"] is None and re.search(p, var):
                             d["mejor"] = m
+    return sumar_combinadas(out, vars_base)
+
+
+def sumar_combinadas(out, vars_base):
+    """Si una vista usa alguna variable de un grupo combinable, suma la combinada al mismo KPI, primera."""
+    for c in COMBINAR:
+        presentes = [v for v, _, _ in c["fuentes"] if v in out]
+        if not presentes or c["id"] not in vars_base:
+            continue
+        kpis = sorted({k for v in presentes for k in out[v]["kpis"]})
+        regla = ("para cada país, la primera fuente con dato, sin mezclar fuentes en su serie" if c["modo"] == "pais"
+                 else "la primera fuente y, en los años que le faltan, la siguiente")
+        desc = (f"Variable combinada: {' → '.join(n for _, _, n in c['fuentes'])} ({regla}). "
+                f"Las originales siguen abajo con su fuente.")
+        nuevo = {c["id"]: dict(kpis=kpis, unidad=c["unidad"], mejor=c["mejor"], desc=desc,
+                               fuente="Combinada: " + " / ".join(n for _, _, n in c["fuentes"]), plano="", nombre=c["nombre"])}
+        orden = list(out.items())
+        k = min(i for i, (v, _) in enumerate(orden) if v in presentes)
+        out = dict(orden[:k] + list(nuevo.items()) + orden[k:])
     return out
 
 
-def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, anios, dicc):
+def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, anios, dicc, desc_global):
     matriz = pd.read_csv(ETL / carpeta / archivo_matriz)
     vars_base = set(base.variable)
     meta = variables_de_vista(vid, carpeta, archivo_vars, cols, matriz, vars_base)
+    cdim = cols.get("dim", "dimension")
     temas, kpis, indicadores = [], [], {}
-    for dim in matriz.dimension.drop_duplicates():
+    for dim in matriz[cdim].drop_duplicates():
         temas.append({"id": f"{vid}{len(temas) + 1}", "nombre": dim})
     tema_de = {t["nombre"]: t["id"] for t in temas}
     sin_dato = 0
@@ -235,14 +362,15 @@ def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, 
             continue
         valores = g[anios].stack()
         d = dicc.get(var, {})
-        unidad = m["unidad"] or d.get("unidad") or ""
+        dg = desc_global.get(var, {})
+        unidad = m["unidad"] or dg.get("unidad") or d.get("unidad") or ""
         fmt, dec = formato(var, unidad, valores)
         a0, serie, mediana = serie_indicador(g, anios, dec)
         fuente = m["fuente"] if m["fuente"] not in ("", "ver su paso", "BM", "cálculo propio") else (d.get("fuente") or m["fuente"])
         if fmt == "sino":
             mediana = [None] * len(mediana)   # la mediana de un sí/no no dice nada: la página muestra el % de "sí"
-        desc = m["desc"]
-        nom = desc if desc and not es_formula(desc) and len(desc) <= 110 else humano(var)
+        desc = m["desc"] or dg.get("desc") or ""
+        nom = m.get("nombre") or (desc if desc and not es_formula(desc) and len(desc) <= 110 else humano(var))
         ult = g.drop_duplicates("pais_iso3").set_index("pais_iso3")[anios]
         ultimo = max(int(c) for c in anios if ult[c].notna().any())
         recientes = int(ult[[c for c in anios if int(c) >= ultimo - 4]].notna().any(axis=1).sum())
@@ -256,9 +384,9 @@ def armar_vista(vid, nombre, carpeta, archivo_matriz, archivo_vars, cols, base, 
         ids = [v for v, m in meta.items() if n in m["kpis"] and v in indicadores]
         # métrica principal: la de más países con dato reciente, prefiriendo las que tienen "mejor"
         principal = max(ids, key=lambda v: (indicadores[v]["mejor"] is not None, indicadores[v]["fmt"] != "sino",
-                                            indicadores[v]["_rec"]), default=None)
+                                            indicadores[v]["_rec"], v.startswith("combinada_")), default=None)
         txt = lambda c: "" if c not in r or pd.isna(r[c]) else str(r[c]).strip()
-        kpis.append({"n": n, "tema": tema_de[r["dimension"]], "nombre": txt(cols["nombre"]),
+        kpis.append({"n": n, "tema": tema_de[r[cdim]], "nombre": txt(cols["nombre"]),
                      "que": txt(cols["que"]), "bien": txt(cols["bien"]), "mal": txt(cols["mal"]),
                      "vac": txt(cols.get("vac", "vacios_de_datos")), "vars": ids, "principal": principal})
     for i in indicadores.values():
@@ -296,7 +424,27 @@ def armar_ciudades():
             hit = hechas[hechas.ciudad.map(lambda c: clave in norm(c).replace("santiago de ", "").split(" ")[:2])]
             if len(hit) == 1 and len(cols_e) == 10:
                 mano[hit.id.iloc[0]] = [int(f[c]) for c in cols_e]
+    def num(x, k=None):
+        if x is None or pd.isna(x):
+            return None
+        return round(float(x), k) if k is not None else int(round(float(x)))
+
     enf = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "indices_enfoques.csv").set_index("id")
+    ind_raw = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "indicadores_enfoques.csv").set_index("id")
+    dicc_ind = pd.read_csv(ETL / "enfoques_urbanos" / "datos" / "diccionario_indicadores.csv")
+    nom2cod = {v[2]: k for k, v in ENF_INFO.items() if v[2]}   # "Ecología política urbana" -> "epu", etc.
+    enf_ind = {cod: [] for cod in ENF_INFO}
+    ind_meta = {}
+    for _, r in dicc_ind.iterrows():
+        cod = nom2cod.get(r.enfoque)
+        if cod and r.indicador in ind_raw.columns:
+            enf_ind[cod].append(r.indicador)
+            dec = 0 if "0 o" in str(r.unidad) or "cantidad" in str(r.unidad) else (1 if ind_raw[r.indicador].abs().median() >= 10 else 2)
+            ind_meta[r.indicador] = {"nombre": r.nombre, "unidad": "" if pd.isna(r.unidad) else str(r.unidad),
+                                      "sentido": int(r.sentido), "dec": dec,
+                                      "fuente": "" if pd.isna(r.fuente) else str(r.fuente),
+                                      "mediana": num(ind_raw[r.indicador].median(), dec)}
+    enf_ind["viv"] = [i for i in ENF_VIV_IND if i in ind_raw.columns]   # ya tienen su meta: están también en "vse"
     clu_f = ETL / "clusters_ciudades" / "datos" / "urbano" / "asignacion_ciudades.csv"
     clu = pd.read_csv(clu_f).set_index("id") if clu_f.exists() else pd.DataFrame()
     grupos = {}
@@ -306,11 +454,6 @@ def armar_ciudades():
     met = pd.read_csv(ETL / "metro_ciudades" / "datos" / "metro_ciudades.csv").set_index("ciudad_id")
     ac = RAIZ / "consultas" / "scorecard_undrr" / "alta_confianza" / "datos" / "resumen_ciudades.csv"
     alta = pd.read_csv(ac).set_index("id") if ac.exists() else pd.DataFrame()
-
-    def num(x, k=None):
-        if x is None or pd.isna(x):
-            return None
-        return round(float(x), k) if k is not None else int(round(float(x)))
 
     ciudades = []
     for _, f in a.iterrows():
@@ -328,6 +471,14 @@ def armar_ciudades():
             c["enf"] = [num(enf.at[cid, f"indice_{k}"], 2) for k, _ in ENFOQUES]
             if not pd.isna(enf.at[cid, "tipo_nombre"]):
                 c["tip"] = enf.at[cid, "tipo_nombre"]
+        if cid in ind_raw.index:
+            sub = {}
+            for cod, ids in enf_ind.items():
+                vals = {i: num(ind_raw.at[cid, i], ind_meta[i]["dec"]) for i in ids if not pd.isna(ind_raw.at[cid, i])}
+                if vals:
+                    sub[cod] = vals
+            if sub:
+                c["sub"] = sub
         if cid in clu.index and not pd.isna(clu.at[cid, "grupo"]):
             c["gru"] = grupos.get(int(clu.at[cid, "grupo"]), str(int(clu.at[cid, "grupo"])))
         if cid in met.index:
@@ -339,8 +490,11 @@ def armar_ciudades():
         ciudades.append(c)
     ciudades.sort(key=lambda c: -(c["pob"] or 0))
     print(f"  Ciudades: {len(ciudades)} (a mano con detalle por Esencial: {len(mano)}; con evidencia citada: {len(alta)})")
+    cat_enf = {cod: {"indice": ENF_INFO[cod][0], "pregunta": ENF_INFO[cod][1],
+                      "ind": [{"id": i, **ind_meta[i]} for i in ids]}
+               for cod, ids in enf_ind.items() if ids}
     return {"esenciales": [{"id": e, "nombre": n, "max": maximo[e]} for e, n in ESENCIALES],
-            "enfoques": [{"id": k, "nombre": n} for k, n in ENFOQUES], "ciudades": ciudades}
+            "enfoques": [{"id": k, "nombre": n} for k, n in ENFOQUES], "cat_enf": cat_enf, "ciudades": ciudades}
 
 
 def escribir(nombre, obj):
@@ -353,17 +507,24 @@ def main():
     SALIDA.mkdir(exist_ok=True)
     general = json.loads((ETL / "comparador_paises" / "datos_comparador.json").read_text(encoding="utf-8"))
     isos = [p["iso"] for p in general["paises"]]
-    base, anios = leer_base(isos)
+    base, anios, fuente_pais = leer_base(isos)
     dic = pd.read_csv(ETL / "base_absoluta" / "diccionario_variables.csv")
     dic = dic[dic.nivel == "pais"].drop_duplicates("variable").set_index("variable")
     dicc = {v: {"unidad": "" if pd.isna(r.unidad) else r.unidad, "fuente": "" if pd.isna(r.fuente) else r.fuente}
             for v, r in dic.iterrows()}
 
+    desc_global = construir_desc_global()
     print("Vistas de 30 KPI:")
     textos = {"general": escribir("general.json", general)}
     indice = []
     for vid, nombre, carpeta, matriz, variables, cols in VISTAS:
-        v = armar_vista(vid, nombre, carpeta, matriz, variables, cols, base, anios, dicc)
+        if not (ETL / carpeta / matriz).exists():   # vista de un paso que todavía no está en esta copia de etl/
+            print(f"  {nombre}: no está {carpeta}/{matriz}, se saltea")
+            continue
+        v = armar_vista(vid, nombre, carpeta, matriz, variables, cols, base, anios, dicc, desc_global)
+        for i in v["indicadores"]:   # qué fuente tomó cada país en las combinadas (para el cartel)
+            if i["id"] in fuente_pais:
+                i["fuente_pais"] = {iso: f for iso, f in fuente_pais[i["id"]].items() if iso in i["serie"]}
         textos[vid] = escribir(f"vista_{vid}.json", v)
         indice.append({"id": vid, "nombre": nombre, "kpis": len(v["kpis"]), "variables": len(v["indicadores"])})
     textos["ciudades"] = escribir("ciudades.json", armar_ciudades())

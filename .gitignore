@@ -74,3 +74,8 @@ etl/industria_manufactura/crudos/
 
 # 30 KPI educativos: descargas crudas (UIS, Banco Mundial, OCDE), se rebajan solas
 etl/educacion_sistema/crudos/
+
+# Bases del Ministerio de Seguridad bajadas a mano (más de 25 MB cada una). Ver el paso 20 de
+# etl/argentina_provincias/extraer_argentina_provincias.py; los resúmenes por provincia sí se suben.
+etl/argentina_provincias/crudos/snic/*-BU.csv
+etl/argentina_provincias/crudos/snic/snic-departamentos-anual.csv
