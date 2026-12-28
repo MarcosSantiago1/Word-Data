@@ -3499,20 +3499,20 @@ ECU,ec,idioma,1,Spanish,98.6,0.0,1.0,Castilian; official,2022.0
 ECU,ec,idioma,2,indigenous,3.9,0.0,0.0,"Quechua 3.2%, other indigenous 0.7%",2022.0
 ECU,ec,idioma,3,foreign,2.8,0.0,0.0,,2022.0
 ECU,ec,idioma,4,other,0.6,0.0,0.0,includes Ecuadorian sign language,2022.0
-FLK,fk,religion,1,Christian,57.1,0.0,,,2016.0
-FLK,fk,religion,2,other,1.6,0.0,,,2016.0
-FLK,fk,religion,3,none,35.4,0.0,,,2016.0
-FLK,fk,religion,4,unspecified,6.0,0.0,,,2016.0
-FLK,fk,etnia,1,Falkland Islander,48.3,0.0,,,2016.0
-FLK,fk,etnia,2,British,23.1,0.0,,,2016.0
-FLK,fk,etnia,3,St. Helenian,7.5,0.0,,,2016.0
-FLK,fk,etnia,4,Chilean,4.6,0.0,,,2016.0
-FLK,fk,etnia,5,mixed,6.0,0.0,,,2016.0
-FLK,fk,etnia,6,other,8.5,0.0,,,2016.0
-FLK,fk,etnia,7,unspecified,2.0,0.0,,,2016.0
-FLK,fk,idioma,1,English,89.0,0.0,0.0,,2006.0
-FLK,fk,idioma,2,Spanish,7.7,0.0,0.0,,2006.0
-FLK,fk,idioma,3,other,3.3,0.0,0.0,,2006.0
+MALV,fk,religion,1,Christian,57.1,0.0,,,2016.0
+MALV,fk,religion,2,other,1.6,0.0,,,2016.0
+MALV,fk,religion,3,none,35.4,0.0,,,2016.0
+MALV,fk,religion,4,unspecified,6.0,0.0,,,2016.0
+MALV,fk,etnia,1,Falkland Islander,48.3,0.0,,,2016.0
+MALV,fk,etnia,2,British,23.1,0.0,,,2016.0
+MALV,fk,etnia,3,St. Helenian,7.5,0.0,,,2016.0
+MALV,fk,etnia,4,Chilean,4.6,0.0,,,2016.0
+MALV,fk,etnia,5,mixed,6.0,0.0,,,2016.0
+MALV,fk,etnia,6,other,8.5,0.0,,,2016.0
+MALV,fk,etnia,7,unspecified,2.0,0.0,,,2016.0
+MALV,fk,idioma,1,English,89.0,0.0,0.0,,2006.0
+MALV,fk,idioma,2,Spanish,7.7,0.0,0.0,,2006.0
+MALV,fk,idioma,3,other,3.3,0.0,0.0,,2006.0
 GUY,gy,religion,1,Protestant,34.8,0.0,,"Pentecostal 22.8%, Seventh Day Adventist 5.4%, Anglican 5.2%, Methodist 1.4%",2012.0
 GUY,gy,religion,2,Hindu,24.8,0.0,,,2012.0
 GUY,gy,religion,3,other Christian,20.8,0.0,,,2012.0

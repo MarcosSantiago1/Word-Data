@@ -41,6 +41,10 @@ qué hace, cómo leer el resumen y cómo volver atrás si hiciera falta.
 6. **Escribe el resumen** en `actualizaciones/<fecha>_resumen.md`, suma una fila por paso a
    `actualizaciones/historial.csv` y deja los logs en `actualizaciones/logs/<fecha>/`.
 
+### Islas Malvinas: `MALV`
+
+Lo publicado usa `MALV`, el código propio del proyecto para las Islas Malvinas; las fuentes usan el ISO `FLK`. Al empezar, la rutina vuelve la copia de trabajo a `FLK` (`codigos_propios.py`, inverso) para que los extractores crucen con las fuentes, y `construir_master.py` pasa todas las tablas a `MALV` antes de armar el master. Los crudos descargados (`crudos/`, `datos_crudos/`) quedan como los publica la fuente. Para correr un extractor suelto que cruza con los maestros: `python codigos_propios.py --oficial`, el extractor y después el master.
+
 ## Fuentes que se vuelven a bajar y fuentes fijas
 
 - **Se renuevan:** Banco Mundial, ILOSTAT, WHR, CEPAL, Energía, MAGyP, Argendata, turismo (EOH),

@@ -45,6 +45,9 @@ import pycountry
 import pyreadr
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from codigos_propios import CODIGOS_PROPIOS, a_propio, recodificar_arbol  # Malvinas: MALV en vez de FLK
+
 MASTER = Path(__file__).resolve().parent
 ETL = MASTER.parent
 CRUDOS = MASTER / "crudos"
@@ -142,7 +145,7 @@ DEPENDENCIAS = {
     "ABW": ("NLD", "pais_constituyente"), "CUW": ("NLD", "pais_constituyente"),
     "SXM": ("NLD", "pais_constituyente"), "BES": ("NLD", "municipio_especial"),
     "AIA": ("GBR", "territorio_dependiente"), "BMU": ("GBR", "territorio_dependiente"),
-    "CYM": ("GBR", "territorio_dependiente"), "FLK": ("GBR", "territorio_dependiente"),
+    "CYM": ("GBR", "territorio_dependiente"), "MALV": ("GBR", "territorio_dependiente"),
     "GIB": ("GBR", "territorio_dependiente"), "IOT": ("GBR", "territorio_dependiente"),
     "MSR": ("GBR", "territorio_dependiente"), "PCN": ("GBR", "territorio_dependiente"),
     "SGS": ("GBR", "territorio_dependiente"), "SHN": ("GBR", "territorio_dependiente"),
@@ -174,7 +177,7 @@ OTROS_TIPOS = {
 # Reclamos de soberanía que conviene tener a mano (sobre todo los argentinos)
 RECLAMOS = [
     # territorio, reclamante, subdivisión del reclamante, descripción
-    ("FLK", "ARG", "AR-V", "Islas Malvinas: Argentina las considera parte de Tierra del Fuego, "
+    ("MALV", "ARG", "AR-V", "Islas Malvinas: Argentina las considera parte de Tierra del Fuego, "
                            "Antártida e Islas del Atlántico Sur"),
     ("SGS", "ARG", "AR-V", "Islas Georgias del Sur y Sandwich del Sur"),
     ("ATA", "ARG", "AR-V", "Antártida Argentina (sector 25° O - 74° O)"),
@@ -230,7 +233,7 @@ def regiones_m49():
             if isinstance(nombre, str):
                 filas[int(codigo)] = dict(region_geografica_id=int(codigo), nombre_es=REGION_M49_ES[nombre],
                                           nombre_en=nombre, nivel=nivel, region_padre_id=padre)
-                padre = hoja[r.alpha_3] = int(codigo)
+                padre = hoja[a_propio(r.alpha_3)] = int(codigo)
     tabla = pd.DataFrame(filas.values()).sort_values(["nivel", "region_geografica_id"])
     por_nombre = dict(zip(tabla.nombre_en, tabla.region_geografica_id))
     for iso3, nombre in REGION_M49_MANUAL.items():
@@ -248,7 +251,7 @@ def paises_banco_mundial():
 def dim_pais(region_hoja, bm):
     """Parte de maestros/paises_maestro.csv y le agrega ids, M49, tipo de entidad y soberano."""
     m = pd.read_csv(MAESTROS / "paises_maestro.csv", dtype={"iso_numerico": str}, **LEER)
-    oficial = {c.alpha_3: getattr(c, "official_name", c.name) for c in pycountry.countries}
+    oficial = {a_propio(c.alpha_3): getattr(c, "official_name", c.name) for c in pycountry.countries}
     codigo_region = dict(zip(bm["region.value"], bm["region.id"]))
     codigo_ingreso = dict(zip(bm["incomeLevel.value"], bm["incomeLevel.id"]))
     pais = pd.DataFrame({
@@ -331,6 +334,8 @@ def equivalencias_pais(pais, bm):
         filas.append((id_de[iso3], "nombre_world_happiness_report", "nombre", nombre))
     for codigo, iso3 in ISO3_ILO_A_BANCO_MUNDIAL.items():
         filas.append((id_de[iso3], "codigo_ilostat", "codigo", codigo))
+    for iso3_iso, propio in CODIGOS_PROPIOS.items():  # código ISO de los países con código propio (FLK -> MALV)
+        filas.append((id_de[propio], "iso3_oficial", "codigo", iso3_iso))
     for r in bm.itertuples():  # iso2 del Banco Mundial (difiere de ISO en Kosovo e Islas del Canal)
         filas.append((id_de[r.id], "iso2_banco_mundial", "codigo", r.iso2Code))
     fb = pd.read_csv(FB / "factbook_entidades.csv", **LEER).dropna(subset=["iso3"])
@@ -1019,7 +1024,7 @@ CREATE TABLE dim_nivel_ingreso (           -- clasificación vigente del Banco M
 );
 CREATE TABLE dim_pais (
     pais_id               INTEGER PRIMARY KEY,   -- = ISO 3166-1 numérico (901 Kosovo, 902 Islas del Canal)
-    iso3                  TEXT NOT NULL UNIQUE CHECK (length(iso3) = 3),
+    iso3                  TEXT NOT NULL UNIQUE CHECK (length(iso3) IN (3, 4)),  -- 4: código propio (MALV)
     iso2                  TEXT NOT NULL UNIQUE CHECK (length(iso2) = 2),
     iso_numerico          TEXT UNIQUE,           -- '032'; NULL si no es ISO
     codigo_banco_mundial  TEXT UNIQUE,           -- NULL si el BM no publica datos del territorio
@@ -1863,6 +1868,8 @@ def validar_membresias(con, pais, original):
 
 def main():
     TABLAS.mkdir(exist_ok=True)
+    # Las tablas de cada paso salen con el código ISO de la fuente; desde acá, códigos propios (MALV)
+    recodificar_arbol(ETL)
     print("1. Dimensiones geográficas")
     regiones, region_hoja = regiones_m49()
     bm = paises_banco_mundial()

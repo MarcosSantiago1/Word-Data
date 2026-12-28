@@ -2156,16 +2156,16 @@ ECU,ec,importacion,2,China,CHN,20.0,2023
 ECU,ec,importacion,3,Colombia,COL,7.0,2023
 ECU,ec,importacion,4,Brazil,BRA,4.0,2023
 ECU,ec,importacion,5,Peru,PER,4.0,2023
-FLK,fk,exportacion,1,Spain,ESP,68.0,2023
-FLK,fk,exportacion,2,Morocco,MAR,10.0,2023
-FLK,fk,exportacion,3,USA,USA,8.0,2023
-FLK,fk,exportacion,4,Namibia,NAM,3.0,2023
-FLK,fk,exportacion,5,Germany,DEU,2.0,2023
-FLK,fk,importacion,1,UK,GBR,68.0,2023
-FLK,fk,importacion,2,Greece,GRC,19.0,2023
-FLK,fk,importacion,3,Spain,ESP,11.0,2023
-FLK,fk,importacion,4,Netherlands,NLD,1.0,2023
-FLK,fk,importacion,5,NZ,NZL,0.0,2023
+MALV,fk,exportacion,1,Spain,ESP,68.0,2023
+MALV,fk,exportacion,2,Morocco,MAR,10.0,2023
+MALV,fk,exportacion,3,USA,USA,8.0,2023
+MALV,fk,exportacion,4,Namibia,NAM,3.0,2023
+MALV,fk,exportacion,5,Germany,DEU,2.0,2023
+MALV,fk,importacion,1,UK,GBR,68.0,2023
+MALV,fk,importacion,2,Greece,GRC,19.0,2023
+MALV,fk,importacion,3,Spain,ESP,11.0,2023
+MALV,fk,importacion,4,Netherlands,NLD,1.0,2023
+MALV,fk,importacion,5,NZ,NZL,0.0,2023
 GUY,gy,exportacion,1,USA,USA,20.0,2023
 GUY,gy,exportacion,2,Trinidad and Tobago,TTO,11.0,2023
 GUY,gy,exportacion,3,Netherlands,NLD,10.0,2023

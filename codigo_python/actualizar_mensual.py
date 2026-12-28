@@ -12,6 +12,8 @@ Cómo funciona (paso a paso):
        jurídicos, macroeconómicos)
        -> paso 3 (las suma al panel) -> PIB por grupo internacional -> indicadores sociales -> riesgo en ciudades
        -> scorecard mundial -> cuatro enfoques urbanos -> k-means de ciudades -> metro por ciudad -> modelo unificado (SQLite) -> bases regionales -> base absoluta
+     Islas Malvinas: los extractores trabajan con FLK (el código ISO de las fuentes) y el modelo
+     unificado pasa todo a MALV, el código propio del proyecto (codigos_propios.py).
   3. Si un paso falla (fuente caída, dominio bloqueado, cambio de formato), ese paso vuelve
      a su versión anterior y los siguientes siguen con ella. Nunca se pisan datos buenos.
   4. Controla cada archivo nuevo contra el anterior: si desaparece un archivo, se pierden
@@ -333,6 +335,11 @@ def main():
     todas = [c for _, _, _, carpetas in PASOS for c in carpetas]
     al_empezar = {rel: foto(ETL / rel) for rel in archivos_de(ETL, todas)}
     shutil.copytree(ETL, staging, ignore=NO_COPIAR)
+    # Lo publicado usa los códigos propios (MALV); las fuentes, el ISO (FLK). Durante la extracción la
+    # copia vuelve al ISO para que todo cruce; construir_master.py la pasa de nuevo a MALV.
+    sys.path.insert(0, str(ETL))
+    from codigos_propios import recodificar_arbol
+    recodificar_arbol(staging, inverso=True)
 
     # Algunas carpetas las escriben dos pasos (datos_procesados: paso 1-2 y paso 3). El control se
     # hace en el último que la escribe, y si ese falla se vuelve a la versión de antes del primero.

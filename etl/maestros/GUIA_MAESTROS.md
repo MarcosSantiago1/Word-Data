@@ -76,6 +76,10 @@ Algunas subdivisiones también son "países" en el panel. Puerto Rico es `US-PR`
 sub_sin_duplicar = sub[sub["tambien_pais_iso3"].isna()]
 ```
 
+## Islas Malvinas: `MALV`, no `FLK`
+
+El proyecto identifica a las Islas Malvinas con el código propio `MALV` (por continuidad geográfica e histórica con la Argentina) en lugar del ISO `FLK`. `crear_maestros.py` escribe `FLK`, como las fuentes, y `etl/codigos_propios.py` lo pasa a `MALV` antes de armar el master (la rutina mensual lo hace sola). Si hace falta el código de la fuente: `from codigos_propios import a_oficial; a_oficial("MALV")  # 'FLK'`.
+
 ## Cuidado al leer: Namibia se llama "NA"
 
 El código de Namibia es `NA`, y pandas lo lee como dato faltante. Leé siempre así:

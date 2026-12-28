@@ -21,6 +21,7 @@ import json
 import math
 import re
 import sqlite3
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -28,6 +29,8 @@ import pandas as pd
 
 CARPETA = Path(__file__).resolve().parent
 ETL = CARPETA.parent   # en la rutina mensual es la copia temporal de etl/
+sys.path.insert(0, str(ETL))
+from codigos_propios import a_propio  # el mapa y las banderas vienen con el ISO (FLK); la base, con MALV
 BASE = ETL / "base_absoluta" / "base_absoluta.sqlite"
 ANIO_DESDE = 1990
 MARCA = "/*DATOS_COMPARADOR*/null"
@@ -218,7 +221,7 @@ def armar_mapa(isos, fijo):
     geo = json.loads((CARPETA / "mundo_110m.geojson").read_text(encoding="utf-8"))
     formas, minx, miny, maxx, maxy = {}, 1e9, 1e9, -1e9, -1e9
     for f in geo["features"]:
-        iso = f["properties"]["iso3"]
+        iso = a_propio(f["properties"]["iso3"])
         polis = f["geometry"]["coordinates"]
         if f["geometry"]["type"] == "Polygon":
             polis = [polis]
@@ -306,6 +309,7 @@ def main():
     # banderas.json: PNG chicos de flag-icons (MIT), hechos una sola vez con generar_banderas.js
     ruta_b = CARPETA / "banderas.json"
     banderas = json.loads(ruta_b.read_text(encoding="utf-8")) if ruta_b.exists() else {}
+    banderas = {a_propio(k): v for k, v in banderas.items()}
     paises = []
     for iso in isos:
         perfil = {}

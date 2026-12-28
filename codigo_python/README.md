@@ -63,6 +63,7 @@ Cada paso usa lo que dejaron los anteriores. Es el mismo orden que sigue `actual
 | Script | Qué hace |
 |---|---|
 | `actualizar_mensual.py` | Corre los pasos 1 a 8, el 10, el 13, el 14, el 16, el 17, el 18, el 19, el 12, el 21, el 22, el 23, el 24, el 25, el 26, el 27, el 28, el 29 y el 31 con datos frescos en una carpeta temporal, compara con la versión anterior y publica solo lo que salió bien (guarda la versión vieja en `etl/historial/`). `--prueba` corre sin publicar. |
+| `codigos_propios.py` | Códigos propios del proyecto en lugar del ISO: Islas Malvinas = `MALV` (no `FLK`). `construir_master.py` lo aplica a todas las tablas procesadas antes de armar el master, y la actualización mensual vuelve la copia de trabajo a `FLK` al empezar para cruzar con las fuentes. Suelto: `python codigos_propios.py` (a `MALV`) o `--oficial` (a `FLK`). |
 | `chequear_fuentes.py` | Prueba si cada una de las 39 fuentes que se renuevan sigue respondiendo y avisa cuáles podrían estar discontinuadas. Lo llama la actualización mensual; también se corre solo. |
 | `actualizar_copia.py` | Rehace esta carpeta (solo existe acá, no en `etl/`). |
 
