@@ -7,7 +7,7 @@ solo archivo que se abre con cualquier programa de SQLite, con Python o desde Co
 |---|---|---|
 | `base_argentina.sqlite` | Argentina: datos nacionales (2000-2024) + las 24 provincias | 5 MB |
 | `base_latam.sqlite` | América Latina y el Caribe: 52 países y territorios + sus subdivisiones con datos (Argentina, Brasil, Chile, Colombia, México, Perú y 11 más con temperatura o gobernantes) | 29 MB |
-| `base_mundial.sqlite` | Los 251 países y territorios + todas las subdivisiones con datos | 39 MB |
+| `base_mundial.sqlite` | Los 251 países y territorios + todas las subdivisiones con datos (desde el 27-12-2026 también las del resto del mundo: IDH, PIB regional, OCDE, temperatura y Wikidata de `subnacional_mundo/`) | 104 MB; en GitHub va comprimida como `base_mundial.sqlite.gz` (descomprimir con `gunzip -k base_mundial.sqlite.gz`) |
 
 `resumen_bases.csv` dice cuántas filas tiene cada tabla en cada base.
 

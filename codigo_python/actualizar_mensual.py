@@ -51,7 +51,8 @@ HISTORIAL = ETL / "historial"
 BACKUPS_A_CONSERVAR = 3
 CAIDA_MAXIMA_FILAS = 0.05  # más de 5 % menos filas = sospechoso
 # Tablas que salen de Wikidata (editada por voluntarios) varían más de un mes a otro
-CAIDA_MAXIMA_POR_ARCHIVO = {"latam_subnacional/gobernantes_subdivision.csv": 0.20}
+CAIDA_MAXIMA_POR_ARCHIVO = {"latam_subnacional/gobernantes_subdivision.csv": 0.20,
+                            "subnacional_mundo/gobernantes_subdivision.csv": 0.20}
 # Una columna que pierde más de 20 % de sus datos = descarga cortada (p. ej. Wikidata con timeout)
 CAIDA_MAXIMA_DATOS = 0.20
 LIMITE_SEGUNDOS_PASO = 3 * 3600
@@ -70,6 +71,9 @@ PASOS = [
      [["argentina_provincias/extraer_argentina_provincias.py"]], ["argentina_provincias"]),
     ("latam", "Latinoamérica por subdivisión",  # lee maestros/ y argentina_provincias/
      [["latam_subnacional/extraer_latam_subnacional.py"]], ["latam_subnacional"]),
+    ("mundo_subnacional", "El mundo por subdivisión: IDH (Global Data Lab), PIB regional (DOSE, Kummu), "
+     "OCDE regional de 54 países, temperatura (CCKP) y Wikidata (población, superficie, capital, gobernantes)",
+     [["subnacional_mundo/extraer_subnacional_mundo.py"]], ["subnacional_mundo"]),  # lee maestros/ y usa definiciones de latam_subnacional/
     ("dimensiones_nuevas", "Migración, clima, capital social, gobernanza, deuda y federalismo fiscal",
      [["fuentes_nuevas/extraer_dimensiones_nuevas.py"]], ["fuentes_nuevas"]),  # lee maestros/ y argentina_provincias/
     ("suicidio", "Tasa de suicidio estandarizada por edad (OMS)",
