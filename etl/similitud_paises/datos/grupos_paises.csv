@@ -1,0 +1,688 @@
+perfil,iso3,pais,grupo,silueta,distancia_centro,pc1,pc2
+productivo,AFG,Afganistán,1,0.515,1.175,2.205,-0.694
+productivo,AGO,Angola,1,0.349,0.989,1.739,0.766
+productivo,ALB,Albania,1,0.034,0.978,0.634,-0.365
+productivo,ARE,Emiratos Árabes Unidos,2,0.297,1.102,-1.093,1.119
+productivo,ARG,Argentina,3,0.099,0.778,-0.534,-0.084
+productivo,ARM,Armenia,3,0.164,1.039,0.003,-0.014
+productivo,AUS,Australia,3,0.216,1.064,-0.924,-0.184
+productivo,AUT,Austria,4,0.597,0.492,-1.807,0.04
+productivo,AZE,Azerbaiyán,2,0.249,1.115,1.026,0.938
+productivo,BDI,Burundi,1,0.539,1.271,2.674,-0.458
+productivo,BEL,Bélgica,4,0.514,0.689,-1.853,-0.276
+productivo,BEN,Benín,1,0.511,0.645,1.397,-0.322
+productivo,BFA,Burkina Faso,1,0.536,0.566,1.781,0.467
+productivo,BGD,Bangladés,1,0.211,1.31,0.663,0.697
+productivo,BGR,Bulgaria,4,0.491,0.304,-1.193,0.076
+productivo,BHR,Baréin,2,0.419,0.692,-0.684,1.237
+productivo,BHS,Bahamas,3,0.439,1.34,-0.582,-1.932
+productivo,BIH,Bosnia y Herzegovina,4,0.213,0.864,-0.482,0.195
+productivo,BLR,Bielorrusia,4,0.26,0.942,-0.723,0.879
+productivo,BLZ,Belice,3,0.448,0.879,0.178,-1.488
+productivo,BOL,Bolivia,2,0.041,1.019,0.711,0.361
+productivo,BRA,Brasil,3,0.071,0.838,-0.509,-0.014
+productivo,BRB,Barbados,3,0.363,1.02,-1.104,-1.451
+productivo,BRN,Brunéi,2,0.513,0.875,-0.246,1.299
+productivo,BTN,Bután,1,0.444,0.554,1.292,0.023
+productivo,BWA,Botsuana,3,0.416,0.458,-0.325,-0.352
+productivo,CAF,República Centroafricana,1,0.569,0.731,1.745,0.137
+productivo,CAN,Canadá,4,0.278,0.78,-1.248,0.104
+productivo,CHE,Suiza,4,0.579,0.717,-2.039,0.148
+productivo,CHL,Chile,2,0.218,0.663,-0.24,0.365
+productivo,CHN,China,4,0.388,1.276,-1.045,1.141
+productivo,CIV,Costa de Marfil,1,0.564,0.325,1.426,-0.1
+productivo,CMR,Camerún,1,0.568,0.122,1.424,0.048
+productivo,COD,República Democrática del Congo,1,0.313,1.265,1.993,0.602
+productivo,COG,Congo,2,0.138,1.135,1.06,1.132
+productivo,COL,Colombia,3,0.2,0.868,-0.019,-0.019
+productivo,COM,Comoras,1,0.308,1.117,1.378,-1.136
+productivo,CPV,Cabo Verde,3,0.483,0.807,0.133,-1.216
+productivo,CRI,Costa Rica,4,0.091,0.817,-0.82,-0.444
+productivo,CUB,Cuba,3,0.473,0.402,-0.292,-0.55
+productivo,CYP,Chipre,3,0.189,0.844,-1.185,-0.705
+productivo,CZE,República Checa,4,0.571,0.835,-1.786,0.755
+productivo,DEU,Alemania,4,0.585,0.726,-2.031,0.276
+productivo,DJI,Yibuti,3,0.39,0.412,-0.649,-0.928
+productivo,DNK,Dinamarca,4,0.579,0.397,-1.669,-0.03
+productivo,DOM,República Dominicana,3,0.374,0.387,-0.494,-0.433
+productivo,DZA,Argelia,2,0.538,0.65,0.32,1.285
+productivo,ECU,Ecuador,1,0.118,0.952,0.638,-0.052
+productivo,EGY,Egipto,2,0.125,1.027,-0.028,0.471
+productivo,ESP,España,4,0.341,0.695,-1.388,-0.45
+productivo,EST,Estonia,4,0.541,0.249,-1.359,-0.053
+productivo,ETH,Etiopía,1,0.507,1.244,2.501,-0.788
+productivo,FIN,Finlandia,4,0.613,0.32,-1.624,0.154
+productivo,FJI,Fiyi,3,0.026,1.172,0.792,-0.91
+productivo,FRA,Francia,4,0.425,0.792,-1.731,-0.492
+productivo,GAB,Gabón,2,0.429,0.826,0.673,1.384
+productivo,GBR,Reino Unido,4,0.368,0.878,-1.752,-0.492
+productivo,GEO,Georgia,3,0.252,0.848,0.309,-0.595
+productivo,GHA,Ghana,1,0.336,0.731,1.282,0.42
+productivo,GIN,Guinea,1,0.478,0.848,1.924,0.71
+productivo,GMB,Gambia,1,0.17,1.482,1.496,-1.325
+productivo,GNB,Guinea-Bisáu,1,0.521,1.304,2.405,-0.493
+productivo,GRC,Grecia,3,0.315,0.481,-0.815,-0.744
+productivo,GTM,Guatemala,3,0.149,1.166,0.126,-0.088
+productivo,GUY,Guyana,2,0.487,1.149,0.431,1.518
+productivo,HKG,Hong Kong,3,0.042,1.309,-1.585,-1.191
+productivo,HND,Honduras,3,0.117,0.996,0.393,-0.234
+productivo,HRV,Croacia,4,0.298,0.615,-1.147,-0.287
+productivo,HTI,Haití,1,0.401,0.744,1.052,-0.398
+productivo,HUN,Hungría,4,0.618,0.32,-1.581,0.339
+productivo,IDN,Indonesia,2,0.137,1.295,0.283,0.982
+productivo,IND,India,1,0.076,1.7,0.376,0.697
+productivo,IRL,Irlanda,4,0.528,1.099,-1.93,0.892
+productivo,IRN,Irán,2,0.467,0.688,-0.03,1.578
+productivo,IRQ,Irak,2,0.451,1.183,0.309,1.13
+productivo,ISL,Islandia,3,0.099,0.84,-1.185,-0.74
+productivo,ISR,Israel,4,0.504,0.863,-2.039,-0.314
+productivo,ITA,Italia,4,0.585,0.196,-1.482,0.058
+productivo,JAM,Jamaica,3,0.431,0.61,0.063,-0.635
+productivo,JOR,Jordania,3,0.28,0.516,-0.701,-0.409
+productivo,JPN,Japón,4,0.583,0.706,-2.032,0.265
+productivo,KAZ,Kazajistán,2,0.438,0.367,-0.37,0.86
+productivo,KEN,Kenia,1,0.353,1.033,1.249,-0.893
+productivo,KGZ,Kirguistán,2,0.168,0.795,0.141,0.368
+productivo,KHM,Camboya,1,0.078,1.521,0.687,1.113
+productivo,KOR,Corea del Sur,4,0.54,1.044,-1.917,0.849
+productivo,KWT,Kuwait,2,0.474,0.984,-0.672,1.491
+productivo,LAO,Laos,1,0.614,0.545,1.986,0.033
+productivo,LBN,Líbano,3,0.464,0.829,-0.729,-1.485
+productivo,LBR,Liberia,1,0.585,0.733,2.219,-0.071
+productivo,LBY,Libia,2,0.402,1.166,0.237,0.837
+productivo,LCA,Santa Lucía,3,0.485,0.887,-0.476,-1.652
+productivo,LKA,Sri Lanka,3,0.034,1.35,0.111,0.05
+productivo,LSO,Lesoto,1,0.086,1.031,0.547,0.194
+productivo,LTU,Lituania,4,0.486,0.351,-1.29,-0.092
+productivo,LUX,Luxemburgo,3,0.205,1.14,-1.389,-1.277
+productivo,LVA,Letonia,4,0.263,0.638,-0.967,-0.327
+productivo,MAC,Macao,3,0.413,1.711,-0.324,-2.036
+productivo,MAR,Marruecos,4,0.07,1.24,-0.116,0.089
+productivo,MDA,Moldavia,1,0.144,1.16,0.771,-0.829
+productivo,MDG,Madagascar,1,0.599,0.811,2.198,-0.116
+productivo,MDV,Maldivas,3,0.42,1.459,0.102,-2.043
+productivo,MEX,México,4,0.426,0.659,-0.914,0.667
+productivo,MKD,Macedonia del Norte,4,0.469,0.444,-0.9,0.241
+productivo,MLI,Mali,1,0.566,0.969,2.265,0.213
+productivo,MLT,Malta,4,0.182,1.109,-1.617,-0.837
+productivo,MMR,Myanmar,1,0.309,1.14,1.136,0.891
+productivo,MNE,Montenegro,3,0.5,0.265,-0.514,-0.957
+productivo,MNG,Mongolia,2,0.384,0.831,0.756,1.07
+productivo,MOZ,Mozambique,1,0.513,1.065,2.464,0.176
+productivo,MRT,Mauritania,1,0.279,0.924,1.36,0.337
+productivo,MUS,Mauricio,3,0.475,0.282,-0.561,-0.985
+productivo,MWI,Malaui,1,0.53,1.05,2.11,-0.63
+productivo,MYS,Malasia,4,0.375,0.937,-1.058,1.052
+productivo,NAM,Namibia,3,0.114,1.036,0.395,-0.137
+productivo,NCL,Nueva Caledonia,3,0.276,0.879,-0.732,-0.241
+productivo,NER,Níger,1,0.55,0.968,2.413,0.32
+productivo,NGA,Nigeria,1,0.242,0.852,1.091,0.258
+productivo,NIC,Nicaragua,1,0.277,0.786,0.733,0.032
+productivo,NLD,Países Bajos,4,0.437,0.726,-1.684,-0.419
+productivo,NOR,Noruega,2,0.07,1.173,-1.141,0.592
+productivo,NPL,Nepal,1,0.22,0.939,0.902,-0.73
+productivo,NZL,Nueva Zelanda,3,0.348,0.519,-0.804,-0.946
+productivo,OMN,Omán,2,0.459,0.99,-0.563,1.787
+productivo,PAK,Pakistán,1,0.293,1.195,0.647,0.226
+productivo,PAN,Panamá,3,0.427,0.746,0.178,-0.775
+productivo,PER,Perú,2,0.244,0.841,0.57,0.41
+productivo,PHL,Filipinas,4,0.381,0.747,-0.632,0.243
+productivo,PNG,Papúa Nueva Guinea,1,0.211,1.36,1.763,0.539
+productivo,POL,Polonia,4,0.593,0.214,-1.31,0.373
+productivo,PRT,Portugal,4,0.326,0.667,-1.304,-0.422
+productivo,PRY,Paraguay,2,-0.038,1.26,0.153,0.25
+productivo,PSE,Palestina,3,0.177,0.637,-0.514,-0.392
+productivo,PYF,Polinesia Francesa,3,0.445,0.929,-0.823,-1.504
+productivo,QAT,Catar,2,0.432,1.135,-0.833,1.54
+productivo,ROU,Rumania,4,0.551,0.459,-1.146,0.578
+productivo,RUS,Rusia,2,0.228,0.812,-0.818,0.796
+productivo,RWA,Ruanda,1,0.24,0.779,0.922,-0.39
+productivo,SAU,Arabia Saudí,2,0.5,0.759,-0.557,1.27
+productivo,SDN,Sudán,1,0.568,0.18,1.504,0.147
+productivo,SEN,Senegal,1,0.223,0.843,0.76,0.172
+productivo,SGP,Singapur,4,0.548,0.747,-2.041,-0.083
+productivo,SLB,Islas Salomón,1,0.606,0.413,1.9,-0.147
+productivo,SLE,Sierra Leona,1,0.591,0.608,2.051,-0.309
+productivo,SLV,El Salvador,3,0.137,0.784,-0.364,-0.212
+productivo,SRB,Serbia,4,0.395,0.612,-0.729,0.175
+productivo,STP,Santo Tomé y Príncipe,3,0.438,1.179,0.117,-1.867
+productivo,SUR,Surinam,2,0.172,0.897,-0.446,1.143
+productivo,SVK,Eslovaquia,4,0.59,0.598,-1.605,0.676
+productivo,SVN,Eslovenia,4,0.603,0.557,-1.667,0.584
+productivo,SWE,Suecia,4,0.573,0.54,-1.824,-0.064
+productivo,SWZ,Esuatini,2,0.16,1.0,-0.047,0.75
+productivo,TGO,Togo,1,0.519,0.302,1.379,-0.277
+productivo,THA,Tailandia,4,0.268,1.108,-0.304,0.464
+productivo,TJK,Tayikistán,1,0.468,0.555,1.52,0.461
+productivo,TLS,Timor Oriental,1,0.223,1.289,1.476,-0.943
+productivo,TON,Tonga,3,0.193,0.941,0.526,-0.847
+productivo,TTO,Trinidad y Tobago,2,0.303,0.658,-0.638,0.745
+productivo,TUN,Túnez,4,0.295,0.692,-0.664,0.152
+productivo,TUR,Turquía,4,0.438,0.464,-0.884,0.185
+productivo,TZA,Tanzania,1,0.562,0.954,2.388,-0.396
+productivo,UGA,Uganda,1,0.614,0.604,2.065,-0.124
+productivo,UKR,Ucrania,3,0.194,0.802,-0.238,-0.147
+productivo,URY,Uruguay,3,0.305,0.583,-0.449,-0.8
+productivo,USA,Estados Unidos,4,0.41,0.9,-1.915,-0.365
+productivo,UZB,Uzbekistán,2,0.156,1.049,0.533,0.956
+productivo,VCT,San Vicente y las Granadinas,3,0.514,0.751,-0.313,-1.517
+productivo,VNM,Vietnam,4,0.102,1.821,-0.271,1.458
+productivo,WSM,Samoa,3,0.473,0.539,0.15,-0.968
+productivo,YEM,Yemen,1,0.439,0.513,1.13,-0.353
+productivo,ZAF,Sudáfrica,3,0.191,0.83,-0.518,-0.002
+productivo,ZMB,Zambia,1,0.33,0.96,1.586,0.366
+productivo,ZWE,Zimbabue,1,0.436,0.682,1.55,0.621
+administrativo,AFG,Afganistán,1,0.387,1.417,2.547,0.223
+administrativo,AGO,Angola,1,0.271,1.283,1.555,-0.321
+administrativo,ALB,Albania,2,0.351,0.847,-0.203,0.042
+administrativo,ARE,Emiratos Árabes Unidos,3,0.081,1.874,-1.202,-1.288
+administrativo,ARG,Argentina,2,0.314,1.017,-0.168,-0.019
+administrativo,ARM,Armenia,2,0.304,1.064,-0.056,0.14
+administrativo,AUS,Australia,3,0.517,0.997,-2.892,-0.442
+administrativo,AUT,Austria,3,0.455,1.117,-2.517,0.715
+administrativo,AZE,Azerbaiyán,2,0.2,1.641,0.222,0.294
+administrativo,BDI,Burundi,1,0.36,1.143,2.112,-0.012
+administrativo,BEL,Bélgica,3,0.509,0.861,-2.606,0.505
+administrativo,BEN,Benín,2,0.29,1.24,-0.196,-0.729
+administrativo,BFA,Burkina Faso,2,0.052,1.302,0.601,0.017
+administrativo,BGD,Bangladés,1,0.213,1.459,1.41,-0.737
+administrativo,BGR,Bulgaria,2,0.305,1.07,-0.272,0.569
+administrativo,BHR,Baréin,2,0.174,1.871,0.062,-0.883
+administrativo,BIH,Bosnia y Herzegovina,2,0.183,1.484,0.205,1.064
+administrativo,BLR,Bielorrusia,2,0.135,1.908,0.428,0.737
+administrativo,BOL,Bolivia,1,0.138,1.35,1.205,0.084
+administrativo,BRA,Brasil,2,0.128,1.775,-0.615,0.757
+administrativo,BRB,Barbados,2,0.019,1.801,-0.903,0.059
+administrativo,BTN,Bután,2,0.012,2.088,-0.921,-0.699
+administrativo,BWA,Botsuana,2,0.156,1.679,-0.57,0.15
+administrativo,CAF,República Centroafricana,1,0.42,1.3,2.702,-0.381
+administrativo,CAN,Canadá,3,0.453,1.057,-2.464,-0.251
+administrativo,CHE,Suiza,3,0.408,1.406,-2.514,-0.958
+administrativo,CHL,Chile,3,0.204,1.276,-1.454,-0.685
+administrativo,CHN,China,2,0.243,1.186,0.097,-0.449
+administrativo,CIV,Costa de Marfil,1,0.035,1.393,0.901,-0.34
+administrativo,CMR,Camerún,1,0.332,1.104,1.909,-0.248
+administrativo,COD,República Democrática del Congo,1,0.425,1.052,2.419,-0.224
+administrativo,COG,Congo,1,0.278,1.238,1.692,0.238
+administrativo,COL,Colombia,2,0.286,1.167,-0.249,0.063
+administrativo,COM,Comoras,1,0.227,1.176,1.344,-0.083
+administrativo,CPV,Cabo Verde,2,0.29,1.074,-0.295,-0.23
+administrativo,CRI,Costa Rica,2,0.014,1.756,-0.944,-1.036
+administrativo,CYP,Chipre,3,0.215,1.186,-1.475,0.389
+administrativo,CZE,República Checa,3,0.403,1.012,-2.081,0.142
+administrativo,DEU,Alemania,3,0.467,1.217,-2.713,-0.052
+administrativo,DJI,Yibuti,1,0.192,1.377,1.279,-0.154
+administrativo,DNK,Dinamarca,3,0.434,1.66,-3.106,0.538
+administrativo,DOM,República Dominicana,2,0.194,1.059,0.279,-0.603
+administrativo,DZA,Argelia,2,0.067,1.109,0.674,0.394
+administrativo,ECU,Ecuador,1,0.016,1.783,0.965,0.828
+administrativo,EGY,Egipto,1,0.134,1.114,1.079,-0.258
+administrativo,ERI,Eritrea,1,0.327,1.479,2.222,0.963
+administrativo,ESP,España,3,0.371,0.902,-1.859,0.142
+administrativo,EST,Estonia,3,0.515,1.011,-2.875,-0.168
+administrativo,ETH,Etiopía,1,0.247,1.567,1.607,-0.896
+administrativo,FIN,Finlandia,3,0.499,1.245,-3.025,0.63
+administrativo,FJI,Fiyi,2,0.188,1.221,-0.589,0.137
+administrativo,FRA,Francia,3,0.48,0.932,-2.479,0.655
+administrativo,GAB,Gabón,1,0.175,1.631,1.325,0.247
+administrativo,GBR,Reino Unido,3,0.501,0.737,-2.461,-0.012
+administrativo,GEO,Georgia,2,0.164,1.603,-0.661,-0.225
+administrativo,GHA,Ghana,2,0.1,1.155,0.521,-0.712
+administrativo,GIN,Guinea,1,0.384,0.975,2.069,-0.25
+administrativo,GMB,Gambia,2,0.138,1.297,0.333,-0.227
+administrativo,GNB,Guinea-Bisáu,1,0.387,1.214,2.245,-0.139
+administrativo,GNQ,Guinea Ecuatorial,1,0.36,1.372,2.291,0.086
+administrativo,GRC,Grecia,3,0.146,1.684,-1.439,0.982
+administrativo,GTM,Guatemala,1,0.042,1.542,0.89,-0.566
+administrativo,GUY,Guyana,2,0.095,1.027,0.591,-0.203
+administrativo,HKG,Hong Kong,3,0.226,1.801,-1.764,-1.441
+administrativo,HND,Honduras,1,0.089,1.423,1.034,0.169
+administrativo,HRV,Croacia,2,-0.001,1.524,-1.058,0.924
+administrativo,HTI,Haití,1,0.369,1.283,2.264,-0.335
+administrativo,HUN,Hungría,2,0.025,1.31,-1.006,0.764
+administrativo,IDN,Indonesia,2,0.098,1.407,0.551,-0.789
+administrativo,IND,India,2,0.126,1.736,0.333,-0.418
+administrativo,IRL,Irlanda,3,0.362,1.292,-2.121,-1.062
+administrativo,IRN,Irán,1,0.27,1.158,1.544,-0.519
+administrativo,IRQ,Irak,1,0.209,1.607,1.574,0.789
+administrativo,ISL,Islandia,3,0.474,0.828,-2.36,0.254
+administrativo,ISR,Israel,3,0.365,0.947,-1.86,0.25
+administrativo,ITA,Italia,3,0.269,1.362,-1.708,0.949
+administrativo,JAM,Jamaica,2,0.118,1.367,-0.798,0.057
+administrativo,JOR,Jordania,2,0.234,1.106,-0.502,-0.206
+administrativo,JPN,Japón,3,0.483,0.713,-2.327,-0.378
+administrativo,KAZ,Kazajistán,2,0.245,1.32,0.076,-0.638
+administrativo,KEN,Kenia,2,0.109,1.179,0.471,-0.447
+administrativo,KGZ,Kirguistán,2,0.179,1.305,0.349,0.552
+administrativo,KHM,Camboya,1,0.298,1.123,1.714,-0.357
+administrativo,KOR,Corea del Sur,3,0.394,1.13,-2.128,-0.723
+administrativo,KWT,Kuwait,2,0.122,1.523,-0.74,1.077
+administrativo,LAO,Laos,1,0.247,1.142,1.464,-0.008
+administrativo,LBN,Líbano,1,0.338,0.953,1.79,-0.563
+administrativo,LBR,Liberia,1,0.239,1.164,1.4,0.125
+administrativo,LBY,Libia,1,0.17,2.585,1.977,2.267
+administrativo,LKA,Sri Lanka,2,0.218,1.435,-0.008,-0.758
+administrativo,LSO,Lesoto,2,0.142,2.198,0.098,1.706
+administrativo,LTU,Lituania,3,0.418,0.712,-1.99,-0.05
+administrativo,LUX,Luxemburgo,3,0.474,1.393,-3.06,0.233
+administrativo,LVA,Letonia,3,0.453,0.741,-2.165,0.013
+administrativo,MAR,Marruecos,2,0.269,1.054,0.056,0.115
+administrativo,MDA,Moldavia,2,0.241,1.138,-0.517,0.407
+administrativo,MDG,Madagascar,1,0.354,0.953,1.839,-0.535
+administrativo,MDV,Maldivas,2,0.249,1.326,-0.336,0.443
+administrativo,MEX,México,2,0.224,1.289,0.249,-0.054
+administrativo,MKD,Macedonia del Norte,2,0.312,1.067,-0.265,0.208
+administrativo,MLI,Mali,1,0.252,1.067,1.433,-0.116
+administrativo,MLT,Malta,2,-0.073,1.26,-1.176,0.239
+administrativo,MMR,Myanmar,1,0.334,1.216,2.033,-0.184
+administrativo,MNE,Montenegro,2,-0.024,1.298,-1.059,0.563
+administrativo,MNG,Mongolia,2,0.209,1.437,0.18,0.473
+administrativo,MOZ,Mozambique,1,0.171,1.422,1.337,0.601
+administrativo,MRT,Mauritania,1,0.279,0.982,1.498,-0.16
+administrativo,MUS,Mauricio,2,-0.038,1.225,-1.112,-0.327
+administrativo,MWI,Malaui,2,0.062,1.132,0.597,-0.113
+administrativo,MYS,Malasia,2,0.127,1.391,-0.698,-0.872
+administrativo,NAM,Namibia,2,0.145,1.873,-0.585,0.776
+administrativo,NER,Níger,1,0.118,1.277,1.039,-0.713
+administrativo,NGA,Nigeria,1,0.251,1.321,1.483,-0.886
+administrativo,NIC,Nicaragua,1,0.3,1.275,1.912,0.594
+administrativo,NLD,Países Bajos,3,0.537,0.807,-2.781,0.032
+administrativo,NOR,Noruega,3,0.53,1.085,-3.072,0.256
+administrativo,NPL,Nepal,2,0.03,1.391,0.648,-0.158
+administrativo,NZL,Nueva Zelanda,3,0.447,1.367,-2.851,-0.232
+administrativo,OMN,Omán,2,0.18,1.384,-0.565,-0.516
+administrativo,PAK,Pakistán,1,0.273,0.969,1.443,-0.297
+administrativo,PAN,Panamá,2,0.22,1.417,0.03,-0.686
+administrativo,PER,Perú,2,0.277,1.101,0.024,-0.404
+administrativo,PHL,Filipinas,2,0.154,1.289,0.369,-0.358
+administrativo,PNG,Papúa Nueva Guinea,1,0.168,1.684,1.236,-0.295
+administrativo,POL,Polonia,3,0.196,1.453,-1.504,0.711
+administrativo,PRT,Portugal,3,0.172,1.313,-1.434,0.549
+administrativo,PRY,Paraguay,1,0.113,1.237,1.057,-0.311
+administrativo,QAT,Catar,2,0.168,1.839,-0.501,-0.512
+administrativo,ROU,Rumania,2,0.217,1.221,-0.499,0.41
+administrativo,RUS,Rusia,2,0.117,1.658,0.528,0.293
+administrativo,RWA,Ruanda,2,0.203,1.531,-0.444,-0.947
+administrativo,SAU,Arabia Saudí,2,0.252,1.554,-0.208,-0.633
+administrativo,SDN,Sudán,1,0.412,1.301,2.655,-0.305
+administrativo,SEN,Senegal,2,0.225,1.086,0.125,-0.163
+administrativo,SGP,Singapur,3,0.311,2.09,-2.5,-1.966
+administrativo,SLB,Islas Salomón,2,0.154,1.735,0.188,0.684
+administrativo,SLE,Sierra Leona,1,0.064,1.412,0.994,-0.436
+administrativo,SLV,El Salvador,2,0.042,1.506,0.759,0.461
+administrativo,SOM,Somalia,1,0.278,2.105,2.436,0.353
+administrativo,SRB,Serbia,2,0.26,1.257,-0.385,0.754
+administrativo,SSD,Sudán del Sur,1,0.356,1.686,2.626,0.133
+administrativo,STP,Santo Tomé y Príncipe,2,0.075,1.584,0.542,-0.164
+administrativo,SUR,Surinam,2,0.144,1.734,0.239,0.774
+administrativo,SVK,Eslovaquia,2,0.102,1.567,-0.764,0.99
+administrativo,SVN,Eslovenia,3,0.314,1.166,-1.752,0.682
+administrativo,SWE,Suecia,3,0.544,0.942,-2.984,0.316
+administrativo,SWZ,Esuatini,1,0.055,1.901,1.014,0.972
+administrativo,SYC,Seychelles,3,0.105,1.621,-1.297,-0.077
+administrativo,TCD,Chad,1,0.384,1.458,2.592,0.312
+administrativo,TGO,Togo,2,0.063,1.391,0.612,-0.605
+administrativo,THA,Tailandia,2,0.318,1.078,-0.187,-0.634
+administrativo,TJK,Tayikistán,1,0.194,1.355,1.475,0.379
+administrativo,TKM,Turkmenistán,1,0.393,1.222,2.403,-0.159
+administrativo,TLS,Timor Oriental,2,0.197,2.028,-0.182,1.618
+administrativo,TTO,Trinidad y Tobago,2,0.271,1.139,-0.049,0.107
+administrativo,TUN,Túnez,2,0.302,0.585,0.128,0.097
+administrativo,TUR,Turquía,2,0.17,1.263,0.459,0.27
+administrativo,TZA,Tanzania,2,0.082,1.621,0.433,-0.712
+administrativo,UGA,Uganda,1,0.137,1.372,1.1,-0.46
+administrativo,UKR,Ucrania,2,0.185,1.92,0.089,1.645
+administrativo,URY,Uruguay,3,0.285,0.966,-1.565,-0.457
+administrativo,USA,Estados Unidos,3,0.333,1.025,-1.765,-0.562
+administrativo,UZB,Uzbekistán,2,0.126,1.622,0.49,-0.439
+administrativo,VEN,Venezuela,1,0.343,1.794,2.703,0.874
+administrativo,VNM,Vietnam,2,0.168,1.048,0.391,-0.425
+administrativo,VUT,Vanuatu,2,0.246,1.355,-0.078,0.226
+administrativo,YEM,Yemen,1,0.43,1.255,2.727,0.15
+administrativo,ZAF,Sudáfrica,2,0.29,1.206,-0.188,0.355
+administrativo,ZMB,Zambia,2,0.121,1.437,0.329,-0.114
+administrativo,ZWE,Zimbabue,1,0.349,0.972,1.785,-0.582
+economico,ABW,Aruba,3,0.088,1.97,-0.804,0.843
+economico,AFG,Afganistán,1,0.036,2.798,0.986,-2.141
+economico,AGO,Angola,1,0.209,1.7,1.919,-0.14
+economico,ALB,Albania,3,0.114,1.221,-0.321,0.356
+economico,ARE,Emiratos Árabes Unidos,4,0.259,1.487,-1.905,-0.54
+economico,ARG,Argentina,1,0.067,1.71,0.674,-0.033
+economico,ARM,Armenia,3,0.147,1.386,0.137,0.536
+economico,ATG,Antigua y Barbuda,3,-0.0,1.562,-0.641,0.509
+economico,AUS,Australia,4,0.177,1.119,-0.812,0.182
+economico,AUT,Austria,4,0.194,1.254,-1.001,0.346
+economico,AZE,Azerbaiyán,4,0.065,1.468,-0.515,-1.117
+economico,BDI,Burundi,1,0.114,1.725,1.391,-0.83
+economico,BEL,Bélgica,4,0.111,1.674,-0.923,0.72
+economico,BEN,Benín,2,0.146,1.337,0.482,-0.085
+economico,BFA,Burkina Faso,2,0.05,1.521,0.674,-0.266
+economico,BGD,Bangladés,2,0.064,1.517,0.713,-0.127
+economico,BGR,Bulgaria,4,0.141,1.273,-0.693,-0.327
+economico,BHR,Baréin,3,0.11,2.435,-0.177,1.48
+economico,BHS,Bahamas,3,0.214,1.367,-0.334,1.249
+economico,BIH,Bosnia y Herzegovina,4,0.064,1.428,-0.626,-0.317
+economico,BLR,Bielorrusia,4,0.176,1.077,-0.797,-0.568
+economico,BLZ,Belice,3,0.179,0.936,0.051,0.449
+economico,BOL,Bolivia,1,0.101,1.714,1.284,0.53
+economico,BRA,Brasil,3,0.152,1.554,0.75,1.012
+economico,BRB,Barbados,3,0.221,1.254,0.07,1.012
+economico,BRN,Brunéi,4,0.117,2.817,-1.375,-0.722
+economico,BTN,Bután,3,0.103,1.512,-0.365,0.802
+economico,BWA,Botsuana,3,0.028,2.304,0.279,-0.197
+economico,CAF,República Centroafricana,1,0.187,1.305,1.557,-0.611
+economico,CAN,Canadá,4,0.19,1.421,-1.152,0.435
+economico,CHE,Suiza,4,0.284,1.466,-2.049,-0.379
+economico,CHL,Chile,3,-0.011,1.272,-0.468,0.165
+economico,CHN,China,3,0.066,2.078,-0.864,0.925
+economico,CIV,Costa de Marfil,1,0.007,1.162,0.817,0.02
+economico,CMR,Camerún,1,0.111,0.899,0.998,-0.619
+economico,COD,República Democrática del Congo,2,0.067,1.855,0.527,-1.333
+economico,COG,Congo,3,0.046,2.431,0.36,0.251
+economico,COL,Colombia,3,0.06,1.595,0.88,0.372
+economico,COM,Comoras,1,0.063,1.683,0.925,-1.331
+economico,CPV,Cabo Verde,3,0.16,1.489,0.145,0.961
+economico,CRI,Costa Rica,3,0.231,1.337,0.204,0.988
+economico,CYP,Chipre,4,0.103,1.874,-1.07,0.406
+economico,CZE,República Checa,4,0.283,0.846,-1.281,-0.238
+economico,DEU,Alemania,4,0.252,0.72,-0.997,0.113
+economico,DJI,Yibuti,4,0.042,2.283,-0.574,-0.376
+economico,DMA,Dominica,3,0.18,1.605,0.142,0.815
+economico,DNK,Dinamarca,4,0.319,1.249,-2.041,-0.749
+economico,DOM,República Dominicana,3,0.092,1.003,0.388,0.483
+economico,DZA,Argelia,3,0.05,2.099,0.03,0.297
+economico,ECU,Ecuador,2,0.04,1.285,-0.001,-0.139
+economico,EGY,Egipto,1,0.073,1.698,1.35,0.634
+economico,ESP,España,3,-0.037,1.259,-0.73,0.798
+economico,EST,Estonia,4,0.28,1.437,-1.206,-0.746
+economico,ETH,Etiopía,1,0.088,1.277,0.948,-0.749
+economico,FIN,Finlandia,4,0.208,1.258,-1.12,0.399
+economico,FJI,Fiyi,3,0.179,1.287,-0.214,0.93
+economico,FRA,Francia,3,0.007,1.239,-0.735,0.981
+economico,GAB,Gabón,3,0.137,2.076,0.643,0.94
+economico,GBR,Reino Unido,3,0.04,1.326,-0.327,0.928
+economico,GEO,Georgia,3,0.055,1.646,-0.166,0.153
+economico,GHA,Ghana,1,0.217,1.276,1.304,-0.434
+economico,GIN,Guinea,1,0.141,1.574,1.136,-0.247
+economico,GMB,Gambia,1,0.113,1.293,1.385,-0.095
+economico,GNB,Guinea-Bisáu,1,0.139,1.488,1.601,0.349
+economico,GNQ,Guinea Ecuatorial,1,0.126,1.836,0.741,-0.988
+economico,GRC,Grecia,3,0.075,1.635,-0.368,1.046
+economico,GRD,Granada,3,0.241,1.323,0.494,1.029
+economico,GTM,Guatemala,2,0.122,1.374,0.542,-0.609
+economico,GUY,Guyana,4,0.066,2.283,-0.97,0.104
+economico,HKG,Hong Kong,4,0.225,2.047,-1.952,-0.883
+economico,HND,Honduras,2,0.184,1.203,0.145,-0.66
+economico,HRV,Croacia,4,0.077,1.381,-0.731,0.334
+economico,HTI,Haití,1,0.113,2.558,1.393,-2.448
+economico,HUN,Hungría,4,0.06,1.51,-0.569,0.396
+economico,IDN,Indonesia,2,0.093,1.134,0.169,-0.02
+economico,IND,India,3,0.044,1.938,0.226,0.822
+economico,IRL,Irlanda,4,0.281,1.553,-1.769,-0.169
+economico,IRN,Irán,2,0.081,1.906,0.232,-0.567
+economico,IRQ,Irak,3,0.001,2.464,0.175,-0.419
+economico,ISL,Islandia,4,0.128,1.421,-0.903,0.309
+economico,ISR,Israel,3,0.092,1.268,-0.284,0.462
+economico,ITA,Italia,3,0.101,1.119,-0.538,1.064
+economico,JAM,Jamaica,2,0.012,1.108,0.446,0.138
+economico,JOR,Jordania,3,0.226,1.092,0.566,0.805
+economico,JPN,Japón,4,0.131,1.943,-1.284,0.363
+economico,KAZ,Kazajistán,4,0.104,1.479,-0.516,-0.509
+economico,KEN,Kenia,1,0.06,1.183,1.308,0.472
+economico,KGZ,Kirguistán,2,0.067,2.188,0.308,-0.422
+economico,KHM,Camboya,2,0.163,1.476,-0.602,-0.872
+economico,KIR,Kiribati,2,0.076,2.57,-0.058,-1.105
+economico,KNA,San Cristóbal y Nieves,3,0.167,1.347,0.017,0.82
+economico,KOR,Corea del Sur,4,0.242,1.062,-1.408,-0.136
+economico,KWT,Kuwait,4,0.143,2.527,-1.658,-2.21
+economico,LAO,Laos,2,0.1,1.746,0.28,-0.159
+economico,LBN,Líbano,3,0.093,2.373,0.962,0.793
+economico,LBR,Liberia,1,0.084,1.416,1.281,-0.476
+economico,LBY,Libia,3,0.094,2.859,-0.227,1.188
+economico,LCA,Santa Lucía,3,0.261,1.17,-0.023,1.106
+economico,LKA,Sri Lanka,3,0.08,1.704,0.402,0.663
+economico,LSO,Lesoto,2,0.141,2.012,0.178,-0.811
+economico,LTU,Lituania,4,0.248,0.884,-0.934,-0.153
+economico,LUX,Luxemburgo,4,0.262,1.904,-1.372,-0.712
+economico,LVA,Letonia,4,0.125,1.0,-0.56,0.061
+economico,MAC,Macao,4,0.212,2.345,-2.295,-0.232
+economico,MAR,Marruecos,3,0.092,1.022,-0.103,0.448
+economico,MDA,Moldavia,2,0.057,1.807,0.216,-0.279
+economico,MDG,Madagascar,1,0.088,0.933,1.12,-0.699
+economico,MDV,Maldivas,3,0.139,1.813,-0.43,1.352
+economico,MEX,México,3,0.074,1.149,0.463,0.41
+economico,MHL,Islas Marshall,2,0.059,1.957,-0.915,-1.732
+economico,MKD,Macedonia del Norte,3,0.037,1.014,-0.526,0.429
+economico,MLI,Mali,1,0.005,1.045,0.899,-0.648
+economico,MLT,Malta,4,0.198,1.573,-1.289,0.347
+economico,MMR,Myanmar,1,0.041,1.648,0.773,-0.898
+economico,MNE,Montenegro,3,0.201,1.473,0.197,0.761
+economico,MNG,Mongolia,2,-0.033,1.45,-0.471,-0.194
+economico,MOZ,Mozambique,1,0.108,1.794,1.715,0.323
+economico,MRT,Mauritania,2,0.102,1.566,-0.167,-0.45
+economico,MUS,Mauricio,3,0.216,0.753,-0.171,0.943
+economico,MWI,Malaui,1,0.225,1.854,2.53,0.425
+economico,MYS,Malasia,3,0.116,0.973,-0.45,0.731
+economico,NAM,Namibia,3,0.119,1.853,1.023,0.865
+economico,NER,Níger,2,0.05,1.917,0.956,-0.461
+economico,NGA,Nigeria,1,0.112,1.247,1.146,-0.767
+economico,NIC,Nicaragua,2,0.203,1.381,-0.047,-0.743
+economico,NLD,Países Bajos,4,0.359,0.848,-1.519,-0.224
+economico,NOR,Noruega,4,0.294,1.676,-2.025,-0.664
+economico,NPL,Nepal,2,0.115,1.675,0.089,-0.505
+economico,NZL,Nueva Zelanda,4,0.111,1.2,-0.643,0.228
+economico,OMN,Omán,4,0.275,1.132,-1.335,-0.564
+economico,PAK,Pakistán,1,0.205,1.211,1.642,0.139
+economico,PAN,Panamá,3,0.14,1.83,-0.378,1.051
+economico,PER,Perú,2,0.076,1.046,0.079,-0.354
+economico,PHL,Filipinas,2,0.004,1.139,0.443,0.286
+economico,PNG,Papúa Nueva Guinea,1,0.012,1.868,0.546,-0.484
+economico,POL,Polonia,3,-0.014,1.371,-0.43,0.483
+economico,PRT,Portugal,4,0.085,1.096,-0.801,0.452
+economico,PRY,Paraguay,2,0.021,0.994,0.245,-0.124
+economico,QAT,Catar,4,0.17,1.696,-1.565,-0.148
+economico,ROU,Rumania,3,0.08,1.253,-0.149,0.539
+economico,RUS,Rusia,4,0.085,1.897,-0.896,-1.109
+economico,RWA,Ruanda,3,0.031,1.662,0.923,0.407
+economico,SAU,Arabia Saudí,4,0.165,1.459,-1.06,-0.303
+economico,SDN,Sudán,1,0.214,2.707,1.806,-0.752
+economico,SEN,Senegal,3,0.041,1.738,1.165,0.774
+economico,SGP,Singapur,4,0.139,2.18,-1.808,0.756
+economico,SLB,Islas Salomón,2,0.108,1.565,0.244,-1.405
+economico,SLE,Sierra Leona,1,0.189,1.309,1.69,-0.029
+economico,SLV,El Salvador,3,0.056,1.43,0.26,0.694
+economico,SMR,San Marino,4,0.166,1.624,-1.206,0.245
+economico,SRB,Serbia,3,0.009,1.166,-0.417,0.078
+economico,SSD,Sudán del Sur,1,0.227,2.11,1.514,-0.753
+economico,STP,Santo Tomé y Príncipe,1,0.155,1.599,1.145,-0.406
+economico,SUR,Surinam,3,0.01,2.039,1.309,0.898
+economico,SVK,Eslovaquia,4,0.164,1.167,-0.777,0.309
+economico,SVN,Eslovenia,4,0.266,1.015,-1.16,0.158
+economico,SWE,Suecia,4,0.341,0.946,-1.622,-0.385
+economico,SWZ,Esuatini,3,0.033,1.988,0.849,0.325
+economico,SYC,Seychelles,4,0.039,1.513,-0.534,0.264
+economico,TCD,Chad,2,0.07,2.024,0.68,-1.144
+economico,TGO,Togo,2,0.06,1.366,0.852,0.049
+economico,THA,Tailandia,2,-0.006,1.749,-0.743,0.063
+economico,TJK,Tayikistán,2,0.176,1.856,-0.338,-1.377
+economico,TLS,Timor Oriental,2,0.065,3.096,0.431,-1.098
+economico,TON,Tonga,2,0.148,1.655,-0.107,-1.407
+economico,TTO,Trinidad y Tobago,3,0.002,1.706,-0.357,0.566
+economico,TUN,Túnez,3,0.14,1.312,0.578,0.624
+economico,TUR,Turquía,2,-0.007,2.17,-0.211,-0.207
+economico,TZA,Tanzania,2,0.121,1.444,0.703,-0.352
+economico,UGA,Uganda,1,0.139,1.175,1.4,0.065
+economico,UKR,Ucrania,3,0.02,2.426,1.064,0.775
+economico,URY,Uruguay,3,0.14,1.188,0.148,0.332
+economico,USA,Estados Unidos,3,0.15,1.602,-0.104,1.313
+economico,UZB,Uzbekistán,2,0.193,1.267,-0.196,-0.728
+economico,VCT,San Vicente y las Granadinas,3,0.25,1.602,0.656,1.508
+economico,VEN,Venezuela,1,0.085,2.75,0.858,-0.431
+economico,VNM,Vietnam,2,0.062,1.575,-0.89,-0.456
+economico,VUT,Vanuatu,2,0.194,1.521,-0.148,-1.144
+economico,WSM,Samoa,2,0.165,1.546,-0.613,-1.32
+economico,YEM,Yemen,1,0.14,2.149,1.344,-0.328
+economico,ZAF,Sudáfrica,3,0.095,2.021,0.859,0.724
+economico,ZMB,Zambia,1,-0.006,1.941,1.231,0.522
+economico,ZWE,Zimbabue,1,0.209,1.953,1.503,-0.916
+conjunto,AFG,Afganistán,1,0.208,3.83,3.654,-0.313
+conjunto,AGO,Angola,1,0.192,3.059,2.84,-0.3
+conjunto,ALB,Albania,2,0.183,1.986,0.185,-0.2
+conjunto,ARE,Emiratos Árabes Unidos,3,0.143,3.249,-2.058,1.851
+conjunto,ARG,Argentina,2,0.087,2.481,-0.205,-0.295
+conjunto,ARM,Armenia,2,0.174,2.169,0.037,-0.337
+conjunto,AUS,Australia,3,0.344,2.213,-2.931,-0.612
+conjunto,AUT,Austria,3,0.43,1.645,-3.319,-0.172
+conjunto,AZE,Azerbaiyán,2,0.053,3.074,0.745,1.456
+conjunto,BDI,Burundi,1,0.281,2.671,3.692,-0.627
+conjunto,BEL,Bélgica,3,0.429,1.785,-3.415,-0.683
+conjunto,BEN,Benín,1,0.052,3.046,1.025,-0.717
+conjunto,BFA,Burkina Faso,1,0.147,2.199,1.875,-0.275
+conjunto,BGD,Bangladés,1,0.065,2.86,1.843,0.603
+conjunto,BGR,Bulgaria,2,-0.03,2.244,-1.109,0.445
+conjunto,BHR,Baréin,2,0.104,3.848,-0.454,1.313
+conjunto,BIH,Bosnia y Herzegovina,2,0.126,2.256,-0.325,0.537
+conjunto,BLR,Bielorrusia,2,0.095,2.831,-0.338,1.495
+conjunto,BOL,Bolivia,1,0.028,2.914,1.609,-0.312
+conjunto,BRA,Brasil,2,0.044,2.798,-0.578,-0.815
+conjunto,BRB,Barbados,2,-0.065,3.212,-1.266,-1.677
+conjunto,BTN,Bután,2,0.088,3.322,0.122,-0.441
+conjunto,BWA,Botsuana,2,0.088,3.1,-0.372,-0.266
+conjunto,CAF,República Centroafricana,1,0.267,2.526,3.535,0.009
+conjunto,CAN,Canadá,3,0.394,1.767,-3.009,-0.252
+conjunto,CHE,Suiza,3,0.374,2.445,-3.67,0.7
+conjunto,CHL,Chile,2,-0.079,2.786,-1.307,-0.042
+conjunto,CHN,China,2,0.05,3.184,-0.797,1.48
+conjunto,CIV,Costa de Marfil,1,0.145,1.945,1.852,-0.384
+conjunto,CMR,Camerún,1,0.219,1.949,2.667,0.157
+conjunto,COD,República Democrática del Congo,1,0.216,3.065,3.393,0.805
+conjunto,COG,Congo,1,0.057,3.447,2.032,1.127
+conjunto,COL,Colombia,2,0.168,2.183,0.128,-0.561
+conjunto,COM,Comoras,1,0.161,2.722,2.237,-0.895
+conjunto,CPV,Cabo Verde,2,0.16,2.871,-0.037,-1.029
+conjunto,CRI,Costa Rica,2,-0.015,2.768,-1.044,-0.969
+conjunto,CYP,Chipre,3,0.221,2.727,-2.173,-0.809
+conjunto,CZE,República Checa,3,0.348,1.973,-2.894,0.616
+conjunto,DEU,Alemania,3,0.439,1.677,-3.495,-0.014
+conjunto,DJI,Yibuti,2,0.08,3.576,0.515,-0.111
+conjunto,DNK,Dinamarca,3,0.391,2.445,-3.815,0.059
+conjunto,DOM,República Dominicana,2,0.203,1.87,0.172,-0.198
+conjunto,DZA,Argelia,2,0.127,2.996,0.767,1.593
+conjunto,ECU,Ecuador,2,0.046,2.431,1.082,0.403
+conjunto,EGY,Egipto,2,0.045,2.672,1.177,-0.145
+conjunto,ESP,España,3,0.37,1.337,-2.518,-0.544
+conjunto,EST,Estonia,3,0.39,2.089,-3.206,-0.212
+conjunto,ETH,Etiopía,1,0.261,2.597,3.071,-0.655
+conjunto,FIN,Finlandia,3,0.444,1.853,-3.633,-0.427
+conjunto,FJI,Fiyi,2,0.119,2.615,-0.077,-1.229
+conjunto,FRA,Francia,3,0.423,1.525,-3.184,-0.94
+conjunto,GAB,Gabón,2,0.02,3.545,1.552,0.894
+conjunto,GBR,Reino Unido,3,0.408,1.655,-3.04,-1.161
+conjunto,GEO,Georgia,2,0.108,2.582,-0.274,-0.511
+conjunto,GHA,Ghana,1,0.113,2.286,1.727,-0.088
+conjunto,GIN,Guinea,1,0.238,2.373,3.089,0.237
+conjunto,GMB,Gambia,1,0.083,2.793,1.75,-1.673
+conjunto,GNB,Guinea-Bisáu,1,0.271,2.798,3.633,-1.229
+conjunto,GRC,Grecia,3,0.196,2.589,-1.797,-1.34
+conjunto,GTM,Guatemala,2,0.041,2.453,1.118,0.057
+conjunto,GUY,Guyana,2,0.127,3.45,0.51,1.884
+conjunto,HKG,Hong Kong,3,0.246,3.383,-2.906,0.011
+conjunto,HND,Honduras,2,0.053,2.479,1.21,0.206
+conjunto,HRV,Croacia,3,0.173,2.272,-1.741,-0.1
+conjunto,HTI,Haití,1,0.178,3.533,3.043,0.176
+conjunto,HUN,Hungría,3,0.204,2.244,-1.913,0.254
+conjunto,IDN,Indonesia,2,0.078,2.186,0.815,1.093
+conjunto,IND,India,2,0.07,3.221,0.625,0.526
+conjunto,IRL,Irlanda,3,0.312,2.791,-3.153,0.765
+conjunto,IRN,Irán,2,0.074,3.17,1.083,2.003
+conjunto,IRQ,Irak,2,0.051,3.904,1.329,1.502
+conjunto,ISL,Islandia,3,0.325,2.234,-2.775,-0.87
+conjunto,ISR,Israel,3,0.329,2.085,-2.755,-0.531
+conjunto,ITA,Italia,3,0.297,1.898,-2.387,-0.415
+conjunto,JAM,Jamaica,2,0.113,2.393,-0.224,-1.04
+conjunto,JOR,Jordania,2,0.096,2.424,-0.576,-0.593
+conjunto,JPN,Japón,3,0.368,2.232,-3.329,0.408
+conjunto,KAZ,Kazajistán,2,0.131,2.449,-0.192,1.314
+conjunto,KEN,Kenia,1,0.109,2.21,1.515,-1.395
+conjunto,KGZ,Kirguistán,2,0.115,2.886,0.584,0.088
+conjunto,KHM,Camboya,1,0.001,3.494,1.683,1.879
+conjunto,KOR,Corea del Sur,3,0.344,2.263,-3.056,0.96
+conjunto,KWT,Kuwait,2,-0.044,4.383,-1.227,2.621
+conjunto,LAO,Laos,1,0.204,2.448,2.458,-0.074
+conjunto,LBN,Líbano,2,0.07,3.714,1.109,-0.955
+conjunto,LBR,Liberia,1,0.239,2.612,2.953,-0.774
+conjunto,LBY,Libia,2,0.069,4.799,1.325,1.241
+conjunto,LKA,Sri Lanka,2,0.117,2.611,0.322,-0.339
+conjunto,LSO,Lesoto,2,0.073,3.638,0.73,0.264
+conjunto,LTU,Lituania,3,0.363,1.334,-2.495,-0.061
+conjunto,LUX,Luxemburgo,3,0.338,3.023,-3.537,-1.098
+conjunto,LVA,Letonia,3,0.333,1.634,-2.299,-0.736
+conjunto,MAR,Marruecos,2,0.193,1.853,0.004,0.139
+conjunto,MDA,Moldavia,2,0.075,2.995,0.225,-1.026
+conjunto,MDG,Madagascar,1,0.289,1.833,3.173,-0.272
+conjunto,MDV,Maldivas,2,0.08,3.503,-0.374,-1.645
+conjunto,MEX,México,2,0.162,2.157,-0.148,0.621
+conjunto,MKD,Macedonia del Norte,2,0.039,1.963,-0.923,0.539
+conjunto,MLI,Mali,1,0.276,1.899,2.792,-0.376
+conjunto,MLT,Malta,3,0.257,2.365,-2.29,-0.497
+conjunto,MMR,Myanmar,1,0.165,2.809,2.544,1.023
+conjunto,MNE,Montenegro,2,-0.056,2.776,-1.187,-1.395
+conjunto,MNG,Mongolia,2,0.116,2.699,0.438,1.103
+conjunto,MOZ,Mozambique,1,0.215,2.798,3.014,-0.873
+conjunto,MRT,Mauritania,1,0.075,2.677,1.834,0.814
+conjunto,MUS,Mauricio,2,-0.04,2.271,-1.206,-0.996
+conjunto,MWI,Malaui,1,0.197,3.015,2.555,-2.107
+conjunto,MYS,Malasia,2,-0.039,2.456,-1.191,0.687
+conjunto,NAM,Namibia,2,0.13,3.087,0.14,-1.352
+conjunto,NER,Níger,1,0.219,2.86,2.701,-0.202
+conjunto,NGA,Nigeria,1,0.157,2.509,2.213,0.288
+conjunto,NIC,Nicaragua,1,0.037,2.879,1.937,1.011
+conjunto,NLD,Países Bajos,3,0.466,1.51,-3.546,-0.357
+conjunto,NOR,Noruega,3,0.361,2.626,-3.569,0.719
+conjunto,NPL,Nepal,2,0.009,3.086,1.232,-0.267
+conjunto,NZL,Nueva Zelanda,3,0.323,2.372,-2.798,-1.23
+conjunto,OMN,Omán,2,-0.027,3.194,-1.171,2.018
+conjunto,PAK,Pakistán,1,0.121,2.428,2.036,-0.446
+conjunto,PAN,Panamá,2,0.168,2.804,0.017,-0.43
+conjunto,PER,Perú,2,0.118,2.179,0.513,0.472
+conjunto,PHL,Filipinas,2,0.177,2.141,0.138,0.16
+conjunto,PNG,Papúa Nueva Guinea,1,0.159,2.944,2.243,0.464
+conjunto,POL,Polonia,3,0.236,2.109,-2.035,-0.013
+conjunto,PRT,Portugal,3,0.287,1.67,-2.153,-0.379
+conjunto,PRY,Paraguay,2,0.074,2.229,1.028,0.461
+conjunto,QAT,Catar,2,0.004,3.853,-1.275,2.485
+conjunto,ROU,Rumania,2,-0.036,2.348,-1.127,0.308
+conjunto,RUS,Rusia,2,0.103,3.012,-0.355,1.965
+conjunto,RWA,Ruanda,2,0.058,2.72,0.684,-0.604
+conjunto,SAU,Arabia Saudí,2,0.07,3.005,-0.755,1.994
+conjunto,SDN,Sudán,1,0.206,3.685,3.414,-0.32
+conjunto,SEN,Senegal,2,0.026,2.435,1.029,-0.715
+conjunto,SGP,Singapur,3,0.313,3.258,-3.714,0.184
+conjunto,SLB,Islas Salomón,1,0.12,3.228,1.61,-0.407
+conjunto,SLE,Sierra Leona,1,0.24,1.983,2.662,-1.044
+conjunto,SLV,El Salvador,2,0.177,2.201,0.46,-0.006
+conjunto,SRB,Serbia,2,0.031,1.97,-0.801,0.147
+conjunto,STP,Santo Tomé y Príncipe,2,0.031,3.727,0.801,-1.78
+conjunto,SUR,Surinam,2,0.128,3.272,0.259,-0.39
+conjunto,SVK,Eslovaquia,3,0.175,2.55,-1.842,0.451
+conjunto,SVN,Eslovenia,3,0.345,1.865,-2.644,0.333
+conjunto,SWE,Suecia,3,0.462,1.686,-3.771,-0.1
+conjunto,SWZ,Esuatini,2,0.082,3.275,0.999,0.221
+conjunto,TGO,Togo,1,0.106,2.085,1.736,-0.586
+conjunto,THA,Tailandia,2,0.063,2.721,-0.475,0.687
+conjunto,TJK,Tayikistán,1,0.07,3.545,2.053,1.485
+conjunto,TLS,Timor Oriental,1,0.019,4.697,1.016,-1.001
+conjunto,TTO,Trinidad y Tobago,2,0.116,2.386,-0.412,0.475
+conjunto,TUN,Túnez,2,0.153,1.986,-0.162,-0.289
+conjunto,TUR,Turquía,2,0.139,2.556,-0.228,1.012
+conjunto,TZA,Tanzania,1,0.19,2.555,2.146,-0.49
+conjunto,UGA,Uganda,1,0.251,1.891,2.615,-0.659
+conjunto,UKR,Ucrania,2,0.1,3.523,0.018,-0.783
+conjunto,URY,Uruguay,3,0.123,2.743,-1.348,-1.243
+conjunto,USA,Estados Unidos,3,0.297,2.324,-2.632,-0.719
+conjunto,UZB,Uzbekistán,2,0.087,2.637,0.869,1.493
+conjunto,VNM,Vietnam,2,0.136,2.979,-0.011,1.772
+conjunto,YEM,Yemen,1,0.176,3.242,3.164,0.018
+conjunto,ZAF,Sudáfrica,2,0.12,2.743,-0.223,-0.625
+conjunto,ZMB,Zambia,1,0.084,3.023,1.687,-0.614
+conjunto,ZWE,Zimbabue,1,0.203,2.79,2.858,0.101

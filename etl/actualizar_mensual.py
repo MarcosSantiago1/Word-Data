@@ -12,6 +12,7 @@ Cómo funciona (paso a paso):
        jurídicos, macroeconómicos)
        -> paso 3 (las suma al panel) -> PIB por grupo internacional -> indicadores sociales -> riesgo en ciudades
        -> scorecard mundial -> cuatro enfoques urbanos -> k-means de ciudades -> metro por ciudad -> modelo unificado (SQLite) -> bases regionales -> base absoluta
+       -> países parecidos (similitud_paises) -> comparadores
   3. Si un paso falla (fuente caída, dominio bloqueado, cambio de formato), ese paso vuelve
      a su versión anterior y los siguientes siguen con ella. Nunca se pisan datos buenos.
   4. Controla cada archivo nuevo contra el anterior: si desaparece un archivo, se pierden
@@ -142,6 +143,8 @@ PASOS = [
      [["bases_regionales/construir_bases_regionales.py"]], ["bases_regionales"]),
     ("base_absoluta", "Base absoluta: país, provincia, variable y una columna por año",  # lee el master
      [["base_absoluta/construir_base_absoluta.py"]], ["base_absoluta"]),
+    ("similitud_paises", "Países parecidos: perfiles productivo, administrativo y económico, similitud 0-100 y grupos k-means",
+     [["similitud_paises/similitud_paises.py"]], ["similitud_paises"]),  # lee base_absoluta/ y baja 11 series del Banco Mundial
     ("comparador_paises", "Página para comparar países (JSON y HTML desde la base absoluta)",  # lee base_absoluta/
      [["comparador_paises/exportar_comparador.py"]], ["comparador_paises"]),
     ("comparador_integral", "Comparador integral: seis vistas de 30 KPI, resiliencia de ciudades y progreso en el tiempo",

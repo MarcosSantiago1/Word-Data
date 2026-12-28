@@ -92,3 +92,6 @@ etl/subnacional_mundo/crudos/*
 # Base mundial sin comprimir (104 MB, más que el límite de GitHub). En el repositorio va
 # base_mundial.sqlite.gz, que escribe etl/bases_regionales/construir_bases_regionales.py
 etl/bases_regionales/base_mundial.sqlite
+# similitud_paises: descargas del Banco Mundial y página con los datos adentro (se rehace con el script)
+etl/similitud_paises/crudos/
+etl/similitud_paises/similitud_paises.html

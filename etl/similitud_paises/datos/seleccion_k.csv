@@ -1,0 +1,37 @@
+perfil,k,inercia,silueta,estabilidad_ari_media,estabilidad_ari_p10,grupo_mas_chico,grupo_mas_grande,elegido,estable,espacio
+productivo,2,254.3,0.376,0.874,0.74,68,105,False,False,3 componentes principales
+productivo,3,194.4,0.348,0.682,0.413,32,85,False,False,3 componentes principales
+productivo,4,140.7,0.361,0.843,0.69,30,52,True,True,3 componentes principales
+productivo,5,113.7,0.357,0.841,0.683,22,43,False,True,3 componentes principales
+productivo,6,100.5,0.325,0.697,0.526,22,35,False,False,3 componentes principales
+productivo,7,88.6,0.335,0.662,0.509,17,35,False,False,3 componentes principales
+productivo,8,78.3,0.321,0.638,0.513,15,32,False,False,3 componentes principales
+productivo,9,70.9,0.315,0.606,0.499,14,28,False,False,3 componentes principales
+productivo,10,65.2,0.314,0.568,0.477,8,23,False,False,3 componentes principales
+administrativo,2,402.5,0.32,0.846,0.617,61,109,False,False,variables
+administrativo,3,319.1,0.241,0.926,0.812,38,79,True,True,variables
+administrativo,4,291.5,0.191,0.694,0.477,32,55,False,False,variables
+administrativo,5,272.6,0.166,0.571,0.462,26,41,False,False,variables
+administrativo,6,255.2,0.173,0.573,0.454,19,44,False,False,variables
+administrativo,7,243.6,0.149,0.528,0.446,19,33,False,False,variables
+administrativo,8,231.4,0.145,0.531,0.447,12,28,False,False,variables
+administrativo,9,220.7,0.149,0.525,0.437,10,27,False,False,variables
+administrativo,10,214.1,0.139,0.512,0.423,8,30,False,False,variables
+economico,2,593.6,0.15,0.701,0.446,84,99,False,False,variables
+economico,3,538.1,0.119,0.549,0.3,56,71,False,False,variables
+economico,4,498.1,0.122,0.54,0.372,36,62,True,False,variables
+economico,5,471.8,0.114,0.491,0.382,24,47,False,False,variables
+economico,6,450.7,0.115,0.455,0.321,13,42,False,False,variables
+economico,7,432.2,0.111,0.428,0.322,14,39,False,False,variables
+economico,8,415.0,0.108,0.412,0.299,3,37,False,False,variables
+economico,9,401.8,0.102,0.4,0.325,8,29,False,False,variables
+economico,10,386.6,0.103,0.436,0.319,3,29,False,False,variables
+conjunto,2,1366.2,0.216,0.778,0.344,55,106,False,False,variables
+conjunto,3,1194.3,0.163,0.922,0.863,40,76,True,True,variables
+conjunto,4,1124.6,0.16,0.759,0.61,22,57,False,True,variables
+conjunto,5,1082.3,0.135,0.617,0.526,14,38,False,False,variables
+conjunto,6,1049.6,0.143,0.557,0.461,7,41,False,False,variables
+conjunto,7,1014.0,0.118,0.491,0.402,5,38,False,False,variables
+conjunto,8,989.1,0.091,0.46,0.361,12,28,False,False,variables
+conjunto,9,958.9,0.093,0.45,0.381,6,29,False,False,variables
+conjunto,10,935.2,0.118,0.471,0.387,5,34,False,False,variables
