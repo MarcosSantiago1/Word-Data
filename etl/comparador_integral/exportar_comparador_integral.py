@@ -10,8 +10,11 @@ Pestañas de la página:
                                  salud pública, amenaza, prioridad, evidencia, enfoques y metro)
     Progreso en el tiempo        países, provincias argentinas y subdivisiones de Latinoamérica
                                  (valores, índice base 100, ranking, cambio y quién avanzó más)
+    Pares y alianzas             grupos de países elegidos a mano o alianzas (miembros plenos de cada año,
+                                 etl/alianzas) comparados entre sí y con el mundo: lo sumable se suma, las
+                                 tasas e índices van como cociente de sumas o promedio ponderado (PARES_VARS)
 
-No descarga nada. Lee:
+No descarga nada (las capacidades del Banco Mundial las baja antes bajar_capacidades_bm.py). Lee:
     comparador_paises/datos_comparador.json     (lo escribe exportar_comparador.py, que corre antes)
     base_absoluta/base_absoluta.sqlite           series de las variables de cada KPI
     <vista>/matriz_maestra_30_kpi*.csv           KPI, dimensión, qué mide, lectura favorable
@@ -19,9 +22,11 @@ No descarga nada. Lee:
     riesgo_ciudades_mundo/datos, enfoques_urbanos/datos, clusters_ciudades/datos, metro_ciudades/datos,
     ../consultas/scorecard_undrr (alta confianza y resumen de las 16 hechas a mano)
     graficos_progreso/datos_progreso.json        (lo escribe preparar_datos_progreso.py, que corre antes)
+    alianzas/alianzas_pais_anual.csv, alianzas/membresias_organizaciones.csv   (pestaña Pares)
+    comparador_integral/capacidades_bm.csv       gasto militar, comercio, IED... (bajar_capacidades_bm.py, antes)
 
 Escribe en esta carpeta:
-    datos/general.json, datos/vista_<id>.json, datos/ciudades.json, datos/progreso.json
+    datos/general.json, datos/vista_<id>.json, datos/ciudades.json, datos/progreso.json, datos/pares.json
     comparador_integral.html    plantilla con todos los JSON adentro: se abre con doble clic, sin servidor.
 
 Para publicar como Artifact: index.html = plantilla_integral.html (sin datos; los pide con fetch) + datos/*.json.
@@ -497,6 +502,248 @@ def armar_ciudades():
             "enfoques": [{"id": k, "nombre": n} for k, n in ENFOQUES], "cat_enf": cat_enf, "ciudades": ciudades}
 
 
+# ---------------------------------------------------------------------------
+# Pestaña "Pares": sumar países en grupos (a mano o una alianza) y comparar los grupos
+# ---------------------------------------------------------------------------
+# Cada variable dice cómo se junta en un grupo:
+#   suma   se suman los miembros (población, PIB, exportaciones, gasto militar...)
+#   razon  cociente de dos sumas (PIB per cápita del grupo = suma del PIB / suma de la población)
+#   pond   promedio ponderado por "peso" (tasas, índices y % del PIB: no se suman)
+# foto: dato de un solo corte (superficie, aeropuertos, metro...): se usa el último que haya.
+# (id, tema, nombre, unidad, agregación, extra, fmt, dec, mejor, nota)
+PARES_TEMAS = [
+    ("poblacion", "Población y territorio"), ("economia", "Economía"), ("comercio", "Comercio e inversión"),
+    ("produccion", "Producción"), ("conocimiento", "Conocimiento y tecnología"), ("defensa", "Defensa y seguridad"),
+    ("infra", "Infraestructura y logística"), ("bienestar", "Bienestar e instituciones"), ("ambiente", "Ambiente"),
+]
+PARES_VARS = [
+    ("poblacion", "poblacion", "Población", "personas", "suma", {}, "grande", 0, None, ""),
+    ("superficie_total_km2", "poblacion", "Superficie", "km²", "suma", {"foto": True}, "grande", 0, None, "CIA World Factbook, foto de enero de 2026."),
+    ("densidad", "poblacion", "Densidad de población", "hab. por km²", "razon", {"num": ["poblacion"], "den": "superficie_total_km2"}, "num", 1, None, "Población del grupo dividida por su superficie."),
+    ("fuerza_laboral_personas", "poblacion", "Fuerza laboral", "personas", "suma", {}, "grande", 0, None, ""),
+    ("tierra_agricola_ha", "poblacion", "Tierra agrícola", "hectáreas", "suma", {}, "grande", 0, None, ""),
+    ("pib_usd", "economia", "PIB", "US$ corrientes", "suma", {}, "usd", 0, None, ""),
+    ("pib_ppa_usd", "economia", "PIB a paridad de poder adquisitivo", "US$ internacionales", "suma", {}, "usd", 0, None, "PIB per cápita PPA × población de cada país, como en la suma del PIB por grupo del proyecto."),
+    ("pib_pc_ppa", "economia", "PIB per cápita PPA", "US$ internacionales", "razon", {"num": ["pib_ppa_usd"], "den": "poblacion"}, "usd", 0, "alto", "PIB PPA del grupo dividido por su población: es el ingreso medio de una persona del grupo."),
+    ("pib_pc_usd", "economia", "PIB per cápita", "US$ corrientes", "razon", {"num": ["pib_usd"], "den": "poblacion"}, "usd", 0, "alto", ""),
+    ("inflacion_ipc_pct", "economia", "Inflación (IPC)", "% anual", "pond", {"peso": "pib_usd"}, "num", 1, None, "Promedio ponderado por el PIB, como hace el FMI con sus agregados regionales."),
+    ("desempleo_pct", "economia", "Desempleo", "% de la fuerza de trabajo", "pond", {"peso": "fuerza_laboral_personas"}, "num", 1, "bajo", "Ponderado por la fuerza laboral: es la tasa de desempleo del grupo."),
+    ("ingresos_gg_pct_pib", "economia", "Ingresos del gobierno", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 1, None, "Ponderado por el PIB: equivale a sumar los ingresos y dividir por el PIB del grupo."),
+    ("deuda_bruta_gg_pct_pib", "economia", "Deuda pública bruta", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 1, "bajo", "Ponderado por el PIB: equivale a la deuda del grupo sobre su PIB."),
+    ("reservas_internacionales_usd", "economia", "Reservas internacionales", "US$", "suma", {}, "usd", 0, None, ""),
+    ("deuda_externa_usd", "economia", "Deuda externa total", "US$", "suma", {}, "usd", 0, None, "El Banco Mundial (IDS) la publica solo para países de ingreso bajo y mediano."),
+    ("exportaciones_bys_usd", "comercio", "Exportaciones de bienes y servicios", "US$ corrientes", "suma", {}, "usd", 0, None, "Incluye el comercio entre los miembros del grupo."),
+    ("importaciones_bys_usd", "comercio", "Importaciones de bienes y servicios", "US$ corrientes", "suma", {}, "usd", 0, None, "Incluye el comercio entre los miembros del grupo."),
+    ("apertura_comercial_pct", "comercio", "Apertura comercial", "(exportaciones + importaciones) en % del PIB", "razon", {"num": ["exportaciones_bys_usd", "importaciones_bys_usd"], "den": "pib_usd", "factor": 100}, "num", 1, None, "Suma de exportaciones e importaciones del grupo sobre su PIB. Cuenta el comercio entre miembros."),
+    ("ied_entrada_usd", "comercio", "Inversión extranjera directa recibida (neta)", "US$ corrientes", "suma", {}, "usd", 0, None, "Puede ser negativa (desinversión)."),
+    ("exportaciones_alta_tecnologia_usd", "comercio", "Exportaciones de alta tecnología", "US$ corrientes", "suma", {}, "usd", 0, None, ""),
+    ("exportaciones_semiconductores_usd", "comercio", "Exportaciones de semiconductores", "US$ corrientes", "suma", {}, "usd", 0, None, ""),
+    ("exportaciones_bienes_capital_usd", "comercio", "Exportaciones de bienes de capital", "US$ corrientes", "suma", {}, "usd", 0, None, ""),
+    ("valor_agregado_manufactura_usd2015", "produccion", "Valor agregado de la manufactura", "US$ constantes de 2015", "suma", {}, "usd", 0, None, ""),
+    ("manufactura_pct_pib", "produccion", "Manufactura", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 1, None, "Ponderado por el PIB."),
+    ("empleo_manufactura_miles", "produccion", "Empleo en la manufactura", "miles de ocupados", "suma", {}, "num", 0, None, ""),
+    ("tierras_cultivo_ha", "produccion", "Tierras de cultivo", "hectáreas", "suma", {}, "grande", 0, None, ""),
+    ("produccion_cereales_t", "produccion", "Producción de cereales", "toneladas", "suma", {}, "grande", 0, None, ""),
+    ("bovinos_cabezas", "produccion", "Ganado bovino", "cabezas", "suma", {}, "grande", 0, None, ""),
+    ("patentes_residentes", "conocimiento", "Solicitudes de patentes de residentes", "solicitudes", "suma", {}, "num", 0, None, ""),
+    ("articulos_cientificos", "conocimiento", "Artículos científicos y técnicos", "artículos", "suma", {}, "num", 0, None, ""),
+    ("cobros_propiedad_intelectual_usd", "conocimiento", "Cobros por propiedad intelectual", "US$ corrientes", "suma", {}, "usd", 0, None, "Regalías y licencias que el resto del mundo le paga al país."),
+    ("gasto_en_i_d_pct_pib", "conocimiento", "Gasto en investigación y desarrollo", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 2, "alto", "Ponderado por el PIB: equivale al gasto en I+D del grupo sobre su PIB."),
+    ("investigadores_id_por_millon", "conocimiento", "Investigadores", "por millón de habitantes", "pond", {"peso": "poblacion"}, "num", 0, "alto", "Ponderado por la población."),
+    ("usuarios_internet_pct", "conocimiento", "Usuarios de internet", "% de la población", "pond", {"peso": "poblacion"}, "num", 1, "alto", "Ponderado por la población: es el % de personas del grupo que usa internet."),
+    ("gasto_militar_usd", "defensa", "Gasto militar", "US$ corrientes", "suma", {}, "usd", 0, None, ""),
+    ("gasto_militar_pct_pib", "defensa", "Gasto militar", "% del PIB", "razon", {"num": ["gasto_militar_usd"], "den": "pib_usd", "factor": 100}, "num", 2, None, "Gasto militar del grupo sobre su PIB."),
+    ("fuerzas_armadas_personal", "defensa", "Personal de las fuerzas armadas", "personas", "suma", {}, "grande", 0, None, ""),
+    ("militares_x1000", "defensa", "Personal militar por habitante", "por 1.000 hab.", "razon", {"num": ["fuerzas_armadas_personal"], "den": "poblacion", "factor": 1000}, "num", 1, None, ""),
+    ("muertes_conflictos_armados", "defensa", "Muertes en conflictos armados", "muertes", "suma", {}, "num", 0, "bajo", "UCDP: cada conflicto cuenta en el país donde ocurre."),
+    ("trafico_contenedores_teu", "infra", "Tráfico portuario de contenedores", "TEU", "suma", {}, "grande", 0, None, ""),
+    ("flota_mercante_buques", "infra", "Flota mercante", "buques", "suma", {"foto": True}, "num", 0, None, ""),
+    ("carga_aerea_millones_tkm", "infra", "Carga aérea", "millones de t-km", "suma", {}, "num", 0, None, ""),
+    ("aeropuertos_n", "infra", "Aeropuertos", "aeropuertos", "suma", {"foto": True}, "num", 0, None, "CIA World Factbook."),
+    ("red_ferroviaria_km_factbook", "infra", "Red ferroviaria", "km", "suma", {"foto": True}, "num", 0, None, "CIA World Factbook."),
+    ("metro_km", "infra", "Red de metro o subte", "km", "suma", {"foto": True}, "num", 0, None, "Wikipedia (List of metro systems). Un país sin metro cuenta como 0."),
+    ("esperanza_vida", "bienestar", "Esperanza de vida", "años", "pond", {"peso": "poblacion"}, "num", 1, "alto", "Ponderada por la población (aproximación: la del grupo exacta sale de sus tablas de vida)."),
+    ("mortalidad_infantil", "bienestar", "Mortalidad infantil", "por 1.000 nacidos vivos", "pond", {"peso": "poblacion"}, "num", 1, "bajo", "Ponderada por la población (aproximación: lo exacto sería ponderar por nacimientos)."),
+    ("escolaridad_promedio_25mas_anios", "bienestar", "Años de escolaridad (25 años y más)", "años", "pond", {"peso": "poblacion"}, "num", 1, "alto", "Ponderados por la población."),
+    ("medicos_x1000", "bienestar", "Médicos", "por 1.000 hab.", "pond", {"peso": "poblacion"}, "num", 1, "alto", "Ponderado por la población: médicos del grupo sobre su población."),
+    ("gasto_salud_pct_pib", "bienestar", "Gasto del gobierno en salud", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 1, None, "Ponderado por el PIB."),
+    ("gasto_educacion_pct_pib", "bienestar", "Gasto público en educación", "% del PIB", "pond", {"peso": "pib_usd"}, "num", 1, None, "Ponderado por el PIB."),
+    ("felicidad", "bienestar", "Felicidad (World Happiness Report)", "0 a 10", "pond", {"peso": "poblacion"}, "num", 2, "alto", "Promedio ponderado por la población."),
+    ("gini", "bienestar", "Desigualdad (Gini)", "índice 0-100", "pond", {"peso": "poblacion"}, "num", 1, "bajo", "Promedio de los Gini nacionales ponderado por la población. No es el Gini del grupo juntando a todas sus personas (ese sería más alto si los países tienen ingresos muy distintos)."),
+    ("indice_democracia_electoral_0_1", "bienestar", "Democracia electoral (V-Dem)", "0 a 1", "pond", {"peso": "poblacion"}, "num", 2, "alto", "Promedio ponderado por la población: cuánta democracia vive una persona promedio del grupo."),
+    ("indice_control_corrupcion_0_100", "bienestar", "Control de la corrupción (Banco Mundial)", "percentil 0 a 100", "pond", {"peso": "poblacion"}, "num", 0, "alto", "Promedio ponderado por la población."),
+    ("efectividad_gobierno", "bienestar", "Efectividad del gobierno (Banco Mundial)", "-2,5 a 2,5", "pond", {"peso": "poblacion"}, "num", 2, "alto", "Promedio ponderado por la población."),
+    ("emisiones_gei_total_mtco2e", "ambiente", "Emisiones de gases de efecto invernadero", "millones de t de CO2 eq.", "suma", {}, "num", 0, "bajo", ""),
+    ("emisiones_gei_pc", "ambiente", "Emisiones por habitante", "t de CO2 eq.", "razon", {"num": ["emisiones_gei_total_mtco2e"], "den": "poblacion", "factor": 1e6}, "num", 1, "bajo", ""),
+    ("electricidad_renovable_pct", "ambiente", "Electricidad de fuentes renovables", "% de la generación", "pond", {"peso": "poblacion"}, "num", 1, "alto", "Ponderada por la población (aproximación: lo exacto sería ponderar por la electricidad generada)."),
+]
+# Variables que hay que leer aunque no se muestren: pib_pc_ppp (para el PIB PPA de cada país).
+PARES_AUX = ["pib_pc_ppp"]
+# Fuente para mostrar cuando la del diccionario es la de todo un paso y no la de la variable
+PARES_FUENTE = {
+    "poblacion": "Banco Mundial (ONU World Population Prospects)",
+    "pib_usd": "Banco Mundial (WDI, cuentas nacionales)",
+    "pib_ppa_usd": "Banco Mundial (PIB per cápita PPA y población); cálculo propio",
+    "esperanza_vida": "Banco Mundial (ONU WPP)", "mortalidad_infantil": "Banco Mundial (UN IGME)",
+    "medicos_x1000": "OMS vía Banco Mundial", "gasto_salud_pct_pib": "OMS (cuentas de salud) vía Banco Mundial",
+    "gasto_educacion_pct_pib": "UNESCO-UIS vía Banco Mundial", "felicidad": "World Happiness Report",
+    "gini": "Banco Mundial (Plataforma de Pobreza y Desigualdad)",
+    "indice_democracia_electoral_0_1": "V-Dem v16", "indice_control_corrupcion_0_100": "Banco Mundial (WGI)",
+    "efectividad_gobierno": "Banco Mundial (WGI)",
+    "reservas_internacionales_usd": "Banco Mundial (WDI)", "deuda_externa_usd": "Banco Mundial (International Debt Statistics)",
+    "patentes_residentes": "OMPI vía Banco Mundial", "usuarios_internet_pct": "UIT vía Banco Mundial",
+    "gasto_en_i_d_pct_pib": "UNESCO-UIS vía Banco Mundial",
+}
+# Nombres cortos que conviene aclarar en la página
+PARES_CORTO = {"g20": "G20 (19 países)", "opep_plus": "OPEP+ (los de fuera de la OPEP)"}
+PARES_RESUMEN = ["poblacion", "pib_usd", "pib_ppa_usd", "superficie_total_km2", "exportaciones_bys_usd", "gasto_militar_usd"]
+
+
+def sig(x, n=4):
+    """Redondeo a n cifras significativas (para sumar alcanza y achica el archivo)."""
+    if x is None or pd.isna(x):
+        return None
+    x = float(x)
+    if x == 0:
+        return 0
+    from math import floor, log10
+    d = n - 1 - floor(log10(abs(x)))
+    r = round(x, d)
+    return int(r) if d <= 0 else r
+
+
+def nombres_cortos_grupos():
+    """NOMBRE_CORTO del script de PIB por grupo, para que las dos salidas llamen igual a cada grupo."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sumar_pib_grupos", ETL / "pib_grupos" / "sumar_pib_grupos.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return dict(m.NOMBRE_CORTO)
+    except Exception as e:   # si el script cambió o no está, quedan las siglas
+        print(f"  pares: sin nombres cortos de pib_grupos ({e})")
+        return {}
+
+
+def armar_grupos(isos):
+    """Alianzas con su membresía plena por año (etl/alianzas): {iso: [[desde, hasta], ...]}."""
+    a = pd.read_csv(ETL / "alianzas" / "alianzas_pais_anual.csv")
+    a = a[a.iso3.isin(isos)]
+    m = pd.read_csv(ETL / "alianzas" / "membresias_organizaciones.csv").drop_duplicates("organizacion")
+    info = {r.organizacion.lower(): (r.organizacion_nombre, r.tipo) for r in m.itertuples()}
+    corto = nombres_cortos_grupos()
+    corto.update(PARES_CORTO)   # G20 sin la UE ni la UA; OPEP+ solo cuenta a los de fuera de la OPEP
+    grupos = []
+    for col in [c for c in a.columns if c.startswith("miembro_")]:
+        g = col.removeprefix("miembro_")
+        miembros = {}
+        for iso, d in a[a[col] == 1].groupby("iso3"):
+            anios = sorted(d.anio.astype(int))
+            tramos, ini = [], anios[0]
+            for x, y in zip(anios, anios[1:] + [None]):
+                if y != x + 1:
+                    tramos.append([ini, x]); ini = y
+            miembros[iso] = tramos
+        if len(miembros) < 2:
+            continue
+        nombre, tipo = info.get(g, (corto.get(g, g.upper()), "otra"))
+        grupos.append({"id": g, "corto": corto.get(g, g.upper()), "nombre": nombre, "tipo": tipo, "miembros": miembros})
+    orden = {"económica-comercial": 0, "foro informal": 1, "militar-seguridad": 2, "política-diplomática": 3, "energética": 4}
+    grupos.sort(key=lambda x: (orden.get(x["tipo"], 9), x["corto"]))
+    return grupos
+
+
+def armar_pares(isos, dicc):
+    """Series por país de las variables de PARES_VARS + alianzas por año, para la pestaña Pares."""
+    hoy = date.today().year
+    base_ids = [v[0] for v in PARES_VARS if v[4] != "razon"] + PARES_AUX
+    con = sqlite3.connect(BASE)
+    marcas = ",".join("?" * len(base_ids))
+    b = pd.read_sql(f"select * from base_absoluta where nivel='pais' and (apertura is null or apertura='') and variable in ({marcas})",
+                    con, params=base_ids)
+    con.close()
+    anios = [str(a) for a in range(ANIO_DESDE, hoy + 1) if str(a) in b.columns]
+    b = b[b.pais_iso3.isin(isos)].drop_duplicates(["pais_iso3", "variable"])
+    largo = b.melt(id_vars=["pais_iso3", "variable", "sin_anio"], value_vars=anios, var_name="anio", value_name="valor")
+    largo["valor"] = pd.to_numeric(largo["valor"], errors="coerce")
+    # Datos sin año (superficie del Factbook): van al año actual, como foto
+    sa = b[b.sin_anio.notna()][["pais_iso3", "variable", "sin_anio"]].rename(columns={"sin_anio": "valor"})
+    sa["valor"] = pd.to_numeric(sa["valor"], errors="coerce"); sa["anio"] = str(hoy)
+    largo = pd.concat([largo.dropna(subset=["valor"])[["pais_iso3", "variable", "anio", "valor"]], sa.dropna(subset=["valor"])])
+    # Capacidades del Banco Mundial que la base no tiene (bajar_capacidades_bm.py)
+    fuentes_bm = {}
+    cap = CARPETA / "capacidades_bm.csv"
+    if cap.exists():
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("bajar_capacidades_bm", CARPETA / "bajar_capacidades_bm.py")
+            m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+            fuentes_bm = {k: f for k, (_, f) in m.INDICADORES.items()}
+        except Exception:
+            pass
+        c = pd.read_csv(cap)
+        c = c[c.iso3.isin(isos) & c.variable.isin(base_ids)]
+        c = c.rename(columns={"iso3": "pais_iso3"}).assign(anio=lambda d: d.anio.astype(str))
+        largo = pd.concat([largo[~largo.variable.isin(c.variable.unique())], c[["pais_iso3", "variable", "anio", "valor"]]])
+    else:
+        print("  pares: falta capacidades_bm.csv (correr bajar_capacidades_bm.py); gasto militar y comercio quedan vacíos")
+    ancho = largo.pivot_table(index=["variable", "pais_iso3"], columns="anio", values="valor", aggfunc="first")
+    cols = [str(a) for a in range(ANIO_DESDE, hoy + 1)]
+    ancho = ancho.reindex(columns=cols)
+    # PIB PPA de cada país = PIB per cápita PPA × población (misma regla que etl/pib_grupos)
+    if "pib_pc_ppp" in ancho.index.get_level_values(0):
+        ppa = (ancho.loc["pib_pc_ppp"] * ancho.loc["poblacion"].reindex(ancho.loc["pib_pc_ppp"].index)).dropna(how="all")
+        ppa.index = pd.MultiIndex.from_product([["pib_ppa_usd"], ppa.index], names=ancho.index.names)
+        ancho = pd.concat([ancho.drop(index="pib_ppa_usd", level=0, errors="ignore"), ppa])
+    # Metro: el país que no aparece en la lista de metros no tiene metro (0 km), no "sin dato"
+    if "metro_km" in ancho.index.get_level_values(0):
+        con_metro = set(ancho.loc["metro_km"].index)
+        ultimo_metro = ancho.loc["metro_km"].notna().any().pipe(lambda s: s[s].index.max())
+        for iso in isos:
+            if iso not in con_metro:
+                ancho.loc[("metro_km", iso), ultimo_metro] = 0
+    series, meta = {}, []
+    for vid, tema, nombre, unidad, agg, extra, fm, dec, mejor, nota in PARES_VARS:
+        d = {"id": vid, "tema": tema, "nombre": nombre, "unidad": unidad, "agg": agg, "fmt": fm, "dec": dec, "mejor": mejor}
+        d.update(extra)
+        if nota:
+            d["nota"] = nota
+        if agg != "razon":
+            fuente = fuentes_bm.get(vid) or (dicc.get(vid) or {}).get("fuente") or ""
+            fuente = PARES_FUENTE.get(vid, fuente)
+            d["fuente"] = fuente
+            if vid not in ancho.index.get_level_values(0):
+                print(f"  pares: {vid} sin datos, se saltea")
+                continue
+            g = ancho.loc[vid]
+            s = {}
+            for iso, fila in g.iterrows():
+                vals = [sig(x) if agg == "suma" or vid in ("poblacion",) else redondear(x, dec) for x in fila.tolist()]
+                while vals and vals[-1] is None:
+                    vals.pop()
+                if any(v is not None for v in vals):
+                    s[iso] = vals
+            series[vid] = s
+            d["ymax"] = max(ANIO_DESDE + len(v) - 1 for v in s.values())
+        meta.append(d)
+    ids = {m["id"] for m in meta}
+    meta = [m for m in meta if m["agg"] != "razon" or (all(n in ids for n in m["num"]) and m["den"] in ids)]
+    for m in meta:   # año más reciente de una razón = el del numerador menos reciente
+        if m["agg"] == "razon":
+            m["ymax"] = min([next(x["ymax"] for x in meta if x["id"] == n) for n in m["num"]] + [next(x["ymax"] for x in meta if x["id"] == m["den"])])
+            m["fuente"] = "Cociente de sumas, con las fuentes de " + " y ".join(
+                next(x["nombre"] for x in meta if x["id"] == n).lower() for n in m["num"] + [m["den"]])
+    # Año de referencia: el último en que los países sin PIB pesan menos de 0,5 % del PIB mundial
+    # (misma regla que etl/pib_grupos; cada país se mide con su PIB más alto del período)
+    pib = ancho.loc["pib_usd"]
+    tot = pib.max(axis=1)
+    ref = max(int(a) for a in cols if pib[a].notna().any() and (tot[pib[a].notna()].sum() / tot.sum()) >= .995)
+    grupos = armar_grupos(isos)
+    print(f"  pares: {len(meta)} variables, {len(grupos)} alianzas, año de referencia {ref}")
+    return {"a0": ANIO_DESDE, "ref": ref, "temas": [{"id": i, "nombre": n} for i, n in PARES_TEMAS],
+            "resumen": PARES_RESUMEN, "vars": meta, "serie": series, "grupos": grupos}
+
+
 def escribir(nombre, obj):
     texto = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), default=str)
     (SALIDA / nombre).write_text(texto, encoding="utf-8")
@@ -528,6 +775,7 @@ def main():
         textos[vid] = escribir(f"vista_{vid}.json", v)
         indice.append({"id": vid, "nombre": nombre, "kpis": len(v["kpis"]), "variables": len(v["indicadores"])})
     textos["ciudades"] = escribir("ciudades.json", armar_ciudades())
+    textos["pares"] = escribir("pares.json", armar_pares(isos, dicc))
     prog = ETL / "graficos_progreso" / "datos_progreso.json"
     textos["progreso"] = prog.read_text(encoding="utf-8")
     shutil.copyfile(prog, SALIDA / "progreso.json")

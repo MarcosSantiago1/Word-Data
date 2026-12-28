@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparador integral de países</title>
-<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y siete miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial, sistema educativo), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
+<meta name="claude:search" content="Comparador integral de países con todas las vistas del proyecto: indicadores clave generales y siete miradas de 30 KPI cada una (salud epidemiológica, demografía y población, estado de derecho, macroeconomía, logística y comercio exterior, desarrollo urbano y territorial, sistema educativo), con el último dato, el puesto en el mundo, la mediana mundial, la evolución desde 2000, gráficos chicos a lo largo del tiempo y un mapa Equal Earth. Suma la resiliencia de las 375 ciudades de más de 2 millones de habitantes (scorecard UNDRR: 10 Esenciales, salud pública, amenaza, prioridad y evidencia) y el progreso en el tiempo de países, provincias argentinas y subdivisiones de Latinoamérica (valores, índice base 100, ranking y quién avanzó más). Pestaña de pares y alianzas: sumar 2, 3 o más países o tomar una alianza (Mercosur, UE, G7, BRICS, OTAN...) y comparar los grupos entre sí y con el mundo. Hasta seis países con su bandera y su color. Fondo azul profundo, estilo atlas de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -236,6 +236,37 @@ svg .etq{font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--card);
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;color:var(--ink2);font-size:15px}
 .notas h3{color:var(--ink);font-size:16px;margin:0 0 4px}
 footer{border-top:1px solid var(--line)}
+/* Pares */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:16px;padding:14px 14px 16px}
+.gcard .gtit{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25}
+.gcard .gtit i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--gc)}
+.gcard .gtit .x{margin-left:auto;width:32px;height:32px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--ink2);font-size:20px;line-height:1}
+.gcard .gtit .x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.gcard select{width:100%;min-height:44px;font-size:15px;padding:6px 10px;border-radius:12px;border:1px solid var(--axis);background:var(--card2)}
+.gcard .buscar{width:100%}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:14px}
+.mchip button{width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:var(--ink2);font-size:17px;line-height:1}
+.mchip button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.mlist{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13.5px;color:var(--ink2)}
+.mlist span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.gnuevo{min-height:150px;border:1px dashed var(--axis);border-radius:16px;background:transparent;color:var(--ink2);font-weight:600;font-size:16px}
+.gnuevo:hover{color:var(--ink);border-color:var(--sky)}
+.pres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
+.pres .cifra{border-top:4px solid var(--gc)}
+.pres .cifra .n i{background:var(--gc)}
+.pres .cifra dd span{display:block;margin:0}
+.ptag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--axis);color:var(--ink2);white-space:nowrap;vertical-align:1px}
+.ptag.s{border-color:rgba(143,211,255,.55);color:var(--sky)}
+td .may{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--sky);color:#0a2540;font-size:12px;font-weight:700;vertical-align:1px}
+td .aprox{color:#ffc21a;font-weight:700;margin-right:2px}
+th .n.g i{width:10px;height:10px;border-radius:50%}
+.aporte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.aporte h3{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:16px}
+.aporte h3 i{width:12px;height:12px;border-radius:50%}
+.aporte .bars{margin-top:8px;grid-template-columns:minmax(70px,170px) minmax(30px,1fr) auto}
+@media(max-width:520px){.aporte .bars .val{white-space:normal;font-size:13px;max-width:10.5em}}
 @media(max-width:700px){td.pos,th.pos{display:none}td .nom{min-width:9em}.vnav{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -373,6 +404,56 @@ footer{border-top:1px solid var(--line)}
 </div>
 
 <!-- ============ Resiliencia de ciudades ============ -->
+<!-- ============ Pares: sumar países y comparar grupos ============ -->
+<div id="panelPares" hidden>
+<section class="band">
+  <div class="in">
+    <div class="cab">
+      <div><h2>Armá los grupos</h2><p class="small">Cada grupo puede ser una lista de países que vos elegís o una alianza con sus miembros plenos del año. Hasta 4 grupos.</p></div>
+      <div class="ctl" style="margin:0">
+        <label for="paAnio" class="small">Año</label><select id="paAnio"></select>
+        <label><input type="checkbox" id="paMundo" checked> Mostrar el mundo</label>
+      </div>
+    </div>
+    <div class="presets" id="paAtajos"><span class="small">Ejemplos:</span></div>
+    <div class="pgrid" id="paGrupos"></div>
+    <p class="aviso" id="paMsg" aria-live="polite"></p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in"><div class="pres" id="paResumen"></div></div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="cab"><div><h2>Grupo contra grupo</h2><p class="small" id="paSub"></p></div></div>
+    <div class="temas" id="paTemas" role="group" aria-label="Filtrar por tema" style="margin-bottom:14px"></div>
+    <div class="tabla scroll"><table id="paTabla"></table></div>
+    <p class="small" style="margin-top:10px">Cómo se junta cada indicador: <span class="ptag s">suma</span> se suman los miembros (población, PIB, exportaciones, gasto militar); <span class="ptag">cociente de sumas</span> se suman numerador y denominador y se dividen (PIB per cápita del grupo = PIB del grupo ÷ población del grupo); <span class="ptag">promedio ponderado</span> las tasas, índices y porcentajes no se suman: se promedian pesando a cada país por su población, su PIB o su fuerza laboral. <span class="aprox">≈</span> falta el dato de algún miembro (pasá el mouse para ver cuál). Si un país no tiene dato del año elegido, se usa el suyo más reciente de hasta 3 años antes.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0" id="paEvol">
+  <div class="in">
+    <div class="graf">
+      <div class="ctl">
+        <select id="paInd" aria-label="Indicador"></select>
+        <label><input type="checkbox" id="paRel"> En % del mundo</label>
+        <label><input type="checkbox" id="paFijo"> Miembros fijos del año elegido</label>
+        <span class="small" id="paUni"></span>
+      </div>
+      <svg id="paSvg" class="chart" role="img" aria-label="Evolución del indicador elegido para cada grupo"></svg>
+      <div class="ley" id="paLey"></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2 id="paApTit">Qué aporta cada miembro</h2>
+    <p class="small" id="paApSub" style="margin-bottom:14px"></p>
+    <div class="aporte" id="paAporte"></div>
+  </div>
+</section>
+</div>
+
 <div id="panelCiudades" hidden>
 <section class="band">
   <div class="in">
@@ -504,7 +585,7 @@ const reducir = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "
 
 /* ---------- Datos: general e índice al arrancar; cada vista se baja al abrirla ---------- */
 const DATOS = {}, PEDIDOS = {};
-const ARCH = id => ["general", "ciudades", "progreso", "indice"].includes(id) ? `datos/${id}.json` : `datos/vista_${id}.json`;
+const ARCH = id => ["general", "ciudades", "progreso", "indice", "pares"].includes(id) ? `datos/${id}.json` : `datos/vista_${id}.json`;
 function cargar(id) {
   if (DATOS[id]) return Promise.resolve(DATOS[id]);
   if (INLINE) return Promise.resolve(DATOS[id] = INLINE[id]);
@@ -617,13 +698,13 @@ function poner(lista, conservar) {
   asignar(); guardar(); todo();
 }
 function guardar() {
-  const h = sel.join("-") + (vistaId !== "general" ? "~" + vistaId : "");
+  const h = sel.join("-") + (vistaId !== "general" ? "~" + vistaId : "") + (vistaId === "pares" && (PS || PA_HASH) ? "~" + paCodigo() : "");
   try { localStorage.setItem("comparador_integral", h); localStorage.setItem("comparador_integral_sub", sub); } catch (e) {}
   try { if (location.hash.slice(1) !== h) history.replaceState(null, "", "#" + h); } catch (e) {}
 }
 function leerHash(h) {
-  const [p, v] = (h || "").split("~");
-  return {paises: (p || "").toUpperCase().split("-").filter(x => P[x]), vista: VIS.some(x => x.id === v) ? v : null};
+  const [p, v, g] = (h || "").split("~");
+  return {paises: (p || "").toUpperCase().split("-").filter(x => P[x]), vista: VIS.some(x => x.id === v) ? v : null, pares: v === "pares" && g ? decodeURIComponent(g) : null};
 }
 
 /* ---------- Cabecera ---------- */
@@ -646,7 +727,7 @@ function vnav() {
 }
 
 /* ---------- Vistas ---------- */
-const esPaises = id => id !== "ciudades" && id !== "progreso";
+const esPaises = id => id !== "ciudades" && id !== "progreso" && id !== "pares";
 function estado(id, v) {
   if (EST[id]) return EST[id];
   if (id === "general") return EST[id] = {tema: "todos", modo: "todas", indSel: "pib_pc_ppp", ttema: "deuda", mapInd: "pib_pc_ppp"};
@@ -659,7 +740,7 @@ async function irVista(id, desdeUsuario) {
   const info = VIS.find(v => v.id === id);
   $("vintro").innerHTML = info.intro;
   $("subtabs").hidden = !esPaises(id);
-  ["panelPaises", "panelCiudades", "panelProgreso"].forEach(p => $(p).hidden = true);
+  ["panelPaises", "panelCiudades", "panelProgreso", "panelPares"].forEach(p => $(p).hidden = true);
   $("cargando").hidden = false; $("cargandoTxt").textContent = `Cargando ${info.nombre.toLowerCase()}…`;
   let datos;
   try { datos = await cargar(id); }
@@ -668,6 +749,7 @@ async function irVista(id, desdeUsuario) {
   $("cargando").hidden = true;
   if (id === "ciudades") { $("panelCiudades").hidden = false; CD = datos; armarCiudades(); }
   else if (id === "progreso") { $("panelProgreso").hidden = false; PD = datos; armarProgreso(); }
+  else if (id === "pares") { $("panelPares").hidden = false; PR = datos; armarPares(); }
   else {
     $("panelPaises").hidden = false;
     V = id === "general" ? {id, temas: G.temas, indicadores: G.indicadores, kpis: null} : datos;
@@ -874,6 +956,7 @@ function hace(y) {
 }
 function tipDato(k) {
   const [a, b, c] = k.split("|");
+  if (a === "PA" || a === "PAC") return paTip(a, b, c);
   if (a === "KPI") {
     const kp = V._K[+b], et = V.etiquetas || {};
     return `<div class="a">KPI ${kp.n} · ${esc(V.temas.find(t => t.id === kp.tema).nombre)}</div><p><strong>${esc(kp.nombre)}</strong></p>${kp.que ? `<p>${esc(kp.que)}</p>` : ""}${kp.bien ? `<p><strong>${esc(et.bien || "Lectura favorable")}:</strong> ${esc(kp.bien)}</p>` : ""}${kp.mal ? `<p><strong>${esc(et.mal || "Lectura desfavorable")}:</strong> ${esc(kp.mal)}</p>` : ""}${!kp.vars.length && kp.vac ? `<p><strong>Por qué no hay datos:</strong> ${esc(kp.vac)}</p>` : ""}`;
@@ -1494,6 +1577,299 @@ function buscador(input, ul, fuente, elegir) {
   ul.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { input.value = ""; listar(); elegir(b.dataset.a); } });
 }
 
+/* ============ Pares: sumar países y comparar grupos ============ */
+let PR = null, PV = {}, PAG = {}, PS = null, PA_HASH = null, pageo = null;
+const MAXG = 4, MAXM = 15, VENT_PA = 3;
+const PCOL = ["#4da3ff", "#ff7a2e", "#19d3a2", "#ffc21a"];   // de PALETA: validada sobre el fondo azul
+const TIPOS_PA = [["económica-comercial", "Económicas y comerciales"], ["foro informal", "Foros (G7, G20, BRICS)"], ["militar-seguridad", "Militares y de seguridad"], ["política-diplomática", "Políticas y diplomáticas"], ["energética", "Energéticas"]];
+const ATAJOS_PA = [
+  ["Argentina + Brasil + Chile frente al Mercosur", [{t: "p", p: ["ARG", "BRA", "CHL"]}, {t: "a", id: "mercosur"}]],
+  ["Mercosur frente a la Alianza del Pacífico", [{t: "a", id: "mercosur"}, {t: "a", id: "alianza_pacifico"}]],
+  ["G7 frente a los BRICS", [{t: "a", id: "g7"}, {t: "a", id: "brics"}]],
+  ["Unión Europea, T-MEC y RCEP", [{t: "a", id: "ue"}, {t: "a", id: "tmec"}, {t: "a", id: "rcep"}]],
+  ["OTAN frente a la Org. de Cooperación de Shanghái", [{t: "a", id: "otan"}, {t: "a", id: "ocs"}]],
+  ["Argentina + Chile frente a Australia + Nueva Zelanda", [{t: "p", p: ["ARG", "CHL"]}, {t: "p", p: ["AUS", "NZL"]}]],
+];
+const AGG_TXT = v => v.agg === "suma" ? "suma" : v.agg === "razon" ? "cociente de sumas" : `promedio ponderado por ${({poblacion: "población", pib_usd: "PIB", fuerza_laboral_personas: "fuerza laboral"})[v.peso] || v.peso}`;
+const pctMundo = p => p == null ? "" : `${nfmt(p, p < 1 ? 2 : p < 10 ? 1 : 0)} % del mundo`;
+const nombresIso = l => l.map(i => P[i] ? P[i].nombre : i);
+const listaY = l => l.length <= 1 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+
+function paMiembros(g, y) {
+  if (g.t === "p") return g.p.filter(i => P[i]);
+  const a = PAG[g.id]; if (!a) return [];
+  return Object.keys(a.miembros).filter(i => P[i] && a.miembros[i].some(([d, h]) => d <= y && y <= h)).sort((a, b) => P[a].nombre.localeCompare(P[b].nombre, "es"));
+}
+function paNombre(g) {
+  if (g.t === "a") return PAG[g.id] ? PAG[g.id].corto : g.id;
+  const n = nombresIso(g.p);
+  if (!n.length) return "Grupo sin países";
+  return n.length <= 3 ? n.join(" + ") : `${n.slice(0, 2).join(" + ")} y ${n.length - 2} más`;
+}
+// Valor de un país: el del año pedido o el más reciente de hasta "vent" años antes; las fotos, el último que haya
+function paVal(id, iso, y, vent) {
+  const v = PV[id], s = PR.serie[id] && PR.serie[id][iso]; if (!s) return null;
+  if (v.foto) { for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return {v: s[i], y: PR.a0 + i}; return null; }
+  for (let yy = Math.min(y, PR.a0 + s.length - 1); yy >= y - vent && yy >= PR.a0; yy--) { const x = s[yy - PR.a0]; if (x != null) return {v: x, y: yy}; }
+  return null;
+}
+// Junta un indicador para una lista de países según su regla (suma, cociente de sumas o promedio ponderado)
+function paAgg(id, isos, y, vent) {
+  const v = PV[id]; if (!v || !isos.length) return null;
+  const pob = iso => { const x = paVal("poblacion", iso, y, 3); return x ? x.v : 0; };
+  let popT = 0, popC = 0, n = 0, a = 0, b = 0;
+  const falt = [], ys = [], partes = [];
+  for (const iso of isos) {
+    const pp = pob(iso); popT += pp;
+    let ok = false;
+    if (v.agg === "suma") {
+      const x = paVal(id, iso, y, vent);
+      if (x) { a += x.v; ys.push(x.y); partes.push({iso, v: x.v}); ok = true; }
+    } else if (v.agg === "razon") {
+      const xs = v.num.map(k => paVal(k, iso, y, vent)), d = paVal(v.den, iso, y, vent);
+      if (xs.every(Boolean) && d && d.v) { const num = xs.reduce((s, x) => s + x.v, 0); a += num; b += d.v; ys.push(Math.min(d.y, ...xs.map(x => x.y))); partes.push({iso, v: num / d.v * (v.factor || 1)}); ok = true; }
+    } else {
+      const x = paVal(id, iso, y, vent), w = paVal(v.peso, iso, y, 3);
+      if (x && w && w.v > 0) { a += x.v * w.v; b += w.v; ys.push(x.y); partes.push({iso, v: x.v, w: w.v}); ok = true; }
+    }
+    if (ok) { n++; popC += pp; } else falt.push(iso);
+  }
+  if (!n || (v.agg !== "suma" && !b)) return null;
+  const val = v.agg === "suma" ? a : v.agg === "razon" ? a / b * (v.factor || 1) : a / b;
+  return {v: val, n, N: isos.length, cob: popT ? popC / popT : n / isos.length, falt, ys, partes};
+}
+const paMundoIsos = () => Object.keys(P);
+
+/* Estado y enlace: #...~pares~a.mercosur,p.ARG.BRA.CHL,y2024 */
+function paCodigo() {
+  if (!PS) return PA_HASH || "";
+  return PS.g.map(g => g.t === "a" ? "a." + g.id : "p." + g.p.join(".")).concat("y" + PS.anio).join(",");
+}
+function paLeer(cod) {
+  const g = [];
+  let anio = null;
+  for (const x of (cod || "").split(",")) {
+    if (/^y\d{4}$/.test(x)) { anio = +x.slice(1); continue; }
+    const [t, ...r] = x.split(".");
+    if (t === "a" && PAG[r[0]]) g.push({t: "a", id: r[0]});
+    else if (t === "p") g.push({t: "p", p: r.map(s => s.toUpperCase()).filter(i => P[i]).slice(0, MAXM)});
+  }
+  return {g: g.slice(0, MAXG), anio};
+}
+function paDefecto() {
+  // Grupo 1: los países elegidos arriba; grupo 2: el bloque económico más chico que integra el primero
+  const y = PR.ref, g = [];
+  if (sel.length) {
+    g.push({t: "p", p: sel.slice(0, MAXM)});
+    const cands = PR.grupos.filter(a => a.tipo === "económica-comercial" && paMiembros({t: "a", id: a.id}, y).includes(sel[0]))
+      .map(a => ({id: a.id, n: paMiembros({t: "a", id: a.id}, y).length})).filter(a => a.n >= 3).sort((a, b) => a.n - b.n);
+    if (cands.length) g.push({t: "a", id: cands[0].id});
+    else g.push({t: "a", id: PAG.g20 ? "g20" : PR.grupos[0].id});
+  } else g.push({t: "a", id: "g7"}, {t: "a", id: "brics"});
+  return g.filter(x => x.t === "p" || PAG[x.id]);
+}
+function armarPares() {
+  if (!PR._ok) {
+    PR.vars.forEach(v => PV[v.id] = v); PR.grupos.forEach(a => PAG[a.id] = a);
+    const ymax = Math.max(...PR.vars.map(v => v.ymax || PR.ref));
+    $("paAnio").innerHTML = Array.from({length: ymax - PR.a0 + 1}, (_, k) => ymax - k).map(y => `<option value="${y}">${y}${y === PR.ref ? " (referencia)" : ""}</option>`).join("");
+    $("paAtajos").insertAdjacentHTML("beforeend", ATAJOS_PA.filter(([, gs]) => gs.every(x => x.t === "p" || PAG[x.id])).map(([n], k) => `<button type="button" data-pa="${k}">${esc(n)}</button>`).join(""));
+    PR._ok = true;
+  }
+  if (!PS) {
+    const h = PA_HASH ? paLeer(PA_HASH) : null;
+    PS = {g: h && h.g.length ? h.g : paDefecto(), anio: h && h.anio && h.anio >= PR.a0 ? h.anio : PR.ref, mundo: true, ind: "pib_ppa_usd", rel: false, fijo: false, tema: "todos"};
+  }
+  $("paAnio").value = PS.anio; if ($("paAnio").value != PS.anio) { PS.anio = PR.ref; $("paAnio").value = PS.anio; }
+  $("paMundo").checked = PS.mundo; $("paRel").checked = PS.rel; $("paFijo").checked = PS.fijo;
+  $("paTemas").innerHTML = [["todos", "Todo"], ...PR.temas.map(t => [t.id, t.nombre])].map(([id, n]) => `<button type="button" class="btn${PS.tema === id ? " on" : ""}" data-pt="${esc(id)}" aria-pressed="${PS.tema === id}">${esc(n)}</button>`).join("");
+  $("paInd").innerHTML = PR.temas.map(t => `<optgroup label="${esc(t.nombre)}">${PR.vars.filter(v => v.tema === t.id).map(v => `<option value="${esc(v.id)}">${esc(v.nombre)}${v.agg === "suma" ? "" : " · " + esc(v.unidad)}</option>`).join("")}</optgroup>`).join("");
+  paDibujar();
+}
+function paDibujar() {
+  guardar();
+  paGruposUI(); paResumen(); paTabla(); paGrafico(); paAporte();
+}
+
+/* Tarjetas de los grupos */
+function paOpciones(g) {
+  const y = PS.anio;
+  return TIPOS_PA.map(([t, n]) => {
+    const gs = PR.grupos.filter(a => a.tipo === t); if (!gs.length) return "";
+    return `<optgroup label="${esc(n)}">${gs.map(a => { const k = paMiembros({t: "a", id: a.id}, y).length; return `<option value="${esc(a.id)}"${g.id === a.id ? " selected" : ""}${k ? "" : " disabled"}>${esc(a.corto)} (${k ? k + (k === 1 ? " miembro" : " miembros") : "sin miembros"} en ${y})</option>`; }).join("")}</optgroup>`;
+  }).join("");
+}
+function paGruposUI() {
+  const y = PS.anio;
+  let h = PS.g.map((g, k) => {
+    const color = PCOL[k], ms = paMiembros(g, y);
+    const tipo = `<div class="seg" role="group" aria-label="Tipo de grupo"><button type="button" data-gt="p" aria-pressed="${g.t === "p"}">Países</button><button type="button" data-gt="a" aria-pressed="${g.t === "a"}">Alianza</button></div>`;
+    let cuerpo;
+    if (g.t === "p") {
+      cuerpo = `<div class="mchips">${g.p.map(i => `<span class="mchip">${fl(i)}${esc(P[i].nombre)}<button type="button" data-gq="${esc(i)}" aria-label="Quitar ${esc(P[i].nombre)}">×</button></span>`).join("") || `<span class="small">Sumá al menos un país.</span>`}</div>`
+        + (g.p.length < MAXM ? `<div class="buscar"><input type="search" autocomplete="off" placeholder="Sumar un país, por ejemplo Perú" aria-label="Sumar un país al grupo ${k + 1}" data-gb="${k}"><ul class="lista" hidden></ul></div>` : `<span class="small">Máximo ${MAXM} países por grupo.</span>`)
+        + (sel.length && sel.join() !== g.p.join() ? `<button type="button" class="btn" data-gs="1" style="align-self:flex-start">Usar los países elegidos arriba</button>` : "");
+    } else {
+      const a = PAG[g.id];
+      cuerpo = `<select aria-label="Alianza del grupo ${k + 1}" data-ga="${k}">${paOpciones(g)}</select>`
+        + (a ? `<p class="small">${esc(a.nombre)} · ${esc(a.tipo)}</p>` : "")
+        + `<div class="mlist">${ms.length ? ms.map(i => `<span>${fl(i)}${esc(P[i].nombre)}</span>`).join("") : `<span>Sin miembros en ${y}</span>`}</div>`;
+    }
+    return `<div class="gcard" style="--gc:${color}" data-g="${k}"><div class="gtit"><i></i><span>Grupo ${k + 1}: ${esc(paNombre(g))}</span>${PS.g.length > 1 ? `<button type="button" class="x" data-gx="${k}" aria-label="Quitar el grupo ${k + 1}">×</button>` : ""}</div>${tipo}${cuerpo}</div>`;
+  }).join("");
+  if (PS.g.length < MAXG) h += `<button type="button" class="gnuevo" id="paNuevo">+ Sumar otro grupo</button>`;
+  $("paGrupos").innerHTML = h;
+  $("paGrupos").querySelectorAll("[data-gb]").forEach(inp => {
+    const k = +inp.dataset.gb, g = PS.g[k];
+    buscador(inp, inp.nextElementSibling, q => G.paises.filter(p => !g.p.includes(p.iso) && (norm(p.nombre).includes(q) || p.iso.toLowerCase() === q)).map(p => ({id: p.iso, h: `${fl(p.iso)}${esc(p.nombre)}`})),
+      iso => { g.p.push(iso); paDibujar(); const n = $("paGrupos").querySelector(`[data-gb="${k}"]`); if (n) n.focus(); });
+  });
+  const vacios = PS.g.map((g, k) => paMiembros(g, y).length ? null : k + 1).filter(Boolean);
+  $("paMsg").textContent = vacios.length ? `${vacios.length > 1 ? "Los grupos " + listaY(vacios.map(String)) + " no tienen" : "El grupo " + vacios[0] + " no tiene"} países en ${y}.` : "";
+}
+
+/* Cifras de cabecera de cada grupo */
+function paResumen() {
+  const y = PS.anio, mundo = paMundoIsos();
+  $("paResumen").innerHTML = PS.g.map((g, k) => {
+    const ms = paMiembros(g, y);
+    const filas = PR.resumen.filter(id => PV[id]).map(id => {
+      const v = PV[id], r = paAgg(id, ms, y, VENT_PA), w = r && v.agg === "suma" ? paAgg(id, mundo, y, VENT_PA) : null;
+      return `<dt>${esc(v.nombre.replace(" a paridad de poder adquisitivo", " PPA").replace(" de bienes y servicios", ""))}</dt><dd data-k="PAC|${k}|${esc(id)}">${r ? `${r.cob < .995 ? '<b class="aprox">≈</b>' : ""}${esc(fmt(r.v, v))}${w ? `<span>${pctMundo(100 * r.v / w.v)}</span>` : ""}` : "—"}</dd>`;
+    }).join("");
+    const tipo = g.t === "a" && PAG[g.id] ? PAG[g.id].tipo : `${g.p.length} ${g.p.length === 1 ? "país elegido" : "países elegidos"}`;
+    return `<div class="cifra" style="--gc:${PCOL[k]}"><div class="n"><i></i>${esc(paNombre(g))}</div><div class="small">${esc(tipo)} · ${ms.length} ${ms.length === 1 ? "miembro" : "miembros"} en ${y}</div><dl>${filas}</dl></div>`;
+  }).join("");
+}
+
+/* Tabla grupo contra grupo */
+function paTabla() {
+  const y = PS.anio, mundo = paMundoIsos(), grupos = PS.g.map(g => paMiembros(g, y));
+  $("paSub").textContent = `Año ${y}. Cada columna es un grupo; la última, el mundo (${mundo.length} países) como referencia. Tocá una fila para ver su evolución.`;
+  const head = `<thead><tr><th>Indicador</th>${PS.g.map((g, k) => `<th><span class="n g"><i style="background:${PCOL[k]}"></i>${esc(paNombre(g))}</span></th>`).join("")}${PS.mundo ? "<th>Mundo</th>" : ""}</tr></thead>`;
+  const ncol = PS.g.length + 1 + (PS.mundo ? 1 : 0);
+  let body = "";
+  for (const t of PR.temas) {
+    if (PS.tema !== "todos" && PS.tema !== t.id) continue;
+    const vs = PR.vars.filter(v => v.tema === t.id); if (!vs.length) continue;
+    body += `<tr class="tema"><td colspan="${ncol}">${esc(t.nombre)}</td></tr>`;
+    for (const v of vs) {
+      const rs = grupos.map(ms => paAgg(v.id, ms, y, VENT_PA)), w = paAgg(v.id, mundo, y, VENT_PA);
+      const vals = rs.filter(Boolean).map(r => r.v);
+      let marca = null, txt = "";
+      if (vals.length > 1) {
+        if (v.agg === "suma" && !v.mejor) { marca = Math.max(...vals); txt = "mayor"; }
+        else if (v.mejor) { marca = v.mejor === "alto" ? Math.max(...vals) : Math.min(...vals); txt = "mejor"; }
+      }
+      const celdas = rs.map((r, k) => {
+        if (!r) return `<td class="vacio">sin dato</td>`;
+        const pm = v.agg === "suma" && w && w.v ? pctMundo(100 * r.v / w.v) : "";
+        const yy = [...new Set(r.ys)].sort(), ytxt = !v.foto && yy.length && (yy[0] !== y || yy[yy.length - 1] !== y) ? (yy[0] === yy[yy.length - 1] ? `dato ${yy[0]}` : `datos ${yy[0]}-${yy[yy.length - 1]}`) : "";
+        return `<td data-k="PAC|${k}|${esc(v.id)}">${r.cob < .995 ? '<b class="aprox">≈</b>' : ""}<span class="v">${esc(fmt(r.v, v))}</span>${marca != null && r.v === marca ? `<span class="${txt === "mayor" ? "may" : "best"}">${txt}</span>` : ""}<span class="m">${[pm, ytxt, r.n < r.N ? `${r.n} de ${r.N} con dato` : ""].filter(Boolean).join(" · ")}</span></td>`;
+      }).join("");
+      const cm = PS.mundo ? (w ? `<td class="med" data-k="PAC|m|${esc(v.id)}"><span class="v">${esc(fmt(w.v, v))}</span><span class="m">${w.n} de ${w.N} países</span></td>` : `<td class="vacio">—</td>`) : "";
+      body += `<tr class="fila${v.id === PS.ind ? " sel" : ""}" data-pi="${esc(v.id)}" tabindex="0"><td><span class="nom" data-k="PA|${esc(v.id)}">${esc(v.nombre)}<span class="ptag${v.agg === "suma" ? " s" : ""}">${esc(AGG_TXT(v))}</span></span><span class="u">${esc(v.unidad)}${v.foto ? " · último dato disponible" : ""}</span></td>${celdas}${cm}</tr>`;
+    }
+  }
+  $("paTabla").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+function paTip(a, b, c) {
+  const v = PV[a === "PA" ? b : c]; if (!v) return "";
+  const como = `<p>Se junta como <strong>${esc(AGG_TXT(v))}</strong>.${v.nota ? " " + esc(v.nota) : ""}</p>`;
+  if (a === "PA") return `<div class="a">${esc(v.nombre)}</div><p>Unidad: ${esc(v.unidad)}</p>${como}<p>Fuente: ${esc(v.fuente)}</p>`;
+  const y = PS.anio, isos = b === "m" ? paMundoIsos() : paMiembros(PS.g[+b], y), r = paAgg(v.id, isos, y, VENT_PA);
+  const tit = b === "m" ? "Mundo" : paNombre(PS.g[+b]);
+  if (!r) return `<div class="a">${esc(tit)} · ${esc(v.nombre)}</div><p>Ningún miembro tiene dato.</p>`;
+  const yy = [...new Set(r.ys)].sort();
+  let h = `<div class="a">${esc(tit)} · ${esc(v.nombre)}</div><p><strong>${r.n} de ${r.N}</strong> ${r.N === 1 ? "país" : "países"} con dato${r.cob < .995 ? `, que suman el <strong>${nfmt(100 * r.cob, r.cob > .99 ? 1 : 0)} %</strong> de la población del grupo` : ""}.</p>`;
+  if (r.falt.length && b !== "m") h += `<p>Sin dato: ${esc(listaY(nombresIso(r.falt.slice(0, 8))))}${r.falt.length > 8 ? ` y ${r.falt.length - 8} más` : ""}.</p>`;
+  if (yy.length && (yy[0] !== y || yy[yy.length - 1] !== y)) h += `<p>Años de los datos usados: ${yy[0] === yy[yy.length - 1] ? yy[0] : yy[0] + " a " + yy[yy.length - 1]}.</p>`;
+  if (v.agg !== "suma" && r.partes.length > 1) {
+    const o = [...r.partes].sort((p, q) => p.v - q.v), lo = o[0], hi = o[o.length - 1];
+    h += `<p>Entre los miembros va de ${esc(fmt(lo.v, v))} (${esc(P[lo.iso].nombre)}) a ${esc(fmt(hi.v, v))} (${esc(P[hi.iso].nombre)}).</p>`;
+  }
+  return h + como + `<p>Fuente: ${esc(v.fuente)}</p>`;
+}
+
+/* Gráfico de evolución por grupo */
+function paGrafico() {
+  const v = PV[PS.ind] || PR.vars[0], svg = $("paSvg"), W = svg.clientWidth, H = svg.clientHeight;
+  if (!v || !W) return;
+  $("paInd").value = v.id;
+  const rel = PS.rel && v.agg === "suma";
+  $("paRel").disabled = v.agg !== "suma"; $("paRel").parentElement.style.opacity = v.agg === "suma" ? 1 : .5;
+  $("paUni").textContent = `${rel ? "% del total mundial" : v.unidad} · ${AGG_TXT(v)} · Fuente: ${v.fuente}`;
+  if (v.foto) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Este indicador es un dato de un solo corte (el último disponible): no tiene evolución.</text>`; $("paLey").innerHTML = ""; pageo = null; return; }
+  const y1 = Math.min(v.ymax || PR.ref, new Date().getFullYear()), y0 = PR.a0, mundo = paMundoIsos();
+  const serieDe = isosDe => { const s = []; for (let y = y0; y <= y1; y++) { const ms = isosDe(y), r = paAgg(v.id, ms, y, 0); let x = r && r.cob >= .9 ? r.v : null; if (x != null && rel) { const w = paAgg(v.id, mundo, y, 0); x = w && w.v && w.cob >= .9 ? 100 * x / w.v : null; } s.push(x); } return s; };
+  const series = PS.g.map((g, k) => ({k, nombre: paNombre(g), color: PCOL[k], s: serieDe(y => paMiembros(g, PS.fijo ? PS.anio : y))}));
+  const conMundo = PS.mundo && v.agg !== "suma";
+  if (conMundo) series.push({k: "m", nombre: "Mundo", color: "var(--ink2)", s: serieDe(() => mundo), dash: true});
+  const vals = series.flatMap(x => x.s.filter(z => z != null));
+  if (!vals.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Ningún grupo tiene datos suficientes de este indicador</text>`; $("paLey").innerHTML = ""; pageo = null; return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo > 0 && lo < hi * .35) lo = 0;
+  const ticks = nice(lo, hi, H < 330 ? 4 : 5); lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const fv = x => rel ? nfmt(x, Math.abs(hi - lo) < 5 ? 1 : 0) + " %" : fmt(x, v);
+  const tl = ticks.map(fv);
+  const ml0 = Math.min(130, 14 + Math.max(...tl.map(t => t.length)) * 6.6), mr = 14, mt = 12, mb = 28;
+  const ml = ml0 + (W > 560 ? anchoEtq(series.filter(x => x.s.some(z => z != null)).map(x => x.nombre)) : 0);
+  const X = y => ml + (y - y0) / (y1 - y0 || 1) * (W - ml - mr), Y = x => mt + (1 - (x - lo) / (hi - lo || 1)) * (H - mt - mb);
+  let g = "";
+  ticks.forEach((t, k) => { g += `<line x1="${ml0}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml0 - 8}" y="${Y(t) + 4}" text-anchor="end">${esc(tl[k])}</text>`; });
+  if (lo < 0 && hi > 0) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+  const paso = Math.max(1, Math.ceil((y1 - y0) / Math.max(2, Math.floor((W - ml) / 64))));
+  for (let y = y0; y <= y1; y += paso) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  g += `<line x1="${X(PS.anio)}" x2="${X(PS.anio)}" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" stroke-dasharray="2 4"/>`;
+  for (const x of series) {
+    // tramos sin cortes (un año faltante corta la línea)
+    let d = "", prev = false;
+    x.s.forEach((z, i) => { if (z == null) { prev = false; return; } d += (prev ? "L" : "M") + X(y0 + i).toFixed(1) + " " + Y(z).toFixed(1); prev = true; });
+    g += `<path d="${d}" fill="none" stroke="${x.color}" stroke-width="${x.dash ? 2 : 3}" stroke-linejoin="round" stroke-linecap="round"${x.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    x.s.forEach((z, i) => { if (z != null && x.s[i - 1] == null && x.s[i + 1] == null) g += `<circle cx="${X(y0 + i).toFixed(1)}" cy="${Y(z).toFixed(1)}" r="4" fill="${x.color}"/>`; });
+  }
+  if (W > 560) g += etiquetasInicio(series.map(x => { const i = x.s.findIndex(z => z != null); return i < 0 ? {x: null} : {x: X(y0 + i), y: Y(x.s[i]), color: x.color, nombre: x.nombre}; }), mt, H - mb);
+  g += `<line id="pacross" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--axis)" visibility="hidden"/>`;
+  svg.innerHTML = g;
+  pageo = {v, X, y0, y1, ml, mr, W, series, fv};
+  $("paLey").innerHTML = series.map(x => `<span><i style="background:${x.color}"${x.dash ? ' class="d"' : ""}></i>${esc(x.nombre)}${x.s.some(z => z != null) ? "" : " (sin datos suficientes)"}</span>`).join("")
+    + `<span class="small" style="flex-basis:100%">${PS.fijo ? `Cada alianza con los miembros que tenía en ${PS.anio}, en todos los años.` : "Cada alianza con los miembros que tenía cada año (por ejemplo, la ampliación de los BRICS en 2024 sube su línea)."} No se dibujan los años en que faltan datos de países que suman más del 10 % de la población del grupo.${v.agg === "suma" && PS.mundo && !rel ? " En las sumas el mundo no se dibuja (aplastaría a los grupos): marcá «En % del mundo»." : ""}</span>`;
+}
+function paMover(ev) {
+  if (!pageo) return;
+  const r = $("paSvg").getBoundingClientRect(), x = ev.clientX - r.left, {X, y0, y1, ml, mr, W, series, v, fv} = pageo;
+  if (x < ml - 10 || x > W - mr + 10) { $("tip").hidden = true; $("pacross").setAttribute("visibility", "hidden"); return; }
+  const y = Math.max(y0, Math.min(y1, Math.round(y0 + (x - ml) / (W - ml - mr || 1) * (y1 - y0))));
+  const c = $("pacross"); c.setAttribute("x1", X(y)); c.setAttribute("x2", X(y)); c.setAttribute("visibility", "visible");
+  const tip = $("tip");
+  tip.innerHTML = `<div class="a">${y} · ${esc(v.nombre)}</div>` + series.map(s => { const z = s.s[y - y0]; return `<div class="r"><em><i style="background:${s.color}"></i>${esc(s.nombre)}</em><b>${z == null ? "—" : esc(fv(z))}</b></div>`; }).join("");
+  tip.hidden = false; posTip(ev);
+}
+
+/* Qué aporta cada miembro */
+function paAporte() {
+  const v = PV[PS.ind] || PR.vars[0], y = PS.anio; if (!v) return;
+  $("paApTit").textContent = `Qué aporta cada miembro: ${v.nombre}${v.agg === "suma" ? "" : " (" + v.unidad + ")"}`;
+  $("paApSub").textContent = v.agg === "suma" ? `Parte de cada país en el total del grupo, ${y}.` : `Valor de cada país y del grupo (${AGG_TXT(v)}), ${y}. La barra del grupo es la línea más clara.`;
+  const TOP = 12;
+  $("paAporte").innerHTML = PS.g.map((g, k) => {
+    const r = paAgg(v.id, paMiembros(g, y), y, VENT_PA);
+    if (!r) return `<div><h3><i style="background:${PCOL[k]}"></i>${esc(paNombre(g))}</h3><p class="small">Sin datos.</p></div>`;
+    const o = [...r.partes].sort((p, q) => q.v - p.v), top = o.slice(0, TOP);
+    let filas;
+    if (v.agg === "suma") {
+      const tot = r.v || 1, max = Math.max(...top.map(p => Math.abs(p.v))) || 1;
+      filas = top.map(p => `<div class="nm">${fl(p.iso)}<span>${esc(P[p.iso].nombre)}</span></div><div class="tr"><div class="bar" style="left:0;width:${(100 * Math.max(0, p.v) / max).toFixed(1)}%;background:${PCOL[k]}"></div></div><div class="val">${nfmt(100 * p.v / tot, Math.abs(p.v / tot) < .1 ? 1 : 0)} % · ${esc(fmt(p.v, v))}</div>`).join("");
+    } else {
+      const xs = [...top.map(p => p.v), r.v], mn = Math.min(0, ...xs), mx = Math.max(...xs), A = z => (100 * (z - mn) / (mx - mn || 1)).toFixed(1);
+      filas = `<div class="nm sel"><span>${esc(paNombre(g))}</span></div><div class="tr"><div class="bar" style="left:${A(Math.min(0, r.v))}%;width:${Math.abs(A(r.v) - A(0)).toFixed(1)}%;background:#fff;opacity:.85"></div></div><div class="val"><b>${esc(fmt(r.v, v))}</b></div>`
+        + top.map(p => `<div class="nm">${fl(p.iso)}<span>${esc(P[p.iso].nombre)}</span></div><div class="tr"><div class="bar" style="left:${A(Math.min(0, p.v))}%;width:${Math.abs(A(p.v) - A(0)).toFixed(1)}%;background:${PCOL[k]}"></div></div><div class="val">${esc(fmt(p.v, v))}</div>`).join("");
+    }
+    const resto = o.length - top.length;
+    return `<div><h3><i style="background:${PCOL[k]}"></i>${esc(paNombre(g))}</h3><p class="small">${r.n} de ${r.N} con dato${r.falt.length ? " · sin dato: " + esc(listaY(nombresIso(r.falt.slice(0, 5)))) + (r.falt.length > 5 ? ` y ${r.falt.length - 5} más` : "") : ""}</p><div class="bars">${filas}${resto > 0 ? `<div class="gap">y ${resto} ${resto === 1 ? "país" : "países"} más</div>` : ""}</div></div>`;
+  }).join("");
+}
+
 /* ---------- Arranque ---------- */
 const INTROS = {
   salud: "Carga de enfermedad, sistema de salud, Reglamento Sanitario Internacional, vacunas y resistencia antimicrobiana, salud mental, determinantes, ambiente y una sola salud, e información sanitaria (OMS, Banco Mundial, OIT).",
@@ -1510,6 +1886,7 @@ function arrancar(general, indice) {
   G.indicadores.forEach(i => IG[i.id] = i);
   const f = G.generado.split("-").reverse().join("/");
   VIS = [{id: "general", nombre: "General", sub: `${G.indicadores.length} indicadores clave`, intro: `<b>General:</b> perfil de cada país y ${G.indicadores.length} indicadores clave de población, economía, deuda, salud, bienestar, educación, instituciones y ambiente, más el último dato de otras ${G.todas.length} variables de la base.`}];
+  VIS.push({id: "pares", nombre: "Pares y alianzas", sub: "Sumar países y comparar grupos", intro: "<b>Pares y alianzas:</b> sumá las capacidades de 2, 3 o más países, o tomá una alianza económica, política o militar con sus miembros de cada año, y compará los grupos entre sí y con el mundo. Lo que se puede sumar se suma (población, PIB, exportaciones, gasto militar); las tasas, índices y valores per cápita se calculan como cociente de sumas o promedio ponderado, nunca sumados."});
   for (const v of indice.vistas) VIS.push({id: v.id, nombre: v.nombre, sub: `30 KPI · ${v.variables} variables`, intro: `<b>${esc(v.nombre)}:</b> ${INTROS[v.id] || ""} Cada fila es un KPI de la matriz maestra; el botón i explica qué mide y cómo leerlo.`});
   VIS.push({id: "ciudades", nombre: "Resiliencia de ciudades", sub: "Scorecard UNDRR · 375 ciudades", intro: "<b>Resiliencia de ciudades:</b> las ciudades de más de 2 millones de habitantes de los países elegidos, con su puntaje en el scorecard de resiliencia ante desastres de la ONU, la amenaza natural que enfrentan y los enfoques urbanos."});
   VIS.push({id: "progreso", nombre: "Progreso en el tiempo", sub: "Países, provincias y subdivisiones", intro: "<b>Progreso en el tiempo:</b> cómo cambió cada lugar año a año, en valores, en índice (año base = 100) o en el ranking, y quién avanzó más en el período. Además de países, llega a las provincias argentinas y a las subdivisiones de 20 países de Latinoamérica."});
@@ -1520,7 +1897,7 @@ function arrancar(general, indice) {
   let h0 = location.hash.slice(1); if (!leerHash(h0).paises.length) { try { h0 = localStorage.getItem("comparador_integral") || ""; } catch (e) {} }
   const ini = leerHash(h0);
   try { sub = localStorage.getItem("comparador_integral_sub") || "tabla"; } catch (e) {}
-  vistaId = ini.vista || "general";
+  vistaId = ini.vista || "general"; PA_HASH = ini.pares;
   sel = (ini.paises.length ? ini.paises : ["ARG", "CHL", "BRA"]).slice(0, MAX); asignar(); chips();
   irVista(vistaId);
 
@@ -1623,16 +2000,43 @@ function arrancar(general, indice) {
   $("psvg").addEventListener("pointerleave", () => { $("tip").hidden = true; const c = $("pcross"); if (c) c.setAttribute("visibility", "hidden"); });
   new ResizeObserver(() => { if (vistaId === "progreso" && PD) dibujarProgreso(); }).observe($("psvg"));
 
+  // Pares
+  $("paAnio").addEventListener("change", () => { PS.anio = +$("paAnio").value; paDibujar(); });
+  $("paMundo").addEventListener("change", () => { PS.mundo = $("paMundo").checked; paTabla(); paGrafico(); guardar(); });
+  $("paRel").addEventListener("change", () => { PS.rel = $("paRel").checked; paGrafico(); });
+  $("paFijo").addEventListener("change", () => { PS.fijo = $("paFijo").checked; paGrafico(); });
+  $("paInd").addEventListener("change", () => { PS.ind = $("paInd").value; paTabla(); paGrafico(); paAporte(); });
+  $("paTemas").addEventListener("click", e => { const b = e.target.closest("[data-pt]"); if (b) { PS.tema = b.dataset.pt; armarPares(); } });
+  $("paAtajos").addEventListener("click", e => { const b = e.target.closest("[data-pa]"); if (b) { PS.g = ATAJOS_PA[+b.dataset.pa][1].map(g => g.t === "p" ? {t: "p", p: [...g.p]} : {...g}); paDibujar(); } });
+  $("paGrupos").addEventListener("click", e => {
+    if (e.target.id === "paNuevo") { const usados = new Set(PS.g.filter(g => g.t === "a").map(g => g.id)); const libre = ["g7", "brics", "ue", "mercosur", "g20"].find(id => PAG[id] && !usados.has(id)); PS.g.push(libre ? {t: "a", id: libre} : {t: "p", p: []}); paDibujar(); return; }
+    const card = e.target.closest("[data-g]"); if (!card) return;
+    const k = +card.dataset.g, g = PS.g[k];
+    const x = e.target.closest("[data-gx]"); if (x) { PS.g.splice(k, 1); paDibujar(); return; }
+    const t = e.target.closest("[data-gt]");
+    if (t && t.dataset.gt !== g.t) { PS.g[k] = t.dataset.gt === "p" ? {t: "p", p: (ms => ms.length <= MAXM ? ms : [])(paMiembros(g, PS.anio))} : {t: "a", id: (PR.grupos.find(a => paMiembros({t: "a", id: a.id}, PS.anio).includes(g.p[0])) || PR.grupos[0]).id}; paDibujar(); return; }
+    const q = e.target.closest("[data-gq]"); if (q) { g.p = g.p.filter(i => i !== q.dataset.gq); paDibujar(); return; }
+    if (e.target.closest("[data-gs]")) { g.p = sel.slice(0, MAXM); paDibujar(); }
+  });
+  $("paGrupos").addEventListener("change", e => { const s = e.target.closest("[data-ga]"); if (s) { PS.g[+s.dataset.ga] = {t: "a", id: s.value}; paDibujar(); } });
+  const paElegir = tr => { PS.ind = tr.dataset.pi; paTabla(); paGrafico(); paAporte(); $("paEvol").scrollIntoView({behavior: reducir()}); };
+  $("paTabla").addEventListener("click", e => { const tr = e.target.closest("tr[data-pi]"); if (tr) paElegir(tr); });
+  $("paTabla").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-pi]"); if (tr && e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); paElegir(tr); } });
+  $("paSvg").addEventListener("pointermove", paMover);
+  $("paSvg").addEventListener("pointerleave", () => { $("tip").hidden = true; const c = $("pacross"); if (c) c.setAttribute("visibility", "hidden"); });
+  new ResizeObserver(() => { if (vistaId === "pares" && PS) paGrafico(); }).observe($("paSvg"));
+
   // Carteles
   document.addEventListener("pointerover", e => { const el = e.target.closest("[data-k]"); if (el) verTip(el); });
   document.addEventListener("pointerout", e => { const el = e.target.closest("[data-k]"); if (el && !el.contains(e.relatedTarget)) $("tip").hidden = true; });
   document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]"); if (el) verTip(el); });
   document.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".info[data-k],.tip-host[data-k]")) $("tip").hidden = true; });
-  addEventListener("scroll", () => { if ($("cross")?.getAttribute("visibility") !== "visible" && $("pcross")?.getAttribute("visibility") !== "visible") $("tip").hidden = true; }, {passive: true});
+  addEventListener("scroll", () => { if (["cross", "pcross", "pacross"].every(id => $(id)?.getAttribute("visibility") !== "visible")) $("tip").hidden = true; }, {passive: true});
   addEventListener("hashchange", () => {
     const h = leerHash(location.hash.slice(1));
     if (h.paises.length && h.paises.join("-") !== sel.join("-")) poner(h.paises);
-    if ((h.vista || "general") !== vistaId) irVista(h.vista || "general");
+    if ((h.vista || "general") !== vistaId) { PA_HASH = h.pares; irVista(h.vista || "general"); }
+    else if (vistaId === "pares" && PR && PR._ok && h.pares && h.pares !== paCodigo()) { const x = paLeer(h.pares); if (x.g.length) { PS.g = x.g; if (x.anio) PS.anio = x.anio; armarPares(); } }
   });
 }
 
