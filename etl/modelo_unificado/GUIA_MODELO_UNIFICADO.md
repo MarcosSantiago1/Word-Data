@@ -94,10 +94,12 @@ dim_pais N ── N dim_pais               (vía rel_alianza_militar_anual: pare
 
 **`dim_pais`** — 251 filas: los 249 códigos ISO 3166-1 + Kosovo y las Islas del Canal (códigos del Banco Mundial).
 
+> **Islas Malvinas = `MALV`.** Por continuidad geográfica e histórica con la Argentina, el proyecto usa el código propio `MALV` en lugar del ISO `FLK` en todas las tablas procesadas, el master y lo que sale de él. Las fuentes siguen publicando con `FLK`: la equivalencia está en `pais_equivalencia` (sistema `iso3_oficial`) y en `etl/codigos_propios.py`, que hace el cambio antes de armar el master. `pais_id` (238) e `iso2` (`FK`) no cambian.
+
 | Columna | Tipo | Clave / regla | Ejemplo |
 |---|---|---|---|
 | `pais_id` | INTEGER | **PK**. ISO numérico; 901 Kosovo, 902 Islas del Canal | 32 |
-| `iso3` | TEXT | UNIQUE, NOT NULL, largo 3 | ARG |
+| `iso3` | TEXT | UNIQUE, NOT NULL, largo 3 (4 en los códigos propios: Malvinas = `MALV`) | ARG |
 | `iso2` | TEXT | UNIQUE, NOT NULL, largo 2 | AR |
 | `iso_numerico` | TEXT | UNIQUE (texto para no perder el cero) | 032 |
 | `codigo_banco_mundial` | TEXT | UNIQUE; NULL si el BM no publica datos | ARG |
@@ -288,7 +290,7 @@ Datos reales sacados de la base (año 2022).
     {
       "subdivision_id": 227, "pais_id": 32, "codigo": "AR-V", "nombre": "Tierra del Fuego",
       "tipo_es": "provincia", "nivel": 1, "region_subnacional_id": 44,
-      "reclamos_asociados": ["FLK (Islas Malvinas)", "SGS (Georgias y Sandwich del Sur)", "ATA (Antártida Argentina)"],
+      "reclamos_asociados": ["MALV (Islas Malvinas)", "SGS (Georgias y Sandwich del Sur)", "ATA (Antártida Argentina)"],
       "v_subdivision_anual_2022": {"habitantes": 181983, "pbg_per_capita_pesos_2004": 32140.3,
                                    "salario_promedio_mensual_pesos_2024": 1680694,
                                    "pct_personas_pobres_estimado": 26.9, "pct_hogares_cloaca": 90.25,

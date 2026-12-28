@@ -68,7 +68,7 @@ pais_id,iso3,iso2,iso_numerico,nombre_es,nombre_en,nombre_oficial_en,continente,
 232,ERI,ER,232,Eritrea,Eritrea,the State of Eritrea,África,África subsahariana,África Oriental,África subsahariana,Ingreso bajo,Asmara,15.3315,38.9183,estado_miembro_onu,1,,1,6
 233,EST,EE,233,Estonia,Estonia,Republic of Estonia,Europa,Europa del Norte,,Europa y Asia Central,Ingreso alto,Tallinn,59.4392,24.7586,estado_miembro_onu,1,,1,15
 234,FRO,FO,234,Islas Feroe,Faroe Islands,Faroe Islands,Europa,Europa del Norte,,Europa y Asia Central,Ingreso alto,Torshavn,61.8926,-6.91181,pais_constituyente,0,DNK,1,0
-238,FLK,FK,238,Islas Malvinas,Falkland Islands (Malvinas),Falkland Islands (Malvinas),América,América Latina y el Caribe,América del Sur,,,,,,territorio_dependiente,0,GBR,0,0
+238,MALV,FK,238,Islas Malvinas,Falkland Islands (Malvinas),Falkland Islands (Malvinas),América,América Latina y el Caribe,América del Sur,,,,,,territorio_dependiente,0,GBR,0,0
 239,SGS,GS,239,Islas Georgias del Sur y Sandwich del Sur,South Georgia and the South Sandwich Islands,South Georgia and the South Sandwich Islands,América,América Latina y el Caribe,América del Sur,,,,,,territorio_dependiente,0,GBR,0,0
 242,FJI,FJ,242,Fiyi,Fiji,Republic of Fiji,Oceanía,Melanesia,,Asia Oriental y el Pacífico,Ingreso mediano alto,Suva,-18.1149,178.399,estado_miembro_onu,1,,1,5
 246,FIN,FI,246,Finlandia,Finland,Republic of Finland,Europa,Europa del Norte,,Europa y Asia Central,Ingreso alto,Helsinki,60.1608,24.9525,estado_miembro_onu,1,,1,19

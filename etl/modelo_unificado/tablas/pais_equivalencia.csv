@@ -642,6 +642,7 @@ pais_id,sistema,tipo,valor
 234,nombre_es_banco_mundial,nombre,Islas Feroe
 234,nombre_oficial_en,nombre,Faroe Islands
 238,codigo_gec_cia_factbook,codigo,fk
+238,iso3_oficial,codigo,FLK
 238,nombre_cia_factbook,nombre,Falkland Islands (Islas Malvinas)
 238,nombre_en,nombre,Falkland Islands (Malvinas)
 238,nombre_es,nombre,Islas Malvinas

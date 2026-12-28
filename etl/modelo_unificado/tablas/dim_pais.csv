@@ -74,7 +74,6 @@ pais_id,iso3,iso2,iso_numerico,codigo_banco_mundial,nombre_es,nombre_en,nombre_o
 231,ETH,ET,231,ETH,Etiopía,Ethiopia,Federal Democratic Republic of Ethiopia,Etiopía,14,SSF,LIC,Addis Ababa,9.02274,38.7468,estado_miembro_onu,1,,1
 246,FIN,FI,246,FIN,Finlandia,Finland,Republic of Finland,Finlandia,154,ECS,HIC,Helsinki,60.1608,24.9525,estado_miembro_onu,1,,1
 242,FJI,FJ,242,FJI,Fiyi,Fiji,Republic of Fiji,Fiji,54,EAS,UMC,Suva,-18.1149,178.399,estado_miembro_onu,1,,1
-238,FLK,FK,238,,Islas Malvinas,Falkland Islands (Malvinas),Falkland Islands (Malvinas),,5,,,,,,territorio_dependiente,0,826,0
 250,FRA,FR,250,FRA,Francia,France,French Republic,Francia,155,ECS,HIC,Paris,48.8566,2.35097,estado_miembro_onu,1,,1
 234,FRO,FO,234,FRO,Islas Feroe,Faroe Islands,Faroe Islands,Islas Feroe,154,ECS,HIC,Torshavn,61.8926,-6.91181,pais_constituyente,0,208,1
 583,FSM,FM,583,FSM,Estados Federados de Micronesia,"Micronesia, Fed. Sts.",Federated States of Micronesia,Micronesia (Estados Federados de),57,EAS,UMC,Palikir,6.91771,158.185,estado_miembro_onu,1,,1
@@ -137,6 +136,7 @@ pais_id,iso3,iso2,iso_numerico,codigo_banco_mundial,nombre_es,nombre_en,nombre_o
 428,LVA,LV,428,LVA,Letonia,Latvia,Republic of Latvia,Letonia,154,ECS,HIC,Riga,56.9465,24.1048,estado_miembro_onu,1,,1
 446,MAC,MO,446,MAC,Macao,"Macao SAR, China",Macao Special Administrative Region of China,"Región Administrativa Especial de Macao, China",30,EAS,HIC,,22.1667,113.55,region_administrativa_especial,0,156,1
 663,MAF,MF,663,MAF,San Martín (parte francesa),St. Martin (French part),Saint Martin (French part),Isla de San Martín (parte francesa),29,LCN,HIC,Marigot,,,territorio_dependiente,0,250,1
+238,MALV,FK,238,,Islas Malvinas,Falkland Islands (Malvinas),Falkland Islands (Malvinas),,5,,,,,,territorio_dependiente,0,826,0
 504,MAR,MA,504,MAR,Marruecos,Morocco,Kingdom of Morocco,Marruecos,15,MEA,LMC,Rabat,33.9905,-6.8704,estado_miembro_onu,1,,1
 492,MCO,MC,492,MCO,Mónaco,Monaco,Principality of Monaco,Mónaco,155,ECS,HIC,Monaco,43.7325,7.41891,estado_miembro_onu,1,,1
 498,MDA,MD,498,MDA,Moldavia,Moldova,Republic of Moldova,República de Moldova,151,ECS,UMC,Chisinau,47.0167,28.8497,estado_miembro_onu,1,,1

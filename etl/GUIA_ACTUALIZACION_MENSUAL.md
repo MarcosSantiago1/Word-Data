@@ -16,6 +16,7 @@ qué hace, cómo leer el resumen y cómo volver atrás si hiciera falta.
    | Alianzas | `alianzas/extraer_alianzas_internacionales.py` |
    | Argentina por provincia | `argentina_provincias/extraer_argentina_provincias.py` |
    | Latinoamérica por subdivisión | `latam_subnacional/extraer_latam_subnacional.py` |
+   | El mundo por subdivisión (IDH, PIB regional, OCDE, temperatura, Wikidata) | `subnacional_mundo/extraer_subnacional_mundo.py` |
    | Dimensiones nuevas | `fuentes_nuevas/extraer_dimensiones_nuevas.py` |
    | Datos demográficos y de bienestar (crecimiento, menores de 5, ingreso, sindicatos, autos y celulares, farmacéuticos, conflictos, multimillonarios) | `datos_demograficos/extraer_datos_demograficos.py` |
    | 30 KPI epidemiológicos (HALE, carga de enfermedad, UHC, RSI/SPAR, vacunas, RAM, nutrición, WASH, aire, zoonosis, salud digital) | `salud_epidemiologica/extraer_salud_epidemiologica.py` |
@@ -39,6 +40,10 @@ qué hace, cómo leer el resumen y cómo volver atrás si hiciera falta.
    (quedan las últimas 3).
 6. **Escribe el resumen** en `actualizaciones/<fecha>_resumen.md`, suma una fila por paso a
    `actualizaciones/historial.csv` y deja los logs en `actualizaciones/logs/<fecha>/`.
+
+### Islas Malvinas: `MALV`
+
+Lo publicado usa `MALV`, el código propio del proyecto para las Islas Malvinas; las fuentes usan el ISO `FLK`. Al empezar, la rutina vuelve la copia de trabajo a `FLK` (`codigos_propios.py`, inverso) para que los extractores crucen con las fuentes, y `construir_master.py` pasa todas las tablas a `MALV` antes de armar el master. Los crudos descargados (`crudos/`, `datos_crudos/`) quedan como los publica la fuente. Para correr un extractor suelto que cruza con los maestros: `python codigos_propios.py --oficial`, el extractor y después el master.
 
 ## Fuentes que se vuelven a bajar y fuentes fijas
 

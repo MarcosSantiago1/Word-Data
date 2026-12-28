@@ -17,7 +17,9 @@ De dónde sale cada cosa (no descarga nada):
      y por subdivisión, las columnas calculadas de las vistas v_* (tasas, cocientes), membresías,
      fronteras, socios comerciales, religiones/etnias/idiomas y acuerdos comerciales.
   2. Lo que no está en el master: latam_subnacional/*.csv (OCDE, temperatura, gobernantes, Brasil,
-     agro, ganado y petróleo de los otros países), festivales de Argentina y kpis/resultados/*.csv.
+     agro, ganado y petróleo de los otros países), subnacional_mundo/*.csv (IDH, PIB regional, OCDE,
+     temperatura, población, superficie, capital y gobernantes de las subdivisiones del resto del
+     mundo), festivales de Argentina y kpis/resultados/*.csv.
   Las alianzas militares quedan afuera porque son de a pares de países; su conteo por país y año
   (n_aliados_defensa, n_aliados_cualquier_pacto) sí está.
 
@@ -45,6 +47,7 @@ AQUI = Path(__file__).resolve().parent
 ETL = AQUI.parent
 MASTER = ETL / "modelo_unificado" / "master_paises_provincias.sqlite"
 LATAM = ETL / "latam_subnacional"
+MUNDO = ETL / "subnacional_mundo"
 METRO_SUB = ETL / "metro_ciudades" / "datos" / "metro_subdivision_anual.csv"
 LEER = dict(keep_default_na=False, na_values=[""], low_memory=False)  # "NA" es Namibia, no un nulo
 
@@ -56,7 +59,8 @@ LARGO = CLAVE + ["unidad", "fuente", "anio", "valor"]
 NO_VARIABLE = {"pais_id", "subdivision_id", "anio", "iso3", "pais", "codigo", "nombre", "subdivision",
                "subdivision_iso", "region_subnacional", "codigo_gec", "fecha_snapshot", "campania",
                "anio_cosecha", "anio_censo", "anio_eleccion", "decada_censal", "fuente", "fuente_unidad",
-               "persona_wikidata", "cargo"}
+               "persona_wikidata", "cargo", "unidad_fuente", "unidad_fuente_dose", "capital_wikidata",
+               "tipo_es", "latitud", "longitud", "wikidata_id"}
 # Datos fijos de cada país que las vistas repiten año por año: van una sola vez, en tema identificacion
 IDENTIFICACION_PAIS = {"continente", "region_bm", "nivel_ingreso"}
 
@@ -276,6 +280,52 @@ COMPLEMENTOS_SUBDIVISION = [
       "meses_con_dato": "hidrocarburos_meses_con_dato"}, "sin_arg"),
 ]
 
+# Unidades de las series regionales de la OCDE (latam_subnacional/ y subnacional_mundo/)
+UNIDADES_OCDE = {
+    "poblacion": "personas", "superficie_km2": "km²",
+    "pib_millones_moneda_nacional_corriente": "millones de moneda local corriente",
+    "pib_pc_usd_ppa_corriente": "US$ PPA corrientes por habitante",
+    "pib_pc_usd_ppa_constante": "US$ PPA constantes por habitante", "esperanza_vida_anios": "años",
+    "mortalidad_infantil_x1000": "por 1.000 nacidos vivos", "tasa_fecundidad": "hijos por mujer",
+    "tasa_desempleo_pct": "% de la población activa", "tasa_participacion_laboral_pct": "% de la población de 15+",
+    "homicidios_x100mil": "por 100.000 hab.", "vehiculos_x1000": "por 1.000 hab.",
+    "participacion_electoral_pct": "% del padrón", "medicos_x1000": "por 1.000 hab.",
+    "camas_hospital_x1000": "por 1.000 hab.", "pct_25_64_con_terciaria": "% de la población de 25-64",
+    "temperatura_media_c_ocde": "°C",
+    **{f"pct_vab_{s}": "% del valor agregado" for s in (
+        "agro_pesca", "industria_mineria_energia", "manufactura", "construccion", "comercio_transporte_turismo",
+        "informacion_comunicaciones", "finanzas", "inmobiliarias", "servicios_profesionales",
+        "estado_educacion_salud", "otros_servicios")},
+}
+
+# subnacional_mundo/ (fuentes que cubren muchos países). Filtro "sin_latam": los 20 países de
+# América Latina ya entran con las mismas variables desde latam_subnacional/.
+LATAM_PAISES = {"ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU", "GTM", "HND", "HTI", "MEX",
+                "NIC", "PAN", "PER", "PRY", "SLV", "URY", "VEN"}
+COMPLEMENTOS_MUNDO = [
+    ("idh_subdivision_anual.csv", "idh_subnacional", "Global Data Lab, Subnational HDI",
+     {"poblacion_miles": "poblacion_miles_gdl", "esperanza_vida_anios": "esperanza_vida_anios_gdl"}, None,
+     {"idh": "índice 0-1", "indice_salud": "índice 0-1", "indice_educacion": "índice 0-1",
+      "indice_ingreso": "índice 0-1", "indice_desarrollo_genero": "índice (IDH mujeres / IDH hombres)",
+      "idh_mujeres": "índice 0-1", "idh_hombres": "índice 0-1", "esperanza_vida_mujeres_anios": "años",
+      "esperanza_vida_hombres_anios": "años", "anios_esperados_escolaridad": "años",
+      "anios_promedio_escolaridad": "años", "inb_pc_usd_ppa_2017": "US$ PPA de 2017 por habitante",
+      "poblacion_miles": "miles de personas", "esperanza_vida_anios": "años"}),
+    ("economia_subdivision_anual.csv", "economia_regional", "DOSE (Wenz et al.) y Kummu et al. (PIB pc PPA)",
+     {}, None,
+     {"pib_regional_millones_moneda_local": "millones de moneda local corriente", "poblacion_dose": "personas",
+      "pib_pc_moneda_local": "moneda local corriente por habitante", "pib_pc_usd_corriente": "US$ corrientes por habitante",
+      "pib_pc_usd_2015": "US$ de 2015 por habitante", "pct_pib_agro": "% del PIB regional",
+      "pct_pib_industria": "% del PIB regional", "pct_pib_servicios": "% del PIB regional",
+      "pib_pc_usd_ppa_2021": "US$ PPA de 2021 por habitante"}),
+    ("ocde_subdivision_anual.csv", "ocde_regional", "OCDE, Regional Database (TL2/TL3)", {}, "sin_latam", UNIDADES_OCDE),
+    ("temperatura_subdivision_anual.csv", "clima", "Banco Mundial CCKP, OCDE y DOSE (ERA5)", {}, "sin_latam",
+     {"temperatura_media_c": "°C", "precipitacion_mm": "mm por año"}),
+    ("poblacion_wikidata_subdivision_anual.csv", "poblacion_wikidata", "Wikidata (P1082, población con fecha)",
+     {}, None, {"poblacion_wikidata": "personas"}),
+    ("gobierno_subdivision_anual.csv", "gobierno", "Wikidata (gobernante al cierre de cada año)", {}, "sin_latam", {}),
+]
+
 
 def leer_sql(con, sql):
     return pd.read_sql(sql, con)
@@ -475,7 +525,25 @@ def construir():
         if filtro == "sin_arg":
             df = df[df["pais_iso3"] != "ARG"]
         vars_ = [c for c in df.columns if c not in NO_VARIABLE | {"pais_iso3", "subdivision_codigo"}]
-        partes.append(a_largo(df, "subdivision", tema, fuente, vars_, "anio", nombres=nombres))
+        partes.append(a_largo(df, "subdivision", tema, fuente, vars_, "anio", nombres=nombres,
+                              unidades=UNIDADES_OCDE if tema == "ocde_regional" else None))
+
+    # El mundo por subdivisión (subnacional_mundo/extraer_subnacional_mundo.py)
+    for archivo, tema, fuente, nombres, filtro, unidades in COMPLEMENTOS_MUNDO:
+        if not (MUNDO / archivo).exists():
+            print(f"  AVISO: falta subnacional_mundo/{archivo}, se sigue sin esa tabla")
+            continue
+        df = pd.read_csv(MUNDO / archivo, **LEER).rename(columns={"iso3": "pais_iso3",
+                                                                  "subdivision_iso": "subdivision_codigo"})
+        if filtro == "sin_latam":
+            df = df[~df["pais_iso3"].isin(LATAM_PAISES)]
+        vars_ = [c for c in df.columns if c not in NO_VARIABLE | {"pais_iso3", "subdivision_codigo"}]
+        partes.append(a_largo(df, "subdivision", tema, fuente, vars_, "anio", nombres=nombres, unidades=unidades))
+    if (MUNDO / "datos_fijos_subdivision.csv").exists():
+        df = pd.read_csv(MUNDO / "datos_fijos_subdivision.csv", **LEER).rename(
+            columns={"iso3": "pais_iso3", "subdivision_iso": "subdivision_codigo"})
+        partes.append(a_largo(df, "subdivision", "superficie_capital", "Wikidata (P2046 superficie, P36 capital)",
+                              ["superficie_km2", "capital"], unidades={"superficie_km2": "km²"}))
 
     # Metro / subte de Latinoamérica por subdivisión (metro_ciudades/extraer_metro.py); solo las del master
     if METRO_SUB.exists():

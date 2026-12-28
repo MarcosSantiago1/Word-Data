@@ -23,7 +23,7 @@ CREATE TABLE dim_nivel_ingreso (           -- clasificación vigente del Banco M
 
 CREATE TABLE dim_pais (
     pais_id               INTEGER PRIMARY KEY,   -- = ISO 3166-1 numérico (901 Kosovo, 902 Islas del Canal)
-    iso3                  TEXT NOT NULL UNIQUE CHECK (length(iso3) = 3),
+    iso3                  TEXT NOT NULL UNIQUE CHECK (length(iso3) IN (3, 4)),  -- 4: código propio (MALV)
     iso2                  TEXT NOT NULL UNIQUE CHECK (length(iso2) = 2),
     iso_numerico          TEXT UNIQUE,           -- '032'; NULL si no es ISO
     codigo_banco_mundial  TEXT UNIQUE,           -- NULL si el BM no publica datos del territorio
