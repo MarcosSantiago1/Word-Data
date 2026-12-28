@@ -79,3 +79,19 @@ etl/educacion_sistema/crudos/
 # etl/argentina_provincias/extraer_argentina_provincias.py; los resúmenes por provincia sí se suben.
 etl/argentina_provincias/crudos/snic/*-BU.csv
 etl/argentina_provincias/crudos/snic/snic-departamentos-anual.csv
+
+# Descargas del mundo por subdivisión (Global Data Lab, DOSE, Kummu, OCDE, CCKP, Wikidata; ~90 MB).
+# Se vuelven a bajar corriendo etl/subnacional_mundo/extraer_subnacional_mundo.py. Quedan los
+# códigos que costó armar (GAUL del CCKP, GADM/HASC y nombres ISO de Wikidata).
+etl/subnacional_mundo/crudos/*
+!etl/subnacional_mundo/crudos/cckp_codigo_gaul_pais.json
+!etl/subnacional_mundo/crudos/wikidata_codigos_gadm_hasc.csv
+!etl/subnacional_mundo/crudos/wikidata_nombres_iso_3166_2.csv
+!etl/subnacional_mundo/crudos/bm_subnational_population_unidades.json
+
+# Base mundial sin comprimir (104 MB, más que el límite de GitHub). En el repositorio va
+# base_mundial.sqlite.gz, que escribe etl/bases_regionales/construir_bases_regionales.py
+etl/bases_regionales/base_mundial.sqlite
+# similitud_paises: descargas del Banco Mundial y página con los datos adentro (se rehace con el script)
+etl/similitud_paises/crudos/
+etl/similitud_paises/similitud_paises.html

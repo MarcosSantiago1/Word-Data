@@ -1,0 +1,4 @@
+perfil_a,perfil_b,paises,correlacion_spearman_distancias
+productivo,administrativo,161,0.425
+productivo,economico,161,0.455
+administrativo,economico,161,0.425

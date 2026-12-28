@@ -1,0 +1,162 @@
+iso3,pais,vecinos_comunes_productivo_administrativo,vecinos_comunes_productivo_economico,vecinos_comunes_administrativo_economico,vecinos_en_los_tres
+AFG,Afganistán,2,2,3,
+AGO,Angola,0,2,1,
+ALB,Albania,0,2,3,
+ARE,Emiratos Árabes Unidos,2,2,2,Omán
+ARG,Argentina,2,3,1,Colombia
+ARM,Armenia,1,3,3,Georgia
+AUS,Australia,2,3,3,Reino Unido
+AUT,Austria,4,4,5,"Bélgica, Francia"
+AZE,Azerbaiyán,1,0,0,
+BDI,Burundi,1,4,2,Madagascar
+BEL,Bélgica,7,5,6,"Austria, España, Finlandia, Francia, Reino Unido"
+BEN,Benín,1,2,0,
+BFA,Burkina Faso,2,2,2,Mali
+BGD,Bangladés,2,1,1,
+BGR,Bulgaria,4,2,2,Serbia
+BHR,Baréin,2,1,0,
+BIH,Bosnia y Herzegovina,3,3,2,"Bulgaria, Serbia"
+BLR,Bielorrusia,0,2,2,
+BOL,Bolivia,0,0,2,
+BRA,Brasil,2,2,1,Colombia
+BRB,Barbados,1,2,2,
+BTN,Bután,1,1,1,
+BWA,Botsuana,3,1,0,
+CAF,República Centroafricana,3,5,4,"Madagascar, Pakistán"
+CAN,Canadá,3,3,5,"España, Lituania"
+CHE,Suiza,4,4,2,"Alemania, Corea del Sur"
+CHL,Chile,0,1,1,
+CHN,China,1,1,2,
+CIV,Costa de Marfil,1,3,3,Kenia
+CMR,Camerún,1,2,3,
+COD,República Democrática del Congo,2,0,2,
+COG,Congo,2,1,0,
+COL,Colombia,2,1,2,Brasil
+COM,Comoras,0,0,4,
+CPV,Cabo Verde,2,4,2,"Fiyi, Mauricio"
+CRI,Costa Rica,1,2,3,Mauricio
+CYP,Chipre,3,3,5,"Grecia, Lituania, Malta"
+CZE,República Checa,5,4,4,"Alemania, Corea del Sur, Eslovenia"
+DEU,Alemania,5,2,4,República Checa
+DJI,Yibuti,0,1,1,
+DNK,Dinamarca,1,4,3,Suecia
+DOM,República Dominicana,0,2,3,
+DZA,Argelia,2,2,2,
+ECU,Ecuador,1,3,3,Paraguay
+EGY,Egipto,0,1,1,
+ESP,España,2,5,0,
+EST,Estonia,1,2,4,Letonia
+ETH,Etiopía,2,5,2,Uganda
+FIN,Finlandia,5,4,3,"Austria, Suecia"
+FJI,Fiyi,1,1,1,
+FRA,Francia,5,5,3,"Austria, Reino Unido"
+GAB,Gabón,1,2,2,Argelia
+GBR,Reino Unido,4,3,2,Francia
+GEO,Georgia,3,1,4,Armenia
+GHA,Ghana,0,0,1,
+GIN,Guinea,3,3,2,Madagascar
+GMB,Gambia,1,2,1,
+GNB,Guinea-Bisáu,2,4,1,
+GRC,Grecia,3,5,3,Portugal
+GTM,Guatemala,2,2,3,Honduras
+GUY,Guyana,1,0,0,
+HKG,Hong Kong,2,2,3,
+HND,Honduras,2,4,2,"Guatemala, Paraguay"
+HRV,Croacia,4,3,3,
+HTI,Haití,2,2,3,"República Centroafricana, Zimbabue"
+HUN,Hungría,2,5,1,Italia
+IDN,Indonesia,3,1,3,
+IND,India,2,3,4,Filipinas
+IRL,Irlanda,4,1,1,
+IRN,Irán,0,2,0,
+IRQ,Irak,4,0,2,
+ISL,Islandia,2,2,2,
+ISR,Israel,1,0,2,
+ITA,Italia,5,4,4,"España, Portugal"
+JAM,Jamaica,1,0,0,
+JOR,Jordania,2,2,4,Mauricio
+JPN,Japón,3,4,1,Corea del Sur
+KAZ,Kazajistán,0,1,1,
+KEN,Kenia,0,3,2,
+KGZ,Kirguistán,0,2,1,
+KHM,Camboya,0,2,1,
+KOR,Corea del Sur,3,5,4,"República Checa, Alemania, Japón"
+KWT,Kuwait,0,4,0,
+LAO,Laos,0,3,0,
+LBN,Líbano,0,2,0,
+LBR,Liberia,2,5,3,"Guinea-Bisáu, Mali"
+LBY,Libia,2,1,2,Argelia
+LKA,Sri Lanka,1,2,0,
+LSO,Lesoto,3,2,0,
+LTU,Lituania,2,3,2,Letonia
+LUX,Luxemburgo,2,1,4,Países Bajos
+LVA,Letonia,3,4,2,Lituania
+MAR,Marruecos,3,3,2,
+MDA,Moldavia,2,0,1,
+MDG,Madagascar,2,3,2,
+MDV,Maldivas,3,2,0,
+MEX,México,2,2,1,
+MKD,Macedonia del Norte,3,3,1,
+MLI,Mali,2,4,3,"Burkina Faso, Madagascar"
+MLT,Malta,2,2,2,Chipre
+MMR,Myanmar,1,1,3,
+MNE,Montenegro,0,3,0,
+MNG,Mongolia,2,0,2,
+MOZ,Mozambique,2,2,2,Madagascar
+MRT,Mauritania,2,3,0,
+MUS,Mauricio,2,2,1,Portugal
+MWI,Malaui,2,2,2,"Kenia, Uganda"
+MYS,Malasia,0,2,1,
+NAM,Namibia,3,1,1,Sudáfrica
+NER,Níger,4,4,4,"Burkina Faso, Mali, Uganda"
+NGA,Nigeria,0,1,4,
+NIC,Nicaragua,1,2,1,
+NLD,Países Bajos,4,1,4,Suecia
+NOR,Noruega,3,2,2,Países Bajos
+NPL,Nepal,2,1,1,
+NZL,Nueva Zelanda,1,2,3,
+OMN,Omán,3,0,0,
+PAK,Pakistán,1,0,3,
+PAN,Panamá,0,2,1,
+PER,Perú,0,2,0,
+PHL,Filipinas,0,3,3,
+PNG,Papúa Nueva Guinea,0,1,0,
+POL,Polonia,5,4,3,"Hungría, Italia, Eslovaquia"
+PRT,Portugal,3,3,3,Italia
+PRY,Paraguay,2,3,2,Indonesia
+QAT,Catar,2,1,0,
+ROU,Rumania,3,5,3,"Hungría, Macedonia del Norte, Eslovaquia"
+RUS,Rusia,1,2,4,Kazajistán
+RWA,Ruanda,2,1,2,Albania
+SAU,Arabia Saudí,2,2,1,Omán
+SDN,Sudán,2,2,3,Myanmar
+SEN,Senegal,1,1,0,
+SGP,Singapur,3,1,2,
+SLB,Islas Salomón,0,2,2,
+SLE,Sierra Leona,2,5,2,"Kenia, Togo"
+SLV,El Salvador,3,3,2,Marruecos
+SRB,Serbia,2,5,3,"Bulgaria, Macedonia del Norte"
+STP,Santo Tomé y Príncipe,2,0,0,
+SUR,Surinam,0,1,1,
+SVK,Eslovaquia,5,5,3,"Polonia, Eslovenia"
+SVN,Eslovenia,4,3,2,República Checa
+SWE,Suecia,5,3,4,"Finlandia, Países Bajos"
+SWZ,Esuatini,0,1,1,
+TGO,Togo,3,0,2,
+THA,Tailandia,5,3,2,"Malasia, Vietnam"
+TJK,Tayikistán,1,1,1,
+TLS,Timor Oriental,0,0,1,
+TTO,Trinidad y Tobago,1,1,0,
+TUN,Túnez,3,3,2,Macedonia del Norte
+TUR,Turquía,3,1,2,Macedonia del Norte
+TZA,Tanzania,1,3,1,Uganda
+UGA,Uganda,1,2,2,
+UKR,Ucrania,2,0,0,
+URY,Uruguay,1,3,3,
+USA,Estados Unidos,1,4,2,España
+UZB,Uzbekistán,1,1,2,Indonesia
+VNM,Vietnam,2,4,2,"Indonesia, Tailandia"
+YEM,Yemen,2,2,0,
+ZAF,Sudáfrica,1,3,1,
+ZMB,Zambia,0,0,3,
+ZWE,Zimbabue,2,1,1,

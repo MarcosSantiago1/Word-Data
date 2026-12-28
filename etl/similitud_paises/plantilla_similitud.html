@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Países parecidos</title>
+<meta name="claude:search" content="Buscador de países parecidos entre sí según su perfil productivo, administrativo y económico. Se elige un país y se ven los más parecidos con un puntaje de similitud de 0 a 100, en qué se parecen y en qué difieren, un mapa de grupos y la comparación variable por variable con otro país. Es un análisis de similitud y agrupamiento (k-means) de unos 180 países con datos del Banco Mundial, el FMI, V-Dem y la ONU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--ink2:light-dark(#5b5a63,#a6a5b4);--line:light-dark(#e3e3ea,#262838);--soft:light-dark(#f3f4fb,#161828);--acc:light-dark(#1d2bd8,#8d97ff);--warn:light-dark(#b3261e,#ff8a80);
+--g1:light-dark(#257de0,#338ced);--g2:light-dark(#f47230,#e76624);--g3:light-dark(#00b894,#00a888);--g4:light-dark(#6a4ce2,#9887ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:17px;margin:0 0 .5em}
+p{max-width:70ch;margin:.3em 0 .8em}
+.sub{color:var(--ink2)}
+header.band{background:var(--soft);border-bottom:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:18px}
+label{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#0d0e18}}
+button:focus-visible,select:focus-visible,a:focus-visible,li[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+ol.vec{list-style:none;padding:0;margin:0}
+ol.vec li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}
+ol.vec li:hover,ol.vec li.sel{background:var(--soft)}
+ol.vec .n{color:var(--ink2);font-size:14px}
+ol.vec .nom{font-weight:500}
+ol.vec .bar{grid-column:2;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+ol.vec .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+ol.vec .s{grid-column:3;grid-row:1/span 2;text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+ol.vec .why{grid-column:2/span 2;font-size:14px;color:var(--ink2)}
+.mapa{position:relative}
+svg{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 8px;border-radius:6px;white-space:nowrap;display:none}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0 0}
+.ley span{display:inline-flex;align-items:center;gap:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:14px}
+td.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num small{color:var(--ink2);font-size:13px}
+tr.bloque td{background:var(--soft);font-weight:600;font-size:14px}
+.dif{display:block;height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+.dif.lejos{background:var(--warn)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.col h3 small{display:block;font-weight:400;color:var(--ink2);font-size:14px}
+.col ol{margin:0;padding-inline-start:1.3em}
+.col li{padding:2px 0}
+.big{font-family:Spectral,Georgia,serif;font-size:40px;line-height:1;font-weight:600;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border-top:4px solid var(--c);padding:12px 0 0}
+.card .t{font-weight:600}
+.nota{font-size:14px;color:var(--ink2)}
+.aviso{border-inline-start:4px solid var(--warn);padding:6px 12px;background:var(--soft);font-size:15px;max-width:70ch}
+details{max-width:80ch}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{border-top:1px solid var(--line)}
+#carga{color:var(--ink2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Países parecidos</h1>
+  <p class="sub">Elegí un país y mirá cuáles se le parecen más en lo que produce, en cómo funciona su Estado y en su macroeconomía. La similitud va de 0 a 100: 98 quiere decir que el par está entre el 2 % de pares de países más parecidos del mundo en ese perfil.</p>
+  <div class="ctrl">
+    <div><label for="pais">País</label><select id="pais"></select></div>
+    <div><label id="lperfil">Perfil</label><div class="seg" id="perfil" role="group" aria-labelledby="lperfil"></div></div>
+  </div>
+  <p id="carga">Cargando datos…</p>
+</div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h2 id="tvec">Los más parecidos</h2>
+    <p class="sub" id="svec"></p>
+    <ol class="vec" id="vec"></ol>
+  </div>
+  <div>
+    <h2 id="tmapa">Mapa de parecidos</h2>
+    <p class="sub">Cada punto es un país, ubicado según los dos componentes principales del perfil: cuanto más cerca, más parecidos. El color y la forma marcan el grupo (k-means). El país elegido va en negrita y sus 10 más parecidos con nombre.</p>
+    <div class="mapa"><svg id="svg" role="img" aria-label="Mapa de países por parecido"></svg><div class="tip" id="tip"></div></div>
+    <div class="ley" id="ley"></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2 id="tcomp">Lado a lado</h2>
+  <div class="ctrl" style="margin:0 0 14px"><div><label for="otro">Comparar con</label><select id="otro"></select></div></div>
+  <p class="sub" id="scomp"></p>
+  <div class="grid4" id="pares4" style="margin-bottom:22px"></div>
+  <div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Variable</th><th id="ha">País</th><th id="hb">Otro</th><th style="width:22%">Distancia (en desvíos)</th></tr></thead><tbody></tbody></table></div>
+  <p class="nota">La barra mide la diferencia en desvíos estándar entre todos los países, después de la transformación de cada variable (logaritmo en las muy asimétricas). Roja: más de un desvío. Entre paréntesis, el año del dato.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="t4">En los cuatro perfiles</h2>
+  <p class="sub">Los cinco más parecidos en cada perfil. Pocas veces coinciden: dos países pueden producir lo mismo y tener Estados muy distintos.</p>
+  <div class="grid4" id="cuatro"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2 id="tcontr">Parecidos en una cosa, distintos en otra</h2>
+  <p class="sub">Países con similitud de 90 o más en un perfil y de 35 o menos en otro, frente al país elegido.</p>
+  <div class="scroll"><table class="stack" id="contr"><thead><tr><th>País</th><th>Muy parecidos en</th><th>Muy distintos en</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="tgr">Grupos del perfil</h2>
+  <div id="avisogr"></div>
+  <div class="cards" id="grupos"></div>
+  <p class="nota" style="margin-top:14px">Los nombres de los grupos salen solos de las dos variables en que el grupo más se aparta del promedio. Se numeran de menor a mayor PIB per cápita mediano.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>Cómo se calcula</h2>
+  <details><summary>Método</summary>
+    <p>Cada perfil tiene cuatro bloques de variables (abajo). Para cada país se toma el último dato desde 2015 (Gini desde 2010). Un país entra en un perfil si tiene al menos el 70 % de las variables y datos en los cuatro bloques. Las variables muy asimétricas pasan por logaritmo; todas se recortan en los percentiles 2,5 y 97,5 y se pasan a desvíos (z). Cada variable se divide por la raíz de la cantidad de variables de su bloque, así los cuatro bloques pesan lo mismo.</p>
+    <p>La distancia entre dos países es la euclídea sobre las variables que tienen los dos, dividida por la mediana de todas las distancias del perfil. "Los tres a la vez" promedia las tres distancias. La similitud es el porcentaje de pares de países que están más lejos.</p>
+    <p>Los grupos salen de k-means con 50 arranques; se elige el número de grupos con mejor silueta entre los que tienen al menos tres y estabilidad media de 0,75 o más en 100 remuestreos. En el perfil productivo se agrupa sobre los componentes principales que superan al azar (análisis paralelo de Horn).</p>
+  </details>
+  <details><summary>Variables de cada perfil</summary><div id="vars"></div></details>
+  <p class="nota" id="pie"></p>
+</div></footer>
+
+<script>
+{
+const DATOS_INLINE=/*__DATOS__*/null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-AR',{maximumSignificantDigits:3});
+const fmt=x=>Math.abs(x)>=1000?Math.round(x).toLocaleString('es-AR'):nf.format(x);
+const COL=['var(--g1)','var(--g2)','var(--g3)','var(--g4)','var(--ink2)'];
+const FORMA=['circle','square','triangle','diamond','circle'];
+const ORDEN=['productivo','administrativo','economico','conjunto'];
+let D,st={pais:'ARG',perfil:'productivo',otro:null},idx={};
+
+function marca(f,x,y,r,c,extra=''){
+  if(f==='square')return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${c}" ${extra}/>`;
+  if(f==='triangle')return `<path d="M${x},${y-r*1.2}L${x+r*1.1},${y+r*.8}L${x-r*1.1},${y+r*.8}Z" fill="${c}" ${extra}/>`;
+  if(f==='diamond')return `<path d="M${x},${y-r*1.25}L${x+r*1.25},${y}L${x},${y+r*1.25}L${x-r*1.25},${y}Z" fill="${c}" ${extra}/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${extra}/>`;
+}
+const nom=i=>D.paises[i]?.n||i;
+const sim=(p,a,b)=>{const ix=idx[p];if(!(a in ix)||!(b in ix))return null;return D.similitud[p].m[ix[a]][ix[b]]};
+function zDe(p,i){if(p!=='conjunto')return D.z[p][i]||{};return Object.assign({},...ORDEN.slice(0,3).map(q=>D.z[q][i]||{}))}
+function varsDe(p){return D.variables.filter(v=>p==='conjunto'||v.p===p)}
+function explicar(p,a,b){
+  const za=zDe(p,a),zb=zDe(p,b),d=[];
+  for(const v of varsDe(p))if(v.v in za&&v.v in zb)d.push([v,Math.abs(za[v.v]-zb[v.v])]);
+  d.sort((x,y)=>x[1]-y[1]);
+  const corto=v=>v.e.split(' (')[0];
+  return {par:d.slice(0,3).map(x=>corto(x[0])),dif:d.slice(-3).reverse().filter(x=>x[1]>.5).map(x=>corto(x[0]))};
+}
+function vecinos(p,a,n){
+  const ix=idx[p];if(!(a in ix))return[];
+  const fila=D.similitud[p].m[ix[a]];
+  return D.similitud[p].paises.map((b,j)=>[b,fila[j]]).filter(x=>x[0]!==a).sort((x,y)=>y[1]-x[1]).slice(0,n);
+}
+
+function render(){
+  const p=st.perfil,a=st.pais,P=D.perfiles[p];
+  document.querySelectorAll('#perfil button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  $('pais').value=a;
+  const dentro=a in idx[p];
+  $('tvec').textContent=`Los más parecidos a ${nom(a)}`;
+  $('svec').textContent=dentro?`Perfil ${P.toLowerCase()}. Tocá un país para verlo lado a lado.`:`${nom(a)} no tiene datos suficientes para el perfil ${P.toLowerCase()} (hace falta el 70 % de las variables).`;
+  const v=vecinos(p,a,10);
+  if(!st.otro||st.otro===a||!(st.otro in idx[p]))st.otro=v[0]?.[0]||null;
+  $('vec').innerHTML=v.map(([b,s],k)=>{const e=explicar(p,a,b);return `<li tabindex="0" data-i="${esc(b)}" class="${b===st.otro?'sel':''}"><span class="n">${k+1}</span><span class="nom">${esc(nom(b))}</span><span class="s">${esc(s.toLocaleString('es-AR'))}</span><span class="bar"><i style="width:${s}%"></i></span><span class="why">Se parecen en ${esc(e.par.join(', ').toLowerCase())}${e.dif.length?`. Difieren en ${esc(e.dif.join(', ').toLowerCase())}`:''}.</span></li>`}).join('');
+  dibujar();
+  comparar();
+  cuatro();
+  contrastes();
+  grupos();
+  try{history.replaceState(null,'','#'+a+'-'+p)}catch(e){}
+}
+
+function dibujar(){
+  const svg=$('svg'),p=st.perfil,a=st.pais,G=D.grupos[p],W=svg.clientWidth||600,H=Math.max(300,Math.min(520,W*.75)),m=14;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const ids=Object.keys(G),xs=ids.map(i=>G[i][1]),ys=ids.map(i=>G[i][2]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=x=>m+(x-x0)/(x1-x0||1)*(W-2*m),Y=y=>H-m-(y-y0)/(y1-y0||1)*(H-2*m);
+  const cerca=new Set(vecinos(p,a,10).map(x=>x[0]));
+  let s='',lab='';
+  for(const i of ids){if(i===a||cerca.has(i))continue;const g=G[i][0]-1;s+=marca(FORMA[g],X(G[i][1]),Y(G[i][2]),4,COL[g],`opacity=".55" data-i="${esc(i)}"`)}
+  const pts=[];
+  for(const i of [...cerca,a]){if(!G[i])continue;const g=G[i][0]-1,x=X(G[i][1]),y=Y(G[i][2]),yo=i===a;
+    s+=marca(FORMA[g],x,y,yo?8:6,COL[g],`stroke="var(--bg)" stroke-width="2" data-i="${esc(i)}"`);pts.push([x,y,i,yo])}
+  const usados=[];
+  pts.sort((u,v)=>u[3]-v[3]);
+  for(const [x,y,i,yo] of pts.reverse()){
+    const t=nom(i),w=t.length*(yo?8:6.6)+6;let lx=x+10,ly=y+4;if(lx+w>W)lx=x-10-w;
+    for(let k=0;k<6&&usados.some(u=>Math.abs(u[1]-ly)<14&&lx<u[0]+u[2]&&lx+w>u[0]);k++)ly+=(k%2?-1:1)*(k+1)*13;
+    usados.push([lx,ly,w]);
+    lab+=`<text x="${lx}" y="${ly}" font-size="${yo?15:13}" font-weight="${yo?700:500}" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${esc(t)}</text>`;
+  }
+  svg.innerHTML=s+lab;
+  const pg=D.perfil_grupos[p];
+  $('ley').innerHTML=pg.map(g=>`<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${marca(FORMA[g.g-1],7,7,5,COL[g.g-1])}</svg>Grupo ${g.g} (${g.paises})</span>`).join('');
+}
+$('svg').addEventListener('pointermove',e=>{const t=e.target.closest('[data-i]'),tip=$('tip');if(!t){tip.style.display='none';return}
+  const i=t.dataset.i,b=$('svg').getBoundingClientRect(),s=sim(st.perfil,st.pais,i);
+  tip.textContent=`${nom(i)} · grupo ${D.grupos[st.perfil][i][0]}${s!=null&&i!==st.pais?` · similitud ${s.toLocaleString('es-AR')}`:''}`;
+  tip.style.display='block';tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth)+'px';tip.style.top=(e.clientY-b.top-30)+'px'});
+$('svg').addEventListener('pointerleave',()=>$('tip').style.display='none');
+$('svg').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){st.otro=t.dataset.i;render();$('tcomp').scrollIntoView({behavior:'smooth'})}});
+
+function comparar(){
+  const p=st.perfil,a=st.pais,b=st.otro;
+  const ops=Object.keys(idx[p]).filter(i=>i!==a).sort((x,y)=>nom(x).localeCompare(nom(y),'es'));
+  $('otro').innerHTML=ops.map(i=>`<option value="${esc(i)}">${esc(nom(i))}</option>`).join('');
+  if(!b){$('tabla').tBodies[0].innerHTML='';$('pares4').innerHTML='';$('scomp').textContent='';return}
+  $('otro').value=b;
+  $('tcomp').textContent=`${nom(a)} y ${nom(b)}, lado a lado`;
+  $('ha').textContent=nom(a);$('hb').textContent=nom(b);
+  $('pares4').innerHTML=ORDEN.map(q=>{const s=sim(q,a,b);return `<div><div class="nota">${esc(D.perfiles[q])}</div><div class="big">${s==null?'–':esc(s.toLocaleString('es-AR'))}</div></div>`}).join('');
+  $('scomp').textContent='Similitud entre los dos en cada perfil (0 a 100), y abajo cada variable del perfil elegido.';
+  const za=zDe(p,a),zb=zDe(p,b),va=D.valores[a]||{},vb=D.valores[b]||{};
+  let h='',bl='';
+  for(const v of varsDe(p)){
+    if(v.b!==bl){bl=v.b;h+=`<tr class="bloque"><td colspan="4">${esc((p==='conjunto'?D.perfiles[v.p]+' · ':'')+v.b)}</td></tr>`}
+    const c=x=>x?`${esc(fmt(x[0]))} <small>(${esc(x[1])})</small>`:'<small>sin dato</small>';
+    const d=(v.v in za&&v.v in zb)?Math.abs(za[v.v]-zb[v.v]):null;
+    h+=`<tr><td>${esc(v.e)}</td><td class="num">${c(va[v.v])}</td><td class="num">${c(vb[v.v])}</td><td>${d==null?'':`<span class="dif ${d>1?'lejos':''}" style="width:${Math.min(100,d/4*100)}%" title="${esc(d.toFixed(2))} desvíos"></span>`}</td></tr>`;
+  }
+  $('tabla').tBodies[0].innerHTML=h;
+}
+
+function cuatro(){
+  const a=st.pais;
+  $('t4').textContent=`${nom(a)} en los cuatro perfiles`;
+  $('cuatro').innerHTML=ORDEN.map(q=>{const v=vecinos(q,a,5);return `<div class="col"><h3>${esc(D.perfiles[q])}${a in idx[q]?'':'<small>sin datos suficientes</small>'}</h3><ol>${v.map(([b,s])=>`<li>${esc(nom(b))} <span class="nota">${esc(s.toLocaleString('es-AR'))}</span></li>`).join('')}</ol></div>`}).join('');
+}
+
+function contrastes(){
+  const a=st.pais,Q=ORDEN.slice(0,3),filas=[];
+  for(const b of Object.keys(D.paises)){if(b===a)continue;
+    const s=Q.map(q=>sim(q,a,b));if(s.some(x=>x==null))continue;
+    const alto=Q.filter((q,k)=>s[k]>=90),bajo=Q.filter((q,k)=>s[k]<=35);
+    if(alto.length&&bajo.length)filas.push([b,alto.map(q=>`${D.perfiles[q].toLowerCase()} (${s[Q.indexOf(q)]})`),bajo.map(q=>`${D.perfiles[q].toLowerCase()} (${s[Q.indexOf(q)]})`),Math.max(...alto.map(q=>s[Q.indexOf(q)]))]);
+  }
+  filas.sort((x,y)=>y[3]-x[3]);
+  $('tcontr').textContent=`Parecidos a ${nom(a)} en una cosa, distintos en otra`;
+  $('contr').tBodies[0].innerHTML=filas.length?filas.slice(0,20).map(f=>`<tr><td>${esc(nom(f[0]))}</td><td>${esc(f[1].join(', '))}</td><td>${esc(f[2].join(', '))}</td></tr>`).join(''):'<tr><td colspan="3" class="nota">No hay países que cumplan las dos condiciones.</td></tr>';
+}
+
+function grupos(){
+  const p=st.perfil,pg=D.perfil_grupos[p],G=D.grupos[p],mio=G[st.pais]?.[0];
+  $('tgr').textContent=`Grupos del perfil ${D.perfiles[p].toLowerCase()}`;
+  $('avisogr').innerHTML=pg.length&&!pg[0].estable?'<p class="aviso">En este perfil los grupos son poco estables: con otra muestra de países cambian bastante. Sirven para orientarse; para comparar, usá la lista de los más parecidos.</p>':'';
+  const miembros=g=>Object.keys(G).filter(i=>G[i][0]===g).map(nom).sort((x,y)=>x.localeCompare(y,'es'));
+  $('grupos').innerHTML=pg.map(g=>`<div class="card" style="--c:${COL[g.g-1]}"><div class="t">Grupo ${g.g}${g.g===mio?` · el de ${esc(nom(st.pais))}`:''}</div><div class="nota">${g.n?esc(g.n.charAt(0).toUpperCase()+g.n.slice(1))+'. ':''}${g.paises} países, PIB per cápita mediano US$ ${esc(Math.round(g.pib).toLocaleString('es-AR'))} PPA.</div><p style="font-size:15px">Más típicos: ${esc(g.tipicos)}.</p><details><summary>Todos</summary><p style="font-size:14px">${esc(miembros(g.g).join(', '))}</p></details></div>`).join('');
+}
+
+function iniciar(d){
+  D=d;
+  for(const p of ORDEN){idx[p]={};D.similitud[p].paises.forEach((i,k)=>idx[p][i]=k)}
+  const todos=Object.keys(D.paises).sort((x,y)=>nom(x).localeCompare(nom(y),'es'));
+  $('pais').innerHTML=todos.map(i=>`<option value="${esc(i)}">${esc(nom(i))}</option>`).join('');
+  $('perfil').innerHTML=ORDEN.map(p=>`<button type="button" data-p="${p}">${esc(D.perfiles[p])}</button>`).join('');
+  const h=location.hash.slice(1).split('-');
+  if(h[0]&&D.paises[h[0]])st.pais=h[0];if(h[1]&&ORDEN.includes(h[1]))st.perfil=h[1];
+  let bl='',per='',vh='';
+  for(const v of D.variables){if(v.p!==per){per=v.p;vh+=`<h3 style="margin-top:14px">${esc(D.perfiles[per])}</h3>`}if(v.b!==bl){bl=v.b;vh+=`<p class="nota" style="margin:6px 0 2px;font-weight:600">${esc(v.b)}</p>`}vh+=`<div style="font-size:15px">${esc(v.e)}</div>`}
+  $('vars').innerHTML=vh;
+  const c=D.correlacion.map(r=>`${D.perfiles[r.perfil_a].toLowerCase()} y ${D.perfiles[r.perfil_b].toLowerCase()} ${r.correlacion_spearman_distancias.toLocaleString('es-AR')}`).join('; ');
+  $('pie').textContent=`Datos generados el ${D.generado} desde la base absoluta del proyecto y el Banco Mundial (WDI), FMI, V-Dem, ONU y OIT. Correlación entre las distancias de los perfiles (Spearman): ${c}. Que sea moderada quiere decir que parecerse en un perfil no garantiza parecerse en otro.`;
+  $('carga').remove();
+  render();
+  const ro=new ResizeObserver(()=>dibujar());ro.observe($('svg'));
+}
+$('pais').addEventListener('change',e=>{st.pais=e.target.value;st.otro=null;render()});
+$('otro').addEventListener('change',e=>{st.otro=e.target.value;render()});
+$('perfil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.perfil=b.dataset.p;render()}});
+$('vec').addEventListener('click',e=>{const li=e.target.closest('li');if(li){st.otro=li.dataset.i;render()}});
+$('vec').addEventListener('keydown',e=>{const li=e.target.closest('li');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.otro=li.dataset.i;render();$('tcomp').scrollIntoView()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(D&&D.paises[h[0]]&&(h[0]!==st.pais||h[1]!==st.perfil)){st.pais=h[0];if(ORDEN.includes(h[1]))st.perfil=h[1];st.otro=null;render()}});
+
+if(DATOS_INLINE)iniciar(DATOS_INLINE);
+else fetch('similitud.json').then(async r=>{
+  const rd=r.body.getReader(),partes=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;partes.push(value);n+=value.length;$('carga').textContent=`Cargando datos… ${(n/1048576).toFixed(1)} MB`}
+  iniciar(JSON.parse(new TextDecoder().decode(await new Blob(partes).arrayBuffer())));
+}).catch(e=>{$('carga').textContent='No se pudieron cargar los datos ('+e.message+').'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+parecidos_en,distintos_en,iso3_a,pais_a,iso3_b,pais_b,similitud_parecidos,similitud_distintos
+administrativo,economico,GUY,Guyana,MWI,Malaui,97.5,1.1
+administrativo,economico,AFG,Afganistán,YEM,Yemen,95.6,2.7
+administrativo,economico,DJI,Yibuti,LBN,Líbano,95.4,5.1
+administrativo,economico,HTI,Haití,LBN,Líbano,95.2,5.2
+administrativo,economico,GUY,Guyana,SEN,Senegal,95.6,5.6
+administrativo,economico,LBN,Líbano,ZWE,Zimbabue,96.4,5.9
+administrativo,economico,LBN,Líbano,SDN,Sudán,97.0,6.3
+administrativo,economico,COD,República Democrática del Congo,YEM,Yemen,98.7,8.0
+administrativo,economico,KHM,Camboya,ZWE,Zimbabue,97.2,8.1
+administrativo,economico,SDN,Sudán,YEM,Yemen,99.7,8.8
+administrativo,economico,CHN,China,GHA,Ghana,96.8,9.0
+administrativo,economico,COD,República Democrática del Congo,SDN,Sudán,98.0,9.2
+administrativo,economico,MWI,Malaui,NPL,Nepal,96.9,9.9
+administrativo,economico,GUY,Guyana,SLE,Sierra Leona,95.4,10.3
+administrativo,economico,IRN,Irán,NER,Níger,96.8,10.7
+administrativo,economico,AFG,Afganistán,GNB,Guinea-Bisáu,99.8,10.8
+administrativo,economico,HRV,Croacia,KWT,Kuwait,98.7,11.4
+administrativo,economico,IRN,Irán,MWI,Malaui,95.0,11.6
+administrativo,economico,NER,Níger,ZWE,Zimbabue,99.4,11.7
+administrativo,economico,GUY,Guyana,LAO,Laos,95.8,11.8
+administrativo,economico,CAF,República Centroafricana,YEM,Yemen,98.9,12.0
+administrativo,economico,DZA,Argelia,KGZ,Kirguistán,95.6,12.2
+administrativo,economico,DZA,Argelia,MWI,Malaui,95.4,12.6
+administrativo,economico,ARE,Emiratos Árabes Unidos,USA,Estados Unidos,95.3,13.5
+administrativo,economico,HTI,Haití,IRN,Irán,98.0,13.8
+administrativo,economico,BFA,Burkina Faso,GUY,Guyana,96.2,14.4
+administrativo,economico,EGY,Egipto,GUY,Guyana,96.2,14.5
+administrativo,economico,HND,Honduras,MWI,Malaui,97.5,15.1
+administrativo,economico,MRT,Mauritania,ZWE,Zimbabue,98.1,15.9
+administrativo,economico,DJI,Yibuti,LBR,Liberia,97.6,16.7
+administrativo,economico,KHM,Camboya,LBN,Líbano,95.9,16.7
+administrativo,economico,BHR,Baréin,OMN,Omán,99.4,17.4
+administrativo,economico,PAN,Panamá,STP,Santo Tomé y Príncipe,96.3,18.2
+administrativo,economico,COM,Comoras,DZA,Argelia,95.7,18.8
+administrativo,economico,JPN,Japón,LUX,Luxemburgo,96.2,18.8
+administrativo,economico,AFG,Afganistán,MMR,Myanmar,97.6,19.5
+administrativo,economico,GUY,Guyana,KEN,Kenia,99.1,19.8
+administrativo,economico,GUY,Guyana,TUN,Túnez,97.9,21.0
+administrativo,economico,HTI,Haití,SDN,Sudán,98.9,21.3
+administrativo,economico,BOL,Bolivia,COG,Congo,97.0,21.7
+administrativo,economico,BHR,Baréin,SAU,Arabia Saudí,96.0,21.9
+administrativo,economico,CHN,China,GUY,Guyana,95.2,22.4
+administrativo,economico,ARG,Argentina,DZA,Argelia,95.9,22.6
+administrativo,economico,HTI,Haití,YEM,Yemen,99.1,23.2
+administrativo,economico,GHA,Ghana,GUY,Guyana,98.5,23.7
+administrativo,economico,COM,Comoras,LBN,Líbano,97.3,24.0
+administrativo,economico,BWA,Botsuana,FJI,Fiyi,95.9,24.1
+administrativo,economico,DZA,Argelia,VNM,Vietnam,97.4,24.5
+administrativo,economico,IRN,Irán,KHM,Camboya,98.4,24.7
+administrativo,economico,GUY,Guyana,NPL,Nepal,97.8,24.8
+administrativo,economico,BDI,Burundi,LBN,Líbano,97.3,24.9
+administrativo,economico,CHN,China,TUN,Túnez,99.2,25.3
+administrativo,economico,DZA,Argelia,SWZ,Esuatini,98.7,25.3
+administrativo,economico,ARG,Argentina,THA,Tailandia,95.9,25.4
+administrativo,economico,CIV,Costa de Marfil,GUY,Guyana,97.6,25.7
+administrativo,economico,CPV,Cabo Verde,OMN,Omán,97.8,25.9
+administrativo,economico,ARG,Argentina,IND,India,96.7,26.5
+administrativo,economico,TUN,Túnez,VNM,Vietnam,96.8,27.0
+administrativo,economico,DZA,Argelia,GUY,Guyana,99.4,27.2
+administrativo,economico,BOL,Bolivia,NPL,Nepal,96.1,27.5
+administrativo,economico,RUS,Rusia,TUN,Túnez,97.7,27.6
+administrativo,economico,EGY,Egipto,TUR,Turquía,95.7,28.5
+administrativo,economico,IRL,Irlanda,JPN,Japón,97.9,29.4
+administrativo,economico,GHA,Ghana,VNM,Vietnam,99.3,29.7
+administrativo,economico,COM,Comoras,DJI,Yibuti,99.9,29.8
+administrativo,productivo,GUY,Guyana,MWI,Malaui,97.5,1.2
+administrativo,productivo,LBN,Líbano,LBR,Liberia,97.1,1.2
+administrativo,productivo,DJI,Yibuti,LBR,Liberia,97.6,2.6
+administrativo,productivo,GAB,Gabón,STP,Santo Tomé y Príncipe,96.8,3.6
+administrativo,productivo,LBN,Líbano,MLI,Mali,98.4,3.9
+administrativo,productivo,BDI,Burundi,LBN,Líbano,97.3,4.8
+administrativo,productivo,DOM,República Dominicana,NER,Níger,96.1,5.3
+administrativo,productivo,NER,Níger,VNM,Vietnam,96.1,5.5
+administrativo,productivo,IRN,Irán,MWI,Malaui,95.0,6.5
+administrativo,productivo,ETH,Etiopía,IRN,Irán,98.6,6.7
+administrativo,productivo,ETH,Etiopía,VNM,Vietnam,95.9,7.1
+administrativo,productivo,GUY,Guyana,KEN,Kenia,99.1,7.7
+administrativo,productivo,LBN,Líbano,MMR,Myanmar,97.3,8.8
+administrativo,productivo,DZA,Argelia,MWI,Malaui,95.4,9.8
+administrativo,productivo,GUY,Guyana,LAO,Laos,95.8,9.8
+administrativo,productivo,CPV,Cabo Verde,VNM,Vietnam,96.8,10.3
+administrativo,productivo,AFG,Afganistán,COD,República Democrática del Congo,98.9,10.8
+administrativo,productivo,LBR,Liberia,NPL,Nepal,97.1,10.8
+administrativo,productivo,TZA,Tanzania,VNM,Vietnam,98.8,11.3
+administrativo,productivo,DOM,República Dominicana,MWI,Malaui,98.1,11.4
+administrativo,productivo,LBN,Líbano,MDG,Madagascar,99.7,11.4
+administrativo,productivo,VNM,Vietnam,ZMB,Zambia,97.1,11.6
+administrativo,productivo,GTM,Guatemala,LBR,Liberia,96.0,11.8
+administrativo,productivo,KAZ,Kazajistán,NER,Níger,96.9,12.2
+administrativo,productivo,MOZ,Mozambique,SWZ,Esuatini,97.7,12.4
+administrativo,productivo,CHN,China,ZMB,Zambia,95.7,12.5
+administrativo,productivo,IRN,Irán,LAO,Laos,98.5,12.9
+administrativo,productivo,CHN,China,GUY,Guyana,95.2,13.2
+administrativo,productivo,HND,Honduras,LBR,Liberia,97.5,13.4
+administrativo,productivo,IRN,Irán,NER,Níger,96.8,13.5
+administrativo,productivo,KHM,Camboya,LBN,Líbano,95.9,14.3
+administrativo,productivo,CIV,Costa de Marfil,GUY,Guyana,97.6,14.4
+administrativo,productivo,LBN,Líbano,SDN,Sudán,97.0,14.5
+administrativo,productivo,LBR,Liberia,SWZ,Esuatini,99.4,14.6
+administrativo,productivo,MWI,Malaui,TUN,Túnez,96.4,15.0
+administrativo,productivo,DZA,Argelia,MLI,Mali,97.1,15.4
+administrativo,productivo,SLB,Islas Salomón,TUN,Túnez,95.5,15.5
+administrativo,productivo,GUY,Guyana,SLE,Sierra Leona,95.4,15.9
+administrativo,productivo,GUY,Guyana,NPL,Nepal,97.8,16.0
+administrativo,productivo,LBN,Líbano,ZWE,Zimbabue,96.4,16.8
+administrativo,productivo,COM,Comoras,DZA,Argelia,95.7,17.0
+administrativo,productivo,MWI,Malaui,ZAF,Sudáfrica,95.5,17.2
+administrativo,productivo,GUY,Guyana,VNM,Vietnam,99.5,17.4
+administrativo,productivo,COD,República Democrática del Congo,GNB,Guinea-Bisáu,98.4,17.7
+administrativo,productivo,SLE,Sierra Leona,STP,Santo Tomé y Príncipe,96.0,18.1
+administrativo,productivo,COD,República Democrática del Congo,YEM,Yemen,98.7,18.6
+administrativo,productivo,AGO,Angola,LBR,Liberia,96.6,19.0
+administrativo,productivo,CPV,Cabo Verde,OMN,Omán,97.8,19.9
+administrativo,productivo,IRN,Irán,KEN,Kenia,96.1,20.5
+administrativo,productivo,CPV,Cabo Verde,GUY,Guyana,97.4,20.6
+administrativo,productivo,LBR,Liberia,PAK,Pakistán,97.7,20.8
+administrativo,productivo,ARM,Armenia,GUY,Guyana,95.6,21.0
+administrativo,productivo,COM,Comoras,LBR,Liberia,96.8,21.1
+administrativo,productivo,MOZ,Mozambique,SLV,El Salvador,96.5,21.2
+administrativo,productivo,DZA,Argelia,KEN,Kenia,97.3,21.6
+administrativo,productivo,KEN,Kenia,VNM,Vietnam,99.0,23.3
+administrativo,productivo,IRN,Irán,UGA,Uganda,98.3,24.1
+administrativo,productivo,BEN,Benín,JAM,Jamaica,98.4,25.3
+administrativo,productivo,GUY,Guyana,PRY,Paraguay,97.3,25.3
+administrativo,productivo,MWI,Malaui,ZMB,Zambia,95.2,25.6
+administrativo,productivo,TJK,Tayikistán,TUR,Turquía,95.5,25.8
+administrativo,productivo,IRN,Irán,PNG,Papúa Nueva Guinea,95.6,26.7
+administrativo,productivo,DJI,Yibuti,PNG,Papúa Nueva Guinea,96.8,26.8
+administrativo,productivo,HTI,Haití,IRN,Irán,98.0,27.2
+administrativo,productivo,COD,República Democrática del Congo,SDN,Sudán,98.0,27.3
+administrativo,productivo,TTO,Trinidad y Tobago,ZMB,Zambia,96.7,27.6
+administrativo,productivo,GUY,Guyana,MAR,Marruecos,95.0,28.1
+administrativo,productivo,COM,Comoras,PNG,Papúa Nueva Guinea,97.3,28.4
+administrativo,productivo,COM,Comoras,SWZ,Esuatini,95.8,28.4
+administrativo,productivo,NER,Níger,ZMB,Zambia,95.8,28.5
+administrativo,productivo,CHN,China,DZA,Argelia,98.9,28.6
+administrativo,productivo,MUS,Mauricio,OMN,Omán,99.0,29.0
+administrativo,productivo,BFA,Burkina Faso,GUY,Guyana,96.2,29.3
+economico,administrativo,ECU,Ecuador,NZL,Nueva Zelanda,96.0,7.6
+economico,administrativo,NZL,Nueva Zelanda,PRY,Paraguay,97.1,9.0
+economico,administrativo,BLR,Bielorrusia,DEU,Alemania,96.0,12.9
+economico,administrativo,BLR,Bielorrusia,NLD,Países Bajos,97.4,13.7
+economico,administrativo,CMR,Camerún,URY,Uruguay,96.8,14.6
+economico,administrativo,BLR,Bielorrusia,ISL,Islandia,96.2,17.7
+economico,administrativo,BLR,Bielorrusia,CZE,República Checa,99.7,18.6
+economico,administrativo,BLR,Bielorrusia,LVA,Letonia,98.9,22.7
+economico,administrativo,CIV,Costa de Marfil,ISR,Israel,95.9,22.9
+economico,administrativo,ISR,Israel,PRY,Paraguay,97.6,23.3
+economico,administrativo,ARE,Emiratos Árabes Unidos,DNK,Dinamarca,98.3,24.9
+economico,administrativo,IDN,Indonesia,ISR,Israel,98.0,25.3
+economico,administrativo,NZL,Nueva Zelanda,SAU,Arabia Saudí,95.6,25.7
+economico,administrativo,CMR,Camerún,JAM,Jamaica,95.7,26.4
+economico,administrativo,ISL,Islandia,KAZ,Kazajistán,98.0,28.6
+economico,administrativo,AUT,Austria,TTO,Trinidad y Tobago,95.6,29.0
+economico,administrativo,BGR,Bulgaria,NZL,Nueva Zelanda,96.5,29.2
+economico,administrativo,BLR,Bielorrusia,LTU,Lituania,97.7,29.6
+economico,administrativo,DEU,Alemania,MKD,Macedonia del Norte,96.2,30.0
+economico,productivo,GNB,Guinea-Bisáu,PHL,Filipinas,96.0,8.7
+economico,productivo,CIV,Costa de Marfil,ISR,Israel,95.9,10.1
+economico,productivo,JAM,Jamaica,MLI,Mali,96.1,13.1
+economico,productivo,ISR,Israel,PER,Perú,98.6,19.7
+economico,productivo,BGD,Bangladés,ETH,Etiopía,96.5,20.1
+economico,productivo,GMB,Gambia,LBR,Liberia,99.4,20.7
+economico,productivo,CZE,República Checa,MNG,Mongolia,95.8,22.9
+economico,productivo,MEX,México,UGA,Uganda,98.3,24.9
+economico,productivo,ISR,Israel,SAU,Arabia Saudí,97.7,26.4
+economico,productivo,KOR,Corea del Sur,QAT,Catar,98.5,27.4
+economico,productivo,BEN,Benín,NER,Níger,98.5,27.5
+economico,productivo,NLD,Países Bajos,OMN,Omán,96.1,27.8
+economico,productivo,AZE,Azerbaiyán,BGR,Bulgaria,96.8,28.7
+economico,productivo,BRB,Barbados,BTN,Bután,96.3,28.7
+economico,productivo,OMN,Omán,SWE,Suecia,98.7,29.1
+economico,productivo,GMB,Gambia,GNB,Guinea-Bisáu,96.0,29.6
+economico,productivo,NZL,Nueva Zelanda,OMN,Omán,95.7,29.6
+economico,productivo,BTN,Bután,MDV,Maldivas,96.1,30.0
+productivo,administrativo,DNK,Dinamarca,TUR,Turquía,96.0,9.7
+productivo,administrativo,NOR,Noruega,RUS,Rusia,97.7,11.8
+productivo,administrativo,GRC,Grecia,LBN,Líbano,96.0,13.7
+productivo,administrativo,DEU,Alemania,TUR,Turquía,96.1,14.0
+productivo,administrativo,EST,Estonia,TUR,Turquía,96.7,15.2
+productivo,administrativo,BIH,Bosnia y Herzegovina,EST,Estonia,95.2,15.4
+productivo,administrativo,CAN,Canadá,RUS,Rusia,98.1,17.7
+productivo,administrativo,LBN,Líbano,MNE,Montenegro,96.9,19.8
+productivo,administrativo,BGR,Bulgaria,DNK,Dinamarca,95.3,21.0
+productivo,administrativo,ITA,Italia,SGP,Singapur,96.5,21.8
+productivo,administrativo,FRA,Francia,TUR,Turquía,95.1,23.2
+productivo,administrativo,AUT,Austria,TUR,Turquía,98.0,23.5
+productivo,administrativo,BRB,Barbados,LBN,Líbano,96.9,24.1
+productivo,administrativo,CZE,República Checa,TUR,Turquía,97.1,26.1
+productivo,administrativo,ESP,España,SLV,El Salvador,95.2,26.5
+productivo,administrativo,BOL,Bolivia,CHL,Chile,95.2,27.2
+productivo,administrativo,BRA,Brasil,EST,Estonia,97.0,27.2
+productivo,administrativo,LBN,Líbano,MUS,Mauricio,96.4,27.3
+productivo,administrativo,BGR,Bulgaria,EST,Estonia,99.3,27.8
+productivo,administrativo,GTM,Guatemala,UKR,Ucrania,97.3,28.0
+productivo,administrativo,LKA,Sri Lanka,NIC,Nicaragua,96.9,28.5
+productivo,administrativo,AUS,Australia,ZAF,Sudáfrica,95.5,29.1
+productivo,administrativo,BLR,Bielorrusia,LTU,Lituania,95.8,29.6
+productivo,administrativo,LTU,Lituania,SLV,El Salvador,97.6,29.7
+productivo,economico,GUY,Guyana,IRQ,Irak,98.1,4.4
+productivo,economico,KGZ,Kirguistán,ZAF,Sudáfrica,95.5,8.8
+productivo,economico,SDN,Sudán,YEM,Yemen,97.0,8.8
+productivo,economico,COM,Comoras,YEM,Yemen,95.4,14.0
+productivo,economico,GTM,Guatemala,UKR,Ucrania,97.3,14.2
+productivo,economico,NIC,Nicaragua,YEM,Yemen,95.9,15.4
+productivo,economico,IRQ,Irak,LBY,Libia,99.6,15.7
+productivo,economico,RUS,Rusia,ZAF,Sudáfrica,96.4,17.7
+productivo,economico,BRA,Brasil,EST,Estonia,97.0,18.4
+productivo,economico,GUY,Guyana,QAT,Catar,95.9,18.6
+productivo,economico,BOL,Bolivia,KGZ,Kirguistán,95.8,19.1
+productivo,economico,GBR,Reino Unido,HKG,Hong Kong,96.9,20.1
+productivo,economico,SGP,Singapur,USA,Estados Unidos,98.5,21.2
+productivo,economico,BOL,Bolivia,MRT,Mauritania,96.1,22.2
+productivo,economico,DNK,Dinamarca,USA,Estados Unidos,97.0,24.5
+productivo,economico,THA,Tailandia,TUR,Turquía,95.5,24.9
+productivo,economico,FRA,Francia,HKG,Hong Kong,96.8,25.5
+productivo,economico,BEL,Bélgica,SGP,Singapur,98.9,26.0
+productivo,economico,CRI,Costa Rica,EST,Estonia,96.4,26.2
+productivo,economico,CAN,Canadá,ZAF,Sudáfrica,95.7,26.5
+productivo,economico,DZA,Argelia,GUY,Guyana,97.4,27.2
+productivo,economico,BLR,Bielorrusia,SUR,Surinam,96.3,27.7
+productivo,economico,EGY,Egipto,TUR,Turquía,97.3,28.5
+productivo,economico,CAF,República Centroafricana,LAO,Laos,96.3,28.6
+productivo,economico,COL,Colombia,KGZ,Kirguistán,95.1,28.9
+productivo,economico,GHA,Ghana,MRT,Mauritania,98.1,29.3
+productivo,economico,BGR,Bulgaria,UKR,Ucrania,96.2,29.9
